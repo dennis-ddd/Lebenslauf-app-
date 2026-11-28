@@ -530,3 +530,85 @@ details.fold2>.row{padding-left:16px;padding-right:16px}details.fold2.lockd .row
 .pzb{position:absolute;left:0;bottom:0;right:0;height:3px;background:rgba(255,255,255,.08)}.pzb i{display:block;height:100%;background:#F2B33D}
 .pzend .pzgr{display:flex;gap:14px;align-items:center;margin:6px 0 10px}.pzgr>b{font-size:44px;line-height:1;width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(135deg,#F2B33D,#E5407A);color:#fff}
 .pzgr span{display:flex;flex-direction:column;font-weight:800;font-size:16px}.pzgr small{font-weight:600;opacity:.75;font-size:12px}.pzo{opacity:.3}
+
+/* ===== Szenen (Aktivitäten als Mini-Szene) ===== */
+.scn{position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(6,8,20,.55);opacity:0;transition:opacity .22s;padding:12px;-webkit-user-select:none;user-select:none}
+.scn.on{opacity:1}
+.scn-card{width:min(94vw,420px);background:#151a2f;color:var(--tx,#fff);border-radius:20px;overflow:hidden;box-shadow:0 18px 50px rgba(0,0,0,.45);transform:translateY(14px) scale(.97);transition:transform .25s}
+.scn.on .scn-card{transform:none}
+.scn-top{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;font-size:15px}
+.scn-skip{background:rgba(255,255,255,.1);border:0;color:inherit;border-radius:99px;padding:6px 12px;font-size:12.5px}
+.scn-stage{position:relative;aspect-ratio:9/5;overflow:hidden;touch-action:none}
+.scn-stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scn-game{position:absolute;inset:0}
+.scn-fx{position:absolute;inset:0;pointer-events:none}
+.scn-fx span{position:absolute;left:50%;top:30%;transform:translateX(-50%);font-weight:800;font-size:18px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6);animation:scnUp .7s ease-out forwards}
+@keyframes scnUp{to{transform:translate(-50%,-34px);opacity:0}}
+.scn-hint{padding:12px 14px 14px;font-size:14px;line-height:1.35;min-height:52px}
+.scn .lay.pan{animation:scnPan 9s linear infinite}
+.scn .lay.pan.mid{animation-duration:5s}.scn .lay.pan.near{animation-duration:1.6s}
+.scn-card:not(.moving) .lay.pan{animation-play-state:paused}
+@keyframes scnPan{to{transform:translateX(-360px)}}
+.scn .blink{animation:scnBl 1.4s infinite alternate}.scn .blink:nth-child(2n){animation-delay:.7s}
+@keyframes scnBl{to{opacity:.35}}
+.scn .rad{transform-box:fill-box;transform-origin:center;animation:scnRot 14s linear infinite}
+@keyframes scnRot{to{transform:rotate(360deg)}}
+.scn .fig .lg,.scn .fig .ar{transform-box:fill-box;transform-origin:50% 8%}
+.scn .pose-run .lgL,.scn .pose-walk .lgL,.scn .pose-skate .lgL{animation:scnSw .5s ease-in-out infinite alternate}
+.scn .pose-run .lgR,.scn .pose-walk .lgR,.scn .pose-skate .lgR{animation:scnSw .5s ease-in-out infinite alternate-reverse}
+.scn .pose-run .arL{animation:scnSw .5s ease-in-out infinite alternate-reverse}.scn .pose-run .arR{animation:scnSw .5s ease-in-out infinite alternate}
+.scn .pose-walk .lgL,.scn .pose-walk .lgR{animation-duration:.8s}
+@keyframes scnSw{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
+.scn .pose-run .figb,.scn .pose-dance .figb{transform-box:fill-box;animation:scnBob .25s ease-in-out infinite alternate}
+@keyframes scnBob{to{transform:translateY(-4px)}}
+.scn .pose-dance .arL{animation:scnDa .45s infinite alternate}.scn .pose-dance .arR{animation:scnDa .45s infinite alternate-reverse}
+@keyframes scnDa{from{transform:rotate(150deg)}to{transform:rotate(200deg)}}
+.scn .pose-sit .lg{transform:scaleY(.5);transform-origin:50% 0}.scn .pose-sit .figb{transform:translateY(14px)}
+.scn .av2{filter:none!important}
+.scn .pose-bike .lgL{animation:scnSw .35s infinite alternate}.scn .pose-bike .lgR{animation:scnSw .35s infinite alternate-reverse}
+.scn .wh{transform-box:fill-box;transform-origin:center;stroke-dasharray:8 4;animation:scnRot .5s linear infinite}
+.scn .pose-car .figb{transform-box:fill-box;animation:scnBob .18s infinite alternate}
+.scn .pose-lift .arL,.scn .pose-lift .arR{transform:rotate(180deg)}
+.scn .pose-lift.rep .figb,.scn .fig.rep .figb{animation:scnRep .16s}
+@keyframes scnRep{50%{transform:translateY(5px)}}
+.scn .pose-sneak .figb{transform-box:fill-box;transform:translateY(8px) rotate(8deg)}
+.scn .pose-sneak.move .lgL{animation:scnSw .4s infinite alternate}.scn .pose-sneak.move .lgR{animation:scnSw .4s infinite alternate-reverse}
+.scn .scn-me{transition:transform 13s linear}
+.scn .pose-swim .lg{opacity:.35}.scn .pose-swim .arL{animation:scnSwim .6s linear infinite}.scn .pose-swim .arR{animation:scnSwim .6s linear infinite .3s}
+@keyframes scnSwim{to{transform:rotate(360deg)}}
+.scn .fig.jump .figb{transform-box:fill-box;animation:scnJump .65s ease-out}
+@keyframes scnJump{40%{transform:translateY(-60px)}100%{transform:none}}
+.scn .fig.sad .figb{transform-box:fill-box;transform:translateY(4px);opacity:.85}
+.scn .zz{animation:scnUp2 1.6s infinite}@keyframes scnUp2{to{transform:translate(12px,-18px);opacity:0}}
+.scn .npc-in{animation:scnIn .6s ease-out}@keyframes scnIn{from{transform:translateX(140px);opacity:0}}
+/* Minispiele */
+.mg-bar{position:absolute;left:8%;right:8%;top:12%;height:18px;border-radius:99px;background:rgba(0,0,0,.45);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3)}
+.mg-bar .zone{position:absolute;top:0;bottom:0;background:#3BB273;border-radius:99px;transition:left .2s,width .2s}
+.mg-bar .cur{position:absolute;top:-5px;width:6px;height:28px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 8px #fff}
+.mg-bar.hit{animation:mgOk .3s}.mg-bar.miss{animation:mgNo .3s}
+@keyframes mgOk{50%{box-shadow:0 0 0 4px #3BB273}}@keyframes mgNo{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mg-tap{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.5);color:#fff;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.mg-big{position:absolute;right:12px;top:10px;background:rgba(0,0,0,.5);color:#fff;border-radius:14px;padding:6px 14px;text-align:center}.mg-big b{display:block;font-size:30px;line-height:1}.mg-big small{font-size:11px;opacity:.8}
+.mg-bask{position:absolute;left:50%;top:80%;transform:translate(-50%,-50%);font-size:34px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.mg-fall{position:absolute;font-size:24px;transform:translate(-50%,-50%);pointer-events:none}.mg-fall.got{animation:mgGot .25s forwards}@keyframes mgGot{to{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+.mg-ob{position:absolute;top:80%;font-size:26px;transform:translate(-50%,-50%)}.mg-ob.hit{filter:drop-shadow(0 0 6px red)}
+.mg-eye{position:absolute;right:14px;top:10px;font-size:34px;background:rgba(0,0,0,.4);border-radius:50%;width:52px;height:52px;display:grid;place-items:center}.mg-eye.alarm{background:#E5484D}
+.mg-prog{position:absolute;left:10px;right:80px;top:20px;height:10px;border-radius:99px;background:rgba(0,0,0,.45)}.mg-prog i{display:block;height:100%;width:0;background:#F2C14E;border-radius:99px}
+.mg-hold{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);border:0;border-radius:99px;padding:10px 20px;font-weight:800;background:#fff;color:#141a2e;touch-action:none}
+.mg-hold:active{background:#F2C14E}
+.mg-want{position:absolute;left:0;right:0;top:6px;text-align:center;color:#fff;font-weight:800;text-shadow:0 2px 4px rgba(0,0,0,.6);font-size:15px}
+.mg-grid{position:absolute;left:8%;right:8%;top:24%;bottom:6%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.mg-grid.g3{grid-template-columns:repeat(3,1fr);left:22%;right:22%;top:8%}
+.mg-grid button{border:0;border-radius:10px;background:rgba(255,255,255,.88);font-size:22px;color:#141a2e;font-weight:800}
+.mg-grid button.ok{background:#3BB273}.mg-grid button.no{background:#E5484D;animation:mgNo .3s}
+.mg-mem{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);display:grid;grid-template-columns:repeat(2,58px);gap:10px}
+.mg-mem button{width:58px;height:58px;border:0;border-radius:14px;opacity:.55;transition:opacity .1s,transform .1s}.mg-mem button.on{opacity:1;transform:scale(1.1);box-shadow:0 0 14px #fff}
+.mg-msg{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#fff;font-weight:700;text-shadow:0 2px 4px rgba(0,0,0,.7);font-size:13px}
+.mg-ring{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:110px;height:110px;touch-action:none}.mg-ring svg{width:100%;height:100%}.mg-ring b{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;text-shadow:0 2px 4px rgba(0,0,0,.7)}
+/* Begegnung + Ergebnis */
+.scn-bub{background:rgba(255,255,255,.08);border-radius:14px;padding:9px 12px;margin-bottom:9px}.scn-bub b{display:block;font-size:12px;opacity:.75}
+.scn-opts{display:grid;gap:6px}.scn-opts button,.scn-go{border:0;border-radius:12px;padding:10px;font-weight:700;background:rgba(255,255,255,.1);color:inherit;text-align:left}
+.scn-opts button:first-child,.scn-go{background:var(--ac,#13B3A6);color:#fff}.scn-go{width:100%;text-align:center;margin-top:8px}
+.scn-res{text-align:center}.scn-res .stars{font-size:26px;color:#F2C14E;letter-spacing:3px;display:block}.scn-res .stars s{text-decoration:none;opacity:.25}
+.scn-res p{margin:6px 0 0;opacity:.85;font-size:13px}
+.scn-res .chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.scn-res .chips i{font-style:normal;font-size:12.5px;font-weight:800;padding:3px 9px;border-radius:99px;background:rgba(59,178,115,.2);color:#5BD08F}.scn-res .chips i.dn{background:rgba(229,72,77,.2);color:#FF7A7E}
+@media (prefers-reduced-motion:reduce){.scn .lay.pan,.scn .fig *{animation:none!important}}

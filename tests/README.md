@@ -48,3 +48,5 @@ Die Erkundungstests (`zufallsklicks.js`, `fehlerprotokoll.js`) laufen mit wechse
 Neue Mechaniken: Minispiele im Test durch eine feste Punktzahl ersetzen (`mgStart` austauschen), Ereignisse über einen Mitschnitt von `QEV[id]` fangen statt auf die Warteschlange zu hoffen.
 - `node tests/ziele_spuren_architektur.js`: render() ohne Nebenwirkung, HOOK.pipe, Stadt-Pins über HOOK, BAföG-Rate bei 0 % Zins und Reparatur alter Stände, Kinder-Entwicklung (Regression kidYear), Beziehungsgrenzen, Lebensspuren im Stadtmodell, Lebensphasen-Ziele, Phasenwechsel und Bilanz am Lebensende.
 - `node tests/kollisionen.js`: doppelte Deklarationen, still überschriebene Funktionen und doppelte Ereignis-IDs zwischen Modulen, inklusive Selbsttest. Läuft auch automatisch vor `node tests/alle.js`.
+
+- `szenen.js`: v7.0 Szenen: jede Aktivität hat Szene und Minispiel, Shop-Kleidung an der Figur, Begegnungen (Kindheitsfreund, 1× pro Jahr), Bonusstufen.

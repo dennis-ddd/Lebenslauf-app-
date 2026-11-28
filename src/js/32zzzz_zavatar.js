@@ -125,7 +125,8 @@ const OFMAP={hoodie:['hoodie'],bomber:['tshirt','bomber'],kleid:['kleid'],anzug:
 const avMood=P=>{const st=P.st||{},gl=st.gl==null?70:st.gl,ge=st.ge==null?80:st.ge;
   if(P===p&&p){if(p.prison)return 'traurig';if(ge<22||(Object.keys(p.ill||{}).length&&ge<45))return 'krank'}
   if(gl>=78)return 'strahlend';if(gl<30)return 'traurig';if(ge<40)return 'muede';return 'zufrieden'};
-avatarSvg=function(age,size,P,look){P=P||p;if(!P)return '';if(O.avClassic)return _avOld(age,size,P,look);look=look||P.look||{};const st=avStage(age),acc=look.acc||[];
+/* avOutfit: was die Figur gerade trägt (Frisur, Oberteil, Jacke, Kopf, Brille, Schmuck). Genutzt vom Porträt und von den Szenen. */
+function avOutfit(age,size,P,look){look=look||P.look||{};const st=avStage(age),acc=look.acc||[];
   const o={age,size,skin:(P.skin||0)%5,mood:avMood(P),g:P.g};
   o.hair=look.hs&&st>=1?look.hs:defHair(P,st);if(o.hair==='glatze'&&P.g!=='m'&&!look.hs)o.hair='kurz';
   o.hairCol=look.hc&&HAIRC[look.hc]?look.hc:null;o.dye=!!(look.hc&&!String(look.hc).startsWith('alt'));
@@ -138,8 +139,12 @@ avatarSvg=function(age,size,P,look){P=P||p;if(!P)return '';if(O.avClassic)return
   else if(look.hw&&['cap','beanie','band'].includes(look.hw))o.headw=look.hw;
   if(!o.glasses&&P.glasses&&st>=4)o.glasses='lese';if(!o.glasses&&P.kidGlasses&&st>=1)o.glasses=st>=4?'lese':'horn';
   if(P.g==='m'&&P.beard&&age>=21)o.beard=age<40?'leicht':'voll';
-  // Haarfarbe: Grundfarbe aus dem alten Modell, falls keine gewählt
-  return av2(o)};
+  return o}
+avatarSvg=function(age,size,P,look){P=P||p;if(!P)return '';if(O.avClassic)return _avOld(age,size,P,look);return av2(avOutfit(age,size,P,look))};
+/* Farben für den ganzen Körper in Szenen (Oberteil, Jacke, Kleid, Haut), aus dem, was die Figur trägt */
+function avBodyCols(age,P){P=P||p;const L=P.look||{},o=avOutfit(age,60,P,L.hc?L:Object.assign({},L,{hc:'alt'+((P.hair||0)%6)})),T=TOPS[o.top]||TOPS.tshirt,
+  jf=o.jacket&&JACKETS[o.jacket]?((JACKETS[o.jacket].draw(60,100,36).match(/fill="(#[0-9A-Fa-f]{6})"/)||[])[1]||null):null;
+  return {top:o.topCol||T.col||'#13B3A6',jacket:jf,dress:['kleid','abendkleid'].includes(o.top),skin:SKIN2[o.skin||0],o}}
 /* Haarfarbe aus dem alten Modell übernehmen */
 {const H0=['#2B2118','#5A3A22','#A0652E','#D9A441','#1C1C1C','#8C3B1F'];H0.forEach((c,i)=>{HAIRC['alt'+i]=c})}
 {const _as=avatarSvg;avatarSvg=function(age,size,P,look){P=P||p;if(!P||O.avClassic)return _as(age,size,P,look);const L=look||P.look||{};if(!L.hc){const L2=Object.assign({},L,{hc:'alt'+((P.hair||0)%6)});return _as(age,size,P,L2)}return _as(age,size,P,L)}}
