@@ -25,6 +25,7 @@ Das Handy eines Erwachsenen enthält alle Hauptfunktionen – aber als Kind hast
 - **Geld wie im echten Leben**: Job, Bank, Kredite, Aktien mit Sparplan und Charts, Immobilien kaufen, vermieten und finanzieren, eigene Geschäfte
 - **Casino** mit Roulette-Rad, Spielautomat und Blackjack
 - **Kriminalitätsweg „Von der Straße zum Ring“**: fünf Stufen vom Kleinkram bis zum Ring-Boss, eigene Unterwelt-App mit Fahndungssternen, Coups mit Vorbereitung, Crew, Gebieten, Anwalt, Banden-Schulden – und einem Ausstieg, nach dem die Vergangenheit gelegentlich zurückkommt
+- **Vermächtnis ab 1 Mio. €**: Großprojekte in der Stadt (Stiftungshaus, Klinikflügel, Theater, Fußballclub mit Stadion), Lebensstil mit Unterhalt (Yacht, Privatjet, Insel), eigene Stiftung mit jährlicher Entscheidung und Legacy-Wertung am Lebensende
 - **„Klick“**: eigene Social-Media-App mit Feed, Followern, Kanal und Influencer-Karriere
 - **Minispiele** in Schule und Beruf: Quiz, Kopfrechnen, Diagnose, Werkstatt, Merken, Elfmeter und mehr – mit Serien, Schwierigkeitsstufen und eigenen Bühnen
 - **Ereignisse mit Folgen**: Entscheidungen wirken Jahre später nach, die Stadt erinnert sich

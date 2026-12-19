@@ -77,5 +77,5 @@ function cityFullBtn(){const b=document.getElementById('cfull');if(!b)return;con
     '<div class="mrow"><span>Läden geöffnet</span><b>'+open+' von '+sh.length+'</b></div>'+(neu.length?'<p class="note">Neu: '+neu.map(x=>esc(x.n)).join(', ')+'</p>':'')+(zu.length?'<p class="note">Geschlossen: '+zu.map(x=>esc(x.n)).join(', ')+'</p>':'');
   h+=card('Stadtleben',c);
   h+=card('Viertel',DIST.map((d,i)=>row(d[0],'',tr(s.dw[i]||0))).join('')+'<p class="note">Beliebte Viertel steigern den Wert deiner Immobilien, Leerstand drückt ihn.</p>');
-  if(own.length)h+=card('Deine Gebäude in der Stadt',own.map(o=>row(esc(o.n),o.kind==='prop'?'Immobilie · '+DIST[o.dist][0]:'Unternehmen','<button class="btn g sm" data-a="goto" data-g="'+o.app+'">Öffnen</button>')).join('')+'<p class="note">Auf der Karte erkennst du sie am goldenen Dach und der Fahne.</p>');
+  if(own.length)h+=card('Deine Gebäude in der Stadt',own.map(o=>row(esc(o.n),o.kind==='prop'?'Immobilie · '+DIST[o.dist][0]:o.kind==='legacy'?'Großprojekt':'Unternehmen','<button class="btn g sm" data-a="goto" data-g="'+o.app+'">Öffnen</button>')).join('')+'<p class="note">Auf der Karte erkennst du sie am goldenen Dach und der Fahne.</p>');
   return h}}

@@ -276,4 +276,3 @@ HOOK.on('view:app',(h,id)=>{if(id!=='strasse'||p.age<14)return undefined;const c
   if(c&&c.in&&!c.clean)return h+card('Unterwelt','<p class="note">Deine Coups, Crew und Gebiete warten in der Unterwelt-App.</p>'+btn('goto','unterwelt','Öffnen','o'));
   if(c&&c.clean)return h+card('Vergangenheit','<p class="note">Du bist sauber. Die Unterwelt kennt deinen Namen trotzdem noch.</p>'+btn('uw_enter',null,'Wieder einsteigen','g',!!p.prison));
   return h+card('Unterwelt','<p class="note">Wer hier auffällt, bekommt irgendwann einen Anruf. Ab dann gibt es eine eigene App für Coups, Crew und Gebiete.</p>'+btn('uw_enter',null,'Kontakte knüpfen','g',!!p.prison))},50,'unterwelt-einstieg');
-}
