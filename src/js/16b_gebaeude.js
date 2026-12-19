@@ -63,14 +63,14 @@ function facadeMat2(){const m=keep(new THREE.MeshLambertMaterial({color:0xffffff
         'else if(vKind>1.5&&vKind<2.5){float v2=fract(y/1.2),u2=fract(pos);win=step(.14,v2)*step(v2,.86)*step(.06,u2)*step(u2,.94)*step(.7,y);frm=(1.-win)*step(.7,y)*.5;}'+
         'else if(vKind>2.5&&vKind<3.5){float n2=max(1.,floor(wd/2.6)),u3=fract((al+wd*.5)/(wd/n2));if(y<1.9){win=step(.07,u3)*step(u3,.93)*step(.18,y)*step(y,1.62);frm=step(1.62,y)*step(y,1.9);}else{win=inWin*inGl;frm=inWin*(1.-inGl);}}'+
         'float flr=(vMat<2.5&&vKind>.5&&vKind<3.5&&y>1.3)?(1.-step(.05,v))*step(.95,y):0.;'+
-        'vec3 gl=mix(vec3(.18,.24,.34),vec3(.46,.58,.7),smoothstep(0.,40.,y)*.7+.18*h21(floor(vec2(pos,y/1.3))));'+
+        'vec3 gl=mix(vec3(.16,.25,.38),vec3(.5,.63,.76),smoothstep(0.,40.,y)*.7+.18*h21(floor(vec2(pos,y/1.3))));'+
         'if(vMat>3.5&&vMat<4.5){gl=mix(gl,vec3(.36,.5,.62),.4);}'+
         'if(vKind>3.5){float b=step(y,1.6)*step(.1,y);diffuseColor.rgb=mix(diffuseColor.rgb*.72,vec3(.5,.42,.33),b*.9);}'+
         'else{diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.93,.91,.86),frm*.85);diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*1.16+.04,flr);diffuseColor.rgb=mix(diffuseColor.rgb,gl,win*.9);}'+
         'float soc=step(y,.62)*step(vMat,2.5)*(1.-step(2.5,vKind)*step(vKind,3.5));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.5,.48,.45)*(.7+.4*dt.b),soc*.8);'+
         'float cid=h21(floor(vec2(pos,y/1.3))+floor(vWP.xz*.09)*7.);lit=win*step(vKind>1.5&&vKind<2.5?.6:.48,cid);diffuseColor.rgb*=mix(.64,1.,smoothstep(0.,2.6,y));}\n'+
         'else if(vON.y<-.5)diffuseColor.rgb*=.6;')
-      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.,.76,.45)*lit*uNight;')};
+      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=vec3(1.05,.74,.42)*lit*uNight;')};
   m.customProgramCacheKey=()=>'fassade2';return m}
 /* Bauteil-Arten des Generators: [Geometrie, Material, wirft Schatten] */
 const BKIND={stone:['box','stein',1],trim:['box','stein',0],colm:['col','stein',1],ped:['gable','stein',1],plat:['box','beton',1],conc:['box','beton',1],

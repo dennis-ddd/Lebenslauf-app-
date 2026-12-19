@@ -8,8 +8,8 @@ const ZN={R:'Wohnviertel',V:'Villenviertel',G:'Park',C:'Innenstadt',B:'Geschäft
 function zDist(z,i,j){return z==='C'||z==='T'||z==='B'?0:z==='V'||z==='W'?1:z==='H'||z==='I'?4:j<=1?2:(i<=1||i>=6)?5:3}
 const PRULE=[['hafen','H',0],['club','HC',0],['casino','W',0],['villa','V',0],['park','G',1],['jva','I',-1],['buero','C',1],['boerse','C',1],['bank','C',1],['polizei','C',0],['makler','C',0],['jobcenter','C',0],
   ['reise','CB',0],['mall','B',0],['uni','B',-1],['bschule','BI',0],['fitness','B',0],['netcafe','BC',0],['autohaus','IB',0],['tierheim','IR',-1],['klinik','R',1],['schule','R',0],['kiosk','R',0]];
-const RES=[0xF3E1C7,0xE8D0D9,0xD3E2EF,0xE6E6D4,0xD9E8D2,0xF1D5B8,0xC9D3E6,0xEFE8DA,0xE9C9B4,0xDDE3C8];
-const OFF=[0xA9C4D8,0x8FA9C2,0xC9C3B6,0xB8C7CF,0x9DB3B0,0xD4CBBE,0x7F95AE,0xBFB2A2];
+const RES=[0xF6E3C2,0xF0D3DC,0xD6E6F2,0xEAE7CF,0xDCEBD2,0xF4D7B4,0xCEDDF0,0xF2EBDB,0xEFCDB2,0xE0E8C6];
+const OFF=[0xACC9DE,0x92B2CC,0xCFC8BA,0xBCCCD6,0xA2B8B2,0xD8CFBE,0x84A0BA,0xC4B6A4];
 function layout(seed,opt){
   opt=opt||{};const r=rng(seed),rot=Math.floor(r()*4),sx=r()<.5?-1:1,th=rot*Math.PI/2,cs=Math.cos(th),sn=Math.sin(th);
   const W=(x,z)=>[sx*x*cs+z*sn,-sx*x*sn+z*cs],cells=[];
@@ -81,7 +81,7 @@ function buildScene(){
   const opt=typeof cityOpts==='function'?cityOpts():{key:''},q=G.q;
   const L=layout(p.seed,opt);G.seed=p.seed;G.key=cityKey();G.L=L;G.pick=[];G.pm={};G.cars=[];G.peds=[];G.boats=[];
   const s=new THREE.Scene();s.fog=new THREE.Fog(0xCFE5F5,q.fog[0],q.fog[1]);G.cam.far=q.far;G.cam.updateProjectionMatrix();
-  G.hemi=new THREE.HemisphereLight(0xffffff,0x7d8a6a,.7);s.add(G.hemi);G.sun=new THREE.DirectionalLight(0xffffff,.8);G.sun.position.set(50,90,30);s.add(G.sun,G.sun.target);
+  G.hemi=new THREE.HemisphereLight(0xfff6e8,0x7d8a6a,.74);s.add(G.hemi);G.sun=new THREE.DirectionalLight(0xffffff,.8);G.sun.position.set(50,90,30);s.add(G.sun,G.sun.target);
   if(q.sh){const S=G.sun.shadow;G.sun.castShadow=true;S.mapSize.set(2048,2048);const e=L.ext*.62;Object.assign(S.camera,{left:-e,right:e,top:e,bottom:-e,near:10,far:320});S.bias=-.0006;S.normalBias=.02;S.camera.updateProjectionMatrix()}
   // Himmel mit Verlauf und Sterne
   G.skyU={top:{value:new THREE.Color()},hor:{value:new THREE.Color()},bot:{value:new THREE.Color(0x8FA77E)}};
@@ -93,10 +93,10 @@ function buildScene(){
   const root=new THREE.Group();root.rotation.y=L.th;root.scale.x=L.sx;s.add(root);G.root=root;
   const ext=L.ext,half=ext/2,lines=[];for(let k=0;k<=NB;k++)lines.push((k-NB/2)*PIT);
   // Boden, Wasser, Straßen
-  const gr=new THREE.Mesh(keep(new THREE.PlaneGeometry(900,900)),mat(0x9DBF86));gr.rotation.x=-Math.PI/2;gr.receiveShadow=!!q.sh;root.add(gr);
-  const wm=keep(new THREE.MeshPhongMaterial({color:0x2E6E93,specular:0x9DC4E0,shininess:90}));G.water=wm;
+  const gr=new THREE.Mesh(keep(new THREE.PlaneGeometry(900,900)),mat(0x93B87C));gr.rotation.x=-Math.PI/2;gr.receiveShadow=!!q.sh;root.add(gr);
+  const wm=keep(new THREE.MeshPhongMaterial({color:0x2B7FA8,specular:0xBFE3F2,shininess:120}));G.water=wm;
   const wa=new THREE.Mesh(keep(new THREE.PlaneGeometry(900,420)),wm);wa.rotation.x=-Math.PI/2;wa.position.set(0,.06,half+1.2+210);root.add(wa);
-  const as=new THREE.Mesh(keep(new THREE.PlaneGeometry(ext,ext)),mat(0x50565F));as.rotation.x=-Math.PI/2;as.position.y=.03;as.receiveShadow=!!q.sh;root.add(as);
+  const as=new THREE.Mesh(keep(new THREE.PlaneGeometry(ext,ext)),mat(0x4B515E));as.rotation.x=-Math.PI/2;as.position.y=.03;as.receiveShadow=!!q.sh;root.add(as);
   // Instanz-Sammler: gleiche Teile werden gemeinsam gezeichnet
   const PO={},o=new THREE.Object3D(),col=new THREE.Color();
   const put=(k,x,y,z,sx,sy,sz,c,ry,kind,mt,rx)=>(PO[k]=PO[k]||[]).push([x,y,z,sx,sy,sz,c,ry||0,kind||0,mt||0,rx||0]);
@@ -107,7 +107,7 @@ function buildScene(){
   lines.forEach(a=>lines.forEach(b=>{if(Math.abs(a)>=half-1||Math.abs(b)>=half-1)return;for(let k=-1.5;k<=1.5;k+=.6){put('mark',a+k,.07,b-RD/2-.9,.32,.02,1.2,0xF6F6F6);put('mark',a-RD/2-.9,.07,b+k,1.2,.02,.32,0xF6F6F6)}}));
   // Kaimauer zum Wasser
   box(0,0,half+.6,ext+6,.55,1.4,0x8E8A83);
-  const tree=(x,z,sc,kind,c)=>{const t=kind==null?Math.floor(R()*3):kind,g=c||[0x5FA35A,0x4E9150,0x6DAE5F,0x3F7F4A][Math.floor(R()*4)];
+  const tree=(x,z,sc,kind,c)=>{const t=kind==null?Math.floor(R()*3):kind,g=c||[0x63A85C,0x4E9455,0x74B464,0x41854C][Math.floor(R()*4)];
     put('trunk',x,.44+.6*sc,z,.32*sc,1.2*sc,.32*sc,0x7A5C42);
     if(t===0)put('crown',x,.44+1.25*sc+.9*sc,z,2.1*sc,2.3*sc,2.1*sc,g,R()*3);else if(t===1){put('cone',x,.44+1.0*sc+1.1*sc,z,1.9*sc,2.6*sc,1.9*sc,0x3C7A4E);put('cone',x,.44+1.0*sc+2.2*sc,z,1.3*sc,1.8*sc,1.3*sc,0x468A57)}
     else put('crown',x,.44+.8*sc,z,1.6*sc,1.1*sc,1.6*sc,g,R()*3)};
@@ -117,10 +117,10 @@ function buildScene(){
   // Viertel und Gebäude
   const RNG=c=>rng(p.seed*13+c.i*17+c.j*3+5);
   L.cells.forEach((c,ci)=>{const r2=RNG(c),X=c.cx,Z=c.cz,zn=c.zone,pl=c.place;
-    const baseC=zn==='G'||pl==='park'?0x8DBE72:zn==='W'?0xD9C9A3:zn==='H'||zn==='I'?0xB9B6AE:0xD9DCE1;
+    const baseC=zn==='G'||pl==='park'?0x86B96E:zn==='W'?0xD9C9A3:zn==='H'||zn==='I'?0xB9B6AE:0xD9DCE1;
     box(X,0,Z,BS,.4,BS,baseC);
-    const inner=zn==='R'||zn==='V'?(c.dist!=null&&(opt.dw||{})[c.dist]<-.5?0x9FB07F:0x93C27A):zn==='C'||zn==='B'||zn==='T'?0xCBCDD1:null;if(inner&&!(zn==='G'))box(X,.4,Z,BS-1.5,.04,BS-1.5,inner);
-    if(zn==='W'){box(X,.4,Z+2.2,BS,.03,BS*.55,0xE8D6A8);box(X,.4,Z-3.1,BS,.04,3.4,0xC9C2B8)}
+    const inner=zn==='R'||zn==='V'?(c.dist!=null&&(opt.dw||{})[c.dist]<-.5?0x9FB07F:0x8AB874):zn==='C'||zn==='B'||zn==='T'?0xCBCDD1:null;if(inner&&!(zn==='G'))box(X,.4,Z,BS-1.5,.04,BS-1.5,inner);
+    if(zn==='W'){box(X,.4,Z+2.2,BS,.03,BS*.55,0xECD9AC);box(X,.4,Z-3.1,BS,.04,3.4,0xC9C2B8)}
     // Pick-Proxy für Orte (unsichtbar, aber anklickbar)
     if(pl){const pm=new THREE.Mesh(G.pickGeo||(G.pickGeo=keep(new THREE.BoxGeometry(1,1,1))),G.pickMat||(G.pickMat=keep(new THREE.MeshBasicMaterial({visible:false}))));pm.scale.set(BS,Math.max(3,c.top+1),BS);pm.position.set(X,Math.max(3,c.top+1)/2,Z);pm.userData.place=pl;root.add(pm);G.pick.push(pm);G.pm[pl]=pm}
     /* Gebäude: modularer Generator (16b_gebaeude.js) */
@@ -195,7 +195,7 @@ function buildScene(){
 }
 function sizeThree(){if(!G)return;const cv=document.getElementById('cv');if(!cv)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;G.r.setSize(w,h);G.cam.aspect=w/h;G.cam.updateProjectionMatrix();G.ck=null}
 function updCam(){const c=Math.cos(G.el);G.cam.position.set(G.tgt.x+Math.sin(G.yaw)*c*G.dist,Math.sin(G.el)*G.dist,G.tgt.z+Math.cos(G.yaw)*c*G.dist);G.cam.lookAt(G.tgt)}
-const SKYK=[[0x5E9BD6,0xCFE5F5,0xffffff,.85,.72],[0x3A3F86,0xF6A46C,0xFFB37A,.5,.55],[0x0A0E2A,0x2A2560,0x6E63C9,.14,.5]];
+const SKYK=[[0x4E97D8,0xD9EDF7,0xFFF1D6,.9,.75],[0x3B3A7E,0xF79B63,0xFFAB6B,.52,.56],[0x070B24,0x2B2566,0x7A6FD0,.15,.5]];
 const _sc={a:null,b:null};
 function skyAt(nk){const a=nk<.5?SKYK[0]:SKYK[1],b=nk<.5?SKYK[1]:SKYK[2],k=nk<.5?nk*2:(nk-.5)*2;_sc.a=_sc.a||new THREE.Color();_sc.b=_sc.b||new THREE.Color();
   G.skyU.top.value.copy(_sc.a.setHex(a[0]).lerp(_sc.b.setHex(b[0]),k));G.skyU.hor.value.copy(_sc.a.setHex(a[1]).lerp(_sc.b.setHex(b[1]),k));G.scene.fog.color.copy(G.skyU.hor.value);G.skyU.bot.value.copy(G.skyU.hor.value).multiplyScalar(.75);
