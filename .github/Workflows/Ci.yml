@@ -1,0 +1,47 @@
+name: CI
+
+# Baut das Spiel und lässt die komplette Testsuite laufen.
+# Läuft bei jedem Push auf main und bei jedem Pull Request.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Neuer Push macht den alten Lauf überflüssig.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-und-tests:
+    name: Build und Tests
+    runs-on: ubuntu-latest
+    # Die Simulationstests brauchen mehrere Minuten.
+    timeout-minutes: 30
+    steps:
+      - name: Code holen
+        uses: actions/checkout@v4
+
+      - name: Node einrichten
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Spiel bauen
+        run: python3 build.py
+
+      - name: Prüfen, ob index.html zum Code passt
+        run: |
+          if ! git diff --exit-code -- index.html; then
+            echo "::error::index.html ist nicht aktuell. Bitte lokal 'python3 build.py' laufen lassen und die neue index.html mit einchecken."
+            exit 1
+          fi
+          echo "index.html ist aktuell."
+
+      - name: Alle Tests laufen lassen
+        run: node tests/alle.js
