@@ -29,7 +29,9 @@ function polYear(R0){const o=p.pol;if(!o)return;o.pop=clamp(o.pop-2,0,100);o.cam
   if(o.term&&p.age>=o.term&&p.job&&p.job.id==='pol'){if(ch(clamp(.3+o.pop/120+p.ruf/400,.1,.9))){o.term=p.age+5;log('Wiedergewählt als '+p.job.t+'!');o.pop=Math.min(100,o.pop+5)}else{log('Du wurdest nicht wiedergewählt.');p.job=null;o.term=null}}}
 function gangYear(R0){const g=p.gang;if(!g)return;g.dn=0;
   if(g.rank>=3){const v=R(10,40)*1000*g.rank/3|0;p.dirty=(p.dirty||0)+v;log('Deine Leute bringen dir '+eur(v)+' Schwarzgeld.')}
-  if(g.rank>=2&&!p.prison&&ch(.06+(p.wanted||0)*.03)){const y=R(2,5);p.prison=y;p.job=null;g.rank=Math.max(0,g.rank-1);add('gl',-15);ach('knast');news('Razzia bei den '+g.n,'gross');log('Razzia! Die Polizei hat dich erwischt: '+y+' Jahre Haft.')}}
+  // Razzia nur noch bei hoher Fahndung und mit Vorwarnung über die Unterwelt (uw_warn/uw_raid);
+  // hier bleibt ein seltener, kürzerer Zugriff als Restrisiko.
+  if(g.rank>=2&&!p.prison&&(p.wanted||0)>=4&&ch(.05+(p.wanted||0)*.02)){const y=R(1,2);p.prison=y;p.job=null;g.rank=Math.max(0,g.rank-1);p.wanted=2;add('gl',-15);ach('knast');news('Razzia bei den '+g.n,'gross');log('Razzia! Die Polizei hat dich erwischt: '+y+' Jahr(e) Haft.')}}
 function viewWege(){if(!['sport','musik','politik','gang'].includes(karTab))karTab='sport';const lock=!!p.prison;
   let h='<div class="seg full">'+[['sport','Sport'],['musik','Musik'],['politik','Politik'],['gang','Untergrund']].map(([k,l])=>'<button data-a="kartab" data-g="'+k+'" aria-pressed="'+(karTab===k)+'">'+l+'</button>').join('')+'</div>';
   if(karTab==='sport'){const s=p.spo;

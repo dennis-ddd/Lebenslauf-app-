@@ -2,10 +2,17 @@
 function newPartner(rel){if(p.stats)p.stats.partners++;p.partner={name:pick(ch(.5)?FN:MN),rel,mar:false};p.chats.partner={msgs:[],un:0};msg('partner','Hey du :) Ich hab die ganze Zeit an dich gedacht.')}
 function adoptPet(t,free){const P=PETS[t];if(!free)p.money-=P.pr;p.pets.push({t,n:pick(P.names),age:0});add('gl',8);ach('tier')}
 function crime(succ,gain,jail,txt){
-  p.crimes++;addRuf(-4);succ=clamp(succ-(p.wanted||0)*.05,.05,.95);p.wanted=Math.min(5,(p.wanted||0)+1);
-  if(ch(succ)){add('gl',R(-2,4));if(gain>=1000){p.dirty=(p.dirty||0)+gain;return txt+': +'+eur(gain)+' Schwarzgeld. Waschen kannst du es über die App Geschäfte.'}p.money+=gain;return txt+': +'+eur(gain)+'.'}
+  p.crimes++;addRuf(-4);
+  const c=(typeof uwEnsure==='function')?uwEnsure():null; // Unterwelt: Ruf und Fahndung laufen über p.crime/p.wanted
+  succ=clamp(succ-(p.wanted||0)*.04+(c?Math.min(6,c.crew)*.01:0),.08,.95);
+  if(ch(.65))p.wanted=Math.min(5,(p.wanted||0)+1);
+  if(ch(succ)){add('gl',R(-2,4));if(c&&c.in){c.rep+=gain>=10000?6:gain>=1000?4:2;uwSync()}
+    if(gain>=1000){p.dirty=(p.dirty||0)+gain;return txt+': +'+eur(gain)+' Schwarzgeld. Waschen kannst du es über die App Geschäfte.'}p.money+=gain;return txt+': +'+eur(gain)+'.'}
   if(p.age<14){add('gl',-6);return 'Erwischt! Deine Eltern holen dich bei der Polizei ab.'}
+  if(ch(.35)){add('gl',-4);return 'Erwischt fast! Du entkommst, aber die Polizei kennt jetzt dein Gesicht.'}
   if(!jail){p.money-=500;add('gl',-6);return 'Erwischt! Geldstrafe: 500 €.'}
+  jail=Math.min(jail,4); // Gefängnis kürzer als früher: Konsequenzen laufen über Fahndung, Schulden und Ruf
+  if(c&&c.lawyer>=2&&ch(.5))jail=Math.max(1,jail-1);
   p.prison=jail;p.job=null;add('gl',-15);ach('knast');sel='jva';return 'Erwischt! Das Gericht verurteilt dich zu '+jail+' Jahr(en) Gefängnis.';
 }
 const ACTS={
@@ -28,7 +35,7 @@ race:{n:'Straßenrennen (Einsatz 1.000 €)',d:'braucht ein Auto, illegal',crime
 klau:{n:'Ladendiebstahl',d:'Kriminalität',crime:1,ok:()=>p.age>=10,f:()=>crime(.7,R(20,150),0,'Du hast etwas mitgehen lassen')},
 tasche:{n:'Taschendiebstahl',d:'Kriminalität',crime:1,ok:()=>p.age>=12,f:()=>crime(.6,R(50,400),1,'Du hast eine Geldbörse geklaut')},
 einbruch:{n:'Einbruch in eine Villa',d:'Kriminalität, hohes Risiko',crime:1,ok:()=>p.age>=16,f:()=>crime(.45+p.sk.schloss/250,R(2000,12000),R(1,3),'Der Einbruch hat geklappt')},
-bankraub:{n:'Banküberfall',d:'Kriminalität, extremes Risiko',crime:1,ok:()=>p.age>=18,f:()=>crime(.2,R(50000,250000),R(5,10),'Der Banküberfall ist geglückt')},
+bankraub:{n:'Banküberfall',d:'Kriminalität, extremes Risiko',crime:1,ok:()=>p.age>=18,f:()=>crime(.25,R(50000,250000),R(3,5),'Der Banküberfall ist geglückt')},
 hack:{n:'Hacken',d:'braucht Intelligenz 75 %, Informatik oder Hacken 50',crime:1,ok:()=>p.age>=16&&(p.st.in>=75||p.deg==='Informatik'||p.sk.hack>=50),f:()=>crime(.5+p.sk.hack/200,R(20000,80000),R(2,5),'Du hast ein Firmenkonto gehackt')}};
 const PRISON_OK=['sport','lesen'];
 function can(id){const A=ACTS[id];return A.ok()&&!(p.world&&p.world.ph==='pandemie'&&(id==='party'||id==='urlaub'))&&(!p.prison||PRISON_OK.includes(id))&&p.act>0}

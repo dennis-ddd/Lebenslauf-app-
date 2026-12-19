@@ -267,4 +267,4 @@ document.addEventListener('input',e=>{const t=e.target;if(t&&['coName','firmName
     const none=document.querySelector('.storenone');if(none)none.hidden=any||!q}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('modal');if(m.classList.contains('on')&&m.querySelectorAll('[data-o]').length===1)m.querySelector('[data-o]').click()}});
 render();
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 34_unterwelt.js. */

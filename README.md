@@ -24,6 +24,7 @@ Das Handy eines Erwachsenen enthält alle Hauptfunktionen – aber als Kind hast
 - **Ganzes Leben**: Kindheit, Schule, Ausbildung, Studium, 23 Berufe mit Minispielen, Karriere, Liebe, Heirat, Kinder, Haustiere, Rente – und danach als Kind weiterspielen
 - **Geld wie im echten Leben**: Job, Bank, Kredite, Aktien mit Sparplan und Charts, Immobilien kaufen, vermieten und finanzieren, eigene Geschäfte
 - **Casino** mit Roulette-Rad, Spielautomat und Blackjack
+- **Kriminalitätsweg „Von der Straße zum Ring“**: fünf Stufen vom Kleinkram bis zum Ring-Boss, eigene Unterwelt-App mit Fahndungssternen, Coups mit Vorbereitung, Crew, Gebieten, Anwalt, Banden-Schulden – und einem Ausstieg, nach dem die Vergangenheit gelegentlich zurückkommt
 - **„Klick“**: eigene Social-Media-App mit Feed, Followern, Kanal und Influencer-Karriere
 - **Minispiele** in Schule und Beruf: Quiz, Kopfrechnen, Diagnose, Werkstatt, Merken, Elfmeter und mehr – mit Serien, Schwierigkeitsstufen und eigenen Bühnen
 - **Ereignisse mit Folgen**: Entscheidungen wirken Jahre später nach, die Stadt erinnert sich

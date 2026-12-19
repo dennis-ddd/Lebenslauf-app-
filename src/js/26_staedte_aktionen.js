@@ -65,11 +65,14 @@ function act5(id,arg){const lock=!!p.prison;
   case 'ga_job':{const g=p.gang,J=GJ[arg];if(!g||!J||g.rank<J[2]||lock||!useAct())return 1;const before=(p.dirty||0)+p.money,pr=p.prison;
     const r=crime(J[3]+p.sk[J[6]]/300+g.rank*.03,R(J[4][0],J[4][1]),J[5],J[0]+' erledigt');const ok=!p.prison&&(p.dirty||0)+p.money>before;
     g.rep=Math.max(0,g.rep+(ok?R(6,12):-5));addRuf(-3);p.sk[J[6]]=Math.min(100,p.sk[J[6]]+2);while(g.rank<4&&g.rep>=GREP[g.rank+1]){g.rank++;log('Aufstieg in der Gang: Du bist jetzt '+GR[g.rank]+'.');if(g.rank===4)mile('Boss der '+g.n,'star')}
+    if(typeof uwEnsure==='function'){const c=uwEnsure();c.in=true;c.clean=false;c.rep=Math.max(c.rep,g.rep);uwSync()}
     log(r);checkAch();save();render();dialog(J[0],r,[['OK',null]]);return 1}
   case 'ga_buy':{const B=BM.find(x=>x[0]===arg),S=SHOP.find(x=>x.id===arg);if(!B||!S||p.items.includes(arg)||lock)return 1;const c=Math.round(S.pr*B[2]);if(p.money<c)return 1;p.money-=c;addRuf(-3);
     if(ch(.15)){p.money-=1000;p.wanted=Math.min(5,(p.wanted||0)+1);done('Hehlerei aufgeflogen! Ware weg, 1.000 € Strafe.');return 1}p.items.push(arg);if(arg.startsWith('handy'))p.phoneY=p.age;Object.keys(S.e).forEach(k=>add(k,S.e[k]));done(B[1]+' für '+eur(c)+'. Frag nicht, woher.');return 1}
   case 'ga_wash':{if(!p.dirty||lock)return 1;const v=Math.round(p.dirty*.55);p.money+=v;p.dirty=0;done('Der Hehler gibt dir '+eur(v)+' sauberes Geld.');return 1}
-  case 'ga_leave':{if(!p.gang)return 1;const n=p.gang.n;p.gang=null;addRuf(5);if(ch(.3)){add('ge',-15);done('Die '+n+' lassen dich nicht einfach gehen. Du landest im Krankenhaus, aber du bist raus.')}else done('Du bist raus bei den '+n+'.');return 1}
+  case 'ga_leave':{if(!p.gang)return 1;const n=p.gang.n;p.gang=null;addRuf(5);
+    if(typeof uwEnsure==='function'){const c=uwEnsure();c.in=false;c.clean=true;c.past=true;c.crew=0;c.terr=[]}
+    if(ch(.3)){add('ge',-15);done('Die '+n+' lassen dich nicht einfach gehen. Du landest im Krankenhaus, aber du bist raus.')}else done('Du bist raus bei den '+n+'.');return 1}
   case 'desel':sel=null;render();return 1;
   case 'movepick':if(!lock)movePick();return 1;
   }return 0}
