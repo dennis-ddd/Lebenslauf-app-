@@ -311,4 +311,4 @@ HOOK.on('view:death',h=>{try{const leg=vmLegacy();if(!leg.pts)return undefined;
     leg.rows.map(([n,v])=>row(n,'','<b>+'+v+'</b>')).join('')+'</section>';
   const a=h.indexOf('id="again"'),i=a>=0?h.lastIndexOf('<button',a):-1;
   return i>=0?h.slice(0,i)+c+h.slice(i):h+c}catch(e){errLog(e,'vermaechtnis-death')}},60,'vermaechtnis');
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 36_beziehungen.js. */
