@@ -77,7 +77,7 @@ function gableGeo(){const g=new THREE.BufferGeometry(),A=[-.5,0,-.5],B=[.5,0,-.5
   const v=[].concat(A,F,E,A,D,F,B,F,C,B,E,F,A,E,B,D,C,F);g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();return g}
 function aoTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,8,32,32,32);g.addColorStop(0,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return keep(new THREE.CanvasTexture(c))}
 function buildScene(){
-  if(G.scene)cityDispose();G.mats={};G.btx=null;G.bk=null;
+  if(G.scene)cityDispose();G.mats={};G.im={};G.btx=null;G.bk=null;
   const opt=typeof cityOpts==='function'?cityOpts():{key:''},q=G.q;
   const L=layout(p.seed,opt);G.seed=p.seed;G.key=cityKey();G.L=L;G.pick=[];G.pm={};G.cars=[];G.peds=[];G.boats=[];
   const s=new THREE.Scene();s.fog=new THREE.Fog(0xCFE5F5,q.fog[0],q.fog[1]);G.cam.far=q.far;G.cam.updateProjectionMatrix();
@@ -172,7 +172,7 @@ function buildScene(){
     if(k==='wall'){const kd=new Float32Array(A.length),md=new Float32Array(A.length);A.forEach((a,i)=>{kd[i]=a[8];md[i]=a[9]});geo.setAttribute('aKind',new THREE.InstancedBufferAttribute(kd,1));geo.setAttribute('aMat',new THREE.InstancedBufferAttribute(md,1))}
     A.forEach((a,i)=>{o.position.set(a[0],a[1],a[2]);o.rotation.set(k==='ao'||k==='lglow'?-Math.PI/2:a[10],a[7],0);if(k==='ao'||k==='lglow')o.rotation.set(-Math.PI/2,0,0);o.scale.set(a[3],k==='ao'?a[5]:a[4],k==='ao'?1:a[5]);if(k==='lglow'||k==='lpole'||k==='car')o.scale.set(1,1,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);if(k!=='lglow'&&k!=='ao')im.setColorAt(i,col.setHex(a[6]))});
     if(im.instanceColor)im.instanceColor.needsUpdate=true;if(q.sh&&(gm?gm[2]:!['mark','glow','ao','lglow','lpole','lhead'].includes(k))){im.castShadow=true;im.receiveShadow=true}else if(q.sh&&gm)im.receiveShadow=true;
-    if(k==='ao'||k==='lglow'||k==='mark')im.renderOrder=1;root.add(im);if(k==='glow')G.glowIM=im});
+    if(k==='ao'||k==='lglow'||k==='mark')im.renderOrder=1;root.add(im);G.im[k]=im;if(k==='glow')G.glowIM=im});
   // Autos (bewegt, instanziert)
   {const n=q.cars,CC=[0xE4572E,0x2B59C3,0xF2C14E,0xF4F4F4,0x3BB273,0x7768AE,0x222831,0x8E9AAF,0xB23A48],lanes=lines.filter(l=>Math.abs(l)<half-1||true);
     G.carB=new THREE.InstancedMesh(GEO.car,lam,n);G.carC=new THREE.InstancedMesh(keep(new THREE.BoxGeometry(1.2,.5,1)),keep(new THREE.MeshLambertMaterial({color:0x9FC1DD})),n);G.carL=new THREE.InstancedMesh(GEO.box,G.lampM,n*2);
