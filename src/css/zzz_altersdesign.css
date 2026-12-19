@@ -1,0 +1,196 @@
+/* ================= Alters-Designs: Spielzeugkiste, Schulranzen, Kinderhandy =================
+   Additiv, lädt alphabetisch zuletzt. Datei löschen = alter Stand
+   (bis auf die Nokia-Blau-Palette der Retro-Ära in z_aurora.css).
+   Idee: Dieselben Funktionen wandern durch Gegenstände — Kiste (Holz/Plüsch),
+   Ranzen (Stoff/Papier), Kinderhandy (klobig, wenig Speicher, unmodern).
+   Erwachsenen-Smartphone und Zukunfts-Glas bleiben unverändert. */
+
+/* ---------- Gemeinsam: Kinderwelt ist kein Bildschirm ---------- */
+.phone.kidw{font-family:'Nunito',system-ui,sans-serif;backdrop-filter:none;-webkit-backdrop-filter:none}
+.phone.kidw b,.phone.kidw .h{font-family:'Nunito',system-ui,sans-serif;letter-spacing:0;text-transform:none}
+.phone.kidw .ring{filter:none}
+.phone.kidw .news{text-align:left;cursor:pointer;font:inherit}
+
+/* ---------- 1. Spielzeugkiste (0–5): warmes Holz, weiche Pastell-Kacheln ---------- */
+:root[data-era=retro] .phone.kidw.kiste,.phone.kidw.kiste{
+  background:linear-gradient(180deg,#F7D9A8,#EFB978)!important;color:#6B4226;
+  border:0!important;border-radius:26px!important;padding:16px 14px 18px;
+  box-shadow:inset 0 -14px 0 rgba(146,90,40,.35),inset 0 2px 0 rgba(255,255,255,.7),
+  0 18px 36px -18px rgba(107,66,38,.55)!important}
+.kiste .kwhero{background:#FFF6E5;border:0;border-radius:20px;padding:8px 14px 8px 4px;
+  box-shadow:0 8px 18px rgba(107,66,38,.22)}
+.kiste .kwhero b{font-size:19px;color:#6B4226}
+.kiste .kwhero span{color:#9A6B45}
+.kiste .kwchip{background:#E8836B;border:0;color:#fff;border-radius:999px;padding:4px 12px 4px 4px;
+  box-shadow:0 5px 12px -4px rgba(232,131,107,.8)}
+.kiste .rings .rw small{color:#8A5A34;font-weight:800}
+.kiste .ring{background:conic-gradient(#E8836B calc(var(--v)*1%),rgba(255,246,229,.75) 0)}
+.kiste .rings .rw:nth-child(2) .ring{background:conic-gradient(#4FA98F calc(var(--v)*1%),rgba(255,246,229,.75) 0)}
+.kiste .rings .rw:nth-child(3) .ring{background:conic-gradient(#7C93D8 calc(var(--v)*1%),rgba(255,246,229,.75) 0)}
+.kiste .rings .rw:nth-child(4) .ring{background:conic-gradient(#D9A441 calc(var(--v)*1%),rgba(255,246,229,.75) 0)}
+.kiste .ring b{background:#FFF6E5;color:#6B4226}
+.kiste .news{background:#FFF6E5;border:0;border-radius:16px;color:#6B4226;padding:10px 12px;
+  box-shadow:0 8px 18px rgba(107,66,38,.18)}
+.kiste .news small{color:#9A6B45}
+.kiste .kwgrid{gap:10px}
+.kiste .kwi{border:0;border-radius:22px;padding:8px 2px 10px;color:#6B4226;font-weight:800;
+  box-shadow:0 8px 16px -8px rgba(107,66,38,.45),inset 0 2px 0 rgba(255,255,255,.55)}
+.kiste .kwi img{filter:drop-shadow(0 6px 8px rgba(107,66,38,.35))}
+.kiste .kwi:nth-child(4n+1){background:#F6A6B2}
+.kiste .kwi:nth-child(4n+2){background:#9FD8C9}
+.kiste .kwi:nth-child(4n+3){background:#B7C7F2}
+.kiste .kwi:nth-child(4n+4){background:#F9D976}
+.kiste .kwb{background:#E8836B;color:#fff}
+.kiste .kwmore small{color:#8A5A34}
+.kiste .kwm{color:#6B4226}
+.kiste .kwm .ic{border-radius:14px;box-shadow:0 6px 12px -6px rgba(107,66,38,.5)}
+/* Ganze Seite warm, solange die Kiste offen ist */
+body:has(.phone.kidw.kiste){background:linear-gradient(180deg,#FBEBD2,#F5D9AE)!important;color:#6B4226;
+  font-family:'Nunito',system-ui,sans-serif}
+body:has(.phone.kidw.kiste) .card,body:has(.phone.kidw.kiste) .cont,body:has(.phone.kidw.kiste) .homecard{
+  background:#FFF6E5!important;border:1px solid rgba(146,90,40,.18)!important;border-radius:22px!important;
+  color:#6B4226;box-shadow:0 12px 26px -16px rgba(107,66,38,.4)!important}
+body:has(.phone.kidw.kiste) .h,body:has(.phone.kidw.kiste) b{font-family:'Nunito',system-ui,sans-serif;color:#6B4226}
+body:has(.phone.kidw.kiste) .note,body:has(.phone.kidw.kiste) small{color:#9A6B45}
+body:has(.phone.kidw.kiste) .age.tbar{background:#FFF6E5!important;border-top:1px solid rgba(146,90,40,.2)}
+body:has(.phone.kidw.kiste) .tbb{color:#9A6B45}
+body:has(.phone.kidw.kiste) .tbb[aria-current="page"]{color:#C85A3F}
+
+/* ---------- 2. Schulranzen (6–9): blauer Stoff, Stundenplan-Zettel, Fächer ---------- */
+:root[data-era=retro] .phone.kidw.ranzen,.phone.kidw.ranzen{
+  background:linear-gradient(165deg,#2E5E8C,#1E4066)!important;color:#fff;
+  border:0!important;border-radius:26px!important;padding:16px 14px 18px;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.12),inset 0 -16px 0 rgba(0,0,0,.25),
+  0 18px 36px -18px rgba(20,40,70,.7)!important}
+.ranzen .kwplan{background:#FFF9EC;border-radius:6px;padding:10px;transform:rotate(-.6deg);
+  box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.ranzen .kwplan span{background:#DCE9F7;color:#33506E;border-radius:6px;padding:6px 0}
+.ranzen .kwplan span.now{background:#F2B33D;color:#3A2A00}
+.ranzen .kwhero{background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.35);border-radius:18px;
+  padding:6px 14px 6px 2px}
+.ranzen .kwhero b{font-size:19px;color:#fff}
+.ranzen .kwhero span{color:#C9DCEF}
+.ranzen .kwchip{background:#F2B33D;border:0;color:#3A2A00;border-radius:999px;padding:4px 12px 4px 4px;
+  box-shadow:0 5px 12px -4px rgba(242,179,61,.7)}
+.ranzen .rings .rw small{color:#C9DCEF;font-weight:800}
+.ranzen .ring{background:conic-gradient(#F2B33D calc(var(--v)*1%),rgba(255,255,255,.18) 0)}
+.ranzen .rings .rw:nth-child(2) .ring{background:conic-gradient(#7FD8B2 calc(var(--v)*1%),rgba(255,255,255,.18) 0)}
+.ranzen .rings .rw:nth-child(3) .ring{background:conic-gradient(#9FC2F2 calc(var(--v)*1%),rgba(255,255,255,.18) 0)}
+.ranzen .rings .rw:nth-child(4) .ring{background:conic-gradient(#F6A6B2 calc(var(--v)*1%),rgba(255,255,255,.18) 0)}
+.ranzen .ring b{background:#16304E;color:#fff}
+.ranzen .news{background:#FFF9EC;border:0;border-radius:8px;color:#4A3B28;padding:10px 12px;
+  box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.ranzen .news small{color:#8A7455}
+.ranzen .kwgrid{gap:10px}
+.ranzen .kwi{border:0;border-radius:12px;padding:8px 2px 10px;color:#2C4258;font-weight:800;
+  box-shadow:0 8px 16px -8px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,255,255,.6)}
+.ranzen .kwi img{filter:drop-shadow(0 6px 8px rgba(20,40,70,.35))}
+.ranzen .kwi:nth-child(4n+1){background:#FFF9EC}
+.ranzen .kwi:nth-child(4n+2){background:#F6C9D2}
+.ranzen .kwi:nth-child(4n+3){background:#BFE3D4}
+.ranzen .kwi:nth-child(4n+4){background:#F9D976}
+.ranzen .kwb{background:#E8836B;color:#fff}
+.ranzen .kwmore small{color:#C9DCEF}
+.ranzen .kwm{color:#EAF2FB}
+.ranzen .kwm .ic{border-radius:10px;box-shadow:0 6px 12px -6px rgba(0,0,0,.5)}
+.ranzen .kwpocket{border:1px dashed rgba(255,255,255,.45);border-radius:14px;padding:9px 12px;
+  color:#DCE9F7;font-size:12.5px;font-weight:700;background:rgba(255,255,255,.07)}
+/* Ganze Seite ruhig blau-grau, solange der Ranzen offen ist */
+body:has(.phone.kidw.ranzen){background:linear-gradient(180deg,#DCE9F7,#B9D2EC)!important;color:#22384F;
+  font-family:'Nunito',system-ui,sans-serif}
+body:has(.phone.kidw.ranzen) .card,body:has(.phone.kidw.ranzen) .cont,body:has(.phone.kidw.ranzen) .homecard{
+  background:#FFFDF6!important;border:1px solid rgba(46,94,140,.2)!important;border-radius:18px!important;
+  color:#22384F;box-shadow:0 12px 26px -16px rgba(30,64,102,.45)!important}
+body:has(.phone.kidw.ranzen) .h,body:has(.phone.kidw.ranzen) b{font-family:'Nunito',system-ui,sans-serif;color:#22384F}
+body:has(.phone.kidw.ranzen) .note,body:has(.phone.kidw.ranzen) small{color:#5A7590}
+body:has(.phone.kidw.ranzen) .age.tbar{background:#FFFDF6!important;border-top:1px solid rgba(46,94,140,.2)}
+body:has(.phone.kidw.ranzen) .tbb{color:#5A7590}
+body:has(.phone.kidw.ranzen) .tbb[aria-current="page"]{color:#1E4066}
+
+/* ---------- 3. Kinderhandy (Retro-Ära, Tier 0): klobiges Gehäuse, blaues Display ---------- */
+:root[data-era=retro] .phone.ph0:not(.kidw){
+  background:linear-gradient(180deg,#16233A,#101826)!important;color:#DCE8FF;
+  border:14px solid #2C3547!important;border-radius:38px!important;padding:16px 12px 14px;
+  box-shadow:inset 0 0 28px rgba(111,183,255,.22),inset 0 2px 0 rgba(255,255,255,.18),
+  0 24px 44px -20px rgba(0,0,0,.75)!important;
+  font-family:"Courier New",ui-monospace,monospace}
+/* Statuszeile: Abstände reparieren + Speicherbalken als Deko */
+.pstat{gap:8px;flex-wrap:wrap}
+:root[data-era=retro] .phone.ph0:not(.kidw) .pstat{color:#8FA8C8;font-size:12px;padding:0 2px}
+:root[data-era=retro] .phone.ph0:not(.kidw) .pstat span{color:#DCE8FF}
+:root[data-era=retro] .phone.ph0:not(.kidw) .pstat::after{
+  content:"Speicher 14 von 16 MB voll";flex:1 1 100%;order:9;font-size:11px;color:#8FA8C8;
+  padding:4px 8px;border-radius:6px;border:1px solid #35507A;
+  background:linear-gradient(90deg,rgba(111,183,255,.45) 87%,rgba(27,39,64,.9) 87%)}
+:root[data-era=retro] .phone.ph0:not(.kidw) .dayb{color:#8FA8C8}
+:root[data-era=retro] .phone.ph0:not(.kidw) .dayb div{background:#24344F}
+:root[data-era=retro] .phone.ph0:not(.kidw) .dayb i{background:#6FB7FF}
+:root[data-era=retro] .phone.ph0:not(.kidw) .ring{filter:none;
+  background:conic-gradient(#6FB7FF calc(var(--v)*1%),#24344F 0)}
+:root[data-era=retro] .phone.ph0:not(.kidw) .ring b{background:#101826;color:#DCE8FF}
+:root[data-era=retro] .phone.ph0:not(.kidw) .rw small{color:#8FA8C8}
+:root[data-era=retro] .phone.ph0:not(.kidw) .today{background:#131F33;border:1px solid #35507A;border-radius:12px}
+:root[data-era=retro] .phone.ph0:not(.kidw) .tdh b{color:#8FA8C8}
+:root[data-era=retro] .phone.ph0:not(.kidw) .tdi{color:#DCE8FF;border-top-color:rgba(53,80,122,.6)}
+:root[data-era=retro] .phone.ph0:not(.kidw) .lnk{color:#6FB7FF}
+:root[data-era=retro] .phone.ph0:not(.kidw) .hsec{color:#8FA8C8}
+:root[data-era=retro] .phone.ph0:not(.kidw) .app{color:#DCE8FF;font-family:"Courier New",ui-monospace,monospace}
+:root[data-era=retro] .phone.ph0:not(.kidw) .app .ic{
+  background:#1B2740!important;border:1px solid #35507A;border-radius:10px;filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
+:root[data-era=retro] .phone.ph0:not(.kidw) .app .ic::after{display:none}
+:root[data-era=retro] .phone.ph0:not(.kidw) .app .ic svg{stroke:#9FD0FF;filter:drop-shadow(0 0 4px rgba(111,183,255,.55))}
+:root[data-era=retro] .phone.ph0:not(.kidw) .app:disabled{opacity:.45}
+:root[data-era=retro] .phone.ph0:not(.kidw) .app:disabled .ic{border-style:dashed;background:#141E30!important}
+:root[data-era=retro] .phone.ph0:not(.kidw) .fold{
+  background:#131F33;border:1px solid #35507A;border-radius:12px;color:#DCE8FF;
+  font-family:"Courier New",ui-monospace,monospace}
+:root[data-era=retro] .phone.ph0:not(.kidw) .fold small{color:#8FA8C8}
+:root[data-era=retro] .phone.ph0:not(.kidw) .fic{background:#0D1524;border-radius:9px}
+:root[data-era=retro] .phone.ph0:not(.kidw) .ic.mini{background:#1B2740!important;border:1px solid #35507A;filter:none}
+:root[data-era=retro] .phone.ph0:not(.kidw) .ic.mini svg{stroke:#9FD0FF}
+:root[data-era=retro] .phone.ph0:not(.kidw) .fsheet{background:#131F33;border:1px solid #35507A;border-radius:14px}
+:root[data-era=retro] .phone.ph0:not(.kidw) .badge{background:#FFD166!important;color:#101826!important;border-radius:999px!important}
+/* Tastenfeld als Dekoration unter dem Display */
+:root[data-era=retro] .phone.ph0:not(.kidw)::after{
+  content:"1        2        3\A4        5        6\A7        8        9\A*        0        #";
+  white-space:pre;text-align:center;font-family:"Courier New",ui-monospace,monospace;
+  font-size:15px;font-weight:700;line-height:2.1;color:#C7D2E4;
+  background:linear-gradient(180deg,#2C3547,#232A38);border-radius:18px;
+  margin:4px -4px -4px;padding:8px 0 10px;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.16),inset 0 -6px 12px rgba(0,0,0,.35)}
+
+/* ---------- Korrekturen nach Screenshot-Prüfung ---------- */
+.pstat{flex-wrap:nowrap}
+.pstat span{white-space:nowrap}
+.pstat span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+:root[data-era=retro] .phone.ph0:not(.kidw) .pstat{flex-wrap:wrap}
+.phone.kidw .ring b,:root[data-era=retro] .phone.ph0:not(.kidw) .ring b{background:transparent}
+.kiste .ring::before{background:#FFF6E5;box-shadow:inset 0 2px 8px rgba(107,66,38,.18)}
+.ranzen .ring::before{background:#16304E;box-shadow:inset 0 2px 8px rgba(0,0,0,.35)}
+:root[data-era=retro] .phone.ph0:not(.kidw) .ring::before{background:#101826}
+.kiste .news{background:#FFF6E5!important;color:#6B4226!important}
+.ranzen .news{background:#FFF9EC!important;color:#4A3B28!important}
+.ranzen .kwhero b{color:#fff!important}
+body:has(.phone.kidw.kiste) .card b,body:has(.phone.kidw.kiste) .card .h{color:#6B4226}
+body:has(.phone.kidw.ranzen) .card b,body:has(.phone.kidw.ranzen) .card .h{color:#22384F}
+:root[data-era=retro] body:has(.phone.kidw.kiste) .age.tbar{background:#FFF6E5!important}
+:root[data-era=retro] body:has(.phone.kidw.ranzen) .age.tbar{background:#FFFDF6!important}
+body:has(.phone.kidw.kiste) .btn{background:#E8836B!important;color:#fff!important;border-radius:999px!important;
+  font-family:'Nunito',system-ui,sans-serif;box-shadow:0 6px 14px -6px rgba(232,131,107,.8)!important}
+body:has(.phone.kidw.ranzen) .btn{background:#F2B33D!important;color:#3A2A00!important;border-radius:999px!important;
+  font-family:'Nunito',system-ui,sans-serif;box-shadow:0 6px 14px -6px rgba(242,179,61,.7)!important}
+body:has(.phone.kidw.kiste) .tbup #up{background:#E8836B!important;color:#fff!important}
+body:has(.phone.kidw.ranzen) .tbup #up{background:#2E5E8C!important;color:#fff!important}
+.kiste .ring::before{background:#FFF6E5!important}
+.ranzen .ring::before{background:#16304E!important}
+.kiste .ring b{color:#6B4226!important}
+.ranzen .ring b{color:#fff!important}
+.kiste .rings .rw small{color:#8A5A34!important}
+.ranzen .rings .rw small{color:#C9DCEF!important}
+:root[data-era=retro] body:has(.phone.kidw.kiste) .btn{background:#E8836B!important;color:#fff!important}
+:root[data-era=retro] body:has(.phone.kidw.ranzen) .btn{background:#F2B33D!important;color:#3A2A00!important}
+body:has(.phone.kidw.kiste) .tbup #up,body:has(.phone.kidw.ranzen) .tbup #up{color:#fff!important}
+body:has(.phone.kidw.kiste) .tbup #up b,body:has(.phone.kidw.kiste) .tbup #up small,
+body:has(.phone.kidw.ranzen) .tbup #up b,body:has(.phone.kidw.ranzen) .tbup #up small{color:#fff!important}
+.pstat{gap:5px;font-size:12.5px}
