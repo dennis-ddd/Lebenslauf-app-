@@ -1461,6 +1461,30 @@ body.tb.placeopen #view2{border-radius:28px 28px 0 0;
   .btn:hover,.ul:hover,.wcard:hover,.pl:hover,.sch:hover,
   .rot button:hover,.dice:hover{transform:none!important}
 }
+
+/* ---------- Minispiele: Fortschritt, Serie, Richtig/Falsch-Feedback ---------- */
+.mgprog{display:flex;align-items:center;gap:6px;min-height:24px}
+.mg2 .mgprog{justify-content:center}
+.mgdot{width:11px;height:11px;border-radius:50%;background:rgba(128,128,128,.4);flex:none;transition:background .2s,transform .2s}
+.mgdot.ok{background:#2E9E6B}
+.mgdot.no{background:#C0504D}
+.mgdot.cur{background:transparent;box-shadow:inset 0 0 0 2px var(--acc,#F0CC87);transform:scale(1.25)}
+.mgserie{margin-left:6px;padding:2px 10px;border-radius:999px;background:linear-gradient(135deg,#F6B73C,#F27A28);color:#2A1600;font-weight:900;font-size:13px}
+.dlg .ch .btn.mgok,.mgbins .btn.mgok{background:#2E9E6B!important;border-color:#2E9E6B!important;color:#fff!important;opacity:1}
+.dlg .ch .btn.mgno,.mgbins .btn.mgno{background:#C0504D!important;border-color:#C0504D!important;color:#fff!important;opacity:1}
+.dlg .ch .btn:disabled{opacity:.75}
+.dlg .ch .btn.mgdim{opacity:.4}
+.rbar.mgok{outline:3px solid #2E9E6B}
+.rbar.mgno{outline:3px solid #C0504D}
+.mgmemo button.emo{font-size:27px;padding:10px 4px;line-height:1.25}
+@keyframes mgPulse{0%{transform:scale(1)}35%{transform:scale(1.06)}70%{transform:scale(.98)}100%{transform:scale(1)}}
+@keyframes mgShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+.mgpulse{animation:mgPulse .45s ease}
+.mgshake{animation:mgShake .4s ease}
+@media (prefers-reduced-motion:reduce){
+  .mgpulse,.mgshake,.mgcard.in{animation:none!important}
+  .mgdot{transition:none!important}
+}
 /* ================= Alters-Designs: Spielzeugkiste, Schulranzen, Kinderhandy =================
    Additiv, lädt alphabetisch zuletzt. Datei löschen = alter Stand
    (bis auf die Nokia-Blau-Palette der Retro-Ära in z_aurora.css).
@@ -3598,47 +3622,209 @@ const QZ=[['Wie viele Bundesländer hat Deutschland?','16','14','18'],['Welcher 
  ['Hauptstadt von Australien?','Canberra','Sydney','Melbourne'],['Wie viele Kontinente gibt es?','7','5','6'],['Was misst ein Thermometer?','Temperatur','Luftdruck','Feuchtigkeit'],['Wie viele Bytes hat ein Kilobyte (klassisch)?','1.024','1.000','512'],
  ['Höchster Berg Deutschlands?','Zugspitze','Watzmann','Brocken'],['Wie heißt das Grundgesetz-Organ, das Gesetze beschließt?','Bundestag','Bundesrat','Kanzleramt'],['Welches Gas atmen Pflanzen bei Licht aus?','Sauerstoff','Stickstoff','Kohlendioxid'],
  ['Wie viele Ecken hat ein Würfel?','8','6','12'],['Was ist die Wurzel aus 144?','12','14','11'],['Welche Sprache hat die meisten Muttersprachler?','Chinesisch','Englisch','Spanisch'],['Wer entwickelte die Relativitätstheorie?','Albert Einstein','Isaac Newton','Max Planck'],
- ['Wie viele Tage hat ein Schaltjahr?','366','365','364'],['Hauptstadt von Kanada?','Ottawa','Toronto','Vancouver'],['Wie heißt der Mond der Erde auf Latein?','Luna','Sol','Terra']];
+ ['Wie viele Tage hat ein Schaltjahr?','366','365','364'],['Hauptstadt von Kanada?','Ottawa','Toronto','Vancouver'],['Wie heißt der Mond der Erde auf Latein?','Luna','Sol','Terra'],
+ ['Hauptstadt von Frankreich?','Paris','Lyon','Nizza',0],['Wie viele Beine hat eine Spinne?','8','6','10',0],['Welche Farbe entsteht aus Schwarz und Weiß?','Grau','Braun','Blau',0],
+ ['Welches ist das größte Land der Welt?','Russland','Kanada','China',0],['Wie viele Stunden hat ein Tag?','24','12','36',0],['Wie heißt das Junge eines Pferdes?','Fohlen','Kalb','Lamm',0],
+ ['Hauptstadt von Italien?','Rom','Venedig','Neapel',0],['Was fressen Pandas hauptsächlich?','Bambus','Fleisch','Fisch',0],['Welcher Monat hat 28 oder 29 Tage?','Februar','Januar','April',0],
+ ['Bei welcher Temperatur gefriert Wasser?','0 °C','−10 °C','10 °C',0],['Welcher ist der größte Planet?','Jupiter','Saturn','Neptun',0],['Wie heißt die Währung Japans?','Yen','Won','Yuan',0],
+ ['Welcher Vogel kann nicht fliegen?','Pinguin','Schwalbe','Adler',0],['Hauptstadt von Österreich?','Wien','Graz','Salzburg',0],
+ ['Hauptstadt von Portugal?','Lissabon','Porto','Faro'],['Welcher Fluss fließt durch Ägypten?','Nil','Euphrat','Jordan'],['Wie viele Minuten sind 2,5 Stunden?','150','120','180'],
+ ['Wer malte die „Sternennacht“?','Vincent van Gogh','Claude Monet','Pablo Picasso'],['Welche ist die größte heiße Wüste der Welt?','Sahara','Gobi','Kalahari'],
+ ['Welches Metall ist bei Raumtemperatur flüssig?','Quecksilber','Blei','Zinn'],['Wie heißt die Bundesstadt der Schweiz?','Bern','Zürich','Genf'],
+ ['Hauptstadt von Polen?','Warschau','Krakau','Danzig'],['Welche Sprache spricht man in Brasilien?','Portugiesisch','Spanisch','Französisch'],
+ ['Wer gilt als Erfinder des Telefons (Patent 1876)?','Alexander Graham Bell','Thomas Edison','Samuel Morse'],['Hauptstadt der Türkei?','Ankara','Istanbul','Izmir'],
+ ['Welcher Ozean liegt zwischen Europa und Amerika?','Atlantik','Pazifik','Indischer Ozean'],['Welche ist die größte Insel der Welt?','Grönland','Madagaskar','Borneo'],
+ ['In welchem Jahr begann der Zweite Weltkrieg?','1939','1914','1945'],
+ ['Chemisches Zeichen für Wolfram?','W','Wo','Wf',2],['Hauptstadt von Neuseeland?','Wellington','Auckland','Christchurch',2],
+ ['In welchem Jahr landeten erstmals Menschen auf dem Mond?','1969','1971','1965',2],['Was ist die kleinste Primzahl?','2','1','3',2],
+ ['Wer schrieb den Roman „Der Prozess“?','Franz Kafka','Thomas Mann','Hermann Hesse',2],['Hauptstadt von Kasachstan?','Astana','Almaty','Bischkek',2],
+ ['Welches Tier legt Eier und säugt seine Jungen?','Schnabeltier','Pinguin','Fledermaus',2],['Hauptstadt von Bhutan?','Thimphu','Kathmandu','Dhaka',2],
+ ['Chemisches Zeichen für Blei?','Pb','Bl','Pl',2],['Was ist die Wurzel aus 225?','15','13','17',2],
+ ['Hauptstadt der Mongolei?','Ulaanbaatar','Astana','Kathmandu',2],['Welches Element ist im Universum am häufigsten?','Wasserstoff','Helium','Sauerstoff',2],
+ ['In welchem Jahr wurde die Bundesrepublik Deutschland gegründet?','1949','1945','1955',2],['Wer schrieb die „Buddenbrooks“?','Thomas Mann','Hermann Hesse','Theodor Fontane',2]];
 const DG=[['Fieber, Husten, Gliederschmerzen seit zwei Tagen.','Grippe','Sonnenbrand','Heuschnupfen'],['Juckende Augen und Niesen, immer im Frühling.','Heuschnupfen','Grippe','Migräne'],['Pochender Schmerz auf einer Kopfseite, lichtempfindlich.','Migräne','Mandelentzündung','Gastritis'],
  ['Rechts unten im Bauch starke Schmerzen, Fieber.','Blinddarmentzündung','Erkältung','Sodbrennen'],['Knöchel nach Sturz geschwollen und blau.','Verstauchung','Allergie','Grippe'],['Halsschmerzen, weiße Beläge auf den Mandeln.','Mandelentzündung','Migräne','Bronchitis'],
- ['Brennen hinter dem Brustbein nach dem Essen.','Sodbrennen','Herzinfarkt sicher','Heuschnupfen'],['Rote, juckende Quaddeln nach Erdbeeren.','Allergie','Masern','Sonnenstich'],['Durst, häufiges Wasserlassen, Müdigkeit.','Diabetes prüfen','Erkältung','Verstauchung']];
+ ['Brennen hinter dem Brustbein nach dem Essen.','Sodbrennen','Herzinfarkt sicher','Heuschnupfen'],['Rote, juckende Quaddeln nach Erdbeeren.','Allergie','Masern','Sonnenstich'],['Durst, häufiges Wasserlassen, Müdigkeit.','Diabetes prüfen','Erkältung','Verstauchung'],
+ ['Zahnschmerzen beim Kauen, empfindlich auf Kaltes und Süßes.','Karies','Grippe','Allergie',0],['Rote, heiße Haut nach einem Tag am Strand ohne Sonnencreme.','Sonnenbrand','Heuschnupfen','Migräne',0],
+ ['Schwere, schmerzende Beine am Tag nach dem ersten Training seit Monaten.','Muskelkater','Verstauchung','Grippe',0],['Schmerzhafte, flüssigkeitsgefüllte Stelle am Fuß nach langer Wanderung.','Blase am Fuß','Allergie','Gastritis',0],
+ ['Heisere Stimme nach einem Konzert, auf dem viel geschrien wurde.','Überlastete Stimmbänder','Mandelentzündung','Bronchitis',0],
+ ['Bauchkrämpfe und Durchfall wenige Stunden nach verdorbenem Essen.','Lebensmittelvergiftung','Heuschnupfen','Sonnenstich',0],
+ ['Juckende, geschwollene Stelle nach einem Stich im Garten.','Insektenstich','Masern','Verstauchung',0],
+ ['Plötzlich hängt ein Mundwinkel, ein Arm ist schwach, die Sprache verwaschen.','Schlaganfallverdacht – Notruf','Migräne','Erkältung',2],
+ ['Enge in der Brust, Schmerz zieht in den linken Arm, kalter Schweiß.','Herzinfarktverdacht – Notruf','Sodbrennen','Muskelkater',2],
+ ['Plötzlicher, extrem starker Kopfschmerz wie ein Donnerschlag.','Hirnblutung prüfen – Notruf','Heuschnupfen','Mandelentzündung',2],
+ ['Hohes Fieber, steifer Nacken, Licht tut in den Augen weh.','Hirnhautentzündung prüfen','Grippe','Allergie',2],
+ ['Gelbe Augen und Haut, dunkler Urin, helle Stühle.','Gelbsucht – Leber prüfen','Sonnenbrand','Diabetes prüfen',2],
+ ['Pfeifende Atmung und Atemnot bei bekanntem Asthma.','Asthmaanfall','Heuschnupfen','Bronchitis',2],
+ ['Ein Auge sieht plötzlich wie durch einen fallenden Vorhang.','Netzhautablösung prüfen','Migräne','Allergie',2],
+ ['Zittern, Schwitzen und Verwirrtheit bei bekanntem Diabetes.','Unterzuckerung','Grippe','Verstauchung',2]];
 const AU=[['Es quietscht beim Bremsen.','Bremsbeläge','Zündkerzen','Scheibenwischer'],['Der Motor springt nicht an, es klickt nur.','Batterie','Reifen','Auspuff'],['Das Auto zieht beim Fahren nach links.','Spur/Reifendruck','Ölfilter','Hupe'],
- ['Blauer Rauch aus dem Auspuff.','Motor verbrennt Öl','Zu viel Wasser','Leerer Tank'],['Die Lenkung ist schwer geworden.','Servolenkung','Radio','Kofferraum'],['Warnlampe: Öl!','Ölstand prüfen','Reifen wechseln','Licht putzen']];
+ ['Blauer Rauch aus dem Auspuff.','Motor verbrennt Öl','Zu viel Wasser','Leerer Tank'],['Die Lenkung ist schwer geworden.','Servolenkung','Radio','Kofferraum'],['Warnlampe: Öl!','Ölstand prüfen','Reifen wechseln','Licht putzen'],
+ ['Die Scheibenwischer schmieren nur noch Streifen auf die Scheibe.','Wischerblätter wechseln','Zündkerzen','Reifendruck',0],
+ ['Ein Nagel steckt im Reifen, er ist fast platt.','Reifenpanne','Batterie','Auspuff',0],['Der Motor stottert und geht aus, die Tanknadel steht auf null.','Tank leer','Servolenkung','Ölfilter',0],
+ ['Der Blinker blinkt plötzlich doppelt so schnell wie sonst.','Blinkerbirne defekt','Hupe','Kofferraum',0],
+ ['Der Auspuff ist auf einmal richtig laut und dröhnt.','Loch im Auspuff','Scheibenwischer','Zündkerzen',0],
+ ['Ein Scheinwerfer bleibt dunkel, der andere leuchtet.','Birne defekt','Batterie leer','Reifenpanne',0],
+ ['Die Temperaturanzeige steigt, der Kühlwasserstand ist niedrig.','Kühlwasser prüfen','Tank leer','Blinkerbirne',0],
+ ['Weißer Rauch aus dem Auspuff und ständig Kühlwasserverlust.','Zylinderkopfdichtung prüfen','Wischerblätter','Reifendruck',2],
+ ['Ruckeln beim Beschleunigen, die Motorkontrollleuchte blinkt.','Zündaussetzer prüfen','Hupe','Kofferraum',2],
+ ['Die Drehzahl steigt beim Gasgeben, aber das Auto wird kaum schneller.','Kupplung verschlissen','Batterie','Auspuff',2],
+ ['Klackern in Kurven, geradeaus ist alles ruhig.','Antriebswellengelenk','Ölstand','Scheibenwischer',2],
+ ['Vibrationen im Lenkrad ab etwa 100 km/h.','Räder auswuchten lassen','Zündkerzen','Tank leer',2],
+ ['Das Bremspedal fühlt sich weich an und sinkt langsam durch.','Bremsanlage prüfen – nicht weiterfahren','Reifendruck','Radio',2],
+ ['Die Reifen sind nur auf einer Seite stark abgefahren, das Auto zieht zur Seite.','Spur einstellen lassen','Birne defekt','Ölfilter',2]];
 const FG=[['Kundin will neue Haare. Was zuerst?','Haare waschen','Föhnen','Färben ohne Beratung'],['Kunde sitzt frisch gewaschen. Als Nächstes?','Schneiden','Föhnen','Kassieren'],['Schnitzel. Was zuerst?','Fleisch klopfen','Panieren','Braten'],
- ['Paniert ist das Schnitzel. Als Nächstes?','In heißem Fett braten','Klopfen','Würzen mit Zucker'],['Spaghetti. Was zuerst?','Wasser salzen und kochen','Nudeln in kaltes Wasser','Soße ins Wasser'],['Risotto. Was zuerst?','Zwiebeln andünsten','Reis kochen wie Nudeln','Parmesan zuerst']];
+ ['Paniert ist das Schnitzel. Als Nächstes?','In heißem Fett braten','Klopfen','Würzen mit Zucker'],['Spaghetti. Was zuerst?','Wasser salzen und kochen','Nudeln in kaltes Wasser','Soße ins Wasser'],['Risotto. Was zuerst?','Zwiebeln andünsten','Reis kochen wie Nudeln','Parmesan zuerst'],
+ ['Die Haarfarbe ist drauf und die Einwirkzeit um. Als Nächstes?','Gründlich ausspülen','Föhnen','Nochmal Farbe drauf',0],
+ ['Die Nudeln sind gar. Als Nächstes?','Abgießen','Salz ins Wasser','Deckel drauf und warten',0],
+ ['Die Pfanne ist heiß, das Spiegelei soll braten. Was zuerst?','Ei in die Pfanne schlagen','Ei auf dem Teller würzen und stehen lassen','Pfanne abkühlen lassen',0],
+ ['Der Salat ist gewaschen und tropfnass. Als Nächstes?','Trocken schleudern','Dressing drauf','In die Pfanne',0],
+ ['Der Hefeteig ist schön aufgegangen. Als Nächstes?','Formen und backen','Nochmal Hefe dazu','In den Kühlschrank für morgen',0],
+ ['Die Kundin will die Spitzen geschnitten haben. Was zuerst?','Länge besprechen und Haare kämmen','Einfach losschneiden','Haare färben',0],
+ ['Das Steak soll medium werden, die Pfanne raucht schon leicht. Was zuerst?','Scharf anbraten, danach ruhen lassen','Langsam bei niedriger Hitze garen','In Wasser kochen',2],
+ ['Der Risotto-Reis ist glasig angedünstet. Als Nächstes?','Mit Brühe ablöschen und rühren','Parmesan unterrühren','Abgießen wie Nudeln',2],
+ ['Für die Hollandaise steht das Eigelb im Wasserbad. Was zuerst?','Schaumig aufschlagen, Butter langsam einrühren','Butter auf einmal reinkippen','Mit kaltem Wasser strecken',2],
+ ['Die Dauerwelle ist gewickelt, die Einwirkzeit um. Als Nächstes?','Fixierung auftragen','Wickler raus und föhnen','Haare färben',2],
+ ['Der Fisch ist filetiert, aber es stecken noch Gräten drin. Als Nächstes?','Gräten mit der Pinzette ziehen','Trotzdem servieren','Nochmal filetieren',2],
+ ['Das Karamell ist bernsteinfarben und duftet. Als Nächstes?','Vorsichtig mit Sahne ablöschen','Weiter kochen, bis es schwarz ist','Mit kaltem Wasser abschrecken',2]];
 const KD=[['Das Kind will um 23 Uhr noch Süßigkeiten.','Freundlich Nein sagen, Zähne putzen','Ganze Tüte geben','Eltern anrufen und petzen'],['Das Kind ist hingefallen und weint.','Trösten und Pflaster','Ignorieren','Schimpfen'],
- ['Das Kind langweilt sich.','Zusammen etwas basteln','Den ganzen Abend Handy','Ins Bett schicken'],['Das Kind hat Fieber.','Eltern informieren','Eis essen gehen','Nichts tun']];
+ ['Das Kind langweilt sich.','Zusammen etwas basteln','Den ganzen Abend Handy','Ins Bett schicken'],['Das Kind hat Fieber.','Eltern informieren','Eis essen gehen','Nichts tun'],
+ ['Das Kind hat Hunger und es ist Abendbrotzeit.','Etwas Gesundes anbieten','Nur Süßigkeiten','Warten, bis die Eltern da sind',0],
+ ['Das Kind muss aufs Klo, traut sich aber nicht allein.','Begleiten und vor der Tür warten','Allein schicken','Sagen, es soll einhalten',0],
+ ['Es regnet, das Kind will trotzdem raus.','Regenjacke und Gummistiefel anziehen','Im Schlafanzug rauslassen','Den ganzen Tag fernsehen',0],
+ ['Das Kind hat sein Lieblingskuscheltier verlegt und ist traurig.','Gemeinsam suchen','Sagen, es ist doch egal','Ein neues kaufen versprechen',0],
+ ['Das Kind ist müde und quengelig.','Ruhige Geschichte vorlesen','Noch ein wildes Spiel','Energydrink geben',0],
+ ['Das Kind hat sich die Hände schmutzig gemacht.','Hände waschen','An der Hose abwischen lassen','Nichts sagen',0],
+ ['Das Kind hat eine kleine Münze verschluckt, hustet aber nicht und atmet normal.','Eltern und ärztlichen Rat informieren','Abwarten und nichts sagen','Das Kind schütteln',2],
+ ['Zwei Kinder streiten um dasselbe Spielzeug und schubsen sich.','Dazwischengehen, beide anhören, abwechselnd spielen lassen','Dem Lauteren das Spielzeug geben','Beide ins Zimmer sperren',2],
+ ['Das Kind will unbedingt die Adresse und Telefonnummer der Eltern ins Internet stellen.','Erklären, warum das privat bleibt, und es nicht tun lassen','Einfach machen lassen','Selbst für das Kind posten',2],
+ ['Das Kind hat sich beim Spielen den Kopf gestoßen und ist danach schläfrig und blass.','Eltern sofort informieren und ärztlich abklären lassen','Ins Bett legen und schlafen lassen','Mit Eis ablenken',2],
+ ['Ein fremder Erwachsener spricht das Kind am Spielplatz an und will es mitnehmen.','Kind zu dir holen, Eltern und notfalls Polizei informieren','Zuschauen','Das Kind entscheiden lassen',2],
+ ['Das Kind hat eine bekannte Nussallergie und hat gerade einen Keks mit Nüssen gegessen.','Sofort Eltern informieren und Notfallplan beachten','Abwarten, wird schon nichts sein','Noch einen Keks geben',2]];
 const STR=[['Zwei Männer streiten laut vor einer Kneipe.','Ruhig ansprechen und trennen','Sofort Handschellen','Wegschauen'],['Ein Auto parkt in der Feuerwehrzufahrt.','Halter ermitteln, Abschleppen','Reifen zerstechen','Ignorieren'],
- ['Ein Kind hat seine Eltern im Kaufhaus verloren.','Ausrufen lassen und beruhigen','Allein suchen lassen','Mitnehmen zur Wache sofort'],['Ein Autofahrer ist auffällig in Schlangenlinien unterwegs.','Anhalten und kontrollieren','Hinterherhupen','Nichts tun']];
-const bank=B=>()=>{const x=pick(B);return {q:x[0],o:[[x[1],1],[x[2],0],[x[3],0]]}};
-const MG={rechnen:()=>{const a=R(3,14),b=R(2,12),op=pick(['+','×','−']),r=op==='+'?a+b:op==='×'?a*b:a-b;return {q:'Schnell! '+a+' '+op+' '+b+' = ?',o:[[String(r),1],[String(r+R(1,4)),0],[String(r-R(1,5)),0]]}},
- wechsel:()=>{const pr=R(1,48)+R(0,19)*.05,pay=[5,10,20,50].find(v=>v>pr)||50,c=+(pay-pr).toFixed(2);return {q:'Rechnung '+eur2(pr)+'. Gegeben: '+pay+' €. Wie viel Rückgeld?',o:[[eur2(c),1],[eur2(c+R(1,4)*.5),0],[eur2(Math.max(.05,c-R(1,3)*.1)),0]]}},
- sort:()=>{const L='ABCDEF',a=L[R(0,5)],n=R(1,9),w=()=>{let x;do{x=L[R(0,5)]+R(1,9)}while(x===a+n);return x};return {pre:'Das Paket gehört in Regal '+a+n+'.',q:'In welches Regal gehört das Paket?',o:[[a+n,1],[w(),0],[w(),0]]}},
- logik:()=>{const t=R(0,2),a=R(1,9),d=R(2,7);let s;if(t===0)s=[a,a+d,a+2*d,a+3*d,a+4*d];else if(t===1)s=[a,a*2,a*4,a*8,a*16];else s=[a,a+d,a+d+1,a+2*d+1,a+2*d+2];const r=s[4];
-   return {q:'Wie geht die Reihe weiter? '+s.slice(0,4).join(', ')+', …',o:[[String(r),1],[String(r+R(1,3)),0],[String(r-R(1,3)),0]]}},
- quiz:bank(QZ),diag:bank(DG),auto:bank(AU),folge:bank(FG),kind:bank(KD),streit:bank(STR)};
+ ['Ein Kind hat seine Eltern im Kaufhaus verloren.','Ausrufen lassen und beruhigen','Allein suchen lassen','Mitnehmen zur Wache sofort'],['Ein Autofahrer ist auffällig in Schlangenlinien unterwegs.','Anhalten und kontrollieren','Hinterherhupen','Nichts tun'],
+ ['Ein Radfahrer fährt nachts ohne Licht.','Anhalten und auf die Beleuchtung hinweisen','Blitzen und weiterfahren','Ignorieren',0],
+ ['Jemand wirft eine leere Dose auf den Gehweg.','Ansprechen und auf den Mülleimer hinweisen','Die Dose hinterherwerfen','Wegschauen',0],
+ ['Ein Hund läuft frei über eine belebte Straße.','Verkehr sichern und Halter suchen','Den Hund jagen','Hupen',0],
+ ['Eine ältere Dame kommt mit ihren Einkäufen nicht über die Straße.','Beim Überqueren helfen','Vorbeifahren','Ihr zurufen, sie solle sich beeilen',0],
+ ['Ein Auto steht mit Warnblinker und offener Motorhaube am Straßenrand.','Anhalten und fragen, ob Hilfe nötig ist','Hinterherhupen','Abschleppen lassen',0],
+ ['Jugendliche hören auf dem Spielplatz laut Musik, Nachbarn beschweren sich.','Freundlich ansprechen und um Rücksicht bitten','Sofort Platzverweis für alle','Die Anlage beschlagnahmen',0],
+ ['Ein Mann bedroht Passanten mit einem Messer.','Abstand halten, Verstärkung und Rettungsdienst rufen, Bereich absperren','Allein auf ihn zustürmen','Ihm das Messer aus der Hand schlagen',2],
+ ['Nach einem Unfall ist eine Person bewusstlos, andere filmen mit dem Handy.','Erste Hilfe leisten, Notruf absetzen, Gaffer zurückdrängen','Erst die Personalien aufnehmen','Mitfilmen',2],
+ ['Ein Einbrecher flieht über Dächer, du verlierst ihn aus den Augen.','Standort und Beschreibung an die Leitstelle melden','Allein hinterherklettern','Die Suche abbrechen und nichts melden',2],
+ ['Ein Autofahrer rast durch eine Tempo-30-Zone vor einer Schule.','Anhalten, Geschwindigkeit dokumentieren, Anzeige fertigen','Hinterherrasen, bis er anhält','Winken und weiterfahren',2],
+ ['Eine Person liegt regungslos auf einer Parkbank, es riecht stark nach Alkohol.','Ansprechen, Atmung prüfen, notfalls Notruf','Liegen lassen, schläft schon aus','Mit Wasser übergießen',2],
+ ['Zwei Gruppen Fußballfans stehen sich schreiend gegenüber, Flaschen fliegen.','Verstärkung anfordern, Gruppen trennen, Unbeteiligte schützen','Allein dazwischenstellen','Abwarten, bis es vorbei ist',2]];
+/* ---------- Feedback, Serie, adaptive Stufe, Wiederholungs-Sperre, Zeitbonus ----------
+   Zustand additiv im Spielstand (p.mg), alte Saves ohne das Feld laufen unverändert weiter.
+   Stufe je Spielart: 0 leicht, 1 normal (Start), 2 knifflig. Perfekt gespielt -> eine Stufe rauf,
+   schwach gespielt -> eine Stufe runter. Der Zeitbonus wird nur in der Schicht ausgezahlt und ist gedeckelt. */
+const MGSESS={lvl:{},seen:{},seenQ:[]};
+function mgSt(){if(typeof p!=='undefined'&&p&&typeof p==='object'){if(!p.mg||typeof p.mg!=='object')p.mg={lvl:{},seen:{},seenQ:[]};
+  if(!p.mg.lvl)p.mg.lvl={};if(!p.mg.seen)p.mg.seen={};if(!Array.isArray(p.mg.seenQ))p.mg.seenQ=[];return p.mg}return MGSESS}
+const mgLvlOf=type=>{const v=mgSt().lvl[type];return v==null?1:clamp(v|0,0,2)};
+const MGLVLN=['leicht','normal','knifflig'];
+function mgAdapt(type,sc,n){const s=mgSt(),old=mgLvlOf(type);let v=old;
+  if(sc>=n)v=old+1;else if(sc<=Math.floor((n-1)/2))v=old-1;v=clamp(v,0,2);s.lvl[type]=v;return v}
+const mgZeitAn=()=>typeof O==='undefined'||O.mgZeit!==false;
+const mgFastMs=type=>({rechnen:4000,wechsel:6000,sort:5000,logik:7000,memo:13000,check:13000,halt:13000,route:13000,finden:6000,katze:6000,elfer:5000,wisch:22000}[type]||7000);
+/* Fortschritts-Punkte + Serien-Anzeige für den Minispiel-Dialog */
+function mgHead(i,n,res,serie){let dots='';for(let j=0;j<n;j++)dots+='<i class="mgdot '+(j<res.length?(res[j]?'ok':'no'):j===i-1?'cur':'')+'"></i>';
+  return '<div class="mgprog" aria-label="Runde '+i+' von '+n+'">'+dots+(serie>=2?'<span class="mgserie">'+serie+' in Folge!</span>':'')+'</div>'}
+/* Frage aus einer Bank ziehen: passende Stufe bevorzugen, zuletzt gesehene überspringen.
+   Bank-Eintrag: [Frage, richtig, falsch, falsch, Stufe?] – ohne Stufe gilt 1 (normal). */
+function mgPickBank(B,type,lvl){const s=mgSt(),seen=s.seen[type]=Array.isArray(s.seen[type])?s.seen[type]:[];
+  let pool=B.map((x,j)=>j).filter(j=>(B[j][4]==null?1:B[j][4])===lvl);
+  if(pool.length<6)pool=pool.concat(B.map((x,j)=>j).filter(j=>(B[j][4]==null?1:B[j][4])===1&&!pool.includes(j)));
+  let avail=pool.filter(j=>!seen.includes(j));
+  if(!avail.length){s.seen[type]=seen.filter(j=>!pool.includes(j));avail=pool}
+  const j=pick(avail),cap=Math.max(4,Math.min(B.length-3,18));
+  s.seen[type].push(j);while(s.seen[type].length>cap)s.seen[type].shift();return B[j]}
+/* Einzelne Fragen außerhalb der Minispiele (Stadt, Vorstellungsgespräch): Sperre über den Fragetext */
+function mgPickQ(arr){const s=mgSt();let avail=arr.filter(x=>!s.seenQ.includes(x[0]));
+  if(!avail.length){s.seenQ=s.seenQ.filter(t=>!arr.some(x=>x[0]===t));avail=arr}
+  const x=pick(avail);s.seenQ.push(x[0]);while(s.seenQ.length>24)s.seenQ.shift();return x}
+const bank=(B,type)=>lvl=>{const x=mgPickBank(B,type,lvl==null?1:lvl);return {q:x[0],o:[[x[1],1],[x[2],0],[x[3],0]]}};
+const MG={rechnen:(lvl=1)=>{const cfg=[[2,9,2,6,['+','−']],[3,14,2,12,['+','×','−']],[7,29,3,19,['+','×','−']]][lvl]||[3,14,2,12,['+','×','−']];
+   const a=R(cfg[0],cfg[1]),b=R(cfg[2],cfg[3]),op=pick(cfg[4]),r=op==='+'?a+b:op==='×'?a*b:a-b,off=lvl===2?pick([1,2,10]):R(1,4);
+   return {q:'Schnell! '+a+' '+op+' '+b+' = ?',o:[[String(r),1],[String(r+off),0],[String(r-R(1,5)),0]]}},
+ wechsel:(lvl=1)=>{let pr;if(lvl===0)pr=R(1,9)+pick([0,.5]);else if(lvl===2)pr=R(11,89)+R(1,99)/100;else pr=R(1,48)+R(0,19)*.05;
+   const pay=[5,10,20,50,100].find(v=>v>pr)||100,c=+(pay-pr).toFixed(2);
+   const w1=+(c+pick([.5,1,2])).toFixed(2);let w2=+(c-pick([.1,.2,.5,1])).toFixed(2);if(w2<=0||w2===c)w2=+(c+pick([.1,.2,1.5])).toFixed(2);
+   return {q:'Rechnung '+eur2(pr)+'. Gegeben: '+pay+' €. Wie viel Rückgeld?',o:[[eur2(c),1],[eur2(w1),0],[eur2(w2),0]]}},
+ sort:(lvl=1)=>{const L='ABCDEF',a=L[R(0,5)];
+   if(lvl===2){const n=R(10,29),b=L[(L.indexOf(a)+R(1,5))%6],w1=a+(n+(n<29?1:-1)),w2=b+n;
+     return {pre:'Das Paket gehört in Regal '+a+n+'.',q:'In welches Regal gehört das Paket?',o:[[a+n,1],[w1,0],[w2,0]]}}
+   const n=R(1,9),w=()=>{let x;do{x=L[R(0,5)]+R(1,9)}while(x===a+n);return x};const w1=w();let w2=w();while(w2===w1)w2=w();
+   return {pre:'Das Paket gehört in Regal '+a+n+'.',q:'In welches Regal gehört das Paket?',o:[[a+n,1],[w1,0],[w2,0]]}},
+ logik:(lvl=1)=>{let s;
+   if(lvl===0){const a=R(1,9),d=R(2,5);s=[a,a+d,a+2*d,a+3*d,a+4*d]}
+   else if(lvl===2){const t=R(0,2);
+     if(t===0){const a=R(2,6);s=[a*a,(a+1)*(a+1),(a+2)*(a+2),(a+3)*(a+3),(a+4)*(a+4)]}
+     else if(t===1){const a=R(1,5),b=R(2,7);s=[a,b,a+b,a+2*b,2*a+3*b]}
+     else{const a=R(3,12),d=R(4,9),e=R(1,3);s=[a,a+d,a+d-e,a+2*d-e,a+2*d-2*e]}}
+   else{const t=R(0,2),a=R(1,9),d=R(2,7);if(t===0)s=[a,a+d,a+2*d,a+3*d,a+4*d];else if(t===1)s=[a,a*2,a*4,a*8,a*16];else s=[a,a+d,a+d+1,a+2*d+1,a+2*d+2]}
+   const r=s[4];return {q:'Wie geht die Reihe weiter? '+s.slice(0,4).join(', ')+', …',o:[[String(r),1],[String(r+R(1,3)),0],[String(r-R(1,3)),0]]}},
+ quiz:bank(QZ,'quiz'),diag:bank(DG,'diag'),auto:bank(AU,'auto'),folge:bank(FG,'folge'),kind:bank(KD,'kind'),streit:bank(STR,'streit')};
 const MGN={rechnen:['Kopfrechnen','Rechne schnell und richtig.'],wechsel:['Wechselgeld','Gib das richtige Rückgeld heraus.'],sort:['Sortieren','Merk dir das Regal und sortiere richtig ein.'],reakt:['Reaktion','Drück Stopp, wenn der Punkt im grünen Feld ist.'],
  logik:['Logik','Finde die nächste Zahl der Reihe.'],quiz:['Wissensquiz','Beantworte die Fragen.'],diag:['Diagnose','Welche Erkrankung passt zu den Beschwerden?'],auto:['Werkstatt','Finde den Fehler am Auto.'],
  folge:['Arbeitsschritte','Was kommt als Nächstes?'],kind:['Kinder hüten','Wie reagierst du richtig?'],streit:['Streifendienst','Was ist die richtige Maßnahme?']};
 const JOBMG={zeitung:'sort',baby:'kind',cafe:'wechsel',kellner:'wechsel',kasse:'wechsel',lager:'sort',paket:'sort',bus:'reakt',friseur:'folge',koch:'folge',buero:'logik',mecha:'auto',pflege:'diag',bankkfm:'rechnen',polizei:'streit',pilot:'reakt',lehrer:'quiz',architekt:'logik',info:'logik',jura:'quiz',arzt:'diag',profi:'reakt',sport:'reakt',berater:'logik',pol:'quiz'};
-function reactRound(title,cb){const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg';const x=R(15,62),w=R(15,22);
-  d.innerHTML='<h2>'+esc(title)+'</h2><p>Drück Stopp, wenn der Punkt im grünen Feld ist.</p><div class="rbar"><i class="rz" style="left:'+x+'%;width:'+w+'%"></i><b class="rm" id="rm"></b></div><div class="ch"><button class="btn o" id="rstop">Stopp!</button></div>';m.classList.add('on');
-  let pos=0,dir=1;const sp=1.5+Math.random()*1.5,mk=d.querySelector('#rm'),iv=setInterval(()=>{pos+=dir*sp;if(pos>=100){pos=100;dir=-1}if(pos<=0){pos=0;dir=1}if(mk&&mk.style)mk.style.left=pos+'%'},16);
-  const b=d.querySelector('#rstop');if(b){b.onclick=()=>{clearInterval(iv);m.classList.remove('on');const ok=pos>=x&&pos<=x+w;sfx(ok?'coin':'bad');cb(ok)};if(b.focus)b.focus()}}
-function playMG(type,n,title,cb){let sc=0,i=0;
-  const step=()=>{if(i>=n){cb(sc,false);return}i++;const tt=title+' · '+i+' von '+n;
-    if(type==='reakt'){reactRound(tt,ok=>{if(ok)sc++;step()});return}
-    const g=MG[type](),ask=()=>dialog(tt,g.q,shuffle(g.o.slice()).map(([l,ok])=>[l,()=>{if(ok){sc++;sfx('coin')}else sfx('bad');step()}]));
-    if(g.pre)dialog(tt,'Merke dir: '+g.pre,[['Gemerkt',ask]]);else ask()};
+function reactRound(title,cb,head,lvl){const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg mgq';
+  const x=R(15,62),w=lvl===0?R(22,28):lvl===2?R(10,15):R(15,22);
+  d.innerHTML='<h2>'+esc(title)+'</h2>'+(head||'')+'<p>Drück Stopp, wenn der Punkt im grünen Feld ist.</p><div class="rbar" id="rbar"><i class="rz" style="left:'+x+'%;width:'+w+'%"></i><b class="rm" id="rm"></b></div><div class="ch"><button class="btn o" id="rstop">Stopp!</button></div><div class="mgfb" aria-live="polite"></div>';m.classList.add('on');
+  let pos=0,dir=1;const sp=(1.5+Math.random()*1.5)*(lvl===0?.72:lvl===2?1.4:1),mk=d.querySelector('#rm'),iv=setInterval(()=>{pos+=dir*sp;if(pos>=100){pos=100;dir=-1}if(pos<=0){pos=0;dir=1}if(mk&&mk.style)mk.style.left=pos+'%'},16);
+  const b=d.querySelector('#rstop');if(b){b.onclick=()=>{clearInterval(iv);const ok=pos>=x&&pos<=x+w;sfx(ok?'coin':'bad');b.disabled=true;
+    const bar=d.querySelector('#rbar');if(bar)bar.classList.add(ok?'mgok':'mgno');
+    const fb=d.querySelector('.mgfb');if(fb){fb.className='mgfb '+(ok?'ok':'no');fb.textContent=ok?'Genau im Feld!':'Daneben!'}
+    setTimeout(()=>{m.classList.remove('on');cb(ok)},650)};if(b.focus)b.focus()}}
+/* opts.zeit: schnelle richtige Antworten zählen für den (gedeckelten) Zeitbonus der Schicht.
+   cb bekommt als drittes Argument {fast, lvl, neuLvl, serie}. */
+function playMG(type,n,title,cb,opts){opts=opts||{};
+  if(typeof noDom==='function'&&noDom()){cb(autoMG(n,typeof p!=='undefined'&&p&&p.st?p.st.in:50),true,{fast:0,lvl:mgLvlOf(type),neuLvl:mgLvlOf(type),serie:0});return}
+  let sc=0,i=0,serie=0,best=0,fast=0;const res=[],lvl=mgLvlOf(type);
+  const done=()=>{const neuLvl=mgAdapt(type,sc,n);cb(sc,false,{fast:mgZeitAn()?fast:0,lvl,neuLvl,serie:best})};
+  const note=(ok,dt)=>{if(ok){sc++;serie++;best=Math.max(best,serie);if(mgZeitAn()&&dt<mgFastMs(type))fast++}else serie=0;res.push(ok);return ok&&mgZeitAn()&&dt<mgFastMs(type)};
+  const step=()=>{if(i>=n){done();return}i++;const tt=title+' · '+i+' von '+n;
+    if(type==='reakt'){reactRound(tt,ok=>{note(ok,Infinity);step()},mgHead(i,n,res,serie),lvl);return}
+    const g=MG[type](lvl);
+    const ask=()=>{const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg mgq';
+      const os=shuffle(g.o.slice()),t0=Date.now();let answered=false;
+      d.innerHTML='<h2>'+esc(tt)+'</h2>'+mgHead(i,n,res,serie)+'<p>'+esc(g.q)+'</p><div class="ch">'+
+        os.map((o,j)=>'<button class="btn mgopt" data-o="'+j+'">'+esc(o[0])+'</button>').join('')+'</div><div class="mgfb" aria-live="polite"></div>';
+      m.classList.add('on');
+      d.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;
+        const ok=!!os[+b.dataset.o][1],isFast=note(ok,Date.now()-t0);
+        sfx(ok?'coin':'bad');if(typeof vib==='function')vib(ok?30:[60,40,60]);
+        d.querySelectorAll('[data-o]').forEach((x,j)=>{x.disabled=true;if(os[j][1])x.classList.add('mgok');else if(x===b)x.classList.add('mgno');else x.classList.add('mgdim')});
+        b.classList.add(ok?'mgpulse':'mgshake');
+        const pr=d.querySelector('.mgprog');if(pr)pr.outerHTML=mgHead(i,n,res,serie);
+        const fb=d.querySelector('.mgfb');
+        if(fb){fb.className='mgfb '+(ok?'ok':'no');
+          fb.textContent=ok?(serie>=2?serie+' in Folge! ':'Richtig! ')+(isFast?(opts.zeit?'Schnell – Zeitbonus!':'Schnell!'):'')
+            :'Falsch – richtig wäre: '+os.find(o=>o[1])[0]}
+        setTimeout(step,ok?780:1150)});
+      const f=d.querySelector('button');if(f&&f.focus)f.focus()};
+    if(g.pre){const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg mgq';
+      d.innerHTML='<h2>'+esc(tt)+'</h2>'+mgHead(i,n,res,serie)+'<p>Merke dir: '+esc(g.pre)+'</p><div class="ch"><button class="btn" id="mgpre">Gemerkt</button></div>';
+      m.classList.add('on');const b=d.querySelector('#mgpre');if(b){b.onclick=ask;if(b.focus)b.focus()}}
+    else ask()};
   step()}
 const autoMG=(n,v)=>{let s=0;for(let i=0;i<n;i++)if(ch(.35+v/250))s++;return s};
-function mgStart(type,n,title,cb,v){const auto=()=>cb(autoMG(n,v==null?p.st.in:v),true);
-  if(O.mini==='skip')return auto();if(O.mini==='play')return playMG(type,n,title,cb);
-  dialog(title,MGN[type][1]+' Du kannst spielen oder überspringen. Überspringen nimmt dein Ergebnis aus deinen Werten.',[['Spielen',()=>playMG(type,n,title,cb)],['Überspringen',auto]])}
+function mgStart(type,n,title,cb,v,opts){const auto=()=>cb(autoMG(n,v==null?p.st.in:v),true,{fast:0,lvl:mgLvlOf(type),neuLvl:mgLvlOf(type),serie:0});
+  if(O.mini==='skip')return auto();if(O.mini==='play')return playMG(type,n,title,cb,opts);
+  const lvl=mgLvlOf(type);
+  dialog(title,MGN[type][1]+' Stufe: '+MGLVLN[lvl]+'. Du kannst spielen oder überspringen. Überspringen nimmt dein Ergebnis aus deinen Werten.',
+    [['Spielen',()=>playMG(type,n,title,cb,opts)],['Überspringen',auto]])}
 function shift(){
   if(!p.job||p.prison||!useAct())return;const ty=JOBMG[p.job.id]||'rechnen';
-  mgStart(ty,3,'Schicht: '+MGN[ty][0],(sc,auto)=>{const d=sc*10-10;p.job.perf=clamp(p.job.perf+d,0,100);const bonus=sc*Math.round(p.job.pay/400);p.money+=bonus;if(sc===3)add('gl',3);if(bonus)sfx('coin');
-    const t='Schicht als '+p.job.t+(auto?' (übersprungen)':'')+': '+sc+' von 3 richtig. '+(bonus?'Bonus '+eur(bonus)+'. ':'')+'Leistung '+(d>=0?'+':'')+d+'.';log(t);save();render();dialog('Schicht beendet',t,[['Weiter',null]])},ty==='reakt'?p.sk.fahren/2+p.st.ge/2:p.st.in);
+  mgStart(ty,3,'Schicht: '+MGN[ty][0],(sc,auto,ex)=>{const d=sc*10-10;p.job.perf=clamp(p.job.perf+d,0,100);
+    /* Zeitbonus: klein und gedeckelt (höchstens etwa ein Zehntel des normalen Schichtbonus) */
+    const zeit=(!auto&&ex&&ex.fast)?Math.min(Math.max(6,Math.round(p.job.pay/1000)),ex.fast*Math.max(2,Math.round(p.job.pay/3000))):0;
+    const bonus=sc*Math.round(p.job.pay/400)+zeit;p.money+=bonus;if(sc===3)add('gl',3);if(bonus)sfx('coin');
+    const stufe=(!auto&&ex&&ex.neuLvl>ex.lvl)?' Nächste Schicht wird kniffliger.':(!auto&&ex&&ex.neuLvl<ex.lvl)?' Nächste Schicht wird leichter.':'';
+    const t='Schicht als '+p.job.t+(auto?' (übersprungen)':'')+': '+sc+' von 3 richtig. '+(bonus?'Bonus '+eur(bonus)+(zeit?' (davon Zeitbonus '+eur(zeit)+')':'')+'. ':'')+'Leistung '+(d>=0?'+':'')+d+'.'+stufe;
+    log(t);save();render();dialog('Schicht beendet',t,[['Weiter',null]])},ty==='reakt'?p.sk.fahren/2+p.st.ge/2:p.st.in,{zeit:true});
 }
 
 /* ================= Seltene Großereignisse ================= */
@@ -4224,7 +4410,7 @@ function tipCard(id){if(O.tut===false||!APPTIP[id])return '';O.seenTips=O.seenTi
 function cfgCard(){const c=cfg(),ch2=(a,list,cur)=>'<div class="schips">'+list.map(([v,l])=>'<button class="sch" data-a="'+a+'" data-g="'+v+'" aria-pressed="'+(String(cur)===String(v))+'"><b>'+l+'</b></button>').join('')+'</div>';
   return '<section class="card sc"><h2 class="h">Spielablauf</h2><div class="sl">Aktionen pro Jahr</div>'+ch2('cfgact',[[3,'3'],[4,'4'],[6,'6'],[9,'9'],[12,'12'],[18,'18'],[0,'∞']],c.act)+
     '<div class="tgs">'+tog2('cfgclock',c.clock,'Tagesuhr','Jede Aktion kostet Zeit, um 3 Uhr ist Schluss')+'</div><div class="sl">Zufallsereignisse</div>'+ch2('cfgev',[['oft','Oft'],['normal','Normal'],['selten','Selten'],['aus','Aus']],c.ev)+
-    '<div class="tgs">'+tog2('cfgbig',c.big!==false,'Großereignisse','Seltene Eilmeldungen')+'</div><p class="note">Mehr Aktionen gelten sofort, weniger ab dem nächsten Jahr.</p></section>'+
+    '<div class="tgs">'+tog2('cfgbig',c.big!==false,'Großereignisse','Seltene Eilmeldungen')+tog2('mgzeit',O.mgZeit!==false,'Zeitbonus im Minispiel','Schnelle richtige Antworten geben in der Schicht einen kleinen, gedeckelten Bonus')+'</div><p class="note">Mehr Aktionen gelten sofort, weniger ab dem nächsten Jahr.</p></section>'+
     '<section class="card sc"><h2 class="h">Hilfe</h2><div class="tgs">'+tog2('tuttog',O.tut!==false,'Tipps zu den Apps','Beim ersten Öffnen einer App erscheint ein kurzer Hinweis')+'</div><div class="btns">'+btn('tutshow',null,'Tutorial ansehen','o')+btn('tipreset',null,'Alle Tipps erneut zeigen')+'</div></section>'}
 const tog2=(a,on,l,s)=>'<button class="tg" data-a="'+a+'" aria-pressed="'+!!on+'"><span><b>'+l+'</b><small>'+s+'</small></span><i></i></button>';
 function act7(id,arg){switch(id){
@@ -4237,6 +4423,7 @@ function act7(id,arg){switch(id){
   case 'cfgclock':{const c=cfg();c.clock=!c.clock;p.cfg=c;if(c.clock&&p.clock==null)p.clock=DAYSTART;if(!c.clock&&p.act<=0&&unl())p.act=999;save();render();return 1}
   case 'cfgev':{const c=cfg();c.ev=arg;p.cfg=c;save();render();return 1}
   case 'cfgbig':{const c=cfg();c.big=c.big===false;p.cfg=c;save();render();return 1}
+  case 'mgzeit':O.mgZeit=O.mgZeit===false;saveO();render();return 1;
   }return 0}
 
 /* ================= Geschäfte+: Filialen, Franchise, Marketing, Konkurrenz, Bewertungen, Produkte, Bankfilialen ================= */
@@ -4446,8 +4633,14 @@ function jobExtra(){if(!p.job)return '';const C=colleagues();let h='';
   return h}
 const INTERVIEW=[['Warum sollten wir gerade Sie nehmen?','Ich bringe Erfahrung mit und lerne schnell dazu.','Weil ich das Geld brauche.','Keine Ahnung, sagen Sie es mir.'],['Was ist Ihre größte Schwäche?','Ich bin manchmal zu ungeduldig, arbeite aber daran.','Ich habe keine.','Ich komme oft zu spät.'],
  ['Wo sehen Sie sich in fünf Jahren?','In einer verantwortungsvollen Rolle hier im Unternehmen.','Auf Ihrem Stuhl.','Im Urlaub.'],['Wie gehen Sie mit Stress um?','Ich plane gut und bleibe ruhig.','Ich werde laut.','Ich melde mich krank.'],
- ['Warum wollen Sie wechseln?','Ich suche eine neue Herausforderung.','Mein Chef ist ein Idiot.','Weiß nicht genau.']];
-function interview(j,go){if(O.mini==='skip'||j.part)return go(0);const q=pick(INTERVIEW);
+ ['Warum wollen Sie wechseln?','Ich suche eine neue Herausforderung.','Mein Chef ist ein Idiot.','Weiß nicht genau.'],
+ ['Erzählen Sie von einem Fehler, den Sie gemacht haben.','Ich habe ihn offen angesprochen und daraus gelernt.','Fehler machen immer nur die anderen.','Das verrate ich nicht.'],
+ ['Wie arbeiten Sie im Team?','Ich höre zu, teile Aufgaben fair auf und springe ein, wenn es eng wird.','Am liebsten gar nicht.','Ich mache alles selbst, dann wird es wenigstens gut.'],
+ ['Was wissen Sie über unser Unternehmen?','Ich habe mich über Ihre Projekte und Kunden informiert.','Nichts, ich habe mich überall beworben.','Sie machen irgendwas mit Geld, oder?'],
+ ['Wie gehen Sie mit Kritik um?','Ich höre sie mir an und prüfe, was ich verbessern kann.','Ich werde sauer und gehe.','Kritik an mir ist immer falsch.'],
+ ['Warum haben Sie sich genau auf diese Stelle beworben?','Die Aufgaben passen zu meinen Stärken und Zielen.','Sie war die erste Anzeige.','Wegen der Kantine.'],
+ ['Haben Sie noch Fragen an uns?','Ja: Wie sieht die Einarbeitung aus und wer wäre mein Ansprechpartner?','Nein, wann ist Feierabend?','Wie viele Urlaubstage gibt es extra?']];
+function interview(j,go){if(O.mini==='skip'||j.part)return go(0);const q=mgPickQ(INTERVIEW);
   dialog('Vorstellungsgespräch: '+j.t,q[0],shuffle([[q[1],()=>go(.15)],[q[2],()=>go(-.12)],[q[3],()=>go(-.2)]]).concat([['Ohne Gespräch (Zufall)',()=>go(0)]]))}
 EVENTS.push(
  E('Firmenfeier','Die Weihnachtsfeier deiner Firma steht an. Es gibt Freigetränke.',()=>!!p.job&&!['influ','pol','sport'].includes(p.job.id)&&p.age>=18,[['Ausgelassen feiern',()=>ch(.6)?(add('gl',8),(colleagues()).forEach(c=>c.rel=Math.min(100,c.rel+8)),'Du tanzt mit der Chefin. Alle lieben dich.'):(p.job.perf-=10,add('gl',-4),'Du erzählst dem Chef, was du wirklich von ihm hältst. Ups.')],['Kurz vorbeischauen',()=>(colleagues().forEach(c=>c.rel=Math.min(100,c.rel+3)),'Höflich, freundlich, früh zu Hause.')],['Nicht hingehen',()=>(colleagues().forEach(c=>c.rel=Math.max(0,c.rel-5)),'Das Team hat dich vermisst. Ein bisschen.')]]),
@@ -4512,15 +4705,24 @@ function maybeRemind(){if(!p||!p.alive||tab!=='home'||document.getElementById('m
 
 /* ---------- Abschlussprüfungen ---------- */
 const EXQ={
- schule:[['Was ist 3/4 von 80?','60','40','75'],['Welches Wort ist ein Verb?','laufen','schnell','Haus'],['Wie heißt die Hauptstadt von Frankreich?','Paris','Lyon','Marseille'],['Was ist 12 × 12?','144','124','132'],['Was ist das Gegenteil von „mutig“?','feige','stark','laut'],['Wie viele Grad hat ein rechter Winkel?','90','45','180'],['Welches Gas brauchen wir zum Atmen?','Sauerstoff','Helium','Stickstoff'],['„I go“ in der Vergangenheit heißt …','I went','I goed','I gone']],
- abitur:[['Was ist die Ableitung von x²?','2x','x','2x²'],['Wer schrieb „Die Leiden des jungen Werthers“?','Goethe','Schiller','Fontane'],['Was bedeutet DNA?','Desoxyribonukleinsäure','Daten-Netz-Analyse','Doppel-Nukleo-Amin'],['In welchem Jahr endete der Zweite Weltkrieg?','1945','1939','1949'],['Was ist die Hauptstadt von Kanada?','Ottawa','Toronto','Montreal'],['Welches Organ produziert Insulin?','Bauchspeicheldrüse','Leber','Niere'],['Was ist log₁₀(1000)?','3','10','100'],['Was beschreibt die Gewaltenteilung?','Legislative, Exekutive, Judikative','Bund, Land, Kommune','Polizei, Armee, Gericht']],
- aus:[['Was gehört auf eine Rechnung?','Umsatzsteuer und Datum','Lieblingsfarbe','Wetterbericht'],['Wie lange dauert die Probezeit in der Ausbildung höchstens?','4 Monate','1 Jahr','2 Wochen'],['Wer ist für Arbeitsschutz verantwortlich?','Der Arbeitgeber','Nur die Azubis','Die Kundschaft'],['Was ist Brutto?','Lohn vor Abzügen','Lohn nach Abzügen','Trinkgeld'],['Was macht ein Betriebsrat?','Vertritt die Beschäftigten','Leitet die Firma','Prüft die Steuern'],['Was ist ein Skonto?','Rabatt bei schneller Zahlung','Eine Mahnung','Ein Kredit']],
- Informatik:[['Was ist ein Algorithmus?','Eine Schritt-für-Schritt-Anleitung','Ein Computervirus','Eine Programmiersprache'],['Wie viele Bits hat ein Byte?','8','4','16'],['Was bedeutet „Bug“?','Ein Programmfehler','Ein schneller Prozessor','Ein Kabel'],['Welche Zahl ist 1010 im Binärsystem?','10','12','8'],['Was speichert eine Datenbank?','Daten in Tabellen','Strom','Nur Bilder'],['Was ist HTML?','Auszeichnungssprache für Webseiten','Ein Betriebssystem','Ein Virenscanner']],
- Lehramt:[['Was ist Didaktik?','Die Lehre vom Unterrichten','Ein Schulfach','Ein Notensystem'],['Was hilft bei Lärm in der Klasse am meisten?','Klare Regeln und Rituale','Lauter schreien','Alle nach Hause schicken'],['Was bedeutet Inklusion?','Gemeinsames Lernen aller Kinder','Nachsitzen','Frontalunterricht'],['Wer entwickelte die Montessori-Pädagogik?','Maria Montessori','Rudolf Steiner','Jean Piaget'],['Was ist eine Lernzielkontrolle?','Ein Test, ob Ziele erreicht wurden','Ein Elterngespräch','Ein Ausflug']],
- Architektur:[['Was ist ein Grundriss?','Waagerechter Schnitt durch ein Gebäude','Die Fassade','Ein Dachtyp'],['Welcher Baustoff ist am druckfestesten?','Beton','Holz','Glas'],['Was ist der Bauhaus-Stil bekannt für?','Schlichte, funktionale Formen','Viele Verzierungen','Fachwerk'],['Was bedeutet Maßstab 1:100?','1 cm sind 1 m','1 m sind 1 cm','1 cm sind 100 m'],['Wofür steht Statik?','Lehre vom Gleichgewicht der Kräfte','Elektrik','Farbenlehre']],
- Jura:[['Ab wann ist man in Deutschland voll geschäftsfähig?','Mit 18','Mit 16','Mit 21'],['Was regelt das BGB?','Bürgerliches Recht','Strafrecht','Verkehrsregeln'],['Was ist ein Vertrag?','Zwei übereinstimmende Willenserklärungen','Eine Rechnung','Ein Urteil'],['Wer ist das höchste deutsche Gericht?','Bundesverfassungsgericht','Amtsgericht','Landgericht'],['Was bedeutet „in dubio pro reo“?','Im Zweifel für den Angeklagten','Gleiches Recht für alle','Strafe muss sein']],
- Medizin:[['Wie viele Kammern hat das Herz?','4','2','3'],['Welche Blutgruppe ist Universalspender?','0 negativ','AB positiv','A positiv'],['Was misst der Blutdruck?','Druck in den Arterien','Zucker im Blut','Puls in der Lunge'],['Wo sitzt das Kleinhirn?','Hinterkopf','Stirn','Hals'],['Was hilft bei Herzstillstand zuerst?','Herzdruckmassage','Wasser trinken','Hochlegen der Beine'],['Welches Vitamin bildet die Haut mit Sonnenlicht?','Vitamin D','Vitamin C','Vitamin A']],
- BWL:[['Was ist Umsatz?','Verkaufserlöse','Gewinn nach Steuern','Kosten'],['Was ist eine Bilanz?','Gegenüberstellung von Vermögen und Kapital','Ein Werbeplan','Eine Steuererklärung'],['Was bedeutet Marketing-Mix (4P)?','Product, Price, Place, Promotion','Plan, Profit, People, Power','Preis, Personal, Post, Planung'],['Was ist ein Break-even-Point?','Ab hier macht man Gewinn','Die Insolvenz','Der höchste Umsatz'],['Was ist Liquidität?','Zahlungsfähigkeit','Beliebtheit','Lagerbestand']]};
+ schule:[['Was ist 3/4 von 80?','60','40','75'],['Welches Wort ist ein Verb?','laufen','schnell','Haus'],['Wie heißt die Hauptstadt von Frankreich?','Paris','Lyon','Marseille'],['Was ist 12 × 12?','144','124','132'],['Was ist das Gegenteil von „mutig“?','feige','stark','laut'],['Wie viele Grad hat ein rechter Winkel?','90','45','180'],['Welches Gas brauchen wir zum Atmen?','Sauerstoff','Helium','Stickstoff'],['„I go“ in der Vergangenheit heißt …','I went','I goed','I gone'],
+  ['Wie viel sind 15 % von 200?','30','15','45'],['Welches Wort ist ein Adjektiv?','schnell','laufen','Haus'],['Wie viele Seiten hat ein Dreieck?','3','4','5']],
+ abitur:[['Was ist die Ableitung von x²?','2x','x','2x²'],['Wer schrieb „Die Leiden des jungen Werthers“?','Goethe','Schiller','Fontane'],['Was bedeutet DNA?','Desoxyribonukleinsäure','Daten-Netz-Analyse','Doppel-Nukleo-Amin'],['In welchem Jahr endete der Zweite Weltkrieg?','1945','1939','1949'],['Was ist die Hauptstadt von Kanada?','Ottawa','Toronto','Montreal'],['Welches Organ produziert Insulin?','Bauchspeicheldrüse','Leber','Niere'],['Was ist log₁₀(1000)?','3','10','100'],['Was beschreibt die Gewaltenteilung?','Legislative, Exekutive, Judikative','Bund, Land, Kommune','Polizei, Armee, Gericht'],
+  ['Was ist die Ableitung von sin(x)?','cos(x)','−cos(x)','tan(x)'],['Wer schrieb „Faust“?','Goethe','Schiller','Lessing'],['Welches Teilchen hat eine negative Ladung?','Elektron','Proton','Neutron']],
+ aus:[['Was gehört auf eine Rechnung?','Umsatzsteuer und Datum','Lieblingsfarbe','Wetterbericht'],['Wie lange dauert die Probezeit in der Ausbildung höchstens?','4 Monate','1 Jahr','2 Wochen'],['Wer ist für Arbeitsschutz verantwortlich?','Der Arbeitgeber','Nur die Azubis','Die Kundschaft'],['Was ist Brutto?','Lohn vor Abzügen','Lohn nach Abzügen','Trinkgeld'],['Was macht ein Betriebsrat?','Vertritt die Beschäftigten','Leitet die Firma','Prüft die Steuern'],['Was ist ein Skonto?','Rabatt bei schneller Zahlung','Eine Mahnung','Ein Kredit'],
+  ['Was steht im Ausbildungsvertrag?','Dauer, Vergütung und Urlaub','Nur der Firmenname','Die Kantinenpreise'],['Wer prüft am Ende die Ausbildung?','Die Kammer (z. B. IHK oder Handwerkskammer)','Nur der Chef','Die Berufsschule allein'],['Was ist Netto?','Lohn nach Abzügen','Lohn vor Abzügen','Der Umsatz der Firma']],
+ Informatik:[['Was ist ein Algorithmus?','Eine Schritt-für-Schritt-Anleitung','Ein Computervirus','Eine Programmiersprache'],['Wie viele Bits hat ein Byte?','8','4','16'],['Was bedeutet „Bug“?','Ein Programmfehler','Ein schneller Prozessor','Ein Kabel'],['Welche Zahl ist 1010 im Binärsystem?','10','12','8'],['Was speichert eine Datenbank?','Daten in Tabellen','Strom','Nur Bilder'],['Was ist HTML?','Auszeichnungssprache für Webseiten','Ein Betriebssystem','Ein Virenscanner'],
+  ['Was macht eine Schleife im Programm?','Wiederholt Anweisungen','Löscht die Festplatte','Beschleunigt den Lüfter'],['Wofür steht CPU?','Prozessor (zentrale Recheneinheit)','Bildschirm','Netzteil'],['Was ist ein sicheres Passwort?','Lang und einmalig, am besten mit Passwort-Manager','Der eigene Geburtstag','123456']],
+ Lehramt:[['Was ist Didaktik?','Die Lehre vom Unterrichten','Ein Schulfach','Ein Notensystem'],['Was hilft bei Lärm in der Klasse am meisten?','Klare Regeln und Rituale','Lauter schreien','Alle nach Hause schicken'],['Was bedeutet Inklusion?','Gemeinsames Lernen aller Kinder','Nachsitzen','Frontalunterricht'],['Wer entwickelte die Montessori-Pädagogik?','Maria Montessori','Rudolf Steiner','Jean Piaget'],['Was ist eine Lernzielkontrolle?','Ein Test, ob Ziele erreicht wurden','Ein Elterngespräch','Ein Ausflug'],
+  ['Was bedeutet Differenzierung im Unterricht?','Aufgaben an unterschiedliche Lernstände anpassen','Alle bekommen exakt dieselbe Aufgabe','Die Klasse in zwei Räume teilen'],['Wozu dient ein Feedbackbogen?','Rückmeldung zum Unterricht einholen','Noten ersetzen','Anwesenheit kontrollieren'],['Was ist ein Ritual im Klassenzimmer?','Ein wiederkehrender Ablauf, der Sicherheit gibt','Eine Strafe','Ein Pausenspiel']],
+ Architektur:[['Was ist ein Grundriss?','Waagerechter Schnitt durch ein Gebäude','Die Fassade','Ein Dachtyp'],['Welcher Baustoff ist am druckfestesten?','Beton','Holz','Glas'],['Was ist der Bauhaus-Stil bekannt für?','Schlichte, funktionale Formen','Viele Verzierungen','Fachwerk'],['Was bedeutet Maßstab 1:100?','1 cm sind 1 m','1 m sind 1 cm','1 cm sind 100 m'],['Wofür steht Statik?','Lehre vom Gleichgewicht der Kräfte','Elektrik','Farbenlehre'],
+  ['Was zeigt ein Schnitt durch ein Gebäude?','Die Höhen und Geschosse im Inneren','Nur die Fassade','Den Gartenplan'],['Wozu dient eine Dämmung?','Wärmeverlust und Energieverbrauch senken','Das Haus schwerer machen','Die Farbe schützen'],['Was ist ein tragendes Bauteil?','Ein Bauteil, das Lasten abträgt','Ein Fenstergriff','Eine Tapete']],
+ Jura:[['Ab wann ist man in Deutschland voll geschäftsfähig?','Mit 18','Mit 16','Mit 21'],['Was regelt das BGB?','Bürgerliches Recht','Strafrecht','Verkehrsregeln'],['Was ist ein Vertrag?','Zwei übereinstimmende Willenserklärungen','Eine Rechnung','Ein Urteil'],['Wer ist das höchste deutsche Gericht?','Bundesverfassungsgericht','Amtsgericht','Landgericht'],['Was bedeutet „in dubio pro reo“?','Im Zweifel für den Angeklagten','Gleiches Recht für alle','Strafe muss sein'],
+  ['Was regelt das Grundgesetz?','Die Grundrechte und den Aufbau des Staates','Nur Verkehrsregeln','Die Steuerklassen'],['Ab wann darf man in Deutschland wählen (Bundestag)?','Mit 18','Mit 16','Mit 21'],['Was ist eine Klage?','Ein Antrag an ein Gericht, einen Streit zu entscheiden','Eine Rechnung','Ein Vertrag']],
+ Medizin:[['Wie viele Kammern hat das Herz?','4','2','3'],['Welche Blutgruppe ist Universalspender?','0 negativ','AB positiv','A positiv'],['Was misst der Blutdruck?','Druck in den Arterien','Zucker im Blut','Puls in der Lunge'],['Wo sitzt das Kleinhirn?','Hinterkopf','Stirn','Hals'],['Was hilft bei Herzstillstand zuerst?','Herzdruckmassage','Wasser trinken','Hochlegen der Beine'],['Welches Vitamin bildet die Haut mit Sonnenlicht?','Vitamin D','Vitamin C','Vitamin A'],
+  ['Welches Organ filtert das Blut und bildet Urin?','Die Niere','Die Leber','Die Milz'],['Was misst ein EKG?','Die elektrische Aktivität des Herzens','Den Blutdruck','Die Lungenfunktion'],['Wie viele Liter Blut hat ein Erwachsener etwa?','5 bis 6 Liter','1 bis 2 Liter','10 bis 12 Liter']],
+ BWL:[['Was ist Umsatz?','Verkaufserlöse','Gewinn nach Steuern','Kosten'],['Was ist eine Bilanz?','Gegenüberstellung von Vermögen und Kapital','Ein Werbeplan','Eine Steuererklärung'],['Was bedeutet Marketing-Mix (4P)?','Product, Price, Place, Promotion','Plan, Profit, People, Power','Preis, Personal, Post, Planung'],['Was ist ein Break-even-Point?','Ab hier macht man Gewinn','Die Insolvenz','Der höchste Umsatz'],['Was ist Liquidität?','Zahlungsfähigkeit','Beliebtheit','Lagerbestand'],
+  ['Was ist Gewinn?','Umsatz minus Kosten','Nur der Umsatz','Das Geld auf dem Konto'],['Was bedeutet Angebot und Nachfrage?','Preise entstehen aus dem Zusammenspiel beider','Der Staat setzt alle Preise fest','Nur die Nachfrage zählt'],['Was ist eine Zielgruppe?','Die Menschen, für die ein Produkt gedacht ist','Alle Mitarbeiter','Die Konkurrenz']]};
 function examYear(){const now={edu:p.edu,aus:!!p.aus,deg:p.deg};const pv=p.exPrev;p.exPrev=now;if(!pv)return;
   if(now.edu!==pv.edu&&now.edu&&now.edu!=='keine')p.q.unshift({id:'exam5',d:now.edu==='Abitur'?'abitur':'schule'});
   if(now.aus&&!pv.aus)p.q.unshift({id:'exam5',d:'aus'});if(now.deg&&now.deg!==pv.deg)p.q.unshift({id:'exam5',d:now.deg})}
@@ -4547,7 +4749,7 @@ function cityEvents(){if(p.age<6)return [];if(p.cevY!==p.age){p.cevY=p.age;const
 function cevStrip(){const L=cityEvents();if(!L.length)return '';return '<section class="card cevs"><div class="lbl">GERADE IN DER STADT</div><div class="cevl">'+L.map((e,i)=>'<button class="cevb" data-a="cityev" data-g="'+i+'"'+(p.prison?' disabled':'')+'><span class="cevi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+CEV[e.k][2]+'</svg></span><b>'+CEV[e.k][0]+'</b></button>').join('')+'</div><p class="note">Kostet keine Aktion, nur etwas Zeit. Auf der Karte pulsieren die Orte.</p></section>'}
 function runCityEv(i){const L=p.cev||[],e=L[i];if(!e||p.prison)return;if(!spendTime(30))return;L.splice(i,1);const k=e.k,T=CEV[k][0];
   const fin=t=>{log(T+': '+t);checkAch();save();render();dialog(T,t,[['Weiter',null]])};
-  const ques=(bankArr,ok,bad)=>{const q=pick(bankArr);dialog(T,q[0],shuffle([[q[1],()=>{sfx('coin');fin(ok())}],[q[2],()=>{sfx('bad');fin(bad())}],[q[3],()=>{sfx('bad');fin(bad())}]]))};
+  const ques=(bankArr,ok,bad)=>{const q=mgPickQ(bankArr);dialog(T,q[0],shuffle([[q[1],()=>{sfx('coin');fin(ok())}],[q[2],()=>{sfx('bad');fin(bad())}],[q[3],()=>{sfx('bad');fin(bad())}]]))};
   switch(k){
   case 'katze':return mgStart('katze',1,T,s=>fin(s?(add('gl',5),addRuf(2),'Du kletterst hoch und rettest die Katze. Die Besitzerin umarmt dich.'):(add('ge',-2),'Du rutschst ab. Die Feuerwehr erledigt das. Die Katze guckt dich spöttisch an.')),p.sk.form);
   case 'tourist':return dialog(T,CEV[k][1],[['Hinbringen',()=>{p.money+=10;addRuf(2);add('gl',3);fin('Sie bedanken sich überschwänglich und schenken dir 10 € und ein Foto.')}],['Den Weg erklären',()=>fin(ch(.6)?'Sie finden es. Hoffentlich.':'Du hast „links“ gesagt und „rechts“ gemeint. Ups.')],['Weitergehen',()=>fin('Du hast es eilig.')]]);
@@ -5811,57 +6013,72 @@ function mgClose(){document.getElementById('modal').classList.remove('on')}
 const mgFin=(d,ok,txt,cb,ms)=>{const id=d.dataset.mg;const f=d.querySelector('.mgfb');if(f){f.className='mgfb '+(ok?'ok':'no');f.textContent=txt}sfx(ok?'coin':'bad');setTimeout(()=>{if(d.dataset.mg===id)mgClose();cb(ok)},ms||900)};
 /* 1) Merken: Reihenfolge einprägen und nachtippen */
 const MEMOSET={
-  memo:{h:'Reihenfolge merken',p:'Schau genau hin und tippe die Felder danach in derselben Reihenfolge.',s:['A','B','C','D','E','F','G','H','I']},
+  memo:{h:'Reihenfolge merken',p:'Schau genau hin und tippe die Gegenstände danach in derselben Reihenfolge.',s:['🍎','🚲','🎸','⚽','🌻','🔑','📚','🧸','🚀'],n:['Apfel','Fahrrad','Gitarre','Ball','Sonnenblume','Schlüssel','Bücher','Teddy','Rakete']},
   check:{h:'Checkliste',p:'Präg dir die Reihenfolge der Checkliste ein und hak sie dann ab.',s:['Treibstoff','Klappen','Trimmung','Funk','Transponder','Gurte','Licht','Bremsen','Ruder']},
   halt:{h:'Haltestellen',p:'Merk dir die Haltestellen der Linie und fahre sie danach der Reihe nach an.',s:['Markt','Bahnhof','Schule','Park','Rathaus','Klinik','Zoo','Hafen','Kirche']},
   route:{h:'Fluchtweg',p:'Merk dir, wo der Verdächtige abgebogen ist, und folge ihm.',s:['Links','Rechts','Gerade','Hof','Tunnel','Brücke','Gasse','Treppe','Markt']}};
-function memoRound(tt,lvl,cb,set){const S=MEMOSET[set||'memo'],n=Math.min(6,2+lvl),seq=[];while(seq.length<n){const x=R(0,8);if(seq[seq.length-1]!==x)seq.push(x)}
-  const d=mgOpen('<h2>'+esc(tt)+'</h2><p>'+S.p+'</p><div class="mgmemo">'+S.s.map((t,i)=>'<button data-i="'+i+'" disabled>'+t+'</button>').join('')+'</div><div class="mgfb">Gut aufpassen …</div>');
+function memoRound(tt,lvl,cb,set,head){const S=MEMOSET[set||'memo'],n=Math.min(6,2+lvl),seq=[];while(seq.length<n){const x=R(0,8);if(seq[seq.length-1]!==x)seq.push(x)}
+  const d=mgOpen('<h2>'+esc(tt)+'</h2>'+(head||'')+'<p>'+S.p+'</p><div class="mgmemo">'+S.s.map((t,i)=>'<button data-i="'+i+'"'+(S.n?' class="emo" aria-label="'+S.n[i]+'"':'')+' disabled>'+t+'</button>').join('')+'</div><div class="mgfb">Gut aufpassen …</div>');
   const B=[...d.querySelectorAll('[data-i]')],id=d.dataset.mg;let k=0,inp=[];
   const show=()=>{if(d.dataset.mg!==id)return;if(k>=seq.length){B.forEach(b=>{b.disabled=false;b.classList.remove('lit')});d.querySelector('.mgfb').textContent='Jetzt du: '+n+' Felder';return}
     const b=B[seq[k]];b.classList.add('lit');setTimeout(()=>{b.classList.remove('lit');k++;setTimeout(show,220)},620)};setTimeout(show,500);
-  B.forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=inp.length;inp.push(i);b.classList.add(i===seq[j]?'ok':'no');setTimeout(()=>b.classList.remove('ok','no'),300);
-    if(i!==seq[j]){B.forEach(x=>x.disabled=true);return mgFin(d,false,'Falsch! Richtig wäre „'+S.s[seq[j]]+'“ gewesen.',cb,1300)}
-    if(inp.length===seq.length){B.forEach(x=>x.disabled=true);mgFin(d,true,'Perfekt gemerkt!',cb)}})}
+  B.forEach(b=>b.onclick=()=>{const i=+b.dataset.i,j=inp.length;inp.push(i);b.classList.add(i===seq[j]?'ok':'no');if(i!==seq[j])b.classList.add('mgshake');setTimeout(()=>b.classList.remove('ok','no','mgshake'),450);
+    if(i!==seq[j]){B.forEach(x=>x.disabled=true);return mgFin(d,false,'Falsch! Richtig wäre „'+(S.n?S.s[seq[j]]+' '+S.n[seq[j]]:S.s[seq[j]])+'“ gewesen.',cb,1300)}
+    if(inp.length===seq.length){B.forEach(x=>x.disabled=true);b.classList.add('mgpulse');mgFin(d,true,'Perfekt gemerkt!',cb)}})}
 /* 2) Suchbild: genau eine Person passt zur Beschreibung */
 const JCK=[['#C0504D','rote'],['#3E7CB1','blaue'],['#5C9E5A','grüne'],['#D5A35E','gelbe']];
 function personSvg(f){return '<svg viewBox="0 0 40 52" aria-hidden="true"><rect x="9" y="22" width="22" height="26" rx="8" fill="'+JCK[f.j][0]+'"/><circle cx="20" cy="15" r="9" fill="'+['#F1C9A5','#C68B59','#8D5524'][f.s]+'"/>'+
   (f.h?'<path d="M10 11h20v-3a10 6 0 0 0-20 0z" fill="#2A2F45"/><rect x="7" y="10" width="26" height="3" rx="1.5" fill="#2A2F45"/>':'')+(f.g?'<g fill="none" stroke="#111" stroke-width="1.6"><circle cx="16" cy="16" r="3"/><circle cx="24" cy="16" r="3"/><path d="M19 16h2"/></g>':'')+
   (f.b?'<rect x="27" y="30" width="9" height="12" rx="2" fill="#6B4A2F"/>':'')+'</svg>'}
-function suchRound(tt,lvl,cb,set){
-  if(set==='katze'){const n=12,t=R(0,n-1);
+function suchRound(tt,lvl,cb,set,head){
+  if(set==='katze'){const n=lvl<=0?8:lvl>=3?16:12,t=R(0,n-1);
     const bush=c=>'<svg viewBox="0 0 40 40" aria-hidden="true">'+(c?'<path d="M13 13l2-6 3 5M27 13l-2-6-3 5" fill="#5A5A5A"/><circle cx="17" cy="16" r="1.4" fill="#E8D27A"/><circle cx="23" cy="16" r="1.4" fill="#E8D27A"/>':'')+'<circle cx="12" cy="26" r="10" fill="#2E6B4F"/><circle cx="28" cy="26" r="10" fill="#2E6B4F"/><circle cx="20" cy="20" r="'+(c?9:11)+'" fill="#3B8060"/><circle cx="20" cy="30" r="9" fill="#25573F"/></svg>';
-    const d=mgOpen('<h2>'+esc(tt)+'</h2><p>Irgendwo in den Büschen sitzt die Katze. Achte auf die Ohren.</p><div class="mgsuch k">'+Array.from({length:n},(_,i)=>'<button data-i="'+i+'">'+bush(i===t)+'</button>').join('')+'</div><div class="mgfb">Ein Versuch!</div>');
-    d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{d.querySelectorAll('[data-i]').forEach(x=>x.disabled=true);const ok=+b.dataset.i===t;d.querySelectorAll('[data-i]')[t].classList.add('hit');mgFin(d,ok,ok?'Da ist sie!':'Leider nur ein Busch.',cb,1200)});return}
+    const d=mgOpen('<h2>'+esc(tt)+'</h2>'+(head||'')+'<p>Irgendwo in den Büschen sitzt die Katze. Achte auf die Ohren.</p><div class="mgsuch k">'+Array.from({length:n},(_,i)=>'<button data-i="'+i+'" aria-label="Busch '+(i+1)+'">'+bush(i===t)+'</button>').join('')+'</div><div class="mgfb">Ein Versuch!</div>');
+    d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{d.querySelectorAll('[data-i]').forEach(x=>x.disabled=true);const ok=+b.dataset.i===t;d.querySelectorAll('[data-i]')[t].classList.add('hit');b.classList.add(ok?'mgpulse':'mgshake');mgFin(d,ok,ok?'Da ist sie!':'Leider nur ein Busch.',cb,1200)});return}
   const n=lvl>=3?12:9,tgt={j:R(0,3),h:ch(.5)?1:0,g:ch(.5)?1:0,s:R(0,2),b:ch(.4)?1:0},L=[];const key=f=>f.j+'-'+f.h+'-'+f.g;
   while(L.length<n-1){const f={j:R(0,3),h:R(0,1),g:R(0,1),s:R(0,2),b:ch(.3)?1:0};const same=[f.j===tgt.j,f.h===tgt.h,f.g===tgt.g].filter(Boolean).length;if(key(f)!==key(tgt)&&same>=1)L.push(f)}
   const ti=R(0,n-1);L.splice(ti,0,tgt);
   const desc=JCK[tgt.j][1]+' Jacke, '+(tgt.h?'mit Mütze':'ohne Mütze')+', '+(tgt.g?'mit Brille':'ohne Brille');
-  const d=mgOpen('<h2>'+esc(tt)+'</h2><p>Gesucht: <b>'+desc+'</b>. Tipp auf die richtige Person.</p><div class="mgsuch">'+L.map((f,i)=>'<button data-i="'+i+'">'+personSvg(f)+'</button>').join('')+'</div><div class="mgfb">Ein Versuch!</div>');
-  d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{d.querySelectorAll('[data-i]').forEach(x=>x.disabled=true);const ok=+b.dataset.i===ti;d.querySelectorAll('[data-i]')[ti].classList.add('hit');mgFin(d,ok,ok?'Erwischt!':'Falsche Person!',cb,1300)})}
+  const d=mgOpen('<h2>'+esc(tt)+'</h2>'+(head||'')+'<p>Gesucht: <b>'+desc+'</b>. Tipp auf die richtige Person.</p><div class="mgsuch">'+L.map((f,i)=>'<button data-i="'+i+'" aria-label="Person '+(i+1)+'">'+personSvg(f)+'</button>').join('')+'</div><div class="mgfb">Ein Versuch!</div>');
+  d.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{d.querySelectorAll('[data-i]').forEach(x=>x.disabled=true);const ok=+b.dataset.i===ti;d.querySelectorAll('[data-i]')[ti].classList.add('hit');b.classList.add(ok?'mgpulse':'mgshake');mgFin(d,ok,ok?'Erwischt!':'Falsche Person!',cb,1300)})}
 /* 3) Sortieren: jedes Teil in den richtigen Korb */
 const WISCH={
   paket:{h:'Pakete sortieren',p:'Ordne jedes Paket der richtigen Tour zu.',bins:['Tour Nord (PLZ 1–3)','Tour Mitte (4–6)','Tour Süd (7–9)'],gen:()=>{const z=R(1,9),plz=z+String(R(0,9999)).padStart(4,'0');return [plz,z<=3?0:z<=6?1:2]}},
-  chat:{h:'Chat moderieren',p:'Fans willst du halten, Trolle und Spam fliegen raus.',bins:['Antworten','Bannen','Ignorieren'],gen:()=>pick(CHATM)}};
+  chat:{h:'Chat moderieren',p:'Fans willst du halten, Trolle und Spam fliegen raus.',bins:['Antworten','Bannen','Ignorieren'],gen:()=>mgPickQ(CHATM)}};
 const CHATM=[['Wie heißt dein Setup? Sieht mega aus!',0],['Grüße aus Hamburg! Erster Stream bei dir 👋',0],['Kannst du das nochmal erklären?',0],['Wann kommt das nächste Video?',0],['Du bist der Grund, warum ich lache 😂',0],['Welches Spiel als Nächstes?',0],
   ['Billige Follower kaufen 👉 kl1ck-boost.biz',1],['Du bist so schlecht, hör auf',1],['GRATIS iPhone!!! Link im Profil',1],['Alle hier sind Opfer',1],['*** Werbung *** schnell reich werden',1],['Ich weiß, wo du wohnst',1],
-  ['lol',2],['first',2],['😂😂😂',2],['gg',2],['hallo',2],['ok',2]];
-function wischRound(tt,lvl,cb,set){const W=WISCH[set||'paket'],n=set==='chat'?8:Math.min(6,3+lvl);let k=0,ok=0,cur=W.gen();
-  const d=mgOpen('<h2>'+esc(tt)+'</h2><p>'+W.p+'</p><div class="mgcard" id="mgc"></div><div class="mgbins">'+W.bins.map((b,i)=>'<button class="btn '+(i===1&&set==='chat'?'r':'o')+'" data-b="'+i+'">'+b+'</button>').join('')+'</div><div class="mgfb" id="mgf">1 von '+n+'</div>');
+  ['lol',2],['first',2],['😂😂😂',2],['gg',2],['hallo',2],['ok',2],
+  ['Dein letztes Video hat mir durch eine schwere Woche geholfen, danke!',0],['Kannst du mal ein Tutorial für Anfänger machen?',0],['Grüße aus Wien, schaue jeden Abend zu!',0],['Die neue Serie ist richtig stark, weiter so!',0],
+  ['Verkaufe Accounts, DM an mich!!!',1],['Deine Adresse steht gleich im Chat, warte nur',1],['Krypto-Verdoppler, nur heute, Link im Profil',1],['Hör auf zu streamen, das ist peinlich',1],
+  ['🔥🔥🔥',2],['pog',2],['same',2],['👀',2]];
+function wischRound(tt,lvl,cb,set,head){const W=WISCH[set||'paket'],n=set==='chat'?8:Math.min(7,3+lvl);let k=0,ok=0,serie=0,cur=W.gen();
+  const d=mgOpen('<h2>'+esc(tt)+'</h2>'+(head||'')+'<p>'+W.p+'</p><div class="mgcard" id="mgc"></div><div class="mgbins">'+W.bins.map((b,i)=>'<button class="btn '+(i===1&&set==='chat'?'r':'o')+'" data-b="'+i+'">'+b+'</button>').join('')+'</div><div class="mgfb" id="mgf">1 von '+n+'</div>');
   const c=d.querySelector('#mgc'),f=d.querySelector('#mgf'),showC=()=>{c.className='mgcard in';c.innerHTML=set==='chat'?'<small>'+esc(pick(FANS))+'</small>'+esc(cur[0]):'<small>Paket</small><b>PLZ '+cur[0]+'</b>'};showC();
-  d.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(k>=n)return;const r=+b.dataset.b===cur[1];if(r)ok++;sfx(r?'coin':'bad');c.className='mgcard out '+(r?'ok':'no');k++;f.textContent=k<n?(k+1)+' von '+n+' · '+ok+' richtig':ok+' von '+n+' richtig';
-    setTimeout(()=>{if(k>=n){mgClose();cb(set==='chat'?ok:ok>=Math.ceil(n*.7),ok)}else{cur=W.gen();showC()}},360)})}
+  d.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(k>=n)return;const r=+b.dataset.b===cur[1];if(r){ok++;serie++}else serie=0;sfx(r?'coin':'bad');
+    b.classList.add(r?'mgok':'mgno',r?'mgpulse':'mgshake');setTimeout(()=>b.classList.remove('mgok','mgno','mgpulse','mgshake'),380);
+    c.className='mgcard out '+(r?'ok':'no');k++;
+    f.className='mgfb '+(r?'ok':'no');f.textContent=(k<n?(k+1)+' von '+n+' · '+ok+' richtig':ok+' von '+n+' richtig')+(serie>=3?' · '+serie+' in Folge!':'');
+    setTimeout(()=>{if(k>=n){mgClose();cb(set==='chat'?ok:ok>=Math.ceil(n*.7),ok)}else{cur=W.gen();showC()}},380)})}
 /* 4) Elfmeter: Körpersprache lesen, Ecke wählen */
-function elferRound(tt,lvl,cb){const lean=R(0,2),bluff=ch(.25),dive=bluff?R(0,2):lean,lt=['links','in die Mitte','rechts'][lean];
-  const d=mgOpen('<h2>'+esc(tt)+'</h2><p>Der Torwart verlagert sein Gewicht nach <b>'+lt+'</b>. Manche bluffen aber. Wohin schießt du?</p><div class="mgtor"><i class="kp k'+lean+'" id="kp"></i><i class="ball" id="bl"></i></div><div class="mgbins">'+['Links','Mitte','Rechts'].map((b,i)=>'<button class="btn o" data-b="'+i+'">'+b+'</button>').join('')+'</div><div class="mgfb">Ein Schuss.</div>');
+function elferRound(tt,lvl,cb,head){const lean=R(0,2),bluff=ch(clamp(.13+.07*lvl,.13,.41)),dive=bluff?R(0,2):lean,lt=['links','in die Mitte','rechts'][lean];
+  const d=mgOpen('<h2>'+esc(tt)+'</h2>'+(head||'')+'<p>Der Torwart verlagert sein Gewicht nach <b>'+lt+'</b>. Manche bluffen aber. Wohin schießt du?</p><div class="mgtor"><i class="kp k'+lean+'" id="kp"></i><i class="ball" id="bl"></i></div><div class="mgbins">'+['Links','Mitte','Rechts'].map((b,i)=>'<button class="btn o" data-b="'+i+'">'+b+'</button>').join('')+'</div><div class="mgfb">Ein Schuss.</div>');
   d.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{d.querySelectorAll('[data-b]').forEach(x=>x.disabled=true);const s=+b.dataset.b,ok=s!==dive;d.querySelector('#kp').className='kp d'+dive;d.querySelector('#bl').className='ball s'+s;
+    b.classList.add(ok?'mgok':'mgno',ok?'mgpulse':'mgshake');
     mgFin(d,ok,ok?'Tor!':bluff?'Gehalten! Er hat geblufft.':'Gehalten!',cb,1300)})}
-const MGX={memo:(t,l,cb)=>memoRound(t,l,cb,'memo'),check:(t,l,cb)=>memoRound(t,l,cb,'check'),halt:(t,l,cb)=>memoRound(t,l,cb,'halt'),route:(t,l,cb)=>memoRound(t,l,cb,'route'),
-  finden:(t,l,cb)=>suchRound(t,l,cb),katze:(t,l,cb)=>suchRound(t,l,cb,'katze'),wisch:(t,l,cb)=>wischRound(t,l,cb,'paket'),elfer:elferRound};
+const MGX={memo:(t,l,cb,h)=>memoRound(t,l,cb,'memo',h),check:(t,l,cb,h)=>memoRound(t,l,cb,'check',h),halt:(t,l,cb,h)=>memoRound(t,l,cb,'halt',h),route:(t,l,cb,h)=>memoRound(t,l,cb,'route',h),
+  finden:(t,l,cb,h)=>suchRound(t,l,cb,null,h),katze:(t,l,cb,h)=>suchRound(t,l,cb,'katze',h),wisch:(t,l,cb,h)=>wischRound(t,l,cb,'paket',h),elfer:(t,l,cb,h)=>elferRound(t,l,cb,h)};
 Object.assign(MGN,{memo:['Merken','Merk dir die Reihenfolge.'],check:['Checkliste','Merk dir die Checkliste und arbeite sie ab.'],halt:['Linienfahrt','Merk dir die Haltestellen und fahre sie der Reihe nach an.'],route:['Verfolgung','Merk dir den Weg des Verdächtigen.'],
   finden:['Suchbild','Finde die Person, die zur Beschreibung passt.'],katze:['Suchbild','Finde die Katze in den Büschen.'],wisch:['Sortieren','Sortiere jedes Teil in den richtigen Korb.'],elfer:['Elfmeter','Lies den Torwart und wähle die Ecke.']});
-{const _pm=playMG;playMG=function(type,n,title,cb){if(!MGX[type])return _pm(type,n,title,cb);if(noDom())return cb(autoMG(n,p.st.in),true);let sc=0,i=0;
-  const step=()=>{if(i>=n)return cb(sc,false);i++;MGX[type](title+' · '+i+' von '+n,i,ok=>{if(ok)sc++;step()})};step()}}
+{const _pm=playMG;playMG=function(type,n,title,cb,opts){if(!MGX[type])return _pm(type,n,title,cb,opts);
+  if(noDom())return cb(autoMG(n,p.st.in),true,{fast:0,lvl:mgLvlOf(type),neuLvl:mgLvlOf(type),serie:0});
+  /* Adaptive Stufe verschiebt die bisherige Runden-Steigerung: normal = wie früher,
+     leicht startet eine Stufe tiefer, knifflig eine höher (längere Sequenzen, mehr Felder, mehr Bluffs). */
+  let sc=0,i=0,serie=0,best=0,fast=0;const res=[],lvl=mgLvlOf(type);
+  const step=()=>{if(i>=n){const neuLvl=mgAdapt(type,sc,n);return cb(sc,false,{fast:mgZeitAn()?fast:0,lvl,neuLvl,serie:best})}
+    i++;const eff=clamp(lvl-1+i,0,4),t0=Date.now();
+    MGX[type](title+' · '+i+' von '+n,eff,ok=>{ok=!!ok;
+      if(ok){sc++;serie++;best=Math.max(best,serie);if(mgZeitAn()&&Date.now()-t0<mgFastMs(type))fast++}else serie=0;
+      res.push(ok);step()},mgHead(i,n,res,serie))};step()}}
 Object.assign(JOBMG,{zeitung:'wisch',lager:'wisch',paket:'wisch',bus:'halt',pilot:'check',profi:'elfer',sport:'elfer'});
 /* Laufen lernen: Schrittfolge statt Timing */
 {const _mg=miniGame;miniGame=function(kind,cb){if(kind!=='lauf'||noDom())return _mg(kind,cb);
@@ -6528,6 +6745,7 @@ function startCard(){const c=cfg(),ch2=(a,list,cur)=>'<div class="schips">'+list
     '<div class="tgs">'+tog2('cfgclock',c.clock,'Tagesuhr','Jede Aktion kostet Zeit, um 3 Uhr ist Schluss')+'</div><div class="sl">Zufallsereignisse</div>'+ch2('cfgev',[['oft','Oft'],['normal','Normal'],['selten','Selten'],['aus','Aus']],c.ev)+
     '<div class="tgs">'+tog2('cfgbig',c.big!==false,'Großereignisse','Seltene Eilmeldungen: Lottogewinn, Quizshow, Hochwasser …')+tog('rival',O.rival,'Rivale','Eine Person aus der Schulzeit fordert dich ein Leben lang heraus')+tog2('tuttog',O.tut!==false,'Tipps zu den Apps','Kurzer Hinweis beim ersten Öffnen einer App')+'</div>'+
     '<div class="sl">Minispiele</div>'+ch2('mini',[['ask','Fragen'],['play','Immer spielen'],['skip','Überspringen']],O.mini||'ask')+
+    '<div class="tgs">'+tog2('mgzeit',O.mgZeit!==false,'Zeitbonus im Minispiel','Schnelle richtige Antworten geben in der Schicht einen kleinen, gedeckelten Bonus')+'</div>'+
     '<p class="note">Mehr Aktionen gelten sofort, weniger ab dem nächsten Jahr. Herkunft und Sandbox gelten nur für ein neues Leben.</p></section>'}
 function persCard(){if(!p)return '';const c=px$(250);
   return '<section class="card"><h2 class="h">Name</h2>'+(p.age>=18?'<p class="note">Beim Standesamt kannst du deinen Namen ändern. Gebühr: '+eur(c)+'.</p><div class="frow"><input id="nfn" maxlength="18" value="'+esc(p.first)+'" aria-label="Vorname"><input id="nln" maxlength="22" value="'+esc(p.last)+'" aria-label="Nachname"></div>'+btn('namechg',null,'Namen ändern','o',p.money<c):'<p class="note">Deinen Namen kannst du ab 18 beim Standesamt ändern.</p>')+'</section>'}
