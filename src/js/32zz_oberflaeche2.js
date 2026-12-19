@@ -10,8 +10,8 @@ const visA=id=>APP[id]&&appVisible(id)&&!(id==='jva'&&!p.prison);
 /* Was gerade wichtig ist: Erinnerungen, Abzeichen der Apps, ungelesene Mitteilungen */
 function feed(){const L=[];if(!p)return L;
   try{reminders().forEach(r=>L.push({app:r[2]||'kalender',t:String(r[1]).replace(/<[^>]*>/g,''),pr:3}))}catch(e){errLog(e)}
-  const T={chats:b=>b+' ungelesene Nachricht'+(b>1?'en':''),post:b=>b+' Brief'+(b>1?'e':'')+' im Briefkasten',kalender:b=>'Geburtstage und Termine stehen an',klick:b=>b==='!'?'Leg dir ein Klick-Profil an':b+' neue Klick-Mitteilung'+(b>1?'en':''),jobs:b=>b+' neue Stelle'+(b>1?'n':''),news:b=>b+' neue Schlagzeile'+(b>1?'n':''),erfolge:b=>b+' neue'+(b>1?'':'r')+' Erfolg'+(b>1?'e':''),store:b=>b+' App-Tipp'+(b>1?'s':'')};
-  const PR={post:5,chats:4,kalender:3,klick:2,jobs:2,news:1,erfolge:1,store:0};
+  const T={chats:b=>b+' ungelesene Nachricht'+(b>1?'en':''),post:b=>b+' Brief'+(b>1?'e':'')+' im Briefkasten',kalender:b=>'Geburtstage und Termine stehen an',klick:b=>b==='!'?'Leg dir ein Klick-Profil an':b+' neue Klick-Mitteilung'+(b>1?'en':''),jobs:b=>b+' neue Stelle'+(b>1?'n':''),news:b=>b+' neue Schlagzeile'+(b>1?'n':''),erfolge:b=>b+' neue'+(b>1?'':'r')+' Erfolg'+(b>1?'e':''),store:b=>b+' App-Tipp'+(b>1?'s':''),wohnen:b=>b==='!'?'Die Miete wird fällig und dein Konto reicht nicht':b+' freie Wohnung'+(b>1?'en':'')+': Bewerbungen warten',boerse:b=>b+' Kursalarm'+(b>1?'e':'')+' bei deinen Aktien',bank:()=>'Achtung: Konto oder Kreditrate im Minus'};
+  const PR={post:5,chats:4,kalender:3,wohnen:4,bank:4,boerse:3,klick:2,jobs:2,news:1,erfolge:1,store:0};
   Object.keys(T).forEach(id=>{if(!visA(id)||(p.prison&&!PRISON_APPS.includes(id)))return;const b=badgeOf(id);if(b&&!L.some(x=>x.app===id))L.push({app:id,t:T[id](b),pr:PR[id]})});
   (p.nh||[]).filter(n=>!n.r).slice(0,5).forEach(n=>L.push({app:n.g&&APP[n.g]?n.g:'inbox',t:n.t,pr:1,nh:1}));
   return L.sort((a,b)=>b.pr-a.pr)}
@@ -29,6 +29,7 @@ function viewHome2(){
     (F.length?F.slice(0,3).map(x=>'<button class="tdi" data-a="goto" data-g="'+x.app+'">'+uiIc(x.app==='inbox'?'inbox':x.app,'sm')+'<span>'+esc(x.t)+'</span>'+svgI('<path d="M9 6l6 6-6 6"/>')+'</button>').join(''):
       '<div class="tdi none">'+svgI('<path d="M5 12l5 5 9-10"/>')+'<span>Alles erledigt.'+(last?' Zuletzt: '+esc(last.t):'')+'</span></div>')+'</div>';
   if(p.prison)h+='<p class="pnote">Du sitzt noch '+p.prison+' Jahr(e) im Gefängnis. Einige Apps sind gesperrt.</p>';
+  h+=homeWidgets()+appSearchHtml(true)+recentHtml();
   const fav=favApps();if(fav.length)h+='<div class="hsec">Favoriten</div><div class="apps fav">'+fav.map(uiAppBtn).join('')+'</div>';
   h+='<div class="hsec">Alle Apps</div><div class="folds">'+FOLD.map(([fid,n,c,ids])=>{const L=ids.filter(visA);if(!L.length)return '';const b=L.reduce((s,id)=>{const x=badgeOf(id);return s+(typeof x==='number'?x:x?1:0)},0);
     return '<button class="fold" data-a="hfold" data-g="'+fid+'" aria-label="Ordner '+n+'"><span class="fic">'+L.slice(0,4).map(id=>uiIc(id,'mini')).join('')+(b?'<span class="badge dot"></span>':'')+'</span><b>'+n+'</b><small>'+L.length+' App'+(L.length>1?'s':'')+'</small></button>'}).join('')+'</div>';
@@ -92,13 +93,13 @@ function recapStory(R0,then){const a=p.age,newLook=stageOf(a)!==stageOf(a-1),car
     d.querySelectorAll('[data-s]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const s=b.dataset.s;if(s==='prev'){i--;show()}else if(s==='next'&&i<cards.length-1){i++;show()}else{m.classList.remove('on');d.className='dlg';if(then)then()}});
     const st=d.querySelector('.stc');if(st)st.onclick=ev=>{if(ev.target.closest('button'))return;const r=st.getBoundingClientRect();if(ev.clientX<r.left+r.width*.3&&i>0){i--;show()}else if(i<cards.length-1){i++;show()}};
     const nb=d.querySelector('[data-s="next"]');if(nb)nb.focus()};show();
-  sfx(O.mel&&UL[O.mel]?O.mel:'bday');vib([30,50,30])}
+  sfx(O.mel&&UL[O.mel]?O.mel:'bday');vib([30,50,30]);yearFb()}
 {const _rc=recap;recap=function(R0,then){if(noDom()||!uiNew())return _rc(R0,then);try{recapStory(R0,then)}catch(e){_rc(R0,then)}}}
 /* Schwebende Zahlen direkt am gedrückten Knopf */
 let lastPt=null;try{document.addEventListener('pointerdown',e=>{lastPt={x:e.clientX,y:e.clientY,t:Date.now()}},true)}catch(e){errLog(e)}
 function fxNums(d){if(lessMotion()||!lastPt||Date.now()-lastPt.t>2500||!d.length)return;d.slice(0,3).forEach((x,k)=>{const o=document.createElement('div');o.className='fxnum '+(x[1]>0?'pos':'neg');o.textContent=x[0];o.style.left=lastPt.x+'px';o.style.top=(lastPt.y-8-k*24)+'px';o.style.animationDelay=k*90+'ms';document.body.appendChild(o);setTimeout(()=>o.remove(),1500)})}
 {const f=act;act=function(id,arg){if(id==='hfold'){homeF=arg||null;render();return}if(id==='cflt'){cityFl=arg||'alle';if(G)pinsBuild();render();return}if(id==='nhread'){(p.nh||[]).forEach(n=>n.r=1);render();return}
-  if(id==='goto'&&p&&APP[arg]){p.appUse=p.appUse||{};p.appUse[arg]=(p.appUse[arg]||0)+1;homeF=null;if(arg==='inbox')setTimeout(()=>{(p.nh||[]).forEach(n=>n.r=1)},0)}
+  if(id==='goto'&&p&&APP[arg]){p.appUse=p.appUse||{};p.appUse[arg]=(p.appUse[arg]||0)+1;if(arg!=='home'&&arg!=='inbox'){p.recentApps=[arg].concat((p.recentApps||[]).filter(x=>x!==arg)).slice(0,4);if(typeof stateEnsure==='function')stateEnsure();save()}homeF=null;if(arg==='inbox')setTimeout(()=>{(p.nh||[]).forEach(n=>n.r=1)},0)}
   const s0=p&&p.alive?Object.assign({m:p.money},p.st):null;const r=f(id,arg);
   try{if(s0&&p&&p.alive&&!noDom()){const D=[];Object.keys(STAT).forEach(k=>{const d=p.st[k]-s0[k];if(d)D.push([(d>0?'+':'−')+Math.abs(d)+' '+STAT[k],d])});const dm=p.money-s0.m;if(Math.abs(dm)>=1)D.unshift([(dm>0?'+':'−')+eur(Math.abs(dm)),dm]);fxNums(D)}}catch(e){errLog(e)}
   if(id==='opt'&&arg==='homeClassic'){shell=false;render()}return r}}

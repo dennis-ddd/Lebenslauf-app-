@@ -32,7 +32,7 @@ bankraub:{n:'Banküberfall',d:'Kriminalität, extremes Risiko',crime:1,ok:()=>p.
 hack:{n:'Hacken',d:'braucht Intelligenz 75 %, Informatik oder Hacken 50',crime:1,ok:()=>p.age>=16&&(p.st.in>=75||p.deg==='Informatik'||p.sk.hack>=50),f:()=>crime(.5+p.sk.hack/200,R(20000,80000),R(2,5),'Du hast ein Firmenkonto gehackt')}};
 const PRISON_OK=['sport','lesen'];
 function can(id){const A=ACTS[id];return A.ok()&&!(p.world&&p.world.ph==='pandemie'&&(id==='party'||id==='urlaub'))&&(!p.prison||PRISON_OK.includes(id))&&p.act>0}
-function done(t){sfx('tap');log(t);checkAch();save();render();toast(t)}
+function done(t,k){log(t);checkAch();sfx(k||'tap');save();render();toast(t)}
 function canJob(j){
   if(p.prison)return 'nicht im Gefängnis';
   if(p.age<j.min)return 'ab '+j.min+' Jahren';
@@ -66,30 +66,45 @@ function act(id,arg){
     if(ch(.55)){const n=pick((ch(.5)?FN:MN).filter(x=>!p.kids.some(k=>k.n===x)&&x!==p.first));p.kids.push({n,b:p.age});add('gl',12);ach('kind');mile(n+' ist geboren','kid');if(!p.parentsGone)msg('mama','Ich bin Oma geworden?! Ich freu mich so!');done(n+' ist geboren!')}else done('Diesmal hat es nicht geklappt.');break;
   case 'split':if(!p.partner)return;{const nm=p.partner.name,m=p.partner.mar;if(m&&p.money>0)p.money=Math.round(p.money*.7);p.partner=null;add('gl',-10);done(m?'Scheidung von '+nm+'. Das kostet 30 % deines Geldes.':'Du hast mit '+nm+' Schluss gemacht.')}break;
   case 'home':{if(p.home==='eigen')(p.props||[]).forEach(x=>{if(x.use==='self')x.use='leer'});const h=HOMES[arg];if(p.age<h.min||p.home===arg||p.prison)return;if(h.study&&!p.study){toast('Nur für Studierende.');return}
-    if(h.buy&&!p.owned.includes(arg)){const pr=px$(h.buy);if(p.money<pr){toast(h.n+' kostet '+eur(pr)+'.');return}p.money-=pr;p.owned.push(arg);ach('haus')}if(p.rented)delete p.rented[arg];
-    p.home=arg;add('gl',2);done('Du wohnst jetzt: '+h.n+'.');break}
-  case 'sellhome':{if(!p.owned.includes(arg)||p.home===arg)return;const v=Math.round(px$(HOMES[arg].buy)*.92);p.owned=p.owned.filter(k=>k!==arg);if(p.rented)delete p.rented[arg];p.money+=v;done(HOMES[arg].n+' für '+eur(v)+' verkauft.');break}
-  case 'buycar':{const c=CARS[arg];if(p.age<18||p.prison)return;if(p.money<c.pr){toast(c.n+' kostet '+eur(c.pr)+'.');return}p.money-=c.pr;p.cars.push(arg);add('gl',arg==='sport'?10:5);done('Du hast jetzt einen '+c.n+'.');break}
-  case 'sellcar':{const i=p.cars.indexOf(arg);if(i<0)return;p.cars.splice(i,1);const v=Math.round(CARS[arg].pr*.5);p.money+=v;done(CARS[arg].n+' für '+eur(v)+' verkauft.');break}
+    let boughtHome=false;if(h.buy&&!p.owned.includes(arg)){const pr=px$(h.buy);if(p.money<pr){toast(h.n+' kostet '+eur(pr)+'.');return}p.money-=pr;p.owned.push(arg);boughtHome=true;ach('haus')}if(p.rented)delete p.rented[arg];
+    p.home=arg;add('gl',2);done('Du wohnst jetzt: '+h.n+'.',boughtHome?'buy':'tap');break}
+  case 'sellhome':{if(!p.owned.includes(arg)||p.home===arg)return;const v=Math.round(px$(HOMES[arg].buy)*.92);p.owned=p.owned.filter(k=>k!==arg);if(p.rented)delete p.rented[arg];p.money+=v;done(HOMES[arg].n+' für '+eur(v)+' verkauft.','sell');break}
+  case 'buycar':{const c=CARS[arg];if(p.age<18||p.prison)return;if(p.money<c.pr){toast(c.n+' kostet '+eur(c.pr)+'.');return}p.money-=c.pr;p.cars.push(arg);add('gl',arg==='sport'?10:5);done('Du hast jetzt einen '+c.n+'.','buy');break}
+  case 'sellcar':{const i=p.cars.indexOf(arg);if(i<0)return;p.cars.splice(i,1);const v=Math.round(CARS[arg].pr*.5);p.money+=v;done(CARS[arg].n+' für '+eur(v)+' verkauft.','sell');break}
   case 'buy':{const s=SHOP.find(x=>x.id===arg);if(p.items.includes(arg)||p.age<s.min||p.prison)return;if(p.money<s.pr){toast(s.n+' kostet '+eur(s.pr)+'.');return}
-    p.money-=s.pr;p.items.push(arg);if(arg.startsWith('handy'))p.phoneY=p.age;Object.keys(s.e).forEach(k=>add(k,s.e[k]));done('Gekauft: '+s.n+'.');break}
-  case 'adopt':{const P=PETS[arg];if(p.age<8||p.prison)return;if(p.money<P.pr){toast('Das kostet '+eur(P.pr)+'.');return}adoptPet(arg);done('Ein '+P.n+' namens '+p.pets[p.pets.length-1].n+' zieht bei dir ein.');break}
+    p.money-=s.pr;p.items.push(arg);if(arg.startsWith('handy'))p.phoneY=p.age;Object.keys(s.e).forEach(k=>add(k,s.e[k]));done('Gekauft: '+s.n+'.','buy');break}
+  case 'adopt':{const P=PETS[arg];if(p.age<8||p.prison)return;if(p.money<P.pr){toast('Das kostet '+eur(P.pr)+'.');return}adoptPet(arg);done('Ein '+P.n+' namens '+p.pets[p.pets.length-1].n+' zieht bei dir ein.','buy');break}
   case 'dep':{const v=arg==='all'?Math.max(0,p.money):Math.min(1000,p.money);if(v<=0)return;p.money-=v;p.sav+=v;done(eur(v)+' aufs Sparkonto gelegt.');break}
   case 'wd':{const v=arg==='all'?p.sav:Math.min(1000,p.sav);if(v<=0)return;p.sav-=v;p.money+=v;done(eur(v)+' vom Sparkonto abgehoben.');break}
   case 'loan':if(p.age<18||p.loan>=50000)return;p.loan+=10000;p.money+=10000;done('Kredit über 10.000 € aufgenommen (8 % Zinsen pro Jahr).');break;
   case 'repay':{const v=Math.min(p.loan,1000,Math.max(0,p.money));if(v<=0)return;p.loan-=v;p.money-=v;done(eur(v)+' Kredit getilgt.');break}
-  case 'buyst':{ensureStocks();const [id,amt]=arg.split(':');const s=STK[id];if(p.age<18||p.prison)return;const v=amt==='all'?Math.floor(Math.max(0,p.money)):+amt;
-    if(v<1||p.money<v){toast('Dafür reicht dein Kontostand nicht.');return}p.money-=v;p.sh[id]=(p.sh[id]||0)+v/p.px[id];p.cost[id]=(p.cost[id]||0)+v;done('Aktien von '+s.n+' für '+eur(v)+' gekauft.');break}
-  case 'sellst':{ensureStocks();const [id,part]=arg.split(':');const n=p.sh[id]||0;if(!n)return;const f=part==='half'?.5:1;const v=Math.round(n*f*p.px[id]);
-    p.money+=v;p.sh[id]=n*(1-f);p.cost[id]=(p.cost[id]||0)*(1-f);if(f===1)p.sh[id]=0;done((f===1?'Alle':'Die Hälfte der')+' Aktien von '+STK[id].n+' für '+eur(v)+' verkauft.');break}
+  case 'buyamt':buyAmt=arg==='all'?'all':+arg;render();break;
+  case 'buyst':{ensureStocks();const [id,amt]=arg.split(':');const s=STK[id];if(!s||p.age<18||p.prison)return;
+    let v;if(amt==='all')v=Math.floor(Math.max(0,p.money));
+    else if(amt==='free'){const el=document.getElementById('buyAmt');v=Math.floor(parseFloat(String(el&&el.value).replace(',','.'))||0)}
+    else v=+amt;
+    if(v<1||p.money<v){toast('Dafür reicht dein Kontostand nicht.');return}stkBuy(id,v);done('Aktien von '+s.n+' für '+eur(v)+' gekauft (≈ '+stkFmt(v/p.px[id])+' Stück).','buy');break}
+  case 'sellst':{ensureStocks();const [id,part]=arg.split(':');const n=p.sh[id]||0;if(!n||!STK[id])return;let f,v;
+    if(part==='free'){const el=document.getElementById('sellAmt');v=Math.min(Math.round(n*p.px[id]),Math.floor(parseFloat(String(el&&el.value).replace(',','.'))||0));
+      if(v<1){toast('Gib einen Verkaufsbetrag ein.');return}f=v/(n*p.px[id]);if(f>.999){f=1;v=Math.round(n*p.px[id])}}
+    else{f=part==='half'?.5:1;v=Math.round(n*f*p.px[id])}
+    p.money+=v;p.sh[id]=n*(1-f);p.cost[id]=(p.cost[id]||0)*(1-f);if(f===1)p.sh[id]=0;
+    done((part==='free'&&f<1?'Aktien von ':f===1?'Alle Aktien von ':'Die Hälfte der Aktien von ')+STK[id].n+' für '+eur(v)+' verkauft.','sell');break}
+  case 'spziel':spDraft().id=arg;render();break;
+  case 'spamt':spDraft().amt=+arg;render();break;
+  case 'spset':{ensureStocks();if(p.age<18||p.prison)return;const d=spDraft(),amt=clamp(Math.round(d.amt/10)*10,100,100000);d.amt=amt;
+    p.sparplan={id:d.id,amt};done('Sparplan aktiv: '+eur(amt)+' pro Jahr in '+sparName(d.id)+'. Erster Kauf beim nächsten Jahreswechsel.');break}
+  case 'spstop':ensureStocks();p.sparplan=null;done('Sparplan gestoppt. Dein Depot bleibt, wie es ist.');break;
+  case 'spgo':spDraft().id=arg;stockSel=null;render();window.scrollTo(0,0);
+    setTimeout(()=>{const e=document.getElementById('sparcard');if(e&&e.scrollIntoView)e.scrollIntoView({block:'start'})},60);break;
   case 'stock':stockSel=arg||null;render();window.scrollTo(0,0);break;
   case 'range':stockRange=+arg;render();break;
   case 'newcity':movePick();break;
   case 'mode':cityMode=arg;render();break;
   case 'cofound':{ensureBiz();if(p.biz.co||p.age<18||p.prison)return;if(p.money<CO_COST){toast('Die Gründung kostet '+eur(CO_COST)+'.');return}const nm=(drafts.coName||'').trim()||p.last+' GmbH';p.money-=CO_COST;p.biz.co={name:nm,a:p.age};drafts.coName='';ach('unternehmer');done(nm+' ist gegründet und im Handelsregister eingetragen.');break}
   case 'holding':if(!p.biz.co||p.biz.hold||p.money<HOLD_COST||p.prison)return;p.money-=HOLD_COST;p.biz.hold=true;done(p.biz.co.name+' ist jetzt eine Holding.');break;
-  case 'front':{const F=FR[arg];if(!p.biz.co||p.biz.fronts.includes(arg)||p.prison)return;if(p.money<F.cost){toast(F.n+' kostet '+eur(F.cost)+'.');return}p.money-=F.cost;p.biz.fronts.push(arg);done(F.n+' gehört jetzt dir.');break}
-  case 'sellfront':{if(!p.biz.fronts.includes(arg))return;p.biz.fronts=p.biz.fronts.filter(k=>k!==arg);const v=Math.round(FR[arg].cost*.7);p.money+=v;done(FR[arg].n+' für '+eur(v)+' verkauft.');break}
+  case 'front':{const F=FR[arg];if(!p.biz.co||p.biz.fronts.includes(arg)||p.prison)return;if(p.money<F.cost){toast(F.n+' kostet '+eur(F.cost)+'.');return}p.money-=F.cost;p.biz.fronts.push(arg);done(F.n+' gehört jetzt dir.','buy');break}
+  case 'sellfront':{if(!p.biz.fronts.includes(arg))return;p.biz.fronts=p.biz.fronts.filter(k=>k!==arg);const v=Math.round(FR[arg].cost*.7);p.money+=v;done(FR[arg].n+' für '+eur(v)+' verkauft.','sell');break}
   case 'firm':{const F=FI[arg];if(!p.biz.co||p.biz.firm||p.prison||(F.hold&&!p.biz.hold))return;if(p.money<F.cost){toast('Dafür brauchst du '+eur(F.cost)+'.');return}const nm=(drafts.firmName||'').trim()||(p.last+' '+F.n);p.money-=F.cost;p.biz.firm={name:nm,t:arg,val:F.cost,emp:0,mkt:0,yrs:0,ipo:false,hist:[F.cost],last:null};drafts.firmName='';done('Deine Firma '+nm+' ist gestartet.');break}
   case 'f_hire':{const f=p.biz.firm;if(!f||f.ipo||f.emp>=20||p.prison||!useAct())return;f.emp++;done('Neue Person eingestellt. Team: '+f.emp+'.');break}
   case 'f_fire':{const f=p.biz.firm;if(!f||!f.emp)return;f.emp--;done('Eine Person entlassen. Team: '+f.emp+'.');break}

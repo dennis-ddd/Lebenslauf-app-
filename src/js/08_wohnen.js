@@ -45,8 +45,31 @@ function homeYear(){const out={rent:0,repair:0,staff:0};
   add('gl',Math.min(8,Math.round(comfort()/4)));
   return out;
 }
+function houseSvg(){const k=p.home,H=HOMES[k];
+  const sky='<rect width="360" height="150" fill="#BFE0F7"/><circle cx="316" cy="30" r="17" fill="#FFD66B"/><ellipse cx="58" cy="30" rx="30" ry="11" fill="#fff" opacity=".85"/><ellipse cx="150" cy="20" rx="22" ry="8" fill="#fff" opacity=".7"/>';
+  const ground='<rect y="150" width="360" height="34" fill="#8FD6A0"/><path d="M0 150h360" stroke="#6FBF73" stroke-width="3"/>';
+  const tree=(x,y,s)=>'<g transform="translate('+x+' '+y+') scale('+s+')"><rect x="-3" y="-26" width="6" height="26" fill="#7A5A3A"/><circle cx="0" cy="-40" r="17" fill="#3BB273"/><circle cx="-13" cy="-30" r="11" fill="#2F8F4E"/><circle cx="13" cy="-30" r="11" fill="#57C785"/></g>';
+  const win=(x,y,w,h,lit)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="2" fill="'+(lit?'#FFE9A8':'#DFF2FF')+'" stroke="#fff" stroke-width="2"/>';
+  let b='';
+  if(['reihenhaus','villa','eigen'].includes(k)){const v=k==='villa';
+    b='<rect x="'+(v?92:112)+'" y="'+(v?76:84)+'" width="'+(v?176:136)+'" height="'+(v?74:66)+'" fill="'+(v?'#F7EFE2':'#F2D8B8')+'"/>'+
+      '<path d="M'+(v?80:100)+' '+(v?78:86)+' L180 '+(v?34:44)+' L'+(v?280:260)+' '+(v?78:86)+' Z" fill="'+(v?'#5A4A6B':'#C0504D')+'"/>'+
+      '<rect x="166" y="112" width="28" height="38" rx="3" fill="#7A5A3A"/><circle cx="188" cy="132" r="2.4" fill="#FFD66B"/>'+
+      win(122,96,26,24,1)+win(212,96,26,24,0)+(v?win(122,124,26,20,0)+win(212,124,26,20,1):'')+
+      '<rect x="228" y="52" width="14" height="26" fill="#B5651D"/>'+tree(52,152,1.05)+tree(312,152,.85)+
+      '<path d="M166 184 L176 150h8l10 34Z" fill="#E8DCC8"/><circle cx="96" cy="162" r="4" fill="#E5527A"/><circle cx="268" cy="166" r="4" fill="#F2994A"/><circle cx="288" cy="158" r="4" fill="#E5527A"/>';
+  }else if(k==='hausboot'){
+    b='<path d="M70 138h220l-24 26H96Z" fill="#8A5A3A"/><rect x="112" y="92" width="136" height="46" rx="6" fill="#F7EFE2"/><path d="M104 94 L180 66 L256 94Z" fill="#3E7CB1"/>'+
+      win(128,104,24,20,1)+win(208,104,24,20,0)+'<rect x="168" y="104" width="24" height="34" fill="#7A5A3A"/><rect y="158" width="360" height="26" fill="#5BC0EB"/><path d="M20 170q14-7 28 0t28 0 28 0M240 176q14-7 28 0t28 0 28 0" fill="none" stroke="#fff" stroke-width="2.5"/>';
+    return '<svg viewBox="0 0 360 184" class="house" role="img" aria-label="'+esc(H.n)+'">'+sky+b+'</svg>'}
+  else{const tall=['loft','penthouse'].includes(k),x=tall?128:104,w=tall?104:152,y=tall?26:52,h=150-y;
+    b='<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+(tall?'#D8DEEA':'#F2D8B8')+'"/><rect x="'+(x-6)+'" y="'+(y-6)+'" width="'+(w+12)+'" height="8" rx="3" fill="'+(tall?'#5A6B85':'#C0504D')+'"/>';
+    const cols=tall?3:4,rows=tall?5:3;
+    for(let r=0;r<rows;r++)for(let c=0;c<cols;c++)b+=win(x+14+c*((w-28)/(cols-1||1))-9,y+14+r*((h-44)/(rows-1||1)),18,15,(r+c)%3===0);
+    b+='<rect x="166" y="124" width="28" height="26" rx="3" fill="#7A5A3A"/>'+tree(48,152,.95)+tree(316,152,.8)}
+  return '<svg viewBox="0 0 360 184" class="house" role="img" aria-label="'+esc(H.n)+'">'+sky+ground+b+'</svg>'}
 function viewWohnen(){ensureEcon();const H=HOMES[p.home],sl=H.sl,af=activeFurn(),lock=!!p.prison;
-  let h=wTab==='immo'?'':'<section class="card homecard"><div class="fh"><span class="fic sm" style="background:linear-gradient(135deg,#FFB35C,#F08A24)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><div><div class="lbl">DEIN ZUHAUSE</div><b>'+H.n+'</b><small>'+H.ar+'</small></div></div>'+
+  let h=wTab==='immo'?'':'<section class="card homecard">'+houseSvg()+'<div class="fh"><span class="fic sm" style="background:linear-gradient(135deg,#FFB35C,#F08A24)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><div><div class="lbl">DEIN ZUHAUSE</div><b>'+H.n+'</b><small>'+H.ar+'</small></div></div>'+
     '<div class="tags"><span class="tag g">Komfort +'+comfort()+'</span><span class="tag">'+af.length+' von '+sl+' Plätzen eingerichtet</span>'+(p.age>=18&&H.c?'<span class="tag w">'+eur(px$(H.c))+(H.buy?' Unterhalt':' Miete')+' im Jahr</span>':'')+'</div>'+
     '<button class="btn o big" data-a="enter">'+(roomView?'Raum schließen':'Eintreten')+'</button>'+(roomView?roomSvg():'')+'</section>';
   h+='<div class="seg full wt">'+[['home','Einrichten'],['umzug','Umziehen'],['immo','Immobilien'],['personal','Personal']].map(([k,l])=>'<button data-a="wtab" data-g="'+k+'" aria-pressed="'+(wTab===k)+'">'+l+'</button>').join('')+'</div>';

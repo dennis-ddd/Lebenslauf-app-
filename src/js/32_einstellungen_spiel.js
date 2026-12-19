@@ -6,7 +6,8 @@ function cfgCard(){const c=cfg(),ch2=(a,list,cur)=>'<div class="schips">'+list.m
     '<section class="card sc"><h2 class="h">Hilfe</h2><div class="tgs">'+tog2('tuttog',O.tut!==false,'Tipps zu den Apps','Beim ersten Öffnen einer App erscheint ein kurzer Hinweis')+'</div><div class="btns">'+btn('tutshow',null,'Tutorial ansehen','o')+btn('tipreset',null,'Alle Tipps erneut zeigen')+'</div></section>'}
 const tog2=(a,on,l,s)=>'<button class="tg" data-a="'+a+'" aria-pressed="'+!!on+'"><span><b>'+l+'</b><small>'+s+'</small></span><i></i></button>';
 function act7(id,arg){switch(id){
-  case 'tipok':O.seenTips=O.seenTips||{};O.seenTips[arg]=1;saveO();render();return 1;
+  case 'tipok':O.seenTips=O.seenTips||{};O.seenTips[arg]=1;delete tipForce[arg];saveO();render();return 1;
+  case 'tipshow':tipForce[arg]=1;render();return 1;
   case 'tipoff':O.tut=false;saveO();toast('Tipps ausgeschaltet. Du kannst sie in den Einstellungen wieder anschalten.');render();return 1;
   case 'tuttog':O.tut=O.tut===false;saveO();render();return 1;
   case 'tutshow':showTut(0);return 1;

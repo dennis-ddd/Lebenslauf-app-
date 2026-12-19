@@ -90,7 +90,7 @@ function orderedApps(){const o=appOrder();return APPS.slice().sort((a,b)=>o.inde
 
 /* ---------- Erinnerungen von oben ---------- */
 function notify(t,goApp,sub){let n=document.getElementById('ntf');if(!n||!n.classList)return;n.innerHTML='<span class="nic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21h4"/></svg></span><span class="nt"><small>Erinnerung · jetzt</small><b>'+esc(t)+'</b></span>';
-  n.dataset.g=goApp||'';n.dataset.s=sub||'';n.classList.add('show');sfx('msg');vib(30);clearTimeout(notify.t);notify.t=setTimeout(()=>n.classList.remove('show'),5200)}
+  n.dataset.g=goApp||'';n.dataset.s=sub||'';n.classList.add('show');fb('msg');clearTimeout(notify.t);notify.t=setTimeout(()=>n.classList.remove('show'),5200)}
 function reminders(){const L=[],a=p.age;
   if(a>=16&&p.st.ge<60&&(p.lastArzt==null||a-p.lastArzt>=2))L.push(['arzt','Du warst lange nicht beim Arzt. Ein Check-up tut dir gut.','freizeit','gesund']);
   if(a>=16&&(p.lastSport==null||a-p.lastSport>=2))L.push(['sport','Zeit für Sport! Dein Körper wird es dir danken.','freizeit','sport']);

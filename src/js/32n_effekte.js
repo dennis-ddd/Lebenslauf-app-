@@ -91,4 +91,6 @@ const WISE=['Das Leben ist kein Rennen. Genieße die Strecke.','Kleine Schritte 
 function splash(){if(O.noSplash||!document.body||document.getElementById('splash'))return;const s=document.createElement('div');s.id='splash';
   s.className='cov';s.innerHTML=(typeof COVER!=='undefined'?'<img class="splimg" src="'+COVER+'" alt="">':'<div class="splt">Lebenslauf</div>')+'<div class="spl spl2"><p>„'+pick(WISE)+'“</p><small>Tippen zum Starten</small></div>';document.body.appendChild(s);
   const go=()=>{if(!s.parentNode)return;s.classList.add('out');setTimeout(()=>s.remove(),lessMotion()?0:450)};s.onclick=go;setTimeout(go,lessMotion()?900:2400)}
-try{applyLook();if(typeof window!=='undefined'&&window.addEventListener&&document.readyState!=null)splash()}catch(e){errLog(e)}
+try{applyLook();const _mq=typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)');
+  if(_mq&&_mq.addEventListener)_mq.addEventListener('change',applyLook);
+  if(typeof window!=='undefined'&&window.addEventListener&&document.readyState!=null)splash()}catch(e){errLog(e)}

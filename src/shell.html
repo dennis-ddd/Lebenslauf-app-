@@ -13,14 +13,14 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lebenslauf">
 <title>Lebenslauf – Lebenssimulator</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800;900&display=swap">
+<!-- Schriften + Three.js liegen lokal in vendor/ (kein CDN, offlinefaehig) -->
 <style>@@CSS@@</style>
 </head>
 <body>
 <div id="app"></div>
-<div id="modal" role="dialog" aria-modal="true"><div class="dlg" id="dlg"></div></div>
+<div id="modal" role="dialog" aria-modal="true" aria-label="Dialog"><div class="dlg" id="dlg"></div></div>
 <div id="toast" role="status"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/three.min.js"></script>
 <script>@@JS@@</script>
 <script>
 (function(){const inFrame=window.top!==window;let done=false;let opt={};try{opt=JSON.parse(localStorage.getItem('lebenslauf-opts')||'{}')}catch(e){}

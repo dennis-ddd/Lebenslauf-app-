@@ -88,8 +88,8 @@ const SZ={
  kidstime:{comp:'kid',set:'park',pose:'walk',mg:'fangen',cfg:{good:['🫧'],bad:['💧']},hint:'Fang die Seifenblasen!',b:{gl:3},enc:1},
  enkel:{comp:'kid',set:'spielplatz',pose:'walk',mg:'fangen',cfg:{good:['🫧','🎈'],bad:['💧']},hint:'Seifenblasen für die Enkel!',b:{gl:3},enc:1},
  garten:{set:'garten',pose:'stand',mg:'fangen',cfg:{good:['🍎','🍐'],bad:['🐛']},hint:'Ernte das Obst, nicht die Raupen!',b:{gl:2,ge:1},enc:1},
- arzt:{set:'praxis',pose:'sit',mg:'halten',hint:'Tief einatmen … und im grünen Bereich ausatmen.',b:{ge:2}},
- op:{set:'praxis',pose:'sleep',mg:'halten',hint:'Ruhige Hand: im grünen Bereich loslassen!',b:{au:2}},
+ arzt:{set:'klinikraum',pose:'sit',mg:'halten',hint:'Tief einatmen … und im grünen Bereich ausatmen.',b:{ge:2}},
+ op:{set:'klinikraum',pose:'sleep',mg:'halten',hint:'Ruhige Hand: im grünen Bereich loslassen!',b:{au:2}},
  urlaub:{set:'strand',pose:'walk',move:1,mg:'fangen',cfg:{good:['🐚','⭐'],bad:['🦀']},hint:'Sammle Muscheln, weich den Krebsen aus!',b:{gl:3},enc:1},
  lotto:{set:'strasse',pose:'stand',mg:'rubbeln',hint:'Rubbel drei Felder frei!',b:{}},
  zocken:{set:'zimmer',pose:'sit',mg:'sprung',cfg:{ob:'👾'},hint:'Im Spiel: tippe, um über die Monster zu springen!',b:{gl:2}},
@@ -98,8 +98,8 @@ const SZ={
  vorlesen:{comp:'eltern',set:'kinderzimmer',pose:'sit',mg:'suchen',cfg:{pool:['🐉','👑','🏰','⭐','🌙','🧙','🦄','🍄','🗝️','🐸','🌈','🎈'],n:3},hint:'Zeig auf die Dinge aus der Geschichte!',b:{in:2,gl:1}},
  kuscheln:{comp:'eltern',set:'kinderzimmer',pose:'sit',mg:'tippen',hint:'Kitzeln! Tippe ganz schnell.',b:{gl:3}},
  schlaf:{set:'kinderzimmer',pose:'sleep',night:1,mg:'takt',hint:'Schäfchen zählen: tippe, wenn der Strich im Grünen ist.',b:{ge:2}},
- clown:{set:'schule',pose:'dance',mg:'takt',hint:'Das Timing macht die Pointe: tippe genau richtig!',b:{gl:2},enc:2},
- schwaenzen:{set:'schule',pose:'sneak',mg:'schleichen',hint:'Halten zum Schleichen, nur wenn die Lehrkraft wegschaut!',b:{gl:2},risk:1},
+ clown:{set:'klassenzimmer',pose:'dance',mg:'takt',hint:'Das Timing macht die Pointe: tippe genau richtig!',b:{gl:2},enc:2},
+ schwaenzen:{set:'klassenzimmer',pose:'sneak',mg:'schleichen',hint:'Halten zum Schleichen, nur wenn die Lehrkraft wegschaut!',b:{gl:2},risk:1},
  klau:{set:'laden',pose:'sneak',mg:'schleichen',hint:'Halten zum Schleichen, nur wenn niemand hinsieht!',b:{},risk:1},
  tasche:{set:'strasse',pose:'sneak',move:1,mg:'schleichen',hint:'Näher ran, nur wenn die Person wegschaut!',b:{},risk:1},
  einbruch:{set:'nacht',pose:'sneak',mg:'schleichen',hint:'Halten zum Schleichen, nur wenn die Kamera wegschaut!',b:{},risk:1},
@@ -189,7 +189,7 @@ function scnComp(D,move){if(!D.comp)return '';const fx=move?20:258,fl=!move;
 const SZSCORE=['Das ging daneben.','Geht so.','Gut gemacht!','Perfekt!'];
 function scnBonus(D,sc){const out={};const b=D.b||{};Object.keys(b).forEach(k=>{const v=sc>=3?b[k]:sc===2?Math.ceil(b[k]/2):0;if(v){add(k,v);out[k]=v}});if(sc===0&&!D.risk){add('gl',-1);out.gl=(out.gl||0)-1}return out}
 function scnPlay(key,run){if(SZS.open)return false;const D=SZ[key];if(!D)return false;SZS.open=true;scnClear();
-  const S=SZSETS[D.set]||SZSETS.park,hr=typeof cityHour==='function'?cityHour():null,night=D.night!=null?D.night:(hr!=null&&(hr>=20||hr<6)),pose=p.age<3&&D.pose!=='sleep'?'sit':D.pose,move=!!D.move&&pose!=='sit';
+  const setKey=key==='lernen'?(p.school?'klassenzimmer':typeof studyScene==='function'&&studyScene()?studyScene():'zimmer'):D.set,S=SZSETS[setKey]||SZSETS.park,hr=typeof cityHour==='function'?cityHour():null,night=D.night!=null?D.night:(hr!=null&&(hr>=20||hr<6)),pose=p.age<3&&D.pose!=='sleep'?'sit':D.pose,move=!!D.move&&pose!=='sit';
   const el=document.createElement('div');el.id='scn';el.className='scn';const title=SZNAME[key]||'Aktivität';
   const figX=pose==='car'?70:pose==='sleep'?262:move?78:150;
   el.innerHTML='<div class="scn-card'+(move?' moving':'')+'"><div class="scn-top"><b>'+sEsc(title)+'</b><button type="button" class="scn-skip">Überspringen</button></div><div class="scn-stage"><svg viewBox="0 0 360 200" preserveAspectRatio="xMidYMid slice">'+scnStage(S,move,night)+scnComp(D,move)+'<g class="scn-me">'+figSvg(p,p.age,pose,figX,pose==='swim'?186:pose==='sleep'?128:176)+'</g><g class="scn-npc"></g></svg><div class="scn-game"></div><div class="scn-fx"></div></div><div class="scn-hint">'+sEsc(D.hint)+'</div></div>';

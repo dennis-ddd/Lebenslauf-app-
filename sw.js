@@ -1,8 +1,10 @@
 // Lebenslauf – Service Worker
 // Die Spielseite wird immer zuerst aus dem Netz geladen (so kommen Updates sofort an)
-// und nur offline aus dem Speicher. Bibliotheken und Schriften kommen aus dem Speicher.
-const VERSION = 'lebenslauf-v4';
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
+// und nur offline aus dem Speicher. Three.js und Schriften liegen lokal in vendor/
+// und kommen aus dem Speicher (Cache zuerst), damit das Spiel auch offline startet.
+const VERSION = 'lebenslauf-v5';
+const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
+  './vendor/three.min.js', './vendor/fonts/nunito-latin-ext.woff2'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -20,27 +22,25 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (url.origin !== location.origin) return;
 
-  // Eigene Seiten: erst Netz, dann Speicher
-  if (url.origin === location.origin) {
+  // Lokale Bibliothek + Schriften: aus dem Speicher, sonst Netz (und dann speichern).
+  // Sie ändern sich nur mit einer neuen VERSION oben.
+  if (url.pathname.includes('/vendor/')) {
     e.respondWith(
-      fetch(req, { cache: 'no-store' })
-        .then(res => {
-          if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
-          return res;
-        })
-        .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+      caches.open(VERSION).then(c => c.match(req).then(hit => hit ||
+        fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; })))
     );
     return;
   }
 
-  // Three.js und Google Fonts: aus dem Speicher, im Hintergrund auffrischen
-  if (/cdnjs\.cloudflare\.com|fonts\.googleapis\.com|fonts\.gstatic\.com/.test(url.host)) {
-    e.respondWith(
-      caches.open(VERSION).then(c => c.match(req).then(hit => {
-        const net = fetch(req).then(res => { if (res.ok || res.type === 'opaque') c.put(req, res.clone()); return res; }).catch(() => hit);
-        return hit || net;
-      }))
-    );
-  }
+  // Eigene Seiten: erst Netz, dann Speicher
+  e.respondWith(
+    fetch(req, { cache: 'no-store' })
+      .then(res => {
+        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
+        return res;
+      })
+      .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
+  );
 });

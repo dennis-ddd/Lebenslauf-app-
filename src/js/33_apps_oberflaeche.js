@@ -92,8 +92,31 @@ function viewChats(){
 }
 const RANKN=['Einstieg','Erfahren','Leitung','Spitze'];
 const akt=n=>(clockOn()?clockTxt()+' · ':'')+(unl()&&n>0?'∞ Aktionen':n===1?'1 Aktion':n+' Aktionen');
-function badgeTxt(id,b){if(!b)return '';const n=+b;if(b==='!'||!['post','chats','kalender'].includes(id)||!n)return '<span class="badge dot" aria-label="Neu"></span>';return '<span class="badge">'+(n>9?'9+':n)+'</span>'}
-function badgeOf(id){if(id==='post')return mailOpen();if(id==='store')return p.storeY===p.age?0:recs().length;if(id==='chats')return unread();if(id==='klick')return p.sm?p.sm.deals.length+p.sm.nf:(p.age>=13?'!':0);if(id==='jobs')return newJobs();if(id==='news')return p.newsUn||0;if(id==='erfolge')return p.newUL||0;if(id==='kalender')return openBd();return 0}
+function badgeTxt(id,b){if(!b)return '';const n=+b;if(b==='!'||!['post','chats','kalender','wohnen','boerse'].includes(id)||!n)return '<span class="badge dot" aria-label="Neu"></span>';return '<span class="badge">'+(n>9?'9+':n)+'</span>'}
+function badgeOf(id){if(id==='post')return mailOpen();if(id==='store')return p.storeY===p.age?0:recs().length;if(id==='chats')return unread();if(id==='klick')return p.sm?p.sm.deals.length+p.sm.nf:(p.age>=13?'!':0);if(id==='jobs')return newJobs();if(id==='news')return p.newsUn||0;if(id==='erfolge')return p.newUL||0;if(id==='kalender')return openBd();
+  if(id==='wohnen'){const frei=(p.props||[]).filter(pr=>pr.ten&&pr.units&&pr.ten.length<pr.units).length;if(frei)return frei;
+    const H=HOMES[p.home];if(p.age>=18&&H&&!H.buy&&H.c&&p.econ&&p.money<px$(H.c))return '!';return 0}
+  if(id==='boerse'){if(!(p.pro&&p.pro.boerse)||!p.hist||!p.sh)return 0;return STOCKS.filter(x=>p.sh[x.id]>0&&p.hist[x.id]&&p.hist[x.id].length>1&&Math.abs(p.hist[x.id][p.hist[x.id].length-1]/p.hist[x.id][p.hist[x.id].length-2]-1)>=.1).length}
+  if(id==='bank'){if(p.age>=16&&p.money<0)return '!';const rate=(p.loans||[]).reduce((t,l)=>t+(l.pay||0),0);if(rate&&p.money<rate)return '!';return 0}
+  return 0}
+/* ---------- Home-Widgets (nur Erwachsenen-Handy), App-Suche, zuletzt benutzt ---------- */
+const adultPhone=()=>p&&p.age>=18&&phoneTier()>=1&&!(typeof kidMode==='function'&&kidMode());
+function homeWidgets(){if(!adultPhone())return '';ensureEcon();const W=[];
+  const sv=stockVal(),inv=STOCKS.reduce((t,x)=>t+(p.sh[x.id]?((p.cost||{})[x.id]||0):0),0);
+  if(sv>=1&&appVisible('boerse')){const gv=sv-inv;W.push(['boerse','Depot',eur(sv),inv?'<span class="'+(gv>=0?'up':'down')+'">'+(gv>=0?'▲ +':'▼ −')+kfmt(Math.abs(gv))+' € ('+Math.abs(Math.round(gv/inv*100))+' %)</span>':'',''])}
+  const H=HOMES[p.home];
+  if(H){const rent=px$(H.c+(p.home==='eltern'?1200:0)),lbl=H.buy?'Unterhalt':p.home==='eltern'?'Kostgeld':'Miete';
+    if(rent>0)W.push(['wohnen',lbl+' fällig',eur(rent),p.money<rent?'<span class="down">Konto reicht nicht!</span>':'zum Jahreswechsel',p.money<rent?' warn':''])}
+  if(p.sm&&appVisible('klick')){const fol=p.sm.fol||0,ziel=[1000,10000,100000,1000000].find(z=>fol<z);
+    W.push(['klick','Follower',kfmt(fol),ziel?'Ziel '+kfmt(ziel)+' · noch '+kfmt(ziel-fol):'Ziel erreicht!',ziel?'<span class="wbar"><i style="width:'+Math.min(100,Math.round(fol/ziel*100))+'%"></i></span>':''])}
+  if(!W.length)return '';
+  return '<div class="widgets" aria-label="Widgets">'+W.map(([id,lbl,val,sub,extra])=>'<button class="widget'+(extra&&extra.startsWith(' ')?extra:'')+'" data-a="goto" data-g="'+id+'"><small>'+lbl+'</small><b>'+val+'</b><span class="wsub">'+sub+'</span>'+(extra&&extra.startsWith('<')?extra:'')+'</button>').join('')+'</div>'}
+function recentApps(){return (p.recentApps||[]).filter(id=>APP[id]&&id!=='home'&&appVisible(id)&&!(p.prison&&!PRISON_APPS.includes(id))).slice(0,4)}
+function recentHtml(){const R=recentApps();if(!R.length)return '';
+  return '<div class="recent"><small>Zuletzt benutzt</small><div>'+R.map(id=>'<button class="rchip" data-a="goto" data-g="'+id+'">'+appIc(id,'mini')+APP[id][1]+(badgeOf(id)?badgeTxt(id,badgeOf(id)):'')+'</button>').join('')+'</div></div>'}
+function appSearchHtml(withResults){return '<label class="appsearch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" class="appq" placeholder="App suchen …" autocomplete="off" aria-label="App suchen"></label>'+
+  (withResults?'<div class="apps srchres" hidden>'+orderedApps().filter(a=>appVisible(a[0])).map(([id,n,c,ic,bg])=>{const lock=p.prison&&!PRISON_APPS.includes(id),b=badgeOf(id);
+    return '<button class="app" data-appname="'+esc(n.toLowerCase())+'" data-a="goto" data-g="'+id+'"'+(lock?' disabled':'')+'><span class="ic" style="background:'+(bg||hex(c))+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg>'+(b&&!lock?badgeTxt(id,b):'')+'</span>'+n+'</button>'}).join('')+'<p class="note srchnone" hidden>Keine App gefunden.</p></div>':'')}
 function viewHome(){
   const last=p.log.filter(e=>!e.t.startsWith('Jahresbilanz')).slice(-1)[0];
   const ring=k=>'<div class="rw"><div class="ring" style="--v:'+p.st[k]+'"><b>'+p.st[k]+'</b></div><small>'+STAT[k]+'</small></div>';
@@ -101,8 +124,9 @@ function viewHome(){
     dayBar()+'<div class="rings">'+Object.keys(STAT).map(ring).join('')+'</div>'+
     (last?'<button class="news" data-a="goto" data-g="leben"><small>Neuigkeit · Alter '+last.a+'</small>'+esc(last.t)+'</button>':'')+
     (p.prison?'<p class="pnote">Du sitzt noch '+p.prison+' Jahr(e) im Gefängnis. Einige Apps sind gesperrt.</p>':'')+
+    homeWidgets()+(editApps?'':appSearchHtml(false)+recentHtml())+
     '<div class="apps'+(editApps?' edit':'')+'">'+orderedApps().filter(a=>appVisible(a[0])).map(([id,n,c,ic,bg])=>{const lock=p.prison&&!PRISON_APPS.includes(id)&&!editApps,b=editApps?0:badgeOf(id),nw=!editApps&&p.appSeen&&p.appSeen[id]===0;
-      return '<button class="app'+(nw?' newapp':'')+(editApps&&swapSel===id?' pick':'')+'" data-a="'+(editApps?'appswap':'goto')+'" data-g="'+id+'"'+(lock?' disabled':'')+'><span class="ic" style="background:'+(bg||hex(c))+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg>'+(b&&!lock?badgeTxt(id,b):nw?'<span class="badge nb">Neu</span>':'')+'</span>'+n+'</button>'}).join('')+'</div><div class="phb">'+(editApps?'<span class="note">'+(swapSel?'Tippe auf den neuen Platz':'App lange drücken und ziehen, oder antippen und dann den neuen Platz')+'</span>'+btn('appreset',null,'Zurücksetzen','g')+btn('appedit',null,'Fertig','o'):btn('appedit',null,'Apps anordnen','g')+'<span class="note">Tipp: App lange drücken und ziehen</span>')+'</div></section>';
+      return '<button class="app'+(nw?' newapp':'')+(editApps&&swapSel===id?' pick':'')+'" data-appname="'+esc(n.toLowerCase())+'" data-a="'+(editApps?'appswap':'goto')+'" data-g="'+id+'"'+(lock?' disabled':'')+'><span class="ic" style="background:'+(bg||hex(c))+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg>'+(b&&!lock?badgeTxt(id,b):nw?'<span class="badge nb">Neu</span>':'')+'</span>'+n+'</button>'}).join('')+'</div><div class="phb">'+(editApps?'<span class="note">'+(swapSel?'Tippe auf den neuen Platz':'App lange drücken und ziehen, oder antippen und dann den neuen Platz')+'</span>'+btn('appreset',null,'Zurücksetzen','g')+btn('appedit',null,'Fertig','o'):btn('appedit',null,'Apps anordnen','g')+'<span class="note">Tipp: App lange drücken und ziehen</span>')+'</div></section>';
 }
 function viewApp(id){
   const V={tagebuch:viewDiary,
@@ -137,7 +161,7 @@ function viewApp(id){
   shop:()=>card('Einkaufszentrum',special('shop'))+card('',actRows(['klau'])),
   erfolge:()=>'<div class="seg full">'+[['erfolge','Erfolge'],['samml','Sammlung'+(p.newUL?' ('+p.newUL+')':'')]].map(([k,l])=>'<button data-a="etab" data-g="'+k+'" aria-pressed="'+(eTab===k)+'">'+l+'</button>').join('')+'</div>'+(eTab==='samml'?viewSamml():card('Erfolge','<div class="ach">'+Object.keys(ACH).map(k=>'<span class="'+(p.ach[k]?'on':'')+'">'+ACH[k]+'</span>').join('')+'</div><p class="note" style="margin-top:8px">In diesem Leben: '+Object.keys(p.ach).length+' · In allen Leben: '+Object.keys(globalAch).length+' von '+Object.keys(ACH).length+'.</p>'))};
   const A=APP[id];
-  return '<div class="appbar">'+(tab==='chats'&&chatSel?'<button class="back pill" data-a="chat" data-g="" aria-label="Zurück zu den Chats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Chats</span></button>':'<button class="back pill" data-a="goto" data-g="home" aria-label="Zurück zum Handy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Handy</span></button>')+'<span class="ic" style="background:'+(A[4]||hex(A[2]))+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+A[3]+'</svg></span><h2>'+A[1]+'</h2><span class="chip" style="margin-left:auto">'+akt(p.act)+'</span></div>'+
+  return '<div class="appbar">'+(tab==='chats'&&chatSel?'<button class="back pill" data-a="chat" data-g="" aria-label="Zurück zu den Chats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Chats</span></button>':'<button class="back pill" data-a="goto" data-g="home" aria-label="Zurück zum Handy"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Handy</span></button>')+'<span class="ic" style="background:'+(A[4]||hex(A[2]))+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+A[3]+'</svg></span><h2>'+A[1]+'</h2>'+(typeof APPTIP!=='undefined'&&APPTIP[id]&&!tipVisible(id)?'<button class="helpbtn" data-a="tipshow" data-g="'+id+'" aria-label="Tipp zu dieser App anzeigen" title="Tipp anzeigen">?</button>':'')+'<span class="chip actchip">'+akt(p.act)+'</span></div>'+
     (p.prison&&!PRISON_APPS.includes(id)?card('','<p class="note">Im Gefängnis nicht verfügbar.</p>'):((OPT[id]&&(!appInst(id)||appLock(id)))||(!OPT[id]&&!appVisible(id))?appGate(id):tipCard(id)+V[id]()));
 }
 function holdButton(b,fn){const MS=650;let t=null,st=0;
@@ -145,7 +169,7 @@ function holdButton(b,fn){const MS=650;let t=null,st=0;
   const reset=()=>{clearTimeout(t);t=null;fill.style.transition='width .15s';fill.style.width='0%';b.classList.remove('holding')};
   b.addEventListener('pointerdown',e=>{if(e.button>0||document.getElementById('modal').classList.contains('on'))return;st=Date.now();b.classList.add('holding');
     fill.style.transition='width '+MS+'ms linear';fill.style.width='100%';
-    t=setTimeout(()=>{t=null;reset();try{navigator.vibrate&&navigator.vibrate(30)}catch(x){errLog(x)}fn()},MS)});
+    t=setTimeout(()=>{t=null;reset();vib(30);fn()},MS)});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{if(t){const short=Date.now()-st<MS;reset();if(short&&ev==='pointerup')toast('Halte den Knopf kurz gedrückt, um ein Jahr älter zu werden.')}}));
   b.addEventListener('contextmenu',e=>e.preventDefault());
   b.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();fn()}});
@@ -233,7 +257,14 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-t]');if(t&&t.closest('#nav')){tab=t.dataset.t;render();window.scrollTo(0,0);return}
   const a=e.target.closest('[data-a]');if(a&&!a.disabled&&a.closest('#app'))act(a.dataset.a,a.dataset.g);
 });
-document.addEventListener('input',e=>{const t=e.target;if(t&&['coName','firmName','shopName','chName','prodName'].includes(t.id))drafts[t.id]=t.value});
+document.addEventListener('input',e=>{const t=e.target;if(t&&['coName','firmName','shopName','chName','prodName'].includes(t.id))drafts[t.id]=t.value;
+  if(t&&t.classList&&t.classList.contains('appq')){const q=t.value.trim().toLowerCase(),root=t.closest('.phone')||document;
+    const res=root.querySelector('.srchres');let any=false;
+    root.querySelectorAll('[data-appname]').forEach(b=>{const hit=!q||b.dataset.appname.includes(q);b.style.display=hit?'':'none';if(hit&&res&&res.contains(b))any=true});
+    if(res){res.hidden=!q;const none=res.querySelector('.srchnone');if(none)none.hidden=any||!q}}
+  if(t&&t.classList&&t.classList.contains('storeq')){const q=t.value.trim().toLowerCase();let any=false;
+    document.querySelectorAll('[data-storename]').forEach(c=>{const hit=!q||c.dataset.storename.includes(q);c.style.display=hit?'':'none';if(hit)any=true});
+    const none=document.querySelector('.storenone');if(none)none.hidden=any||!q}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('modal');if(m.classList.contains('on')&&m.querySelectorAll('[data-o]').length===1)m.querySelector('[data-o]').click()}});
 render();
 }

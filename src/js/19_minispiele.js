@@ -155,11 +155,11 @@ const MGN={rechnen:['Kopfrechnen','Rechne schnell und richtig.'],wechsel:['Wechs
  logik:['Logik','Finde die nächste Zahl der Reihe.'],quiz:['Wissensquiz','Beantworte die Fragen.'],diag:['Diagnose','Welche Erkrankung passt zu den Beschwerden?'],auto:['Werkstatt','Finde den Fehler am Auto.'],
  folge:['Arbeitsschritte','Was kommt als Nächstes?'],kind:['Kinder hüten','Wie reagierst du richtig?'],streit:['Streifendienst','Was ist die richtige Maßnahme?']};
 const JOBMG={zeitung:'sort',baby:'kind',cafe:'wechsel',kellner:'wechsel',kasse:'wechsel',lager:'sort',paket:'sort',bus:'reakt',friseur:'folge',koch:'folge',buero:'logik',mecha:'auto',pflege:'diag',bankkfm:'rechnen',polizei:'streit',pilot:'reakt',lehrer:'quiz',architekt:'logik',info:'logik',jura:'quiz',arzt:'diag',profi:'reakt',sport:'reakt',berater:'logik',pol:'quiz'};
-function reactRound(title,cb,head,lvl){const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg mgq';
+function reactRound(title,cb,head,lvl,scene){const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg mgq'+(scene?' mitbuehne':'');
   const x=R(15,62),w=lvl===0?R(22,28):lvl===2?R(10,15):R(15,22);
-  d.innerHTML='<h2>'+esc(title)+'</h2>'+(head||'')+'<p>Drück Stopp, wenn der Punkt im grünen Feld ist.</p><div class="rbar" id="rbar"><i class="rz" style="left:'+x+'%;width:'+w+'%"></i><b class="rm" id="rm"></b></div><div class="ch"><button class="btn o" id="rstop">Stopp!</button></div><div class="mgfb" aria-live="polite"></div>';m.classList.add('on');
+  d.innerHTML=(typeof buehneHead==='function'?buehneHead(scene):'')+'<h2>'+esc(title)+'</h2>'+(head||'')+'<p>Drück Stopp, wenn der Punkt im grünen Feld ist.</p><div class="rbar" id="rbar"><i class="rz" style="left:'+x+'%;width:'+w+'%"></i><b class="rm" id="rm"></b></div><div class="ch"><button class="btn o" id="rstop">Stopp!</button></div><div class="mgfb" aria-live="polite"></div>';m.classList.add('on');
   let pos=0,dir=1;const sp=(1.5+Math.random()*1.5)*(lvl===0?.72:lvl===2?1.4:1),mk=d.querySelector('#rm'),iv=setInterval(()=>{pos+=dir*sp;if(pos>=100){pos=100;dir=-1}if(pos<=0){pos=0;dir=1}if(mk&&mk.style)mk.style.left=pos+'%'},16);
-  const b=d.querySelector('#rstop');if(b){b.onclick=()=>{clearInterval(iv);const ok=pos>=x&&pos<=x+w;sfx(ok?'coin':'bad');b.disabled=true;
+  const b=d.querySelector('#rstop');if(b){b.onclick=()=>{clearInterval(iv);const ok=pos>=x&&pos<=x+w;if(ok){sfx('ok');vib(25)}else fb('bad');b.disabled=true;
     const bar=d.querySelector('#rbar');if(bar)bar.classList.add(ok?'mgok':'mgno');
     const fb=d.querySelector('.mgfb');if(fb){fb.className='mgfb '+(ok?'ok':'no');fb.textContent=ok?'Genau im Feld!':'Daneben!'}
     setTimeout(()=>{m.classList.remove('on');cb(ok)},650)};if(b.focus)b.focus()}}
@@ -167,20 +167,20 @@ function reactRound(title,cb,head,lvl){const d=document.getElementById('dlg'),m=
    cb bekommt als drittes Argument {fast, lvl, neuLvl, serie}. */
 function playMG(type,n,title,cb,opts){opts=opts||{};
   if(typeof noDom==='function'&&noDom()){cb(autoMG(n,typeof p!=='undefined'&&p&&p.st?p.st.in:50),true,{fast:0,lvl:mgLvlOf(type),neuLvl:mgLvlOf(type),serie:0});return}
-  let sc=0,i=0,serie=0,best=0,fast=0;const res=[],lvl=mgLvlOf(type);
+  let sc=0,i=0,serie=0,best=0,fast=0;const res=[],lvl=mgLvlOf(type),scene=typeof mgScene==='function'?mgScene(type,title,opts):opts.buehne;
   const done=()=>{const neuLvl=mgAdapt(type,sc,n);cb(sc,false,{fast:mgZeitAn()?fast:0,lvl,neuLvl,serie:best})};
   const note=(ok,dt)=>{if(ok){sc++;serie++;best=Math.max(best,serie);if(mgZeitAn()&&dt<mgFastMs(type))fast++}else serie=0;res.push(ok);return ok&&mgZeitAn()&&dt<mgFastMs(type)};
   const step=()=>{if(i>=n){done();return}i++;const tt=title+' · '+i+' von '+n;
-    if(type==='reakt'){reactRound(tt,ok=>{note(ok,Infinity);step()},mgHead(i,n,res,serie),lvl);return}
+    if(type==='reakt'){reactRound(tt,ok=>{note(ok,Infinity);step()},mgHead(i,n,res,serie),lvl,scene);return}
     const g=MG[type](lvl);
-    const ask=()=>{const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg mgq';
+    const ask=()=>{const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg mgq'+(scene?' mitbuehne':'');
       const os=shuffle(g.o.slice()),t0=Date.now();let answered=false;
-      d.innerHTML='<h2>'+esc(tt)+'</h2>'+mgHead(i,n,res,serie)+'<p>'+esc(g.q)+'</p><div class="ch">'+
+      d.innerHTML=(typeof buehneHead==='function'?buehneHead(scene):'')+'<h2>'+esc(tt)+'</h2>'+mgHead(i,n,res,serie)+'<p>'+esc(g.q)+'</p><div class="ch">'+
         os.map((o,j)=>'<button class="btn mgopt" data-o="'+j+'">'+esc(o[0])+'</button>').join('')+'</div><div class="mgfb" aria-live="polite"></div>';
       m.classList.add('on');
       d.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;
         const ok=!!os[+b.dataset.o][1],isFast=note(ok,Date.now()-t0);
-        sfx(ok?'coin':'bad');if(typeof vib==='function')vib(ok?30:[60,40,60]);
+        if(ok&&serie>=3)fb('serie');else if(ok){sfx('ok');vib(25)}else fb('bad');
         d.querySelectorAll('[data-o]').forEach((x,j)=>{x.disabled=true;if(os[j][1])x.classList.add('mgok');else if(x===b)x.classList.add('mgno');else x.classList.add('mgdim')});
         b.classList.add(ok?'mgpulse':'mgshake');
         const pr=d.querySelector('.mgprog');if(pr)pr.outerHTML=mgHead(i,n,res,serie);
@@ -190,17 +190,17 @@ function playMG(type,n,title,cb,opts){opts=opts||{};
             :'Falsch – richtig wäre: '+os.find(o=>o[1])[0]}
         setTimeout(step,ok?780:1150)});
       const f=d.querySelector('button');if(f&&f.focus)f.focus()};
-    if(g.pre){const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg mgq';
-      d.innerHTML='<h2>'+esc(tt)+'</h2>'+mgHead(i,n,res,serie)+'<p>Merke dir: '+esc(g.pre)+'</p><div class="ch"><button class="btn" id="mgpre">Gemerkt</button></div>';
+    if(g.pre){const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg mgq'+(scene?' mitbuehne':'');
+      d.innerHTML=(typeof buehneHead==='function'?buehneHead(scene):'')+'<h2>'+esc(tt)+'</h2>'+mgHead(i,n,res,serie)+'<p>Merke dir: '+esc(g.pre)+'</p><div class="ch"><button class="btn" id="mgpre">Gemerkt</button></div>';
       m.classList.add('on');const b=d.querySelector('#mgpre');if(b){b.onclick=ask;if(b.focus)b.focus()}}
     else ask()};
   step()}
 const autoMG=(n,v)=>{let s=0;for(let i=0;i<n;i++)if(ch(.35+v/250))s++;return s};
 function mgStart(type,n,title,cb,v,opts){const auto=()=>cb(autoMG(n,v==null?p.st.in:v),true,{fast:0,lvl:mgLvlOf(type),neuLvl:mgLvlOf(type),serie:0});
   if(O.mini==='skip')return auto();if(O.mini==='play')return playMG(type,n,title,cb,opts);
-  const lvl=mgLvlOf(type);
+  const lvl=mgLvlOf(type),scene=typeof mgScene==='function'?mgScene(type,title,opts):(opts&&opts.buehne);
   dialog(title,MGN[type][1]+' Stufe: '+MGLVLN[lvl]+'. Du kannst spielen oder überspringen. Überspringen nimmt dein Ergebnis aus deinen Werten.',
-    [['Spielen',()=>playMG(type,n,title,cb,opts)],['Überspringen',auto]])}
+    [['Spielen',()=>playMG(type,n,title,cb,Object.assign({},opts,{buehne:scene}))],['Überspringen',auto]],scene)}
 function shift(){
   if(!p.job||p.prison||!useAct())return;const ty=JOBMG[p.job.id]||'rechnen';
   mgStart(ty,3,'Schicht: '+MGN[ty][0],(sc,auto,ex)=>{const d=sc*10-10;p.job.perf=clamp(p.job.perf+d,0,100);

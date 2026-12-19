@@ -108,12 +108,12 @@ function act2(id,arg){
   case 'fktoggle':bankUI.fk=!bankUI.fk;render();return 1;
   case 'wtab':wTab=arg;render();return 1;
   case 'enter':roomView=!roomView;render();return 1;
-  case 'furn':{const [k,t]=arg.split(':'),ti=+t,c=px$(TIERS[ti][2]*FURN[k][1]);if(!furnOk(k)||(p.furn[k]!=null&&p.furn[k]>=ti)||p.money<c||p.prison)return 1;p.money-=c;p.furn[k]=ti;add('gl',2);done(FURN[k][0]+' ('+TIERS[ti][0]+') ist eingerichtet.');return 1}
+  case 'furn':{const [k,t]=arg.split(':'),ti=+t,c=px$(TIERS[ti][2]*FURN[k][1]);if(!furnOk(k)||(p.furn[k]!=null&&p.furn[k]>=ti)||p.money<c||p.prison)return 1;p.money-=c;p.furn[k]=ti;add('gl',2);done(FURN[k][0]+' ('+TIERS[ti][0]+') ist eingerichtet.','buy');return 1}
   case 'rentout':if(!p.owned.includes(arg)||p.home===arg)return 1;p.rented[arg]=!p.rented[arg];done(p.rented[arg]?HOMES[arg].n+' ist jetzt vermietet.':HOMES[arg].n+' wird nicht mehr vermietet.');return 1;
   case 'staff':{const S=STAFF[arg];if(p.staff[arg]){const n=p.staff[arg];delete p.staff[arg];done(S.n+' '+n+' ist entlassen.');return 1}if(p.age<18||p.prison||(S.need&&!S.need()))return 1;p.staff[arg]=applicant(arg);done(p.staff[arg]+' arbeitet jetzt als '+S.n+' für dich.');return 1}
   case 'ltab':lTab=arg;render();return 1;
   case 'stathelp':dialog(STAT[arg],STATHELP[arg],[['Verstanden',null]]);return 1;
-  case 'buypf':if(p.items.includes('pfeffer')||p.money<px$(25))return 1;p.money-=px$(25);p.items.push('pfeffer');done('Pfefferspray gekauft.');return 1;
+  case 'buypf':if(p.items.includes('pfeffer')||p.money<px$(25))return 1;p.money-=px$(25);p.items.push('pfeffer');done('Pfefferspray gekauft.','buy');return 1;
   case 'goshop':tab='freizeit';fTab='shop';render();window.scrollTo(0,0);return 1;
   case 'ftab':fTab=arg;render();return 1;
   case 'event':{const S=season(),e=S.a.find(x=>x[0]===arg);if(!e||once('ev_'+arg))return 1;const c=px$(e[2]);if(p.money<c)return 1;p.money-=c;setOnce('ev_'+arg);let t='';
@@ -142,7 +142,7 @@ function act2(id,arg){
     const cured=Object.keys(p.ill).filter(k=>ILLS[k].cure===arg||(arg==='premium')||(arg==='check'&&ILLS[k].dmg<=2));cured.forEach(k=>delete p.ill[k]);
     done(T[0]+' erledigt.'+(cured.length?' Geheilt: '+cured.map(k=>ILLS[k].n).join(', ')+'.':''));return 1}
   case 'tour':{if(p.tourA!==p.age){p.tourA=p.age;p.tourN=0}if(p.tourN>=2)return 1;const c=px$(300);if(p.money<c)return 1;p.money-=c;p.tourN++;add('gl',6);done('Shoppingtour: viel anprobiert, viel gelacht.');return 1}
-  case 'outfit':{const o=OF[arg]||ACCS.find(x=>x[0]===arg);const c=px$(o[3]);if(p.ward.includes(arg)||p.money<c)return 1;p.money-=c;p.ward.push(arg);if(OF[arg])p.look.o=arg;else p.look.acc.push(arg);add('gl',2);done(o[1]+' gekauft und angezogen.');return 1}
+  case 'outfit':{const o=OF[arg]||ACCS.find(x=>x[0]===arg);const c=px$(o[3]);if(p.ward.includes(arg)||p.money<c)return 1;p.money-=c;p.ward.push(arg);if(OF[arg])p.look.o=arg;else p.look.acc.push(arg);add('gl',2);done(o[1]+' gekauft und angezogen.','buy');return 1}
   case 'wear':{if(OF[arg])p.look.o=p.look.o===arg?null:arg;else{const i=p.look.acc.indexOf(arg);if(i>=0)p.look.acc.splice(i,1);else p.look.acc.push(arg)}save();render();return 1}
   case 'upfront':{const F=FR[arg],l=p.biz.lvl[arg]||1,c=Math.round(F.cost*.5*l);if(!p.biz.fronts.includes(arg)||l>=3||p.money<c||p.prison)return 1;p.money-=c;p.biz.lvl[arg]=l+1;done(F.n+' ausgebaut auf Stufe '+(l+1)+'.');return 1}
   }

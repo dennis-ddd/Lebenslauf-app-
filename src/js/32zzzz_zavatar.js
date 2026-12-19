@@ -182,14 +182,14 @@ function viewAvShop(){const L=avLook(),s=stil();
 {const f=act;act=function(id,arg){
   if(id==='avcat'){avCat=arg;render();return}
   if(id==='avbuy'||id==='avwear'){const [c,k]=String(arg).split(':'),it=avItem(c,k),L=avLook();if(!it)return;
-    if(id==='avbuy'){if(avOwn(k))return;if(!avAgeOk(c,k)){toast('Dafür bist du noch zu jung.');return}const pr=px$(it[2]);if(p.money<pr){toast('Das kostet '+eur(pr)+'.');return}p.money-=pr;p.ward.push('v:'+k);sfx&&sfx('tap')}
+    if(id==='avbuy'){if(avOwn(k))return;if(!avAgeOk(c,k)){toast('Dafür bist du noch zu jung.');return}const pr=px$(it[2]);if(p.money<pr){toast('Das kostet '+eur(pr)+'.');return}p.money-=pr;p.ward.push('v:'+k)}
     const on=avWorn(c,k);
     if(c==='oben'||c==='saison'){L.o=null;L.top=on&&id==='avwear'?null:k}
     else if(k==='smartwatch'||k==='luxusuhr')L.wa=on&&id==='avwear'?null:k;
     else{const s=AVSLOT[c];L[s]=on&&id==='avwear'?null:k;if(s==='gl')L.acc=L.acc.filter(x=>x!=='brille');if(s==='hw')L.acc=L.acc.filter(x=>x!=='hut');if(s==='jw')L.acc=L.acc.filter(x=>x!=='kette')}
-    if(id==='avbuy')done(it[1]+' gekauft und angezogen.');else{save();render()}return}
-  if(id==='avhair'){if(!HAIRS[arg])return;const pr=px$(HPRICE(arg));if(p.money<pr)return;p.money-=pr;avLook().hs=arg;add('gl',2);done('Neuer Look beim Friseur: '+HAIRS[arg].n+'.');return}
-  if(id==='avhc'){const L=avLook();if(!arg){L.hc=null;save();render();return}if(!HAIRC[arg]||p.money<px$(60))return;p.money-=px$(60);L.hc=arg;done('Frisch gefärbt.');return}
+    if(id==='avbuy')done(it[1]+' gekauft und angezogen.','buy');else{save();render()}return}
+  if(id==='avhair'){if(!HAIRS[arg])return;const pr=px$(HPRICE(arg));if(p.money<pr)return;p.money-=pr;avLook().hs=arg;add('gl',2);done('Neuer Look beim Friseur: '+HAIRS[arg].n+'.','buy');return}
+  if(id==='avhc'){const L=avLook();if(!arg){L.hc=null;save();render();return}if(!HAIRC[arg]||p.money<px$(60))return;p.money-=px$(60);L.hc=arg;done('Frisch gefärbt.','buy');return}
   return f(id,arg)}}
 /* Wirkung der Kleidung */
 {const _py=perkYear;perkYear=function(R0){_py(R0);try{if(!p||p.prison)return;const L=avLook();if(L.wa==='smartwatch')add('ge',1);if(L.top==='designer'&&!L.o||L.o==='designer')addRuf(1);

@@ -1,0 +1,17 @@
+/* Szenen-Hintergründe: Bühne als Kopfbereich in Dialogen und Minispielen.
+   Die Art ist reine Deko (aria-hidden), Text steht darunter auf der Kartenfläche.
+   Farben der Art sind theme-unabhängig; nur der Übergang unten blendet in die Karte. */
+.dlg .scene.buehne{height:96px;position:relative;overflow:hidden;flex:none}
+.dlg .scene.buehne svg{width:100%;height:100%;display:block}
+.dlg .scene.buehne::after{content:"";position:absolute;inset:auto 0 0 0;height:34px;background:linear-gradient(transparent,var(--card));pointer-events:none}
+:root[data-theme=aurora] .dlg .scene.buehne::after{background:linear-gradient(transparent,rgba(30,18,56,.95))}
+/* Einfache Dialoge (inkl. Minispiel-Fragen): Bühne blutet bis an die Kartenkanten */
+.dlg:not(.stage)>.scene.buehne{margin:-22px -18px 0;border-radius:24px 24px 0 0}
+/* Bühnen-Dialoge (mgOpen) haben kein Padding, die Bühne sitzt direkt oben */
+.dlg.stage>.scene.buehne{height:104px}
+.dlg.mitbuehne{max-height:calc(100dvh - 36px);overflow-y:auto}
+/* Kleine Bildschirme: Bühne schrumpft, Frage und Antworten bleiben sichtbar */
+@media (max-height:640px){
+  .dlg .scene.buehne{height:68px}
+  .dlg.stage>.scene.buehne{height:72px}
+}

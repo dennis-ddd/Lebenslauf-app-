@@ -18,6 +18,8 @@ const APPTIP={leben:'Hier siehst du deine Werte, Ziele, deinen Ruf und deinen Le
  familie:'Kinder fördern, Eltern anrufen, Stammbaum ansehen und dein Testament festlegen.',freizeit:'Hobbys, Sport, Reisen und Kurse. Hier steigerst du deine Werte.',strasse:'Kleine und große Verbrechen. Schnelles Geld, aber Fahndung und Gefängnis drohen.',
  bank:'Konto, Kredite, Festgeld und Bonität. Achte auf den Leitzins.',boerse:'Aktien kaufen und verkaufen. Kurse schwanken jedes Jahr, Nachrichten helfen beim Einschätzen.',wohnen:'Mieten, kaufen, einrichten, Immobilien vermieten und renovieren.',
  garage:'Autos kaufen und pflegen. Ein Fahrer bringt dir mehr Aktionen.',shop:'Geräte, Kleidung und mehr. Manche Dinge schalten neue Möglichkeiten frei, zum Beispiel ein Smartphone für Klick.',erfolge:'Erfolge dieses Lebens und deine Sammlung, die für alle Leben gilt.',einst:'Töne, Design, Spielablauf und Tutorial kannst du hier jederzeit ändern.'};
-function tipCard(id){if(O.tut===false||!APPTIP[id])return '';O.seenTips=O.seenTips||{};if(O.seenTips[id])return '';
+let tipForce={};
+function tipVisible(id){if(!APPTIP[id])return false;if(tipForce[id])return true;O.seenTips=O.seenTips||{};return O.tut!==false&&!O.seenTips[id]}
+function tipCard(id){if(!tipVisible(id))return '';
   return '<div class="tip2" role="note"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>'+esc(APPTIP[id])+'</span><button data-a="tipok" data-g="'+id+'" aria-label="Tipp schließen">✕</button></div>'}
 

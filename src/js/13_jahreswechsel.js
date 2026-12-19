@@ -31,12 +31,12 @@ function ageUp(){
   // Börse
   ensureStocks();let dv=0;
   STOCKS.forEach(s=>{const o=p.px[s.id];p.prev[s.id]=o;const n=stepPrice(s,o);p.px[s.id]=n;p.hist[s.id].push(n);if(p.hist[s.id].length>80)p.hist[s.id].shift();dv+=(p.sh[s.id]||0)*n*s.div});
-  dv=Math.round(dv);p.money+=dv;
+  dv=Math.round(dv);p.money+=dv;const spOut=sparplanYear();yearFbPend={warn:PY.warn||0,zwang:PY.zwang||0,spar:spOut>0};
   {const mv=STOCKS.map(s=>[s,(p.px[s.id]/p.prev[s.id]-1)*100]).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]))[0];const pc=Math.abs(mv[1]).toFixed(0);
    const why=mv[1]>=0?pick(['Rekordgewinn gemeldet','neuer Großauftrag','Analysten begeistert','Übernahmegerüchte']):pick(['Gewinnwarnung','Chef tritt zurück','Skandal um Produkte','schwaches Jahr']);
    p.mnews.unshift({a:p.age,t:mv[0].n+' '+(mv[1]>=0?'+':'−')+pc+' %: '+why});p.mnews=p.mnews.slice(0,5)}
   R0.inc=[['Gehalt',sal],['Ausbildungsvergütung',azubi],['Rente',p.pension],['Taschengeld',pocket],['Klick: Abos, Sponsoren, Merch & Werbung',smi],['Klick: Deals & Spenden',p.yr.social],['Dividenden',dv],['Sparzinsen',si],['Mieteinnahmen',HY.rent],['Immobilien: Mieten',PY.rent]].concat(BZ.inc,[['Casino-Gewinne',Math.max(0,p.yr.casino)]]);
-  R0.out=[['Steuern',tax],['Wohnen',wohnen],['Kinder',kids],['Autos',cars],['Haustiere',pets],['Kreditraten',BK.raten],['Personal',HY.staff],['Reparaturen',HY.repair],['Immobilien: Unterhalt & Schäden',PY.cost],['Lebensstil',LY.ls-(LY.gym||0)],['Fitnessstudio-Abo (12 × '+eur((LY.gym||0)/12)+')',LY.gym||0],['Behandlungen',LY.treat]].concat(BZ.out,[['Casino-Verluste',Math.max(0,-p.yr.casino)]]);
+  R0.out=[['Steuern',tax],['Wohnen',wohnen],['Kinder',kids],['Autos',cars],['Haustiere',pets],['Kreditraten',BK.raten],['Personal',HY.staff],['Reparaturen',HY.repair],['Immobilien: Unterhalt & Schäden',PY.cost],['Immobilien: Kreditraten',PY.rate||0],['Lebensstil',LY.ls-(LY.gym||0)],['Fitnessstudio-Abo (12 × '+eur((LY.gym||0)/12)+')',LY.gym||0],['Behandlungen',LY.treat],['Sparplan',spOut]].concat(BZ.out,[['Casino-Verluste',Math.max(0,-p.yr.casino)]]);
   lifeX(R0);p.fin.push({a:p.age,inc:R0.inc.filter(x=>x[1]>0).map(x=>[x[0],Math.round(x[1])]),out:R0.out.filter(x=>x[1]>0).map(x=>[x[0],Math.round(x[1])])});if(p.fin.length>15)p.fin.shift();
   p.yr={social:0,casino:0};
   if(p.money<0){add('gl',-8);if(a>=18){log('Du bist im Minus: '+eur(p.money)+'.');if(!p.parentsGone)msg('mama','Brauchst du Hilfe mit Geld? Sag ruhig Bescheid.')}}
@@ -78,6 +78,6 @@ function recap(R0,then){
   if(ti||to)h+='<div class="mbox"><div class="mt">Einnahmen</div>'+(li(R0.inc,1)||'<div class="mrow"><span>keine</span></div>')+'<div class="mt">Ausgaben</div>'+(li(R0.out,-1)||'<div class="mrow"><span>keine</span></div>')+
     '<div class="mrow tot"><span>Bilanz des Jahres</span><b class="'+(ti-to>=0?'up':'down')+'">'+(ti-to>=0?'+':'−')+eur(Math.abs(ti-to))+'</b></div><div class="mrow"><span>Kontostand</span><b>'+eur(R0.m0)+' → '+eur(p.money)+'</b></div></div>';
   if(evs.length)h+='<div class="mt">Dein Jahr</div><ul class="evl">'+evs.map(e=>'<li>'+esc(e.t)+'</li>').join('')+'</ul>';
-  if(p.gr&&p.gr.a===a)h+=zeugnis();sfx(O.mel&&UL[O.mel]?O.mel:'bday');vib([30,50,30]);htmlDialog(h,'Weiter',then,'recap');
+  if(p.gr&&p.gr.a===a)h+=zeugnis();sfx(O.mel&&UL[O.mel]?O.mel:'bday');vib([30,50,30]);yearFb();htmlDialog(h,'Weiter',then,'recap');
 }
 

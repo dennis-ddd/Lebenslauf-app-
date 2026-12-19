@@ -36,7 +36,7 @@ Object.assign(SFX,{m_party:[[523,.08],[659,.08],[784,.08],[659,.08],[1047,.3]],m
 const wallOk0=wallOk;
 function wallUsable(i){const w=WALLS[i];if(!w)return false;return w[2]?!!UL[w[2]]:wallOk0(i)}
 function checkUnlocks(){if(!p)return;Object.keys(ULD).forEach(k=>{if(UL[k])return;let ok=false;try{ok=ULD[k][3]()}catch(e){errLog(e)}
-  if(ok){UL[k]=1;try{localStorage.setItem(UKEY,JSON.stringify(UL))}catch(e){errLog(e)}p.newUL=(p.newUL||0)+1;log('Freigeschaltet für alle Leben: '+ULD[k][1]+' ('+ULT[ULD[k][0]]+').');toast('Freigeschaltet: '+ULD[k][1]);sfx('big');vib([40,30,40])}})}
+  if(ok){UL[k]=1;try{localStorage.setItem(UKEY,JSON.stringify(UL))}catch(e){errLog(e)}p.newUL=(p.newUL||0)+1;log('Freigeschaltet für alle Leben: '+ULD[k][1]+' ('+ULT[ULD[k][0]]+').');toast('Freigeschaltet: '+ULD[k][1]);fb('big')}})}
 const curTitle=()=>O.title&&UL[O.title]&&ULD[O.title]?ULD[O.title][1]:'';
 const curFrame=()=>O.frame&&UL[O.frame]&&ULD[O.frame]?ULD[O.frame][4]:'';
 let eTab='erfolge';

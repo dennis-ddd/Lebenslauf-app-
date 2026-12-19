@@ -16,8 +16,8 @@ const once=k=>p.once[k]===p.age,setOnce=k=>{p.once[k]=p.age};
 function econYear(){const e=p.econ;let r=clamp(curInfl()+(2.2-curInfl())*.3+(Math.random()*2-1)*.9,.2,7.5);if(ch(.06))r=clamp(r+R(2,4),.2,9.5);
   e.infl.push(+r.toFixed(1));e.lz.push(+clamp(r+.4+(Math.random()-.5)*1.2,0,7).toFixed(1));if(e.infl.length>40){e.infl.shift();e.lz.shift()}e.idx*=1+r/100;return r}
 function mkLoan(a,rate,n){const i=rate/100,pay=Math.round(i>0?a*i/(1-Math.pow(1+i,-n)):a/Math.max(1,n));return {amt:a,rate,n,left:n,pay}}
-const loanSum=()=>(p.loans||[]).reduce((t,l)=>t+l.amt,0),fgSum=()=>(p.fg||[]).reduce((t,f)=>t+f.amt,0);
-function bonitaet(){const inc=(p.job?p.job.pay:0)+p.pension;return clamp(Math.round(35+Math.min(30,inc/2500)+Math.min(25,Math.max(0,netWorth())/40000)-loanSum()/Math.max(10000,inc*2)*12+(p.bon-70)),0,100)}
+const loanSum=()=>(p.loans||[]).reduce((t,l)=>t+l.amt,0)+(p.props||[]).reduce((t,pr)=>t+(pr.loan?pr.loan.amt:0),0),fgSum=()=>(p.fg||[]).reduce((t,f)=>t+f.amt,0);
+function bonitaet(){const inc=(p.job?p.job.pay:0)+p.pension;return clamp(Math.round(35+Math.min(30,inc/2500)+Math.min(25,Math.max(0,netWorth())/40000)-(p.loans||[]).reduce((t,l)=>t+l.amt,0)/Math.max(10000,inc*2)*12+(p.bon-70)),0,100)}
 const bonTxt=b=>b>=80?'Sehr gut':b>=60?'Gut':b>=40?'Mittel':b>=20?'Schwach':'Schlecht';
 const maxLoan=()=>p.age<18?0:Math.round(((((p.job?p.job.pay:0)+p.pension)*3+Math.max(0,netWorth())*.5+5000)*bonitaet()/100)/1000)*1000;
 const loanRate=()=>+Math.max(.5,curLz()+2+(100-bonitaet())/12-(perk('bankkfm')?1:0)).toFixed(1);
@@ -41,12 +41,19 @@ function fixedCosts(){const L=[];const a=p.age,H=HOMES[p.home];
   const d=DIET[p.ls.diet];if(d.c)L.push(['Ernährung: '+d.n,px$(d.c)]);if(VORS[p.ls.vors].c)L.push(['Vorsorge',px$(VORS[p.ls.vors].c)]);
   if(p.gym)L.push([GYM[p.gym].n,px$(GYM[p.gym].c)]);p.clubs.forEach(c=>L.push([CLUBS[c].n,px$(CLUBS[c].c)]));
   (p.props||[]).forEach(pr=>L.push(['Unterhalt '+propName(pr),Math.round(pr.val*.008)]));
+  (p.props||[]).forEach(pr=>{if(pr.loan)L.push(['Rate '+propName(pr),pr.loan.pay])});
   p.loans.forEach((l,i)=>L.push(['Kreditrate '+(i+1),l.pay]));
   return L;
 }
 function bars(arr,hi){const mx=Math.max(...arr,1);return '<div class="vbars">'+arr.map((v,i)=>'<i style="height:'+Math.max(6,v/mx*100)+'%"'+(i===arr.length-1?' class="hi"':'')+'></i>').join('')+'</div>'}
 function viewBank(){ensureEcon();const R2=rates(),b=bonitaet(),nw=netWorth(),minor=p.age<18;
   const born=p.econ.idx;let h='';
+  const last4=String(1000+Math.abs(p.seed||0)%9000);
+  h+='<section class="bankcard" aria-label="Deine Bankkarte"><div class="bc-top"><span class="bc-bank">Hansebank</span><svg class="bc-wave" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8.5a5 5 0 0 1 0 7M9.5 6a8.5 8.5 0 0 1 0 12M13 3.5a12 12 0 0 1 0 17"/></svg></div>'+
+    '<div class="bc-chip" aria-hidden="true"><i></i></div>'+
+    '<div class="bc-lbl">Kontostand</div><div class="bc-saldo'+(p.money<0?' neg':'')+'">'+eur(p.money)+'</div>'+
+    '<div class="bc-num" aria-hidden="true">•••• •••• •••• '+last4+'</div>'+
+    '<div class="bc-bot"><span class="bc-name">'+esc((p.first+' '+p.last).toUpperCase())+'</span><span class="bc-sub">Sparkonto '+eur(p.sav)+(stockVal()>=1?' · Depot '+eur(stockVal()):'')+'</span></div></section>';
   // Vermögen
   const parts=[['Konto',Math.max(0,p.money),'#1E9E6A'],['Sparkonto',p.sav,'#2B59C3'],['Festgeld',fgSum(),'#8E63D6'],['Depot',stockVal(),'#F28C28'],['Immobilien & Firmen',nw-p.money-p.sav-fgSum()-stockVal()+loanSum(),'#C2408C']].filter(x=>x[1]>0);
   const tot=parts.reduce((s,x)=>s+x[1],0)||1;

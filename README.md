@@ -1,29 +1,46 @@
 # Lebenslauf – Lebenssimulator
 
-Ein Lebenssimulator für das Handy: Lebe ein ganzes Leben in einer zufällig erzeugten 3D-Stadt – mit Schule, Ausbildung, Studium, 23 Berufen, Liebe, Familie, Haustieren, Wohnungen, Autos, Börse, Kriminalität und der Social-Media-App „Klick“ samt Influencer-Karriere.
+**[▶ Jetzt spielen](https://dennis-ddd.github.io/Lebenslauf-app-/)**
+
+Ein Lebenssimulator fürs Handy: Lebe ein ganzes Leben in einer zufällig erzeugten 3D-Stadt – von der Spielzeugkiste bis zur Rente, mit Schule, Ausbildung, Studium, Berufen, Liebe, Familie, Haustieren, Wohnungen, Autos, Börse, Immobilien, Casino, Kriminalität und der Social-Media-App „Klick“ samt Influencer-Karriere. Danach geht es mit deinen Kindern weiter.
+
+
+## Das Besondere: Die Funktionen wachsen mit dir
+
+Das Handy eines Erwachsenen enthält alle Hauptfunktionen – aber als Kind hast du noch keins. Stattdessen stecken die „Apps“ in Gegenständen, die zu deinem Alter passen:
+
+| Alter | Gegenstand | So fühlt es sich an |
+|---|---|---|
+| 0–5 | **Spielzeugkiste** | Warme Holzkiste mit Teddy, Familie, Stickern und Sparschwein |
+| 6–9 | **Schulranzen** | Blauer Ranzen mit Stundenplan-Zettel, Hausaufgaben, Funkgerät und Vordertasche |
+| 10–17 | **Kinderhandy** | Klobiges Tastenhandy, kleines blaues Display, Speicher fast voll, manches gesperrt |
+| 18+ | **Smartphone** | Alle Apps, Home-Widgets, App Store |
+| Zukunft | **Glas-Handy** | Hauchdünne Glas-Oberfläche ab dem Spieljahr 2048 |
+
+
+## Features
+
+- **Lebendige 3D-Stadt** mit Vierteln, Tag und Nacht, Jahreszeiten, Wetter (Sonne, Regen, Schnee), Fußgängern, Autos, Vögeln und Saisonfesten wie Weihnachtsmarkt und Stadtfest
+- **Ganzes Leben**: Kindheit, Schule, Ausbildung, Studium, 23 Berufe mit Minispielen, Karriere, Liebe, Heirat, Kinder, Haustiere, Rente – und danach als Kind weiterspielen
+- **Geld wie im echten Leben**: Job, Bank, Kredite, Aktien mit Sparplan und Charts, Immobilien kaufen, vermieten und finanzieren, eigene Geschäfte
+- **Casino** mit Roulette-Rad, Spielautomat und Blackjack
+- **„Klick“**: eigene Social-Media-App mit Feed, Followern, Kanal und Influencer-Karriere
+- **Minispiele** in Schule und Beruf: Quiz, Kopfrechnen, Diagnose, Werkstatt, Merken, Elfmeter und mehr – mit Serien, Schwierigkeitsstufen und eigenen Bühnen
+- **Ereignisse mit Folgen**: Entscheidungen wirken Jahre später nach, die Stadt erinnert sich
+- **Offline spielbar** als installierbare App (PWA), Spielstand bleibt auf deinem Gerät
+
 
 ## Spielen und installieren
 
-1. Auf GitHub: **Settings → Pages → Build and deployment → Source: „Deploy from a branch“**, Branch **main**, Ordner **/ (root)**, speichern.
-2. Nach 1–2 Minuten ist das Spiel unter `https://dennis-ddd.github.io/Lebenslauf-app-/` erreichbar.
-3. Auf dem Handy öffnen:
-   - **Android (Chrome):** Menü (drei Punkte) → **App installieren** bzw. **Zum Startbildschirm hinzufügen**.
-   - **iPhone (Safari):** Teilen-Knopf → **Zum Home-Bildschirm**.
+Einfach im Handy-Browser öffnen: **https://dennis-ddd.github.io/Lebenslauf-app-/**
 
-## Updates
+Als App installieren:
+- **Android (Chrome):** Menü (drei Punkte) → **App installieren** bzw. **Zum Startbildschirm hinzufügen**
+- **iPhone (Safari):** Teilen-Knopf → **Zum Home-Bildschirm**
 
-Neue Versionen landen automatisch in der App: Beim nächsten Öffnen mit Internet wird die neueste Version geladen. Ohne Internet startet die zuletzt geladene Version.
+Neue Versionen landen automatisch in der App: Beim nächsten Öffnen mit Internet wird die neueste Version geladen, Update-Notizen stehen im Spiel. Ohne Internet startet die zuletzt geladene Version. Der Spielstand wird nur auf dem jeweiligen Gerät gespeichert.
 
-Der Spielstand wird nur auf dem jeweiligen Gerät gespeichert.
-
-## Dateien
-
-- `index.html` – das komplette Spiel
-- `manifest.webmanifest` – App-Name, Symbol und Farben für die Installation
-- `sw.js` – sorgt für Offline-Start und Updates
-- `icons/` – App-Symbole
-
-## Aufbau des Codes
+## Entwicklung
 
 Das Spiel wird aus Modulen in `src/` gebaut. `index.html` ist das fertige Ergebnis und wird nicht direkt bearbeitet.
 
@@ -31,11 +48,12 @@ Das Spiel wird aus Modulen in `src/` gebaut. `index.html` ist das fertige Ergebn
 src/shell.html    HTML-Grundgerüst
 src/css/          Design
 src/js/00–33      Spielmodule, z. B. 05_geschaefte.js, 11_immobilien.js, 23_kinder_generationen.js
+vendor/           Three.js und Fonts (lokal, kein CDN)
 build.py          setzt alles zu index.html zusammen
 tests/            automatische Tests (siehe tests/README.md)
 ```
 
-Nach jeder Änderung: `python3 build.py`, dann die Tests laufen lassen.
+Nach jeder Änderung: `python3 build.py`, dann `node tests/alle.js` laufen lassen. Bei jedem Push auf `main` prüft die CI automatisch Build, Aktualität der `index.html` und die komplette Testsuite.
 
 ## Namen bearbeiten
 

@@ -1,7 +1,7 @@
 /* ================= Neue Spielarten: Merken, Suchbild, Sortieren, Elfmeter, Baukasten ================= */
-let MGID=0;function mgOpen(h){const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg stage mg mg2';d.dataset.mg=++MGID;d.innerHTML='<div class="sbody">'+h+'</div>';m.classList.add('on');return d}
+let MGID=0,MGSCENE=null;function mgOpen(h){const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg stage mg mg2'+(MGSCENE?' mitbuehne':'');d.dataset.mg=++MGID;d.innerHTML=(typeof buehneHead==='function'?buehneHead(MGSCENE):'')+'<div class="sbody">'+h+'</div>';m.classList.add('on');return d}
 function mgClose(){document.getElementById('modal').classList.remove('on')}
-const mgFin=(d,ok,txt,cb,ms)=>{const id=d.dataset.mg;const f=d.querySelector('.mgfb');if(f){f.className='mgfb '+(ok?'ok':'no');f.textContent=txt}sfx(ok?'coin':'bad');setTimeout(()=>{if(d.dataset.mg===id)mgClose();cb(ok)},ms||900)};
+const mgFin=(d,ok,txt,cb,ms)=>{const id=d.dataset.mg;const f=d.querySelector('.mgfb');if(f){f.className='mgfb '+(ok?'ok':'no');f.textContent=txt}if(ok){sfx('ok');vib(25)}else fb('bad');setTimeout(()=>{if(d.dataset.mg===id)mgClose();cb(ok)},ms||900)};
 /* 1) Merken: Reihenfolge einprägen und nachtippen */
 const MEMOSET={
   memo:{h:'Reihenfolge merken',p:'Schau genau hin und tippe die Gegenstände danach in derselben Reihenfolge.',s:['🍎','🚲','🎸','⚽','🌻','🔑','📚','🧸','🚀'],n:['Apfel','Fahrrad','Gitarre','Ball','Sonnenblume','Schlüssel','Bücher','Teddy','Rakete']},
@@ -45,7 +45,7 @@ const CHATM=[['Wie heißt dein Setup? Sieht mega aus!',0],['Grüße aus Hamburg!
 function wischRound(tt,lvl,cb,set,head){const W=WISCH[set||'paket'],n=set==='chat'?8:Math.min(7,3+lvl);let k=0,ok=0,serie=0,cur=W.gen();
   const d=mgOpen('<h2>'+esc(tt)+'</h2>'+(head||'')+'<p>'+W.p+'</p><div class="mgcard" id="mgc"></div><div class="mgbins">'+W.bins.map((b,i)=>'<button class="btn '+(i===1&&set==='chat'?'r':'o')+'" data-b="'+i+'">'+b+'</button>').join('')+'</div><div class="mgfb" id="mgf">1 von '+n+'</div>');
   const c=d.querySelector('#mgc'),f=d.querySelector('#mgf'),showC=()=>{c.className='mgcard in';c.innerHTML=set==='chat'?'<small>'+esc(pick(FANS))+'</small>'+esc(cur[0]):'<small>Paket</small><b>PLZ '+cur[0]+'</b>'};showC();
-  d.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(k>=n)return;const r=+b.dataset.b===cur[1];if(r){ok++;serie++}else serie=0;sfx(r?'coin':'bad');
+  d.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{if(k>=n)return;const r=+b.dataset.b===cur[1];if(r){ok++;serie++}else serie=0;if(r&&serie>=3)fb('serie');else if(r){sfx('ok');vib(25)}else fb('bad');
     b.classList.add(r?'mgok':'mgno',r?'mgpulse':'mgshake');setTimeout(()=>b.classList.remove('mgok','mgno','mgpulse','mgshake'),380);
     c.className='mgcard out '+(r?'ok':'no');k++;
     f.className='mgfb '+(r?'ok':'no');f.textContent=(k<n?(k+1)+' von '+n+' · '+ok+' richtig':ok+' von '+n+' richtig')+(serie>=3?' · '+serie+' in Folge!':'');
@@ -64,7 +64,7 @@ Object.assign(MGN,{memo:['Merken','Merk dir die Reihenfolge.'],check:['Checklist
   if(noDom())return cb(autoMG(n,p.st.in),true,{fast:0,lvl:mgLvlOf(type),neuLvl:mgLvlOf(type),serie:0});
   /* Adaptive Stufe verschiebt die bisherige Runden-Steigerung: normal = wie früher,
      leicht startet eine Stufe tiefer, knifflig eine höher (längere Sequenzen, mehr Felder, mehr Bluffs). */
-  let sc=0,i=0,serie=0,best=0,fast=0;const res=[],lvl=mgLvlOf(type);
+  let sc=0,i=0,serie=0,best=0,fast=0;const res=[],lvl=mgLvlOf(type);MGSCENE=typeof mgScene==='function'?mgScene(type,title,opts):(opts&&opts.buehne);
   const step=()=>{if(i>=n){const neuLvl=mgAdapt(type,sc,n);return cb(sc,false,{fast:mgZeitAn()?fast:0,lvl,neuLvl,serie:best})}
     i++;const eff=clamp(lvl-1+i,0,4),t0=Date.now();
     MGX[type](title+' · '+i+' von '+n,eff,ok=>{ok=!!ok;
@@ -76,5 +76,5 @@ Object.assign(JOBMG,{zeitung:'wisch',lager:'wisch',paket:'wisch',bus:'halt',pilo
   const seq=Array.from({length:3},()=>R(0,1)),nm=['Links','Rechts'];let k=0,steps=0;
   const d=mgOpen('<h2>Laufen lernen</h2><p>Mama zeigt es vor: <b>'+seq.map(s=>nm[s]).join(' · ')+'</b>. Gleich verschwindet der Tipp!</p><div class="mgsteps" id="mgs">0 Schritte</div><div class="mgbins"><button class="btn o" data-b="0" disabled>Linker Fuß</button><button class="btn o" data-b="1" disabled>Rechter Fuß</button></div>');
   setTimeout(()=>{const pp=d.querySelector('p');if(pp)pp.textContent='Jetzt du! Welcher Fuß kommt zuerst?';d.querySelectorAll('[data-b]').forEach(b=>b.disabled=false)},2200);
-  d.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.b===seq[k];k++;if(ok){steps++;sfx('coin')}else sfx('bad');d.querySelector('#mgs').textContent=(ok?'':'Plumps! ')+steps+' Schritt'+(steps===1?'':'e');
+  d.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.b===seq[k];k++;if(ok){steps++;sfx('ok');vib(20)}else fb('bad');d.querySelector('#mgs').textContent=(ok?'':'Plumps! ')+steps+' Schritt'+(steps===1?'':'e');
     if(!ok||k>=3){d.querySelectorAll('[data-b]').forEach(x=>x.disabled=true);setTimeout(()=>{mgClose();cb(steps)},900)}})}}

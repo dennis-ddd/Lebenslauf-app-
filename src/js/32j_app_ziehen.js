@@ -12,7 +12,7 @@ if(document.addEventListener){
     const d=APD={el:a,box:a.parentNode,x:e.clientX,y:e.clientY,id:e.pointerId,on:false};
     d.tm=setTimeout(()=>{if(APD!==d)return;d.on=true;const r=a.getBoundingClientRect();d.dx=d.x-r.left;d.dy=d.y-r.top;
       const gh=d.gh=a.cloneNode(true);gh.classList.add('dragghost');gh.style.width=r.width+'px';gh.style.left=(d.x-d.dx)+'px';gh.style.top=(d.y-d.dy)+'px';document.body.appendChild(gh);
-      a.classList.add('dragsrc');document.body.classList.add('appdrag');try{if(O.vib&&navigator.vibrate)navigator.vibrate(25)}catch(_){}},420)});
+      a.classList.add('dragsrc');document.body.classList.add('appdrag');vib(25)},420)});
   document.addEventListener('pointermove',e=>{const d=APD;if(!d||e.pointerId!==d.id)return;
     if(!d.on){if(Math.hypot(e.clientX-d.x,e.clientY-d.y)>10){clearTimeout(d.tm);APD=null}return}
     e.preventDefault();d.gh.style.left=(e.clientX-d.dx)+'px';d.gh.style.top=(e.clientY-d.dy)+'px';

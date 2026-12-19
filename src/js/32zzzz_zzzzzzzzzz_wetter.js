@@ -10,7 +10,8 @@
 const CW_SEASONS=['fruehling','sommer','herbst','winter'];
 const CW_SEASON_N={fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst',winter:'Winter'};
 const CW_WX_N={sonnig:'Sonnig',bewoelkt:'Bewölkt',regen:'Regen',schnee:'Schnee'};
-const cwReduced=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
+/* Reduzierte Bewegung: OS-Einstellung ODER In-Game-Schalter (lessMotion) */
+const cwReduced=()=>{try{return (typeof lessMotion==='function'&&lessMotion())||matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){return false}};
 function cwOverride(){try{if(typeof window!=='undefined'&&window.__stadtWetter)return window.__stadtWetter;
   const s=localStorage.getItem('lebenslauf.wetter');return s?JSON.parse(s):null}catch(e){return null}}
 function cwState(){const ov=cwOverride()||{},year=typeof yearNow==='function'?yearNow():1990+(p?p.age:30),seed=p?p.seed:1;
@@ -90,6 +91,8 @@ function cwBuild(){if(!G||!G.scene||!G.root||typeof THREE==='undefined')return;
     G.cw.cloudData=[];for(let i=0;i<nC;i++){const cl=Math.floor(i/3);
       G.cw.cloudData.push({x:(R()-.5)*300,y:47+R()*15,z:(R()-.5)*300,sx:5+R()*8,sy:1.4+R()*1.2,sz:3+R()*3,sp:.7+R()*.8,off:(i%3-1)*5,cl})}
     im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;root.add(im);
+    G.cw.cloudData.forEach((c,i)=>{o.rotation.set(0,0,0);o.position.set(c.x+c.off,c.y,c.z);o.scale.set(c.sx,c.sy,c.sz);o.updateMatrix();im.setMatrixAt(i,o.matrix)});
+    im.instanceMatrix.needsUpdate=true;
     G.cw.clouds=im;G.cw.cloudM=im.material;G.cw.cloudN=nC}
   /* Vögel: zwei Flügel pro Vogel, kreisen über der Stadt */
   if(q.det){const nB=8,im=new THREE.InstancedMesh(keep(new THREE.BoxGeometry(1.7,.08,.5)),
@@ -155,7 +158,7 @@ loop=function(t){if(G&&G.run&&G.cw&&!document.hidden){const dt=Math.min(.06,(t-(
         o.rotation.set(.12,0,.08);o.scale.set(1,1,1);o.position.set(u.x+x,2.15,u.z+z);o.updateMatrix();
         G.cw.umb.setMatrixAt(i,o.matrix)});G.cw.umb.instanceMatrix.needsUpdate=true}
     if(G.cw.flags){const pulse=rm?1:1+Math.sin(t/420)*.07;
-      G.cw.flagSpots.forEach((s,i)=>{o.rotation.set(0,Math.sin(t/900+i)*.25,0);o.scale.set(pulse,1,1);
+      G.cw.flagSpots.forEach((s,i)=>{o.rotation.set(0,rm?0:Math.sin(t/900+i)*.25,0);o.scale.set(pulse,1,1);
         o.position.set(s.x+1.22*pulse,s.y+2.8,s.z);o.updateMatrix();G.cw.flags.setMatrixAt(i,o.matrix)});
       G.cw.flags.instanceMatrix.needsUpdate=true}}
   _cwLoop(t)};

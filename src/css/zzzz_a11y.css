@@ -1,0 +1,121 @@
+/* ================= Barrierefreiheit (additiv, lädt zuletzt) =================
+   Nur Lesbarkeit/Bedienung: Kontraste gezielt angehoben (gemessen, Ziel
+   >= 4,5:1 für Fließtext), kleinste Schriften und Touch-Ziele vergrößert,
+   sichtbarer Fokus, reduzierte Bewegung lückenlos. Keine Layout-Umbauten,
+   Altersstufen-Designs (Kiste/Ranzen/Kinderhandy) bleiben wie sie sind,
+   nur ihre Textfarben werden dunkler/heller wo nötig. Datei löschen =
+   alter Stand (bis auf vendor/ und die Wetter-Bewegungsbremse im JS). */
+
+/* ---------- Sichtbarer Fokus (auch auf hellem Grund und in der Kiste) ---------- */
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,
+[tabindex]:focus-visible,a:focus-visible,summary:focus-visible{
+  outline:3px solid light-dark(#A34E0A,#FFB03A);outline-offset:2px}
+body:has(.phone.kidw.kiste) :focus-visible,body:has(.phone.kidw.ranzen) :focus-visible{
+  outline-color:#8A4A12}
+/* Suchfelder hatten outline:none – Fokus am ganzen Feld zeigen */
+.appsearch:focus-within,.srbar:focus-within{
+  outline:3px solid light-dark(#A34E0A,#FFB03A);outline-offset:2px}
+.appsearch input:focus-visible,.srbar input:focus-visible{outline:none}
+::placeholder{opacity:.78}
+.appsearch.oncard input::placeholder{opacity:.78}
+
+/* ---------- Kontraste: Hauptknöpfe (weißer Text auf Verlauf) ---------- */
+/* Vorher: weiß auf #FF8A3D = 2,35:1, auf #FF4D6D = 3,21:1, auf #0E9F7E = 3,34:1 */
+/* niedrige Spezifität, damit .btn.o/.btn.g/Dialog-/Casino-Varianten gewinnen */
+.btn{background:#0B7A61}              /* 5,29:1 */
+.btn.o{background:linear-gradient(135deg,#BE4E0C,#C21847)}     /* 4,90 / 5,97:1 */
+:root[data-theme=aurora]{--au-go:linear-gradient(100deg,#B85E14 0%,#BE2A5C 55%,#7B4BE0 100%);
+  --au-tq:linear-gradient(120deg,#0E8578,#1F6FD0)}             /* 4,52-5,35 / 4,52+4,95:1 */
+:root[data-theme=aurora] .sch[aria-pressed=true]{
+  background:linear-gradient(135deg,#6A3ED6,#0E8578)}          /* 6,42 / 4,52:1 */
+.sn{background:linear-gradient(135deg,#BE4E0C,#C21847 60%,#7B4BE0)}
+/* Zeilen-Knöpfe waren gold auf transparent – in Hell nur 1,53:1 */
+:root:not([data-theme=aurora]) .row .btn.o,:root:not([data-theme=aurora]) .wcard .btn.o{
+  color:light-dark(#9A3F14,#F0CC87)!important;
+  box-shadow:inset 0 0 0 1.5px light-dark(rgba(154,63,20,.55),rgba(240,204,135,.55))!important}
+.bub.me{background:linear-gradient(135deg,#0A6E57,#0C7A5F)}    /* vorher bis 2,55:1 */
+.badge,.onair{background:#D81F42}                               /* 5,01 statt 3,48:1 */
+.badge.nb{background:#0B7A61}
+.avtag.s{background:#0B7268}
+.chip.down{color:light-dark(#B42318,#FF9A9A)}
+.live-btn{background:linear-gradient(135deg,#D62632,#C2306A)!important}
+.dlg .ch .btn.mgok,.mgbins .btn.mgok{background:#1E7A4C!important;border-color:#1E7A4C!important}
+/* Casino-Jetons: Betragstext auf Grün/Lila war 3,41 / 4,28:1 */
+.chipb{background:#0B7A61}.chipb:nth-child(3){background:#177A52}.chipb:nth-child(5){background:#7A4BC4}
+/* Bankkarte: Verlauf dunkler, Beschriftung fast deckend (vorher 2,73:1) */
+.bankcard{background:radial-gradient(120% 160% at 100% 0%,rgba(95,227,168,.35),transparent 55%),
+  linear-gradient(135deg,#0F4230,#146B47 55%,#0A5A3E)}
+.bc-lbl{opacity:.92}
+/* Goldene Überschriften/Labels waren in Hell/Dunkel-Klassik 1,62:1 */
+:root:not([data-theme=aurora]) .diary h3,:root:not([data-theme=aurora]) .kmon,
+:root:not([data-theme=aurora]) .kmem span,:root:not([data-theme=aurora]) .vals .vsum b,
+:root:not([data-theme=aurora]) .helpbox a{color:light-dark(#8A5A00,#F6C453)}
+.inv small,.cevs .lbl{color:light-dark(#A8431A,#FFB27A)}
+/* Retro-Nokia: inaktive Tab-Beschriftung war 2,32:1 */
+:root[data-theme=aurora][data-era=retro] .tbb{color:#7FA6D9}   /* 7,50:1, aktiv bleibt Gold */
+/* Spielzeugkiste: Braun-Töne dunkler, Knopf Terracotta statt Pastell */
+.kiste .kwhero span,.kiste .news small{color:#7E5533}
+.kiste .rings .rw small,.kiste .kwmore small{color:#744A28!important}
+body:has(.phone.kidw.kiste) .note,body:has(.phone.kidw.kiste) small{color:#7E5533}
+body:has(.phone.kidw.kiste) .tbb{color:#7E5533}
+body:has(.phone.kidw.kiste) .tbb[aria-current="page"]{color:#A8432A}
+.kiste .kwchip,.kiste .kwb{background:#B84A30}                  /* weiß darauf 5,17:1 */
+body:has(.phone.kidw.kiste) .btn{background:#B84A30!important}
+body:has(.phone.kidw.kiste) .tbup #up{background:#B84A30!important}
+/* Schulranzen: Zeitungs-Kleinschrift war 4,25:1 */
+.ranzen .news small{color:#75603F}
+
+/* ---------- Schriftgrößen: nichts Wichtiges unter 11px ---------- */
+.tbb{font-size:11.5px}.tbb .badge{font-size:11px}.tbup #up .lbl2 small{font-size:11px}
+.widget small{font-size:11.5px}
+.kwm em{font-size:11px}.lls small{font-size:11.5px}.lls em{font-size:11px}
+.kp small{font-size:11.5px}.srty{font-size:11px}.avtag{font-size:11px}
+.badge.nb{font-size:11px}.kwplan span{font-size:11.5px}.mgcard small{font-size:11.5px}
+
+/* ---------- Touch-Ziele: Hauptaktionen mindestens ~40px ---------- */
+.btn.sm,.rec .btn{min-height:42px}
+.seg button{min-height:42px}.seg.mini button{min-height:40px}
+#cseg button,:root[data-theme=aurora] #cseg button{min-height:40px}
+.cflt button{min-height:42px}
+.back.pill{height:42px}
+.xbtn{width:42px;height:42px}
+.helpbtn{width:40px;height:40px}
+.helpstar{width:42px;height:42px}
+.tip2 button{width:40px;height:40px}
+.pctb,.cas-limb{min-height:40px}
+.morebtn{min-height:40px;padding:8px 4px}
+.bubbles .older{min-height:40px;padding:8px 16px}
+.pgrab{min-height:40px;padding:8px 16px}
+.rchip{min-height:40px}
+.kwgear{min-width:40px;min-height:40px;justify-content:center}
+.kdel{min-width:40px;min-height:40px}
+.schips .sch{min-width:40px}
+#sparcard input[type=range]{height:44px}
+.appsearch{min-height:44px}
+/* Minispiel-Punkte: richtig/falsch nicht nur über Farbe (rund vs. eckig) */
+.mgdot.no{border-radius:3px}
+
+/* ---------- Reduzierte Bewegung ---------- */
+/* Vorher verkürzte eine Regel nur auf 0,01ms – Endlos-Animationen (Blinken,
+   Schweben, Ticker, Stadt-Puls) wären damit zum Stroboskop geworden.
+   Jetzt: gar keine CSS-Animation/Transition, Inhalte bleiben sichtbar. */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;
+    scroll-behavior:auto!important}
+  .ticker{overflow-x:auto;-webkit-mask-image:none;mask-image:none}
+  .ttrack{animation:none!important}
+  .ttrack .tset[aria-hidden="true"]{display:none}
+  .fxn,.fxnum{animation:none!important;opacity:1}
+  .conf{display:none!important}
+}
+/* In-Game-Einstellung „Weniger Bewegung“: dieselben Ausnahmen wie oben
+   (body.lessmotion schaltet Animationen schon global ab) */
+body.lessmotion .fxn,body.lessmotion .fxnum{opacity:1}
+body.lessmotion .conf{display:none!important}
+
+/* ---------- Windows-Kontrastmodus: Knöpfe/Chips mit Rand ---------- */
+@media (forced-colors:active){
+  .btn,.chip,.sch,.opt,.seg button,.tbb{border:1px solid ButtonText}
+  button:focus-visible,input:focus-visible,[tabindex]:focus-visible{
+    outline:3px solid Highlight}
+}

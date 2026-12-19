@@ -20,7 +20,7 @@ function lifeX(R0){ensureLife();
 ACTS.schwaenzen={n:'Schwänzen',d:'Glück +, Zeugnis −',ok:()=>!!p.school&&p.age>=10,f:()=>{p.skipN=(p.skipN||0)+1;add('gl',R(3,6));if(ch(.25)&&!p.parentsGone){p.rel.mama=Math.max(0,p.rel.mama-5);msg('mama','Die Schule hat angerufen. Du warst nicht da?!');return 'Erwischt! Die Schule hat deine Eltern angerufen.'}return 'Ein freier Tag im Park.'}};
 function act5(id,arg){const lock=!!p.prison;
   switch(id){
-  case 'opt':O[arg]=!O[arg];saveO();if(arg==='rival'&&O.rival)ensureLife();if(arg==='snd'&&O.snd)sfx('coin');render();return 1;
+  case 'opt':O[arg]=!O[arg];saveO();if(arg==='rival'&&O.rival)ensureLife();if(arg==='snd'&&O.snd)sfx('coin');if(arg==='vib'&&O.vib)vib(30);render();return 1;
   case 'theme':O.theme=arg;saveO();render();return 1;
   case 'wall':if(wallUsable(+arg)){O.wall=+arg;saveO();render()}return 1;
   case 'mini':O.mini=arg;saveO();render();return 1;

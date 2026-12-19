@@ -6,10 +6,47 @@ function saveO(){try{localStorage.setItem(OKEY,JSON.stringify(O))}catch(e){errLo
 if(!O.au4){O.au4=1;O.theme='aurora';if(O.wall)O.wall++;try{localStorage.setItem(OKEY,JSON.stringify(O))}catch(e){errLog(e)}}
 applyTheme();
 let AC=null;
-const SFX={coin:[[988,.06],[1319,.12]],win:[[523,.09],[659,.09],[784,.09],[1047,.22]],bday:[[523,.12],[523,.1],[587,.22],[523,.22],[698,.22],[659,.36]],msg:[[880,.06],[1175,.09]],bad:[[330,.16],[247,.34]],tap:[[700,.035]],big:[[392,.12],[523,.12],[659,.12],[784,.12],[1047,.3]]};
-function sfx(k){if(!O.snd)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();let t=AC.currentTime+.01;
-  (SFX[k]||SFX.tap).forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=k==='bad'?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.13,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+d+.03);t+=d*.92})}catch(e){errLog(e)}}
-function vib(ms){if(!O.vib)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){errLog(e)}}
+/* ---------- Ton & Vibration ----------
+   Kurze WebAudio-Klänge ohne Dateien, alle dezent und ohne schrille Höhen.
+   Getrennt abschaltbar über O.snd / O.vib (Einstellungen, Default an).
+   Prioritäten + Cooldown verhindern Kakophonie: Ein gleich- oder
+   niederrangiger Klang kurz nach einem wichtigeren wird geschluckt
+   (z. B. der Tap nach einem Erfolgs- oder Kaufklang). Fehler bleiben still. */
+const SFX={coin:[[988,.06],[1319,.12]],win:[[523,.09],[659,.09],[784,.09],[1047,.22]],bday:[[523,.12],[523,.1],[587,.22],[523,.22],[698,.22],[659,.36]],msg:[[880,.06],[1175,.09]],bad:[[330,.16],[247,.34]],tap:[[700,.035]],big:[[392,.12],[523,.12],[659,.12],[784,.12],[1047,.3]],
+  ok:[[740,.05],[988,.09]],buy:[[587,.07],[880,.11]],sell:[[784,.06],[1047,.07],[1319,.13]],warn:[[392,.14],[330,.24]],serie:[[784,.06],[988,.06],[1175,.13]],
+  jackpot:[[523,.1],[659,.1],[784,.1],[1047,.16],[784,.08],[1047,.12],[1319,.34]]};
+const SFXV={tap:.045,msg:.06,ok:.07,buy:.085,sell:.09,coin:.095,serie:.09,warn:.085,bad:.085,win:.11,big:.115,bday:.11,jackpot:.12};
+const SFXP={tap:1,msg:1,ok:1,buy:2,sell:2,coin:2,serie:2,warn:3,bad:3,win:3,big:3,bday:3,jackpot:4};
+let sfxLast={t:0,p:0,k:''},vibLast=0;
+function acEnsure(){try{if(!AC||AC.state==='closed'){AC=new (window.AudioContext||window.webkitAudioContext)();AC._out=AC.createGain();AC._out.gain.value=.9;AC._out.connect(AC.destination)}
+  if(AC.state==='suspended'){const r=AC.resume();if(r&&r.catch)r.catch(()=>{})}return AC}catch(e){return null}}
+/* AudioContext erst nach einer Nutzer-Geste starten (Autoplay-Regeln):
+   erster Tipp/Tastendruck schaltet ihn frei, danach läuft er bereit. */
+try{const acUnlock=()=>{if(O.snd)acEnsure()};document.addEventListener('pointerdown',acUnlock,{passive:true});document.addEventListener('keydown',acUnlock)}catch(e){}
+function sfx(k,delay){if(!O.snd)return;const start=Date.now()+(delay||0),pr=SFXP[k]||2;
+  if(Math.abs(start-sfxLast.t)<110&&pr<=sfxLast.p)return;
+  if(sfxLast.k===k&&Math.abs(start-sfxLast.t)<220)return;
+  const ac=acEnsure();if(!ac)return;sfxLast={t:start,p:pr,k};
+  try{let t=ac.currentTime+.01+(delay||0)/1000;const vol=SFXV[k]||.1;
+  (SFX[k]||SFX.tap).forEach(([f,d])=>{const o=ac.createOscillator(),g=ac.createGain();o.type=(k==='bad'||k==='warn')?'triangle':'sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(ac._out||ac.destination);o.start(t);o.stop(t+d+.03);t+=d*.92})}catch(e){}}
+function vib(ms,delay){if(!O.vib)return;
+  /* Reduzierte Bewegung (OS oder Spieleinstellung) respektieren */
+  try{if(O.lessM||(typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches))return}catch(e){}
+  const start=Date.now()+(delay||0);if(Math.abs(start-vibLast)<180)return;vibLast=start;
+  const go=()=>{if(!O.vib)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+  if(delay)setTimeout(go,delay);else go()}
+/* Klang + passendes Vibrationsmuster in einem: Erfolg doppelt kurz,
+   Warnung länger, Jackpot am längsten. */
+const VIBP={ok:25,buy:20,sell:[25,40,25],coin:30,msg:30,serie:[25,35,25,35,45],win:[35,45,35],big:[45,40,45,40,70],jackpot:[60,40,60,40,120],warn:[90,50,90],bad:[60,40,60]};
+function fb(k){sfx(k);if(VIBP[k])vib(VIBP[k])}
+/* Jahreswechsel: Sparplan-Kauf bzw. Ratenwarnung/Zwangsverkauf werden in
+   ageUp vorgemerkt und erst nach der Geburtstagsmelodie hörbar (Priorität:
+   Zwangsverkauf > Warnung > Sparplan), statt alles gleichzeitig zu spielen. */
+let yearFbPend=null;
+function yearFb(){const q=yearFbPend;yearFbPend=null;if(!q)return;
+  if(q.zwang){sfx('warn',1500);vib([110,60,110],1500)}
+  else if(q.warn){sfx('warn',1500);vib(VIBP.warn,1500)}
+  else if(q.spar){sfx('buy',1500);vib(25,1500)}}
 const WALLS=[['Aurora','radial-gradient(120% 60% at 0% 0%,rgba(123,75,224,.55),transparent 60%),radial-gradient(90% 50% at 100% 40%,rgba(19,179,166,.4),transparent 60%),radial-gradient(90% 50% at 30% 110%,rgba(242,153,74,.4),transparent 60%),rgba(14,8,28,.72)'],['Nachtblau','linear-gradient(160deg,#1B2340,#0B1022)'],['Sonnenuntergang','linear-gradient(160deg,#F5A25D,#C2306A 60%,#3A1F5C)'],['Ozean','linear-gradient(160deg,#1E9ED8,#1B3C7A)'],
   ['Wald','linear-gradient(160deg,#3BB273,#14503A)'],['Aurora','linear-gradient(160deg,#16213E,#1B7F79 50%,#7A4BD6)'],['Gold','linear-gradient(160deg,#3A2E12,#C9A227 60%,#2A220C)'],['Neon','linear-gradient(160deg,#120C2E,#E5407A 55%,#2BD1E6)'],['Marmor','linear-gradient(160deg,#5A6275,#2A2F3A 50%,#7C8396)']];
 const PHONES=[['Kinderhandy','Tasten und ein kleines Display. Telefonieren geht.',1],['Smartphone','Das erste richtige Handy. Kamera ist okay.',3],['Smartphone Pro','Super Kamera: Posts gelingen besser.',5],['Ultra Fold','Faltbar, beste Kamera, alle Hintergründe.',8]];
@@ -89,7 +126,7 @@ function viewEinst(){const t=phoneTier();
   let h='<section class="card"><h2 class="h">Dein Handy</h2>'+row(PHONES[t][0]+(phoneOld()?' (alt)':''),PHONES[t][1]+(phoneOld()?' Der Akku hält kaum noch einen Tag.':''),t<3?btn('goto','shop','Upgrade','o',p.age<10):'<span class="chip">Top</span>')+'</section>';
   h+='<section class="card"><h2 class="h">Hintergrund</h2><div class="walls">'+WALLS.map((w,i)=>'<button class="wall" data-a="wall" data-g="'+i+'" aria-pressed="'+(O.wall===i)+'" aria-label="'+w[0]+'" style="background:'+w[1]+'"'+(wallUsable(i)?'':' disabled')+'>'+(wallUsable(i)?'':'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>')+'</button>').join('')+'</div><p class="note" style="margin-top:8px">Bessere Handys schalten mehr Hintergründe frei, besondere gibt es in der Sammlung (App Erfolge).</p></section>';
   if(p)h+=cfgCard();h+='<section class="card"><h2 class="h">Design</h2><div class="seg full">'+[['aurora','Aurora'],['light','Hell'],['dark','Dunkel'],['auto','System']].map(([k,l])=>'<button data-a="theme" data-g="'+k+'" aria-pressed="'+(O.theme===k)+'">'+l+'</button>').join('')+'</div></section>';
-  h+='<section class="card tgs">'+tog('snd',O.snd,'Töne','Kleine Klänge bei Geld, Erfolgen, Geburtstagen')+tog('vib',O.vib,'Vibration','Kurzes Brummen bei wichtigen Momenten')+tog('rival',O.rival,'Rivale','Eine Person aus deiner Schulzeit fordert dich ein Leben lang heraus')+tog2('fstog',O.fs!==false,'Vollbild beim Start','Blendet die Leiste unten aus. Chrome zeigt dabei einmal kurz einen Hinweis.')+'</section>';
+  h+='<section class="card tgs">'+tog('snd',O.snd,'Töne','Kleine Klänge bei Käufen, Casino, Erfolgen und Geburtstagen')+tog('vib',O.vib,'Vibration','Kurzes Brummen bei Gewinnen, Warnungen und Erfolgen')+tog('rival',O.rival,'Rivale','Eine Person aus deiner Schulzeit fordert dich ein Leben lang heraus')+tog2('fstog',O.fs!==false,'Vollbild beim Start','Blendet die Leiste unten aus. Chrome zeigt dabei einmal kurz einen Hinweis.')+'</section>';
   h+='<section class="card"><h2 class="h">Minispiele bei der Arbeit</h2><div class="seg full">'+[['ask','Fragen'],['play','Immer spielen'],['skip','Überspringen']].map(([k,l])=>'<button data-a="mini" data-g="'+k+'" aria-pressed="'+(O.mini===k)+'">'+l+'</button>').join('')+'</div><p class="note" style="margin-top:6px">Beim Überspringen wird das Ergebnis aus deinen Werten berechnet.</p></section>';
   return h}
 const NCAT={welt:['Welt','#2B59C3'],lokal:['Lokal','#2FA88F'],kultur:['Kultur','#8E63D6'],boerse:['Börse','#158A7A'],promi:['Promis','#E5407A'],gross:['Eilmeldung','#D64545'],rival:['Leute','#F08A24']};
