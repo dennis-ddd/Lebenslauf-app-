@@ -1302,7 +1302,8 @@ details.fold2>.row{padding-left:16px;padding-right:16px}details.fold2.lockd .row
 /* ================= Grafik-Polish (additiv, lädt zuletzt) =================
    Nur Optik: Farben, Tiefe, Abstände, Mikro-Interaktionen.
    Kein Layout-Umbau, keine neuen Abhängigkeiten. Datei löschen = alter Stand.
-   Das Retro-Design (Tastenhandy) bleibt bewusst unangetastet. */
+   Handy, Spielzeugkiste und Schulranzen bleiben bewusst wie vorher:
+   Die Stufen und Handy-Zeitalter (Retro/Smartphone/Zukunft) sind Teil des Spiels. */
 
 /* ---------- Allgemein ---------- */
 ::selection{background:rgba(242,153,74,.38)}
@@ -1323,7 +1324,7 @@ input[type=text]:focus,textarea:focus,select:focus{
   box-shadow:0 1px 0 rgba(30,24,40,.03),0 12px 30px -14px rgba(30,24,40,.22)}
 .h{letter-spacing:-.01em}
 .note{line-height:1.5}
-.num,.top .m b,.pstat,.kwsum,.bigv b{font-variant-numeric:tabular-nums}
+.num,.top .m b,.bigv b{font-variant-numeric:tabular-nums}
 
 /* Knöpfe: weiche Tiefe und Rückmeldung */
 .btn{transition:transform .14s ease,filter .14s ease,box-shadow .14s ease}
@@ -1333,8 +1334,7 @@ input[type=text]:focus,textarea:focus,select:focus{
 @media (hover:hover){
   .btn:not(:disabled):hover{transform:translateY(-1px);filter:brightness(1.07)}
   .row:hover{background:rgba(140,130,170,.08)}
-  .tdi:hover{background:rgba(255,255,255,.07)}
-  .fold:hover,.kwi:hover,.ul:hover,.wcard:hover,.pl:hover,.sch:hover{transform:translateY(-2px)}
+  .ul:hover,.wcard:hover,.pl:hover,.sch:hover{transform:translateY(-2px)}
 }
 .btn:not(:disabled):active{transform:scale(.97);filter:brightness(1.03)}
 
@@ -1375,8 +1375,6 @@ body.tb .age.tbar{backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-fil
 .tbb[aria-current="page"] .i{transform:translateY(-1px) scale(1.08)}
 .tbup #up{box-shadow:0 10px 26px -8px rgba(232,70,124,.8),0 0 0 4px rgba(12,16,32,.92),
   inset 0 1px 0 rgba(255,255,255,.45)}
-.badge{background:linear-gradient(135deg,#FF6B7A,#E5324D);box-shadow:0 4px 10px -3px rgba(229,50,77,.85)}
-.badge.nb{background:linear-gradient(135deg,#2FD08C,#0E9F6E)}
 
 /* ---------- Startbildschirm ---------- */
 .hero{border:1px solid rgba(255,255,255,.22);
@@ -1392,86 +1390,6 @@ body.tb .age.tbar{backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-fil
 @media (hover:hover){.dice:hover{transform:rotate(14deg)}}
 .h2av{box-shadow:0 0 70px rgba(242,153,74,.5),0 0 0 3px rgba(255,255,255,.32),0 0 0 12px rgba(255,255,255,.05)}
 .h2card{box-shadow:0 26px 56px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.16)}
-
-/* ---------- Handy ---------- */
-.phone{position:relative;border-radius:34px;
-  box-shadow:0 30px 64px -26px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.16)}
-.phone.ph0{border-radius:20px}
-/* Glas-Schimmer über dem Display (rein dekorativ, fängt keine Klicks ab) */
-:root:not([data-era=retro]) .phone::after{content:"";position:absolute;inset:0;border-radius:inherit;
-  pointer-events:none;z-index:6;
-  background:linear-gradient(155deg,rgba(255,255,255,.13) 0%,rgba(255,255,255,.03) 32%,transparent 52%)}
-.pstat{background:rgba(8,10,24,.34);border:1px solid rgba(255,255,255,.12);border-radius:999px;
-  padding:6px 13px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
-  font-size:12.5px;letter-spacing:.01em}
-.dayb div{height:7px;box-shadow:inset 0 1px 3px rgba(0,0,0,.4)}
-.dayb i{box-shadow:0 0 8px rgba(255,170,80,.55)}
-.ring{filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
-.ring b{text-shadow:0 1px 4px rgba(0,0,0,.45)}
-.rw small{letter-spacing:.03em}
-.today{border:1px solid transparent;border-radius:20px;
-  background:linear-gradient(160deg,rgba(16,20,44,.62),rgba(10,14,30,.5)) padding-box,
-  linear-gradient(135deg,rgba(240,204,135,.55),rgba(114,232,216,.28) 55%,rgba(255,255,255,.08)) border-box;
-  box-shadow:0 16px 36px -20px rgba(0,0,0,.8)}
-.tdi{border-radius:12px;padding-left:8px;padding-right:8px;transition:background .15s}
-.ic.sm{box-shadow:0 5px 12px -5px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.35)}
-.news{border-radius:18px;box-shadow:0 12px 28px -16px rgba(0,0,0,.75);transition:transform .14s,background .15s}
-@media (hover:hover){.news:hover{transform:translateY(-1px)}}
-.hsec{display:flex;align-items:center;gap:10px}
-.hsec::after{content:"";flex:1;height:1px;
-  background:linear-gradient(90deg,rgba(255,255,255,.28),transparent)}
-.apps{gap:16px 8px}
-.app{gap:7px;font-size:12.5px;letter-spacing:.01em;text-shadow:0 1px 4px rgba(0,0,0,.55)}
-.app .ic{position:relative;border-radius:20px;
-  box-shadow:0 10px 22px -8px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.38),
-  inset 0 -8px 14px rgba(0,0,0,.18);transition:transform .16s,box-shadow .16s}
-:root:not([data-theme=aurora]):not([data-era=retro]) .app .ic::after{content:"";position:absolute;inset:0;
-  border-radius:inherit;pointer-events:none;
-  background:linear-gradient(150deg,rgba(255,255,255,.36) 0%,rgba(255,255,255,.07) 38%,transparent 56%,rgba(0,0,0,.2) 100%)}
-@media (hover:hover){.app:not(:disabled):hover .ic{transform:translateY(-3px) scale(1.04);
-  box-shadow:0 16px 30px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.42)}}
-.app:not(:disabled):active .ic{transform:scale(.93)}
-.app:disabled{opacity:.38;filter:saturate(.4)}
-.fold{background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,.04));
-  border:1px solid rgba(255,255,255,.14);border-radius:20px;
-  box-shadow:0 14px 30px -18px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.14);
-  transition:transform .15s,background .15s}
-.fic{background:rgba(0,0,0,.3);box-shadow:inset 0 2px 8px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
-.ic.mini{box-shadow:0 4px 10px -4px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.35)}
-.fsheet{border-radius:28px;backdrop-filter:blur(20px) saturate(150%);
-  -webkit-backdrop-filter:blur(20px) saturate(150%);
-  box-shadow:0 30px 64px -24px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.16)}
-.fsh b{font-family:'Fredoka',ui-rounded,'Nunito',system-ui,sans-serif;font-size:20px}
-
-/* ---------- Schulranzen / Spielzeugkiste ---------- */
-.phone.kidw{border-radius:34px;
-  background:radial-gradient(90% 42% at 0% 0%,rgba(62,170,168,.5),transparent 70%),
-  radial-gradient(85% 42% at 100% 100%,rgba(149,110,230,.42),transparent 70%),
-  radial-gradient(60% 30% at 85% 8%,rgba(242,153,74,.28),transparent 70%),#0D1B30;
-  box-shadow:0 30px 64px -26px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14)}
-.kwplan span{border-radius:10px;transition:background .16s,color .16s}
-.kwplan span.now{background:linear-gradient(135deg,#3FA8A0,#2B7F8F);
-  box-shadow:0 6px 16px -6px rgba(62,170,168,.8),inset 0 1px 0 rgba(255,255,255,.35)}
-.kwhero{background:linear-gradient(160deg,rgba(255,255,255,.11),rgba(255,255,255,.03));
-  border:1px solid rgba(255,255,255,.14);border-radius:22px;
-  box-shadow:0 18px 38px -22px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.16)}
-.kwhero>img{filter:drop-shadow(0 14px 18px rgba(0,0,0,.5));animation:float 5s ease-in-out infinite}
-.kwht b{font-family:'Fredoka',ui-rounded,'Nunito',system-ui,sans-serif;font-size:20px;letter-spacing:.01em}
-.kwchip{background:rgba(240,204,135,.16);border:1px solid rgba(240,204,135,.45);color:#F6D9A0;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
-.kwchip img{filter:drop-shadow(0 3px 5px rgba(0,0,0,.45))}
-.kwi{background:linear-gradient(165deg,rgba(255,255,255,.1),rgba(255,255,255,.035));
-  border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:6px 2px 9px;
-  box-shadow:0 14px 28px -18px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.14);
-  transition:transform .15s,background .15s}
-.kwi img{filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
-.kwi span{font-size:12.5px}
-.kwb{background:linear-gradient(135deg,#F6D365,#D5A35E);box-shadow:0 4px 10px -3px rgba(213,163,94,.9)}
-.kwm .ic{border-radius:12px;box-shadow:0 7px 16px -7px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.35)}
-.kwm em{font-size:10.5px}
-.kwpig{filter:drop-shadow(0 18px 22px rgba(0,0,0,.5));animation:float 5s ease-in-out infinite}
-.kwsum{font-family:'Fredoka',ui-rounded,'Nunito',system-ui,sans-serif;
-  background:linear-gradient(90deg,#F6D365,#F2994A);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ---------- Sammlung, Erfolge, Kleiderschrank, Album ---------- */
 .ul{border-radius:22px;border:1px solid rgba(140,130,170,.18);
@@ -1536,14 +1454,12 @@ body.tb.placeopen #view2{border-radius:28px 28px 0 0;
   background:radial-gradient(110% 55% at 100% 0%,rgba(255,122,61,.22),transparent 60%),
   radial-gradient(90% 50% at 0% 100%,rgba(14,159,126,.2),transparent 62%),#0E0D13;
   background-attachment:fixed}
-:root[data-theme=light] .phone,:root[data-theme=dark] .phone{
-  box-shadow:0 34px 70px -30px rgba(30,24,40,.55),inset 0 1px 0 rgba(255,255,255,.2)}
 /* ---------- Weniger Bewegung ---------- */
 @media (prefers-reduced-motion:reduce){
-  .btn,.app .ic,.fold,.kwi,.ul,.wcard,.sch,.tdi,.news,.pl,.rot button,.dice,.kwhero>img,.kwpig{
+  .btn,.ul,.wcard,.sch,.pl,.rot button,.dice{
     transition:none!important;animation:none!important}
-  .btn:hover,.fold:hover,.kwi:hover,.ul:hover,.wcard:hover,.pl:hover,.sch:hover,
-  .app:hover .ic,.rot button:hover,.dice:hover{transform:none!important}
+  .btn:hover,.ul:hover,.wcard:hover,.pl:hover,.sch:hover,
+  .rot button:hover,.dice:hover{transform:none!important}
 }
 </style>
 </head>
