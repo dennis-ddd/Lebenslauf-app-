@@ -315,4 +315,4 @@ HOOK.on('view:death',h=>{try{const G=bzGraveGuests();if(!G.length)return undefin
   c+='</section>';
   const a=h.indexOf('id="again"'),i=a>=0?h.lastIndexOf('<button',a):-1;
   return i>=0?h.slice(0,i)+c+h.slice(i):h+c}catch(e){errLog(e,'beziehungen-death')}},62,'beziehungen');
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 37_stadt_reagiert.js. */
