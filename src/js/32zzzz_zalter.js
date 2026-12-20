@@ -25,9 +25,10 @@ QEV.alt_enkeltrick=()=>{const c=px$(8000);return AE('Ein seltsamer Anruf','„Ha
   ['Sofort das Geld überweisen',()=>{p.money-=c;add('gl',-8);mile('Opfer des Enkeltricks','bad');return 'Erst am Abend merkst du: Es war gar nicht dein Enkel. Das Geld ist weg.'}],
   ['Zurückrufen und nachfragen',()=>{add('gl',3);addRuf(2);news('Senior/in entlarvt Telefonbetrüger','lokal');return 'Dein echtes Enkelkind ist ahnungslos. Die Polizei schnappt die Betrüger dank dir.'}],
   ['Einfach auflegen',()=>'Klick. Nicht mit dir.']])};
-QEV.alt_jubilaeum=()=>AE('Euer großes Jubiläum','Seit Jahrzehnten an der Seite von '+p.partner.name+'. Die Kinder wollen ein Fest organisieren.',[
-  ['Großes Fest mit allen',()=>{p.money-=px$(3000);add('gl',10);relUp('partner',10);mile('Jubiläum mit '+p.partner.name,'big');return 'Die ganze Familie tanzt. '+p.partner.name+' hält eine Rede, bei der alle weinen.'}],
-  ['Zu zweit an den Ort, wo alles begann',()=>{add('gl',8);relUp('partner',12);return 'Ihr sitzt auf derselben Bank wie damals. Manche Dinge ändern sich nie.'}]]);
+/* Partner kann zwischen Einreihen und Anzeigen sterben oder gehen — dann entfällt das Fest. */
+QEV.alt_jubilaeum=()=>{if(!p.partner)return null;const pn=p.partner.name;return AE('Euer großes Jubiläum','Seit Jahrzehnten an der Seite von '+pn+'. Die Kinder wollen ein Fest organisieren.',[
+  ['Großes Fest mit allen',()=>{p.money-=px$(3000);add('gl',10);relUp('partner',10);mile('Jubiläum mit '+pn,'big');return 'Die ganze Familie tanzt. '+pn+' hält eine Rede, bei der alle weinen.'}],
+  ['Zu zweit an den Ort, wo alles begann',()=>{add('gl',8);relUp('partner',12);return 'Ihr sitzt auf derselben Bank wie damals. Manche Dinge ändern sich nie.'}]])};
 QEV.alt_fuehrerschein=()=>AE('Noch fahren?','Beim Einparken übersiehst du einen Poller. Deine Kinder fragen vorsichtig, ob du noch fahren solltest.',[
   ['Den Führerschein freiwillig abgeben',()=>{add('gl',-2);addRuf(2);p.ticket=1;return 'Ab jetzt Bus, Taxi und Enkel-Chauffeur. Erstaunlich entspannt.'}],
   ['Eine Fahrprobe machen',()=>ch(.5)?(add('gl',3),'Der Fahrlehrer ist beeindruckt. Du darfst weiterfahren.'):(add('gl',-3),'Durchgefallen. Du gibst den Schlüssel ab.')],

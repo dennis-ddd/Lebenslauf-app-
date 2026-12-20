@@ -37,7 +37,10 @@ function fkYear(){if(!p||p.age<6||p.prison)return;const L=fkList();
 const FKE=(id,f)=>{const x=fkById(id);return x?f(x):null};
 const FE=(t,x,o)=>{const e=E(t,x,()=>true,o);e.cat='Freunde';return e};
 QEV.fk_neu=()=>{const f=p.fkNew;p.fkNew=null;if(!f)return null;const T=FTR[f.tr];
-  return FE(pick(['Eine neue Bekanntschaft','Jemand Neues','Auf Anhieb sympathisch']),'Bei '+(f.from==='einer Party'?'einer Party':f.from==='Arbeit'?'der Arbeit':f.from==='WG'?'der WG-Besichtigung':'„'+f.from+'“')+' lernst du '+f.n+' kennen. '+T[0]+': '+T[1]+'. Ihr versteht euch auf Anhieb.',[
+  /* Titel rotieren statt würfeln: Sonst kann dieselbe Überschrift in einem Leben
+     zufällig sehr oft kommen, obwohl das Ereignis selbst gleich häufig ist. */
+  p.fkNeuN=(p.fkNeuN||0)+1;
+  return FE(['Eine neue Bekanntschaft','Jemand Neues','Auf Anhieb sympathisch'][p.fkNeuN%3],'Bei '+(f.from==='einer Party'?'einer Party':f.from==='Arbeit'?'der Arbeit':f.from==='WG'?'der WG-Besichtigung':'„'+f.from+'“')+' lernst du '+f.n+' kennen. '+T[0]+': '+T[1]+'. Ihr versteht euch auf Anhieb.',[
     ['Nummern austauschen',()=>{fkAdd(f);add('gl',3);fkMem(f,'Kennengelernt ('+f.from+')');return f.n+' schreibt dir noch am selben Abend.'}],
     ['Lieber nicht',()=>'Ihr seht euch nie wieder. Schade eigentlich.']])};
 QEV.fk_hochzeit=id=>FKE(id,f=>FE(f.n+' heiratet!',f.n+' ruft aufgeregt an: „Ich heirate! Und ich will, dass du '+(f.cl>=60?'mein/e Trauzeug/in bist':'dabei bist')+'.“',[

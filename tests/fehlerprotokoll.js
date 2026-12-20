@@ -1,4 +1,4 @@
-// Spielt 10 ganze Leben mit vielen Systemen und prüft das Fehlerprotokoll: Außer fehlenden Browser-Funktionen
+// Spielt 20 ganze Leben mit vielen Systemen und prüft das Fehlerprotokoll: Außer fehlenden Browser-Funktionen
 require('./lib/zufall').seed('zufall');
 // (die es in Node nicht gibt) darf kein Fehler auftreten. Prüft außerdem, dass sich Ereignisse nicht zu oft wiederholen.
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -9,8 +9,10 @@ global.console.warn=()=>{};
 const fs=require('fs'),path=require('path');let src=(s=>s.split('<script>')[1].split('</script>')[0])(fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8')).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'');src+=';global.T={ERRLOG,applyCfg,newLife,ageUp,QEV,act,continueAs,get p(){return p},setDialog:f=>dialog=f};';
 eval(src);T.setDialog(()=>{});
-const titles={};let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};
-for(let life=0;life<10;life++){T.newLife('Kim','Test',pick(['w','m']),0,false);T.applyCfg({act:6,clock:false,ev:'normal',big:false,wealth:pick(['normal','reich'])});
+/* 20 statt 10 Leben: Bei 10 Leben riss reine Seed-Streuung (Mittel ~2,7) regelmäßig die 3,5-Schwelle,
+   obwohl kein Ereignis zu häufig war — größere Stichprobe, gleiche Schwelle. */
+const LIVES=20;const titles={};let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};
+for(let life=0;life<LIVES;life++){T.newLife('Kim','Test',pick(['w','m']),0,false);T.applyCfg({act:6,clock:false,ev:'normal',big:false,wealth:pick(['normal','reich'])});
   let y=0;while(T.p.alive&&y++<105){const p=T.p;p.act=6;for(let a=0;a<4;a++){try{T.act(pick(['lernen','sport','party','freunde','lesen','meditieren','seniorsport','garten']));const f=(p.fk||[])[0];if(f)T.act('fkmeet',f.id);const x=(p.pets||[])[0];if(x)T.act('pplay',x.id)}catch(e){}}
     if(p.age===10)T.act('adopt',pick(['hund','katze']));if(p.age===18&&!p.job)T.act('apply','kellner');
     el('modal').classList.remove('on');try{T.ageUp()}catch(e){errs++;console.log('ERR ageUp',e.message);break}
@@ -18,6 +20,6 @@ for(let life=0;life<10;life++){T.newLife('Kim','Test',pick(['w','m']),0,false);T
   if(!T.p.alive&&T.p.kids.some(k=>k.alive!==false)&&life%3===0){try{T.continueAs(T.p.kids.findIndex(k=>k.alive!==false))}catch(e){errs++;console.log('ERR Generation',e.message)}}}
 const DOM=/setAttribute|location is not defined|setProperty|AudioContext|getContext|vibrate|matchMedia|requestAnimationFrame|navigator|screen is not|querySelector|scrollIntoView|focus is not|closest|dataset|classList|getBoundingClientRect|style/;
 const real=T.ERRLOG.filter(x=>!DOM.test(x.m));real.forEach(x=>console.log('Fehlerprotokoll:',x.n+'×',x.m,'|',x.st));ok('keine Spielfehler im Protokoll',real.length===0);
-const top=Object.entries(titles).sort((a,b)=>b[1]-a[1]);console.log('häufigste Ereignisse pro Leben:',top.slice(0,6).map(([t,n])=>t+' '+(n/10).toFixed(1)).join(' · '));
-top.forEach(([t,n])=>ok('zu häufig: '+t+' '+(n/10).toFixed(1)+' pro Leben',n/10<=3.5));
+const top=Object.entries(titles).sort((a,b)=>b[1]-a[1]);console.log('häufigste Ereignisse pro Leben:',top.slice(0,6).map(([t,n])=>t+' '+(n/LIVES).toFixed(1)).join(' · '));
+top.forEach(([t,n])=>ok('zu häufig: '+t+' '+(n/LIVES).toFixed(1)+' pro Leben',n/LIVES<=3.5));
 console.log('errors',errs);process.exit(errs?1:0);
