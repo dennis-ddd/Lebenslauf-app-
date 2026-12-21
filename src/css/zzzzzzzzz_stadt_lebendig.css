@@ -1,0 +1,11 @@
+/* Stadt noch lebendiger: Baustellen, Viertel, Nachbarn, Feste */
+.lebstadt .lebproj,.lebstadt .lebdist,.lebstadt .lebnb{padding:10px 0;border-top:1px solid var(--line,rgba(0,0,0,.08))}
+.lebstadt .lebproj:first-of-type,.lebstadt .lebdist:first-of-type,.lebstadt .lebnb:first-of-type{border-top:0}
+.lebprow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lebbar{height:10px;border-radius:99px;background:rgba(127,127,127,.22);overflow:hidden;margin:7px 0 5px}
+.lebbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#F2C14E,#E07B2A);transition:width .5s ease}
+.lebdot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:7px;vertical-align:baseline}
+.lebneu{background:linear-gradient(135deg,rgba(242,193,78,.16),rgba(59,178,115,.12));border-radius:14px;padding:10px 12px;margin-top:8px}
+.lebnb .btns,.lebstadt .btns{flex-wrap:wrap}
+.pinm.lebpin .plb{background:rgba(122,62,20,.92);color:#FFE9C4;border-color:rgba(255,196,110,.7)}
+@media (prefers-reduced-motion:reduce){.lebbar i{transition:none}}

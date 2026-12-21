@@ -165,7 +165,6 @@ function bjEnd(){if(!bj||bj.settled)return;bj.settled=true;bj.st='done';casBusy=
   casSettle(w,bj.bet);casMsg=t+(w>bj.bet?' +'+eur(w-bj.bet):'');casMsgK=w>bj.bet?'win':w===bj.bet?'pair':'lose';save();render();
   if(!bj.flipOpen&&typeof requestAnimationFrame==='function')requestAnimationFrame(()=>requestAnimationFrame(()=>{if(bj){bj.flipOpen=true;const el=document.getElementById('bjhole');if(el)el.classList.add('open')}}));
   casCelebrate(w,bj.bet,casMsgK)}
-const cardH=(c,hid)=>hid?'<span class="pcard back"></span>':'<span class="pcard'+(c.s==='♥'||c.s==='♦'?' red':'')+'"><b>'+c.r+'</b><i>'+c.s+'</i></span>';
 function bjHandHtml(hand,seen,isDealer){const n=hand.length;let delay=0;
   const h=hand.map((c,i)=>{const r=((i-(n-1)/2)*5).toFixed(1),y=(Math.abs(i-(n-1)/2)*3).toFixed(1);
     const neu=i>=seen,dl=neu?' deal" style="--r:'+r+'deg;--y:'+y+'px;animation-delay:'+(delay++*160)+'ms':'" style="--r:'+r+'deg;--y:'+y+'px';

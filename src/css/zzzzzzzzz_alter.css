@@ -1,0 +1,32 @@
+/* Alter schöner machen: Enkel, Bucket-List, Lebensrückblick, goldene Jahre */
+.sencard{border:1px solid rgba(242,140,40,.35)}
+.senkick{font-size:11px;font-weight:900;letter-spacing:.12em;color:#B45309;margin-bottom:4px}
+.sengrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0}
+.sengrid div{background:rgba(242,140,40,.12);border-radius:12px;padding:8px 4px;text-align:center}
+.sengrid b{display:block;font-size:18px}
+.sengrid small{font-size:10px;opacity:.75}
+.senenkel .btns{flex-wrap:wrap}
+.senmems{margin:6px 0}
+.senmem{display:flex;gap:8px;padding:6px 8px;border-radius:10px;background:rgba(47,184,110,.10);margin-bottom:5px;font-size:13px}
+.senmem.bad{background:rgba(213,69,69,.10)}
+.senrow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid rgba(120,120,140,.18)}
+.senrow:first-of-type{border-top:0}
+.senchk{flex:0 0 26px;width:26px;height:26px;border-radius:50%;border:2px solid rgba(242,140,40,.65);
+  display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff}
+.senrow.done .senchk{background:#3BB273;border-color:#3BB273}
+.senrow.done .sentxt b{text-decoration:line-through;opacity:.75}
+.sentxt{flex:1;min-width:0}
+.sentxt b{display:block}
+.sentxt small{display:block;opacity:.78;margin-top:2px}
+.senchap{font-weight:900;margin:12px 0 6px;color:#B45309}
+.senrev{display:flex;gap:10px;padding:7px 0;border-top:1px solid rgba(120,120,140,.16)}
+.senage{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:rgba(242,140,40,.16);
+  display:flex;align-items:center;justify-content:center;font-weight:900}
+.senrev b{display:block}
+.senrev small{display:block;opacity:.78;margin-top:2px}
+.sensrc{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.senbook{margin-top:12px;padding:10px;border-radius:14px;background:rgba(139,99,214,.12)}
+.senbook b,.senbook small{display:block}
+.senbook small{opacity:.8;margin-top:2px}
+.senbookfam{padding:9px;border-radius:12px;background:rgba(139,99,214,.12);font-weight:700}
+@media(max-width:380px){.sengrid{grid-template-columns:repeat(2,1fr)}.senrow{align-items:flex-start}}

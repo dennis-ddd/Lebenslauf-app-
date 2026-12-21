@@ -52,8 +52,6 @@ function bzPeople(){if(!p)return[];const L=[];
     L.push({id,n:B.people[id].name,role:'Deine erste große Liebe',base:45,ico:'💔'})});
   return L.slice(0,BZ_MAXPEOPLE)}
 function bzFind(id){return bzPeople().find(x=>x.id===id)||null}
-function bzName(id){const x=bzFind(id);if(x)return x.n;
-  const B=p&&p.bz,o=B&&B.people[id];return (o&&o.name)||id}
 /* Vertrauen: Basis-Beziehung + Erinnerungen, alte leichte verblassen, schwere bleiben */
 function bzTrust(id){const x=bzFind(id),B=p&&p.bz,o=B&&B.people[id];
   const base=x?x.base:50;let s=0;

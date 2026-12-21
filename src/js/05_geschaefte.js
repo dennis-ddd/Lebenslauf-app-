@@ -1,5 +1,5 @@
 /* ---------- Geschäfte ---------- */
-const CO_FEES=[['Notar und Gesellschaftsvertrag',2400],['Eintrag ins Handelsregister',1300]],CO_COST=3700,HOLD_COST=25000,SHOP_COST=2500,BANK_COST=500000,MIDDLE_CAP=20000;
+const CO_COST=3700,HOLD_COST=25000,SHOP_COST=2500,BANK_COST=500000,MIDDLE_CAP=20000;
 const FRONTS=[
 {id:'kiosk',n:'Kiosk an der Ecke',d:'Zeitungen, Lotto, Kaffee. Und ein Hinterzimmer.',cost:45000,profit:5500,wash:22000,raid:2,ic:'<path d="M4 10h16l-1-5H5zM5 10v9h14v-9M9 19v-5h6v5"/>'},
 {id:'wasch',n:'Waschsalon Sauberfix',d:'Der Klassiker, wenn Geld sauber werden soll.',cost:95000,profit:9000,wash:75000,raid:4,ic:'<rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M8 6h.01M11 6h.01"/>'},

@@ -53,9 +53,10 @@ Das Spiel wird aus Modulen in `src/` gebaut. `index.html` ist das fertige Ergebn
 ```
 src/shell.html    HTML-Grundgerüst
 src/css/          Design
-src/js/00–33      Spielmodule, z. B. 05_geschaefte.js, 11_immobilien.js, 23_kinder_generationen.js
+src/js/           102 Spielmodule in Laderreihenfolge (Übersicht: docs/module.md)
 vendor/           Three.js und Fonts (lokal, kein CDN)
-build.py          setzt alles zu index.html zusammen
+build.py          setzt alles zu index.html zusammen (mit Prüfungen, bricht bei Fehlern ab)
+docs/module.md    alle Module, Laderreihenfolge und Regeln
 tests/            automatische Tests (siehe tests/README.md)
 ```
 

@@ -1,0 +1,17 @@
+/* Klick 2.0: Livestreams, Kooperationen, Shitstorm */
+.k2entry{border:1px solid rgba(229,64,122,.35)}
+.k2hero{background:linear-gradient(150deg,rgba(229,64,122,.16),rgba(142,99,214,.14))}
+.k2live{display:inline-flex;align-items:center;gap:6px;background:#E5404A;color:#fff;font-weight:800;
+  font-size:12px;letter-spacing:.08em;padding:3px 10px;border-radius:999px;margin-bottom:6px}
+.k2dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:k2pulse 1.2s ease-in-out infinite}
+@keyframes k2pulse{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion:reduce){.k2dot{animation:none}}
+.k2chat{background:rgba(20,16,32,.06);border-radius:12px;padding:8px 12px}
+.k2chat p{margin:4px 0;font-size:14px}
+.k2chat b{color:#C2185B}
+.k2storm{border:1px solid rgba(229,64,74,.5);background:linear-gradient(150deg,rgba(229,64,74,.12),transparent)}
+.k2heat{height:10px;border-radius:999px;background:rgba(20,16,32,.12);overflow:hidden;margin:6px 0}
+.k2heat i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#F08A24,#E5404A)}
+.k2warn{background:rgba(229,64,74,.16)!important;color:#B71C2E!important}
+.k2koop .t small{display:block}
+.k2koop .t b small{display:inline;opacity:.75;font-weight:600}

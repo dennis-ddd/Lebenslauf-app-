@@ -355,5 +355,4 @@ function vfPagesWire(){
     }
   }catch(e){errLog(e,'vf-render')}
   return r}}
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 41_vollbild.js. */
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 42_klick2.js. */

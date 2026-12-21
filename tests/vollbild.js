@@ -35,11 +35,13 @@ ok('Kein Zahlenblock mehr im CSS',!css.includes('7      8      9')&&!html.includ
 rule('Kleine Höhen noch kompakter (ab 860px, sonst Überlauf bei 800px)',/@media \(max-height:860px\)\{[^}]*\.vf-page\[data-vfpage="0"\]\{gap:6px/);
 rule('Mini-Stufe ab 780px',/@media \(max-height:780px\)\{[^}]*\.vf-page\[data-vfpage="0"\]\{gap:5px/);
 rule('Gegenstand-Stufen erst ab 700px kleiner',/@media \(max-height:700px\)\{\s*\.phone\.vf-kiste \.vf-page\[data-vfpage="0"\] \.kwhero>img/);
+rule('Schulranzen kompakt ab 860px (Seite 1 passt bei 800px)',/@media \(max-height:860px\)\{\s*\.phone\.vf-ranzen \.vf-page\[data-vfpage="0"\]\{gap:5px/);
+rule('Schulranzen Mini-Stufe ab 780px (Seite 1 passt bei 760px)',/@media \(max-height:780px\)\{\s*\.phone\.vf-ranzen \.vf-page\[data-vfpage="0"\] \.kwplan span\{padding:2px 0\}/);
 
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'+
  'global.T={applyCfg,newLife,ageUp,act,viewHome,viewEinst,CHANGES,O,FOLD,vfStage,vfWallIdx,get p(){return p},set p(v){p=v},get tab(){return tab},set tab(v){tab=v}};';eval(src);
-ok('Version 7.9.3 oben in CHANGES',T.CHANGES[0].v==='7.9.3');
+ok('Version 7.14 oben in CHANGES',T.CHANGES[0].v==='7.14');
 const life=(age)=>{T.newLife('Kim','Berger','w',age,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});return T.p};
 
 // --- Erwachsene: Homescreen wie Entwurf ---

@@ -360,3 +360,37 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
   .phone.vf-kiste .vf-page[data-vfpage="0"] .kwi img,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwi img{width:42px;height:42px}
   .phone.vf-kiste .vf-page[data-vfpage="0"] .news,.phone.vf-ranzen .vf-page[data-vfpage="0"] .news{padding:6px 10px}
 }
+/* --- Schulranzen bei kleinen Höhen  ---
+   Seite 1 lief bei 412x800 noch 58px über (dritte Kachelreihe und
+   Fronttasche abgeschnitten), weil die Gegenstand-Regeln für den
+   Ranzen (Stundenplan, Hero, große Kacheln) erst bei 700px
+   verkleinerten. Darum bekommt nur der Ranzen dieselben zwei
+   Kompakt-Stufen wie der Erwachsenen-Homescreen (860/780px):
+   Abstände, Paddings und Bilder etwas kleiner, kein Element
+   entfernt, blauer Stoff/Stundenplan/Fronttasche bleiben.
+   Ab 861px Höhe ändert sich nichts. */
+@media (max-height:860px){
+  .phone.vf-ranzen .vf-page[data-vfpage="0"]{gap:5px;padding-top:5px;padding-bottom:6px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwplan{padding:4px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwplan span{padding:3px 0}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero{padding:4px 12px 4px 4px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero>img{width:64px;height:64px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero b{font-size:16px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero span{font-size:11.5px;line-height:1.25}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwchip{margin-top:4px;padding-top:3px;padding-bottom:3px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwchip img{width:22px;height:22px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .news{padding:6px 11px;font-size:12.5px;line-height:1.3}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwgrid{gap:7px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwi{padding:5px 2px 6px;gap:1px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwi img{width:46px;height:46px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwpocket{padding:5px 11px}
+}
+@media (max-height:780px){
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwplan span{padding:2px 0}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero>img{width:56px;height:56px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero span{font-size:11px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwchip img{width:20px;height:20px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .news{padding:5px 11px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwgrid{gap:6px}
+  .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwi img{width:40px;height:40px}
+}

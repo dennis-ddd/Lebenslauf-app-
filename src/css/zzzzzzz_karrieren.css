@@ -1,0 +1,8 @@
+/* Neue Karrieren: Handwerk, Sport, Politik */
+.nkhero{background:linear-gradient(150deg,rgba(242,140,40,.16),rgba(180,83,9,.10));border:1px solid rgba(242,140,40,.35)}
+.nkcard{border:1px solid rgba(59,178,115,.30)}
+.nkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0 6px;text-align:center}
+.nkgrid b{display:block;font-size:17px}
+.nkgrid small{display:block;opacity:.75;font-size:11px;line-height:1.25}
+@media (max-width:380px){.nkgrid{grid-template-columns:repeat(2,1fr)}}
+.seg.full.nkseg button{font-size:12.5px;padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

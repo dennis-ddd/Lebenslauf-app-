@@ -40,7 +40,7 @@ Jeder Test endet mit `errors 0`, wenn alles in Ordnung ist.
 - `node tests/hook_besitz_einsatz.js`: HOOK-Verteiler (Reihenfolge, Fehler-Isolation, claim/emit, Brücke), Stadtmodell (Zwischenspeicher, Neuaufbau bei Besitz und Jahr), Besitz-Upgrades mit Jahreswirkung und Umzug, Bewährungsprobe mit Einsatz, Doppelt oder nichts und Beförderung.
 
 ## Alle Tests auf einmal
-`node tests/alle.js` führt alle Tests aus und zeigt eine Zusammenfassung.
+`node tests/alle.js` führt alle Tests aus und zeigt eine Zusammenfassung. Die Tests laufen parallel in eigenen Prozessen (bis zu 4 gleichzeitig); `TEST_PARALLEL=1 node tests/alle.js` erzwingt die Reihenfolge nacheinander.
 
 ## Zufall in Tests
 Jeder Test ruft am Anfang `require('./lib/zufall').seed()` auf. Damit ist `Math.random` reproduzierbar (Seed 4242), und ein grüner Test bleibt grün.
@@ -50,3 +50,8 @@ Neue Mechaniken: Minispiele im Test durch eine feste Punktzahl ersetzen (`mgStar
 - `node tests/kollisionen.js`: doppelte Deklarationen, still überschriebene Funktionen und doppelte Ereignis-IDs zwischen Modulen, inklusive Selbsttest. Läuft auch automatisch vor `node tests/alle.js`.
 
 - `szenen.js`: v7.0 Szenen: jede Aktivität hat Szene und Minispiel, Shop-Kleidung an der Figur, Begegnungen (Kindheitsfreund, 1× pro Jahr), Bonusstufen.
+
+- `node tests/build_pruefung.js`: Build-Prüfungen in `build.py` (doppelte Funktion, doppeltes `QEV`-Ereignis, Syntaxfehler, leeres Modul und fehlender Platzhalter brechen den Build ab, ohne `index.html` anzufassen).
+- `node tests/spielstaende.js`: Spielstände (v7.12) — Migration alter Save, anlegen/wechseln/kopieren/umbenennen/löschen, Export/Import-Vorschau, kaputte Datei abgelehnt, Autosave im richtigen Slot.
+- `node tests/alter.js`: Alter schöner machen (v7.13) — Enkel als Beziehungspersonen (Geburt, Einschulung, Aktionen, Grab-Gäste, Dynastie), Bucket-List ab 60/Rente, Lebensrückblick mit echten Erinnerungen, Lebensgeschichte als Buch, Ehrenamt, Glück-Simulation im Alter, alter Save.
+- `node tests/klick2.js`: Klick 2.0 — Livestream mit Chat/Zuschauern/Entscheidungen, Kooperationen mit Creator-Personen (Freundschaft/Rivalität), Shitstorm-Verlauf mit allen Entscheidungen, Zeitung, Ansehen, alter Save, Alters-Gate.

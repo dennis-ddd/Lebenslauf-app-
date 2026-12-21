@@ -49,8 +49,6 @@ const glOK=(()=>{try{const c=document.createElement('canvas');return !!(window.T
 /* Grafikqualität: auto erkennt das Gerät und stuft bei Ruckeln herunter */
 const GQ={low:{pr:1,aa:false,sh:0,ao:0,far:300,fog:[110,260],cars:10,ped:0,det:0,fps:30},mid:{pr:1.5,aa:true,sh:0,ao:1,far:460,fog:[160,380],cars:18,ped:36,det:1,fps:60},high:{pr:2,aa:true,sh:1,ao:1,far:560,fog:[210,480],cars:26,ped:80,det:1,fps:60}};
 function gfxQ(){const o=O.gfx||'auto';if(GQ[o])return o;if(GQ[O.gfxA])return O.gfxA;const N=typeof navigator!=='undefined'?navigator:{},S=typeof screen!=='undefined'?screen:{},m=N.deviceMemory||4,c=N.hardwareConcurrency||4,small=Math.min(S.width||800,S.height||800)<500;return (m<=2||c<=2)?'low':(m>=8&&c>=8&&!small)?'high':'mid'}
-function winTex(){return null}function winEmTex(){return null}
-function boxGeo(w,h,d){return new THREE.BoxGeometry(w,h,d)}
 function label(t,col){
   const c=document.createElement('canvas'),x=c.getContext('2d'),F='800 34px Nunito, system-ui, sans-serif';x.font=F;
   const w=Math.ceil(x.measureText(t).width)+52;c.width=w;c.height=58;x.font=F;
@@ -68,7 +66,6 @@ function initThree(){
 function cityReinit(){if(!G)return;G.run=false;try{G.ro.disconnect();cityDispose();G.r.dispose();G.r.forceContextLoss&&G.r.forceContextLoss();G.r.domElement.remove()}catch(e){errLog(e)}G=null;if(p&&tab==='stadt')render()}
 function cityDispose(){G.pickGeo=G.pickMat=null;(G.disp||[]).forEach(o=>{try{o.dispose()}catch(e){errLog(e)}});G.disp=[];if(G.scene)G.scene.clear&&G.scene.clear()}
 function mat(col){const k='c'+col;return G.mats[k]||(G.mats[k]=keep(new THREE.MeshLambertMaterial({color:col})))}
-function winMat(col){return mat(col)}
 function keep(o){G.disp.push(o);return o}
 /* Fassaden-Shader: Fenster, beleuchtete Fenster bei Nacht und dunklere Bodenzone (Umgebungsverdeckung) ohne Texturen */
 /* facadeMat() wurde durch facadeMat2() in 16b_gebaeude.js ersetzt (ausgerichtete Fenster, Rahmen, Simse, Sockel, Oberflächen). */
