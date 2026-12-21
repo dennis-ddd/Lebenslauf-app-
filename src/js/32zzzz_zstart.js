@@ -44,7 +44,7 @@ let SRES=[];
 function srchOpen(){const d=document.getElementById('dlg'),m=document.getElementById('modal');d.className='dlg srch';m.classList.add('on');
   d.innerHTML='<div class="srbar"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="srq" type="search" placeholder="Apps, Orte, Personen, Aktionen …" autocomplete="off" aria-label="Suchen"><button class="lnk" data-sx="close">Fertig</button></div><div id="srr" class="srr"></div>';
   const inp=d.querySelector('#srq'),out=d.querySelector('#srr');
-  const draw=()=>{const q=inp.value;SRES=srchFind(q);out.innerHTML=!q.trim()?'<p class="note">Tipp: „Friseur“, „Hund“, „Mama“, „Bewerbung“, „Wahl“</p>':SRES.length?SRES.map((r,i)=>'<button class="srow" data-si="'+i+'"><span class="srty">'+r.ty+'</span><span><b>'+esc(r.t)+'</b><small>'+esc(r.sub||'')+'</small></span></button>').join(''):'<p class="note">Nichts gefunden.</p>'};
+  const draw=()=>{const q=inp.value||'';SRES=srchFind(q);out.innerHTML=!q.trim()?'<p class="note">Tipp: „Friseur“, „Hund“, „Mama“, „Bewerbung“, „Wahl“</p>':SRES.length?SRES.map((r,i)=>'<button class="srow" data-si="'+i+'"><span class="srty">'+r.ty+'</span><span><b>'+esc(r.t)+'</b><small>'+esc(r.sub||'')+'</small></span></button>').join(''):'<p class="note">Nichts gefunden.</p>'};
   inp.addEventListener('input',draw);draw();setTimeout(()=>{try{inp.focus()}catch(e){errLog(e)}},50);
   d.onclick=e=>{const b=e.target.closest('[data-si],[data-sx]');if(!b)return;e.stopPropagation();m.classList.remove('on');d.className='dlg';d.onclick=null;if(b.dataset.sx)return;srchGo(SRES[+b.dataset.si])}}
 function srchGo(r){if(!r)return;if(r.g==='freizeit'&&r.b==='avcat'){fTab='shop'}act(r.a,r.g);if(r.b)act(r.b,r.g2)}

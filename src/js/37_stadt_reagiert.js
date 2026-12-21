@@ -287,5 +287,4 @@ HOOK.on('pins',()=>{try{const S=p&&p.cityR;if(!S)return;
     else if(v>=50&&!l.textContent.includes('💛'))l.textContent+=' 💛';
     else if(v<=-50&&!terr&&!l.textContent.includes('✊'))l.textContent+=' ✊'});
 }catch(e){errLog(e,'stadt-pins')}},58,'stadt-reagiert');
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 37_stadt_reagiert.js. */
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 38_ux.js. */

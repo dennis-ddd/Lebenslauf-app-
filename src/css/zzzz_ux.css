@@ -1,0 +1,21 @@
+/* UX-Paket: Schnell-Aktionen, Offen-Liste, Vorschau */
+.uxquick{margin:10px 0 4px}
+.uxqh{display:flex;justify-content:space-between;align-items:baseline;margin:0 2px 8px}
+.uxqh b{font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.85}
+.uxqh span{font-size:12px;opacity:.7}
+.uxqgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.uxq{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px;border-radius:16px;
+  border:1px solid rgba(127,127,160,.35);background:rgba(127,127,160,.12);color:inherit;
+  font-size:12px;font-weight:700;min-height:64px;cursor:pointer}
+.uxq span{font-size:22px;line-height:1}
+.uxq:active{transform:scale(.97)}
+.uxrow{display:flex;gap:9px;margin-top:9px}
+.uxrow .btn{flex:1}
+.uxrow .btn.o{flex:1.4}
+.uxopen{margin-top:9px;border-radius:14px;padding:10px 12px;font-size:13px;
+  background:rgba(240,138,75,.16);border:1px solid rgba(240,138,75,.5)}
+.uxprows{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.uxprow{border-radius:13px;padding:10px;background:rgba(127,127,160,.14);font-size:13px}
+.uxprow span{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;opacity:.7;margin-bottom:3px}
+.uxprow b{font-size:14px}
+@media (prefers-reduced-motion:reduce){.uxq:active{transform:none}}
