@@ -1811,14 +1811,6 @@ body:has(.phone.kidw.ranzen) .tbb[aria-current="page"]{color:#1E4066}
 :root[data-era=retro] .phone.ph0:not(.kidw) .ic.mini svg{stroke:#9FD0FF}
 :root[data-era=retro] .phone.ph0:not(.kidw) .fsheet{background:#131F33;border:1px solid #35507A;border-radius:14px}
 :root[data-era=retro] .phone.ph0:not(.kidw) .badge{background:#FFD166!important;color:#101826!important;border-radius:999px!important}
-/* Tastenfeld als Dekoration unter dem Display */
-:root[data-era=retro] .phone.ph0:not(.kidw)::after{
-  content:"1        2        3\A4        5        6\A7        8        9\A*        0        #";
-  white-space:pre;text-align:center;font-family:"Courier New",ui-monospace,monospace;
-  font-size:15px;font-weight:700;line-height:2.1;color:#C7D2E4;
-  background:linear-gradient(180deg,#2C3547,#232A38);border-radius:18px;
-  margin:4px -4px -4px;padding:8px 0 10px;
-  box-shadow:inset 0 2px 0 rgba(255,255,255,.16),inset 0 -6px 12px rgba(0,0,0,.35)}
 
 /* ---------- Korrekturen nach Screenshot-Prüfung ---------- */
 .pstat{flex-wrap:nowrap}
@@ -2397,7 +2389,7 @@ body.vf-stage-ranzen .age.tbar{background:rgba(255,253,246,.94)!important}
 body.vf-stage-ranzen .tbb{color:#5A7590}
 body.vf-stage-ranzen .tbb[aria-current="page"]{color:#1E4066}
 
-/* --- Kinderhandy: klobig, blaues Display, Tastenfeld --- */
+/* --- Kinderhandy: klobig, blaues Display, kein Tastenfeld (v7.9.3) --- */
 #view>.phone.vf-kinder{background:var(--wall)!important;color:#DCE8FF;
   border:0!important;border-radius:0!important;
   box-shadow:inset 0 0 0 14px #2C3547,inset 0 0 34px rgba(111,183,255,.22)!important;
@@ -2414,11 +2406,6 @@ body.vf-stage-ranzen .tbb[aria-current="page"]{color:#1E4066}
 .phone.vf-kinder .app:disabled{opacity:.5}
 .phone.vf-kinder .app:disabled .ic{border-style:dashed;background:#141E30!important}
 .phone.vf-kinder .fold{background:#131F33;border:1px solid #35507A;border-radius:12px;backdrop-filter:none}
-.phone.vf-kinder::after{content:"1      2      3\A 4      5      6\A 7      8      9\A*      0      #";overflow:hidden;
-  flex:none;white-space:pre;text-align:center;font-family:"Courier New",ui-monospace,monospace;
-  font-size:15px;font-weight:700;line-height:1.9;color:#C7D2E4;
-  background:linear-gradient(180deg,#2C3547,#232A38);margin:0 14px 14px;padding:6px 0 8px;
-  border-radius:18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.16),inset 0 -6px 12px rgba(0,0,0,.35)}
 body.vf-stage-kinder .age.tbar{background:rgba(10,17,32,.96)!important;border-top:2px solid #35507A}
 body.vf-stage-kinder .tbb{color:#7FA6D9;font-family:"Courier New",ui-monospace,monospace}
 body.vf-stage-kinder .tbb[aria-current="page"]{color:#FFD166}
@@ -2456,7 +2443,6 @@ body.vf-yearing #app{animation:vfYear .72s ease-out}
   .phone.vf .vf-page{gap:9px;padding-top:6px}
   .phone.vf .app .ic{width:50px;height:50px;border-radius:15px}
   .vfnotch{width:64px;height:17px}
-  .phone.vf-kinder::after{font-size:13px;line-height:1.55}
   body.vf-on .age.tbar.vf-dock{margin-bottom:calc(5px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){
@@ -2474,8 +2460,6 @@ body.vf-stage-kiste .tbb,body.vf-stage-ranzen .tbb{font-family:'Nunito',system-u
 body.vf-stage-kiste .tbup #up,body.vf-stage-ranzen .tbup #up{border-radius:50%!important}
 
 /* Feinschliff nach Screenshot-Prüfung */
-:root[data-era=retro] .phone.vf-kinder.ph0:not(.kidw)::after{
-  content:"1      2      3\A 4      5      6\A 7      8      9\A*      0      #"}
 .phone.vf-kinder .vfstatus{padding-left:26px;padding-right:26px}
 .phone.vf-kinder .vfstore{margin-left:26px;margin-right:26px}
 .phone.vf-ranzen .vfgreet small{color:#DCE9F7;opacity:.95}
@@ -2552,7 +2536,7 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
 .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwplan{padding:6px}
 .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwplan span{padding:4px 0}
 .phone.vf-ranzen .vf-page[data-vfpage="0"] .kwpocket{padding:6px 11px;font-size:12px}
-/* Kinderhandy: Display kompakt, Tastenfeld flacher, bleibt klobig */
+/* Kinderhandy: Display kompakt, bleibt klobig */
 .phone.vf-kinder .vfstatus{padding-top:7px}
 .phone.vf-kinder .vfstore{margin-top:2px;font-size:11px}
 .phone.vf-kinder .vf-page[data-vfpage="0"]{padding:6px 20px 8px;gap:7px}
@@ -2568,8 +2552,6 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
 .phone.vf-kinder .vf-page[data-vfpage="0"] .fold{padding:6px 3px 5px}
 .phone.vf-kinder .vf-page[data-vfpage="0"] .fic{grid-template-columns:repeat(2,16px);padding:4px}
 .phone.vf-kinder .vf-page[data-vfpage="0"] .ic.mini{width:16px!important;height:16px!important}
-.phone.vf-kinder::after,:root[data-era=retro] .phone.vf-kinder.ph0:not(.kidw)::after{
-  font-size:13px;line-height:1.45;padding:4px 0 5px;margin:0 14px 8px}
 .phone.vf-kinder .vf-page[data-vfpage="0"] .uxrow .btn{font-size:12.5px;padding:0 8px;min-width:0;white-space:nowrap}
 /* Kleine Höhen: Seite 1 passt ohne Kompakt-Stufe erst ab 857px
    Viewport-Höhe (gemessen 412 breit); bei 412x800 lief sie 57px über
@@ -2577,8 +2559,8 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
    Extra-Kompakt-Stufe schon ab 860px statt erst ab 700px. Nur die
    allgemeinen Regeln (Begrüßung, Chips, Heute, Schnell-Aktionen,
    Favoriten, Ordner) rücken vor; die Gegenstand-Regeln für
-   Kiste/Ranzen (großes Hero-Bild, große Kacheln) und das
-   Kinderhandy-Tastenfeld bleiben bei 700px, damit die
+   Kiste/Ranzen (großes Hero-Bild, große Kacheln) bleiben
+   bei 700px, damit die
    Altersstufen-Designs bei üblichen Höhen unverändert groß bleiben. */
 @media (max-height:860px){
   .phone.vf .vf-page[data-vfpage="0"]{gap:6px;padding:6px 14px 8px}
@@ -2629,13 +2611,11 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
   .phone.vf .vf-page[data-vfpage="0"] .fold small{font-size:9.5px}
 }
 /* Gegenstand-Stufen erst bei wirklich kleinen Höhen verkleinern
-   (z. B. 360x640); darüber bleiben Kiste/Ranzen groß wie entworfen
-   und das Kinderhandy-Tastenfeld klobig. */
+   (z. B. 360x640); darüber bleiben Kiste/Ranzen groß wie entworfen. */
 @media (max-height:700px){
   .phone.vf-kiste .vf-page[data-vfpage="0"] .kwhero>img,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero>img{width:56px;height:56px}
   .phone.vf-kiste .vf-page[data-vfpage="0"] .kwi img,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwi img{width:42px;height:42px}
   .phone.vf-kiste .vf-page[data-vfpage="0"] .news,.phone.vf-ranzen .vf-page[data-vfpage="0"] .news{padding:6px 10px}
-  .phone.vf-kinder::after,:root[data-era=retro] .phone.vf-kinder.ph0:not(.kidw)::after{font-size:12px;line-height:1.35}
 }
 </style>
 </head>
@@ -5861,6 +5841,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.9.3',t:'Kinderhandy ohne Zahlenblock',neu:['Das funktionslose Tastenfeld mit den Zahlen unten im Kinderhandy ist entfernt — der Platz gehört jetzt dem Homescreen','Klotziger Rahmen, blaues Display, Speicherbalken und Schlösser bleiben wie entworfen; dadurch passt die erste Homescreen-Seite auch im Browser mit Leiste besser auf den Bildschirm']},
 {v:'7.9.2',t:'Homescreen passt auch mit Browser-Leiste',neu:['Die kompakte erste Homescreen-Seite passt jetzt auch bei geringerer Bildschirmhöhe komplett auf einen Bildschirm, zum Beispiel im Browser mit sichtbarer Leiste: Alle Ordner stehen vollständig über dem Dock, ohne Scrollen innerhalb der Seite','Bei voller Bildschirmhöhe bleibt die Ansicht unverändert großzügig; Spielzeugkiste, Schulranzen und Kinderhandy behalten ihre große Gestaltung und werden erst auf sehr kleinen Bildschirmen kompakter']},
 {v:'7.9.1',t:'Kompakte Homescreen-Seite',neu:['Die erste Homescreen-Seite passt jetzt komplett auf einen Bildschirm, ohne Scrollen: Werte-Chips in einer Zeile, Heute-wichtig mit den zwei wichtigsten Einträgen (alle weiteren über „Alle“), flachere Schnell-Aktionen und alle Ordner vollständig über dem Dock sichtbar','Gilt für alle Stufen: Spielzeugkiste, Schulranzen, Kinderhandy (Tastenfeld flacher), Smartphone und Zukunfts-Handy — Designs und Funktionen unverändert, nur kompakter angeordnet','Auf sehr kleinen Bildschirmen ist die Seite noch kompakter; was nicht passt, scrollt wie bisher innerhalb der Seite']},
 {v:'7.9',big:true,t:'Echtes Handy im Vollbild',neu:['Kein Webseiten-Rahmen mehr: Das Handy füllt den ganzen Bildschirm, mit Statusleiste (Uhr, Jahr, Netz, Akku), Begrüßung und deinen Werten als Chips','Homescreen wie echt: Heute-wichtig-Widget, App-Icons mit Namen, Ordner in der Bildschirmmitte und Seiten zum Wischen mit Seiten-Punkten','Dock unten mit Kontakte, Chats, +1 Jahr und Stadt; Apps öffnen sich im Handy, zurück per Knopf, Escape oder Wischen vom linken Rand','Deine Stufen bleiben: Spielzeugkiste und Schulranzen als Gegenstand im Vollbild, Kinderhandy klobig mit Speicherbalken und Schlössern, Smartphone und Zukunfts-Glas wie entworfen','Hintergrundbilder für den Homescreen zur Wahl, passend zur Lebensphase, in den Einstellungen unter Aussehen — die Wahl bleibt im Spielstand gespeichert','Sanfte Animationen beim App-Öffnen, Ordner und Jahreswechsel, abschaltbar über „Weniger Bewegung“']},

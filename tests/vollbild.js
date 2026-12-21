@@ -20,7 +20,7 @@ rule('Handy füllt Bildschirm',/#view>\.phone\.vf\{[^}]*height:100%[^}]*border-r
 rule('Seiten zum Wischen',/\.phone\.vf \.vf-pages\{[^}]*overflow-x:auto[^}]*scroll-snap-type:x mandatory/);
 rule('Seiten-Punkte',/\.phone\.vf \.vf-dots button\[aria-selected="true"\]/);
 rule('Dock unten',/body\.vf-on \.age\.tbar\.vf-dock\{grid-template-columns:repeat\(4/);
-rule('Kinderhandy Tastenfeld',/\.phone\.vf-kinder::after\{content:"1/);
+ok('Kinderhandy ohne Tastenfeld (v7.9.3)',!/\.phone\.vf-kinder::after\{content:/.test(css)&&!/\.phone\.vf-kinder::after\{content:/.test(html));
 rule('Zukunft Glas',/#view>\.phone\.vf-future\{/);
 rule('Animation App',/@keyframes vfAppIn/);
 rule('Animation Jahreswechsel',/@keyframes vfYear/);
@@ -31,7 +31,7 @@ rule('Kompakte Seite 1',/\.phone\.vf \.vf-page\[data-vfpage="0"\]\{gap:8px;paddi
 rule('Chips in einer Zeile',/\.phone\.vf \.vfchips\{flex-wrap:nowrap;gap:6px\}/);
 rule('Schnell-Aktionen flacher',/\.vf-page\[data-vfpage="0"\] \.uxq\{min-height:54px/);
 rule('Ordner kompakt',/\.vf-page\[data-vfpage="0"\] \.fic\{grid-template-columns:repeat\(2,19px\)/);
-rule('Kinderhandy-Tastenfeld flacher',/:root\[data-era=retro\] \.phone\.vf-kinder\.ph0:not\(\.kidw\)::after\{\s*font-size:13px;line-height:1\.45/);
+ok('Kein Zahlenblock mehr im CSS',!css.includes('7      8      9')&&!html.includes('7      8      9'));
 rule('Kleine Höhen noch kompakter (ab 860px, sonst Überlauf bei 800px)',/@media \(max-height:860px\)\{[^}]*\.vf-page\[data-vfpage="0"\]\{gap:6px/);
 rule('Mini-Stufe ab 780px',/@media \(max-height:780px\)\{[^}]*\.vf-page\[data-vfpage="0"\]\{gap:5px/);
 rule('Gegenstand-Stufen erst ab 700px kleiner',/@media \(max-height:700px\)\{\s*\.phone\.vf-kiste \.vf-page\[data-vfpage="0"\] \.kwhero>img/);
@@ -39,7 +39,7 @@ rule('Gegenstand-Stufen erst ab 700px kleiner',/@media \(max-height:700px\)\{\s*
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'+
  'global.T={applyCfg,newLife,ageUp,act,viewHome,viewEinst,CHANGES,O,FOLD,vfStage,vfWallIdx,get p(){return p},set p(v){p=v},get tab(){return tab},set tab(v){tab=v}};';eval(src);
-ok('Version 7.9.2 oben in CHANGES',T.CHANGES[0].v==='7.9.2');
+ok('Version 7.9.3 oben in CHANGES',T.CHANGES[0].v==='7.9.3');
 const life=(age)=>{T.newLife('Kim','Berger','w',age,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});return T.p};
 
 // --- Erwachsene: Homescreen wie Entwurf ---
