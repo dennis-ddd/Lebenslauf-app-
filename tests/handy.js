@@ -31,12 +31,12 @@ rule('Startansicht scrollt innen',/\.start\{flex:1 1 auto;min-height:0;overflow-
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'+
  'global.T={applyCfg,newLife,ageUp,act,viewHome,handyInPhone,CHANGES,O,get p(){return p},set p(v){p=v}};';eval(src);
-ok('Version 7.8 oben in CHANGES',T.CHANGES[0].v==='7.8');
+ok('Version 7.9 oben in CHANGES',T.CHANGES[0].v==='7.9');
 const life=(age)=>{T.newLife('Kim','Berger','w',age,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});return T.p};
-const inPhone=(h,marker)=>{const ph=h.indexOf('<section class="phone'),m=h.indexOf(marker),rg=h.indexOf('<div class="rings">');
-  return ph>=0&&m>ph&&rg>m};
+const inPhone=(h,marker)=>{const ph=h.indexOf('<section class="phone'),m=h.indexOf(marker);
+  return ph>=0&&m>ph&&h.includes('vf-pages')};
 let p=life(34);let h=T.viewHome();
-ok('Erwachsen: Ziele-Karte im Handy vor den Ringen',inPhone(h,'pzc'));
+ok('Erwachsen: Ziele-Karte im Handy (Seite 3)',inPhone(h,'pzc'));
 ok('Erwachsen: Ordner-Knöpfe vorhanden',h.includes('data-a="hfold"'));
 p.apps={bank:1,boerse:1,wohnen:1,casino:1,geschaefte:1};
 T.act('hfold','geld');h=T.viewHome();
@@ -44,9 +44,9 @@ ok('Ordner Geld offen mit Apps',h.includes('class="fsheet"')&&h.includes('Casino
 T.act('hfold','');h=T.viewHome();
 ok('Ordner wieder zu',!h.includes('class="fsheet"'));
 p=life(8);h=T.viewHome();
-ok('Ranzen: Ziele-Karte im Ranzen',h.includes('kidw ranzen')&&inPhone(h,'pzc'));
+ok('Ranzen: Ziele-Karte im Ranzen',h.includes('kidw vf vf-ranzen ranzen')&&inPhone(h,'pzc'));
 p=life(3);h=T.viewHome();
-ok('Kiste: Ziele-Karte in der Kiste',h.includes('kidw kiste')&&inPhone(h,'pzc'));
+ok('Kiste: Ziele-Karte in der Kiste',h.includes('kidw vf vf-kiste kiste')&&inPhone(h,'pzc'));
 ok('Kiste: Zeitraffer-Karte in der Kiste',inPhone(h,'fastgo'));
 // handyInPhone-Fallbacks
 ok('handyInPhone ohne Ringe: in den Rahmen',T.handyInPhone('<section class="phone x">A</section>','<b>K</b>').includes('class="phone x"><b>K</b>A'));

@@ -13,8 +13,8 @@ for(let life=0;life<80;life++){
   T.newLife('Kim','Test',pick(['w','m']),0,false);T.applyCfg({act:6,clock:false,ev:'normal',big:false,wealth:'normal'});T.setO({kidOff:false});
   for(let y=0;y<16;y++){let p=T.p;if(!p.alive)break;
     const m=T.kidMode(),h=T.viewHome();
-    if(p.age<6){ok('Kiste mit '+p.age,m==='kiste'&&h.includes('kidw kiste'))}
-    else if(!p.kph&&T.phoneTier()===0&&p.age<13){ok('Ranzen mit '+p.age,m==='ranzen'&&h.includes('kidw ranzen'))}
+    if(p.age<6){ok('Kiste mit '+p.age,m==='kiste'&&h.includes('kidw vf vf-kiste kiste'))}
+    else if(!p.kph&&T.phoneTier()===0&&p.age<13){ok('Ranzen mit '+p.age,m==='ranzen'&&h.includes('kidw vf vf-ranzen ranzen'))}
     else ok('Handy mit '+p.age,m===null&&!h.includes('kidw'));
     ok('keine Platzhalter',!/undefined|NaN/.test(h));
     if(m){try{const s=T.viewApp('spar');ok('Sparschwein',s.includes('kwsum'));const l=T.viewApp('leben');ok('Zurück-Text',l.includes(m==='kiste'?'<span>Kiste</span>':'<span>Ranzen</span>'))}catch(e){errs++;console.log('ERR view',e.message)}}

@@ -435,5 +435,4 @@ HOOK.on('view:death',h=>{try{const C=p&&p.chain;if(!C||!(C.done||[]).length)retu
     ': '+C.done.map(e=>{const d=gkDef(e.id);return esc(d?d.n:e.id)+' (mit '+e.seedAge+' → '+e.endAge+')'}).join(', ')+'.</p></section>';
   const a=h.indexOf('id="again"'),i=a>=0?h.lastIndexOf('<button',a):-1;
   return i>=0?h.slice(0,i)+c+h.slice(i):h+c}catch(e){errLog(e,'geschichten-death')}},68,'geschichten');
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 40_geschichten.js. */
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 41_vollbild.js. */

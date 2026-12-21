@@ -2263,6 +2263,234 @@ body:has(.phone.ph0:not(.kidw)) .fsheet{background:#131F33;border:1px solid #355
 .dlg.srch{max-height:calc(100dvh - 120px)}
 .dlg.story .stc{min-height:min(300px,42dvh)}
 .bubbles{max-height:52dvh}
+/* ================= v7.9: Echtes Handy im Vollbild =================
+   Kein Webseiten-Rahmen: Kopfzeile weg, Handy/Gegenstand füllt den
+   Bildschirm, Statusleiste oben, Homescreen-Seiten zum Wischen,
+   Dock unten. Altersdesigns bleiben: Kiste Holz/Pastell, Ranzen
+   blauer Stoff mit Stundenplan, Kinderhandy klobig mit Speicher
+   und Schlössern, Smartphone und Zukunfts-Glas unverändert im Stil.
+   v7.8 bleibt: Dokumenthöhe = Bildschirmhöhe, nur innen scrollen. */
+
+/* --- Webseiten-Kopf weg, Bühne ist das Handy --- */
+body.vf-on .top{display:none!important}
+body.vf-on #app{max-width:none;width:100%}
+body.vf-on #view{padding:0;gap:0}
+body.vf-on.vf-home #view:has(>.phone){overflow:hidden}
+body.vf-on .pgrab{display:none!important}
+
+/* --- Handy/Gegenstand füllt den Bildschirm --- */
+#view>.phone.vf{flex:1 1 auto;min-height:0;height:100%;max-height:none;width:100%;max-width:none;
+  margin:0;border-radius:0!important;border-width:0!important;box-shadow:none!important;
+  padding:0!important;gap:0;overflow:hidden;display:flex;flex-direction:column;
+  background:var(--wall,linear-gradient(170deg,#2A1B4D,#17112B 52%,#0E2A33))}
+#view>.phone.vf.frm{background:var(--wall) padding-box,var(--frame) border-box}
+.phone.vf .dayb{flex:none;margin:2px 16px 0}
+.phone.vf .vf-pages{flex:1 1 auto;min-height:0;display:flex;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch}
+.phone.vf .vf-pages::-webkit-scrollbar{display:none}
+.phone.vf .vf-page{flex:0 0 100%;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;
+  scroll-snap-align:start;scroll-snap-stop:always;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  padding:10px 16px 18px;display:flex;flex-direction:column;gap:12px}
+.phone.vf .vf-page>*{flex:none}
+.phone.vf .vf-dots{flex:none;display:flex;justify-content:center;gap:7px;padding:7px 0 9px}
+.phone.vf .vf-dots button{width:8px;height:8px;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:rgba(255,255,255,.35);transition:transform .18s,background .18s}
+.phone.vf .vf-dots button[aria-selected="true"]{background:#fff;transform:scale(1.25)}
+.phone.vf-kiste .vf-dots button{background:rgba(107,66,38,.3)}
+.phone.vf-kiste .vf-dots button[aria-selected="true"]{background:#6B4226}
+
+/* --- Statusleiste wie echt --- */
+.vfstatus{flex:none;display:flex;align-items:center;gap:10px;
+  padding:max(10px,env(safe-area-inset-top)) 18px 4px;
+  font-size:13px;font-weight:800;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.vfstatus .vfs-l{display:flex;align-items:center;gap:7px;min-width:0;white-space:nowrap}
+.vfstatus .vfyr{opacity:.75;font-weight:700}
+.vfstatus .vfs-m{flex:1;display:flex;justify-content:center;min-width:0;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap;font-weight:700;opacity:.92}
+.vfstatus .vfs-r{white-space:nowrap;font-weight:700}
+.vfnotch{display:block;width:92px;height:22px;border-radius:99px;background:#050508;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.phone.vf-kinder .vfstatus{font-family:"Courier New",ui-monospace,monospace;color:#DCE8FF}
+.phone.vf-kiste .vfstatus,.phone.vf-ranzen .vfstatus{text-shadow:none}
+.phone.vf-kiste .vfstatus{color:#6B4226}
+.vfstore{flex:none;margin:4px 16px 0;font-family:"Courier New",ui-monospace,monospace;
+  font-size:11.5px;color:#8FA8C8;display:flex;align-items:center;gap:10px}
+.vfstore i{flex:1;height:10px;border:1px solid #35507A;border-radius:5px;overflow:hidden;background:#0D1524}
+.vfstore i b{display:block;height:100%;background:linear-gradient(90deg,#6FB7FF,#FFD166)}
+
+/* --- Begrüßung, Chips, Heute-Widget --- */
+.vfgreet{margin-top:4px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.vfgreet small{display:block;font-size:13px;font-weight:700;opacity:.82}
+.vfgreet h1{margin:2px 0 0;font-size:clamp(27px,7.4vw,34px);line-height:1.12;font-weight:900;letter-spacing:-.02em}
+.vfchips{display:flex;flex-wrap:wrap;gap:8px}
+.vfchips button,.vfchips span{display:inline-flex;align-items:center;gap:6px;border-radius:999px;
+  padding:7px 12px;font:inherit;font-size:13px;font-weight:800;color:#fff;cursor:pointer;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.vfchips span{cursor:default}
+.vfchips button:active{transform:scale(.96)}
+.phone.vf .today{border-radius:22px;padding:12px 14px;background:rgba(10,14,30,.46);
+  border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.phone.vf .hsec{margin-top:2px;color:rgba(255,255,255,.88);text-shadow:0 1px 8px rgba(0,0,0,.3)}
+.phone.vf .apps{gap:14px 8px}
+.phone.vf .app{font-size:12px;font-weight:800;text-shadow:0 1px 8px rgba(0,0,0,.45)}
+.phone.vf .app .ic{width:58px;height:58px;border-radius:17px}
+.phone.vf .fold{border-radius:20px;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.phone.vf .uxquick{margin:0}
+.phone.vf .uxq{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.2);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.phone.vf .card.pzc,.phone.vf .card.fsc,.phone.vf .llc.in{border-radius:22px}
+.vfwallbtn{border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.13);color:inherit;
+  border-radius:999px;padding:9px 14px;font:inherit;font-size:13px;font-weight:800;cursor:pointer}
+.vflocked .app{opacity:.62}
+.vflock{position:absolute;right:-5px;top:-7px;font-size:14px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.5))}
+.phone.vf .app .ic{position:relative}
+
+/* --- Dock unten: Kontakte, Chats, +1 Jahr, Stadt --- */
+body.vf-on .age.tbar{border-top:1px solid rgba(255,255,255,.14);
+  background:rgba(10,12,24,.72);backdrop-filter:blur(16px) saturate(150%);
+  -webkit-backdrop-filter:blur(16px) saturate(150%)}
+body.vf-on .age.tbar.vf-dock{grid-template-columns:repeat(4,minmax(0,1fr));
+  margin:0 10px calc(8px + env(safe-area-inset-bottom));border:1px solid rgba(255,255,255,.18);
+  border-radius:28px;padding:7px 8px 6px;box-shadow:0 18px 42px -18px rgba(0,0,0,.65)}
+body.vf-on .age.tbar.vf-dock .tbup #up{margin-top:-18px}
+body.vf-on .tbb{min-height:46px}
+
+/* --- Apps öffnen sich im Handy --- */
+body.vf-on.vf-app #view{background:var(--bg);padding:0 14px 18px;gap:12px}
+.vf-appstatus{flex:none;margin:0 -14px;background:var(--wall,linear-gradient(170deg,#2A1B4D,#17112B));
+  padding-bottom:8px;border-radius:0 0 22px 22px}
+body.vf-on.vf-app .appbar{position:sticky;top:0;z-index:20;padding:10px 2px;
+  background:color-mix(in srgb,var(--bg) 88%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.vf-on.vf-app .card{border-radius:22px}
+body.vf-on.vf-city #view{padding:0}
+body.vf-on.vf-city #city{border-radius:0}
+
+/* --- Stufen: Gegenstand statt Bildschirm (Kiste/Ranzen) --- */
+#view>.phone.vf-kiste{background:var(--wall)!important;color:#6B4226;
+  box-shadow:inset 0 -18px 0 rgba(146,90,40,.32),inset 0 3px 0 rgba(255,255,255,.65)!important}
+.phone.vf-kiste .vfgreet{color:#6B4226;text-shadow:none}
+.phone.vf-kiste .vfchips button,.phone.vf-kiste .vfchips span{color:#6B4226;
+  background:rgba(255,246,229,.82);border-color:rgba(146,90,40,.2);backdrop-filter:none}
+.phone.vf-kiste .today{background:#FFF6E5;border:0;color:#6B4226;backdrop-filter:none;
+  box-shadow:0 8px 18px rgba(107,66,38,.16)}
+.phone.vf-kiste .tdh b,.phone.vf-kiste .tdi{color:#6B4226}
+.phone.vf-kiste .hsec{color:#8A5A34;text-shadow:none}
+.phone.vf-kiste .uxq{background:rgba(255,246,229,.75);border-color:rgba(146,90,40,.18);color:#6B4226;backdrop-filter:none}
+.phone.vf-kiste .kwgrid{gap:12px}
+.phone.vf-kiste .kwi{min-height:112px;border-radius:24px}
+.phone.vf-kiste .kwi img{width:74px;height:74px}
+#view>.phone.vf-ranzen{background:var(--wall)!important;color:#fff;
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.12),inset 0 -18px 0 rgba(0,0,0,.25)!important}
+.phone.vf-ranzen .kwplan{background:#FFF9EC;border-radius:8px;padding:10px;transform:rotate(-.6deg);
+  box-shadow:0 8px 18px rgba(0,0,0,.3)}
+.phone.vf-ranzen .kwgrid{gap:12px}
+.phone.vf-ranzen .kwi{min-height:108px}
+body.vf-stage-kiste .age.tbar{background:rgba(255,246,229,.94)!important;border-top-color:rgba(146,90,40,.2)}
+body.vf-stage-kiste .tbb{color:#9A6B45}
+body.vf-stage-kiste .tbb[aria-current="page"]{color:#C85A3F}
+body.vf-stage-ranzen .age.tbar{background:rgba(255,253,246,.94)!important}
+body.vf-stage-ranzen .tbb{color:#5A7590}
+body.vf-stage-ranzen .tbb[aria-current="page"]{color:#1E4066}
+
+/* --- Kinderhandy: klobig, blaues Display, Tastenfeld --- */
+#view>.phone.vf-kinder{background:var(--wall)!important;color:#DCE8FF;
+  border:0!important;border-radius:0!important;
+  box-shadow:inset 0 0 0 14px #2C3547,inset 0 0 34px rgba(111,183,255,.22)!important;
+  font-family:"Courier New",ui-monospace,monospace}
+.phone.vf-kinder .vf-page{padding-left:26px;padding-right:26px}
+.phone.vf-kinder .vfstatus,.phone.vf-kinder .vfstore{margin-left:14px;margin-right:14px}
+.phone.vf-kinder .vfgreet h1{font-family:"Courier New",ui-monospace,monospace;font-size:25px}
+.phone.vf-kinder .vfchips button,.phone.vf-kinder .vfchips span{background:#131F33;
+  border:1px solid #35507A;border-radius:8px;backdrop-filter:none}
+.phone.vf-kinder .today{background:#131F33;border:1px solid #35507A;border-radius:12px;backdrop-filter:none}
+.phone.vf-kinder .app{font-family:"Courier New",ui-monospace,monospace}
+.phone.vf-kinder .app .ic{background:#1B2740!important;border:1px solid #35507A;border-radius:10px}
+.phone.vf-kinder .app .ic svg{stroke:#9FD0FF;filter:drop-shadow(0 0 4px rgba(111,183,255,.55))}
+.phone.vf-kinder .app:disabled{opacity:.5}
+.phone.vf-kinder .app:disabled .ic{border-style:dashed;background:#141E30!important}
+.phone.vf-kinder .fold{background:#131F33;border:1px solid #35507A;border-radius:12px;backdrop-filter:none}
+.phone.vf-kinder::after{content:"1      2      3\A 4      5      6\A 7      8      9\A*      0      #";overflow:hidden;
+  flex:none;white-space:pre;text-align:center;font-family:"Courier New",ui-monospace,monospace;
+  font-size:15px;font-weight:700;line-height:1.9;color:#C7D2E4;
+  background:linear-gradient(180deg,#2C3547,#232A38);margin:0 14px 14px;padding:6px 0 8px;
+  border-radius:18px;box-shadow:inset 0 2px 0 rgba(255,255,255,.16),inset 0 -6px 12px rgba(0,0,0,.35)}
+body.vf-stage-kinder .age.tbar{background:rgba(10,17,32,.96)!important;border-top:2px solid #35507A}
+body.vf-stage-kinder .tbb{color:#7FA6D9;font-family:"Courier New",ui-monospace,monospace}
+body.vf-stage-kinder .tbb[aria-current="page"]{color:#FFD166}
+
+/* --- Zukunft: Glas bleibt Glas --- */
+#view>.phone.vf-future{background:var(--wall)!important;
+  box-shadow:inset 0 0 0 1px rgba(190,235,255,.45),inset 0 0 42px rgba(127,231,255,.14)!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.phone.vf-future .app .ic{background:linear-gradient(160deg,rgba(255,255,255,.34),rgba(255,255,255,.06))!important;
+  border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(10px)}
+.phone.vf-future .app .ic svg{stroke:#fff;filter:drop-shadow(0 0 6px rgba(127,231,255,.8))}
+body.vf-stage-future .age.tbar{background:rgba(8,18,33,.58)!important;border-top:1px solid rgba(190,235,255,.3)}
+body.vf-stage-future .tbb[aria-current="page"]{color:#7FE7FF}
+
+/* --- Hintergrundwahl --- */
+.vfwalls .wall{position:relative;min-height:74px}
+.vfwalls .wall span{position:absolute;left:8px;right:8px;bottom:7px;font-size:11px;font-weight:900;
+  color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.65);text-align:left}
+.vfwalls .wall[aria-pressed="true"]{outline:3px solid var(--orange,#F2994A);outline-offset:2px}
+
+/* --- Animationen: App, Ordner, Jahreswechsel --- */
+@keyframes vfAppIn{from{opacity:0;transform:scale(.96) translateY(14px)}to{opacity:1;transform:none}}
+@keyframes vfHomeIn{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+@keyframes vfYear{0%{filter:brightness(1)}35%{filter:brightness(1.22) saturate(1.15)}100%{filter:brightness(1)}}
+body.vf-anim-app #view{animation:vfAppIn .34s cubic-bezier(.2,.9,.25,1)}
+body.vf-anim-home #view>.phone{animation:vfHomeIn .3s ease-out}
+body.vf-anim-folder .fsheet{animation:fsheetIn .24s cubic-bezier(.2,.9,.25,1)}
+body.vf-yearing #app{animation:vfYear .72s ease-out}
+.phone.vf .app,.phone.vf .fold,.phone.vf .kwi{transition:transform .15s ease}
+.phone.vf .app:active,.phone.vf .fold:active{transform:scale(.94)}
+
+/* --- Kleine Höhen: alles bleibt im Bild, innen scrollt es --- */
+@media (max-height:700px){
+  .vfgreet h1{font-size:24px}
+  .phone.vf .vf-page{gap:9px;padding-top:6px}
+  .phone.vf .app .ic{width:50px;height:50px;border-radius:15px}
+  .vfnotch{width:64px;height:17px}
+  .phone.vf-kinder::after{font-size:13px;line-height:1.55}
+  body.vf-on .age.tbar.vf-dock{margin-bottom:calc(5px + env(safe-area-inset-bottom))}
+}
+@media (prefers-reduced-motion:reduce){
+  body.vf-anim-app #view,body.vf-anim-home #view>.phone,
+  body.vf-anim-folder .fsheet,body.vf-yearing #app{animation:none!important}
+  .phone.vf .vf-pages{scroll-behavior:auto}
+  .phone.vf .app,.phone.vf .fold,.phone.vf .kwi,.phone.vf .vf-dots button{transition:none}
+}
+
+/* Kinderwelt bleibt warm/rund, auch in der Retro-Ära */
+.phone.vf-kiste,.phone.vf-ranzen,.phone.vf-kiste h1,.phone.vf-ranzen h1,
+.phone.vf-kiste button,.phone.vf-ranzen button,.phone.vf-kiste b,.phone.vf-ranzen b{
+  font-family:'Nunito',system-ui,sans-serif!important;letter-spacing:0}
+body.vf-stage-kiste .tbb,body.vf-stage-ranzen .tbb{font-family:'Nunito',system-ui,sans-serif}
+body.vf-stage-kiste .tbup #up,body.vf-stage-ranzen .tbup #up{border-radius:50%!important}
+
+/* Feinschliff nach Screenshot-Prüfung */
+:root[data-era=retro] .phone.vf-kinder.ph0:not(.kidw)::after{
+  content:"1      2      3\A 4      5      6\A 7      8      9\A*      0      #"}
+.phone.vf-kinder .vfstatus{padding-left:26px;padding-right:26px}
+.phone.vf-kinder .vfstore{margin-left:26px;margin-right:26px}
+.phone.vf-ranzen .vfgreet small{color:#DCE9F7;opacity:.95}
+.phone.vf-ranzen .vfchips button,.phone.vf-ranzen .vfchips span{color:#fff;
+  background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.3)}
+.phone.vf-ranzen .uxqh,.phone.vf-ranzen .uxqh span{color:#DCE9F7;opacity:1}
+.phone.vf-ranzen .uxq{color:#fff}
+.phone.vf-ranzen .uxrow .btn.o{background:#F2B33D!important;color:#3A2A00!important;border-radius:999px!important}
+.phone.vf-kiste .uxrow .btn.o{background:#E8836B!important;color:#fff!important;border-radius:999px!important}
+.phone.vf-kiste .uxrow .btn.g,.phone.vf-ranzen .uxrow .btn.g{border-radius:999px!important}
+:root[data-era=retro] body.vf-stage-kiste .tbup #up,
+:root[data-era=retro] body.vf-stage-ranzen .tbup #up{border-radius:50%!important}
+body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent)}
+
+#view>.phone.vf-classic{overflow-y:auto;overflow-x:hidden;padding:14px!important}
 </style>
 </head>
 <body>
@@ -5487,6 +5715,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.9',big:true,t:'Echtes Handy im Vollbild',neu:['Kein Webseiten-Rahmen mehr: Das Handy füllt den ganzen Bildschirm, mit Statusleiste (Uhr, Jahr, Netz, Akku), Begrüßung und deinen Werten als Chips','Homescreen wie echt: Heute-wichtig-Widget, App-Icons mit Namen, Ordner in der Bildschirmmitte und Seiten zum Wischen mit Seiten-Punkten','Dock unten mit Kontakte, Chats, +1 Jahr und Stadt; Apps öffnen sich im Handy, zurück per Knopf, Escape oder Wischen vom linken Rand','Deine Stufen bleiben: Spielzeugkiste und Schulranzen als Gegenstand im Vollbild, Kinderhandy klobig mit Speicherbalken und Schlössern, Smartphone und Zukunfts-Glas wie entworfen','Hintergrundbilder für den Homescreen zur Wahl, passend zur Lebensphase, in den Einstellungen unter Aussehen — die Wahl bleibt im Spielstand gespeichert','Sanfte Animationen beim App-Öffnen, Ordner und Jahreswechsel, abschaltbar über „Weniger Bewegung“']},
 {v:'7.8',t:'Handy wie ein Handy',neu:['Die Ansicht bleibt jetzt auf dem Bildschirm: Kopfzeile und Leiste unten mit +1 Jahr stehen fest, nur der Inhalt dazwischen scrollt — nichts rutscht mehr oben oder unten aus dem Bild','Auf der Startansicht füllt der Handy-Rahmen die Höhe wie ein echtes Telefon; Ziele, Schnell-Aktionen und Apps scrollen in ihm. Das gilt auch für Spielzeugkiste, Schulranzen und Kinderhandy','Ordner öffnen sich fest in der Bildschirmmitte: Alle Apps sind sofort sichtbar, ohne Scrollen. Tippen daneben oder Escape schließt den Ordner wieder','Auch Stadt, Apps und Dialoge bleiben auf dem Bildschirm und scrollen bei Bedarf innen weiter']},
 {v:'7.7',big:true,t:'Verkettete Geschichten',neu:['Kleine Entscheidungen säen Geschichten, die Jahre später ernten: Der Fremde am Bahnhof wird Investor, die Schul-Rivalin wird deine Chefin, ein Geheimnis kommt ans Licht, eine alte Schuld wird eingefordert, die erste Liebe kehrt zurück','Zehn Ketten mit Anfang, Rückkehr nach 5 bis 30 Jahren („Vor X Jahren …“) und Auflösung mit echter Entscheidung: gefundene Brieftasche, Nachbarskind, Versprechen unter dem Baum, gerettetes Tier und die Lehrerin, die an dich geglaubt hat','Wie du dich am Anfang entscheidest, verändert die Rückkehr: Wer ehrlich war, wird belohnt — wer gelästert, verraten oder Geld behalten hat, muss sich Jahre später stellen','Altersgerecht: Kinder erleben Versprechen, Brieftasche und gerettetes Tier, Erwachsene Investor und alte Schuld','In der Leben-App siehst du unter „Deine Geschichten“, welche Geschichten noch offen sind und welche du zu Ende erzählt hast — am Lebensende steht die Bilanz am Grab']},
 {v:'7.6',big:true,t:'Familien-Dynastie',neu:['Nach dem Tod geht die Geschichte weiter: Spiele als eigenes Kind weiter — mit Erbe nach Testament, Familienruf, Stiftung und Elternhaus','Dieselbe Stadt, dasselbe Jahr: Zeitung-Archiv, deine Bauten und Viertel bleiben, die Zeitung titelt „Die Familie: zweite Generation“','Kleine Kinder starten mit 18: Die Jahre dazwischen werden mit einer kurzen Zusammenfassung vorgespult','Stammbaum in der Familie-App: alle Generationen mit Lebensdaten, Beruf, Legacy-Titel und Todesursache, dazu Dynastie-Wertung und Meilensteine','Ohne Kinder kann ein enger Freund als Erbe übernehmen; übergangene Kinder können das Testament anfechten — Streit kostet, schafft aber Ruhe','Die Kinder erinnern sich an dich: Erinnerungen an den verstorbenen Elternteil begleiten die nächste Generation']},
@@ -12239,7 +12468,7 @@ let UX_BUSY=false;
     if(p&&p.alive&&p.act<actBefore)uxRecord(id,arg);
   }catch(e){errLog(e,'ux-act')}
   return r}}
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 40_geschichten.js. */
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 41_vollbild.js. */
 /* ================= Familien-Dynastie =================
    Nach dem Tod als eigenes Kind weiterspielen — mit Erbe, Familienruf,
    Stiftung, Elternhaus und den Erinnerungen, die die Kinder an den
@@ -12457,7 +12686,7 @@ function dynTreeHtml(){const D=dynEnsure();
 HOOK.on('view:app',(h,id)=>{if(id!=='familie')return undefined;
   try{if(typeof famTab!=='undefined'&&famTab!=='baum')return undefined;
     return h+dynTreeHtml()}catch(e){errLog(e,'dyn-tree');return undefined}},55,'dynastie');
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 40_geschichten.js. */
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 41_vollbild.js. */
 /* ================= v7.8: Handy-Handling =================
    Die Seite scrollt nicht mehr aus dem Bildschirm; Kopf und
    Tab-Leiste stehen fest, der Inhalt scrollt innen (Startansicht:
@@ -12966,7 +13195,365 @@ HOOK.on('view:death',h=>{try{const C=p&&p.chain;if(!C||!(C.done||[]).length)retu
     ': '+C.done.map(e=>{const d=gkDef(e.id);return esc(d?d.n:e.id)+' (mit '+e.seedAge+' → '+e.endAge+')'}).join(', ')+'.</p></section>';
   const a=h.indexOf('id="again"'),i=a>=0?h.lastIndexOf('<button',a):-1;
   return i>=0?h.slice(0,i)+c+h.slice(i):h+c}catch(e){errLog(e,'geschichten-death')}},68,'geschichten');
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 40_geschichten.js. */
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 41_vollbild.js. */
+/* ================= v7.9: Echtes Handy im Vollbild =================
+   Kein Webseiten-Rahmen mehr: Statusleiste, Begrüßung, Werte-Chips,
+   Heute-Widget, Homescreen-Seiten zum Wischen, Ordner in der Mitte
+   und Dock unten (Kontakte, Chats, +1 Jahr, Stadt). Apps öffnen sich
+   im Handy mit Zurück-Knopf und Wisch-Geste vom linken Rand.
+   Altersstufen bleiben eigenständig: Spielzeugkiste und Schulranzen
+   als Gegenstand im Vollbild, Kinderhandy klobig mit Speicherbalken
+   und Schlössern, Smartphone und Zukunfts-Glas wie entworfen.
+   Hintergrundwahl je Stufe additiv im Save (p.hs.wall), alte Saves
+   laden unverändert. Nur Darstellung und Handling, keine Balance. */
+const VF_WALLS={
+  kiste:[['Holz','linear-gradient(180deg,#F7D9A8,#EFB978)'],['Regenbogen','linear-gradient(160deg,#F6A6B2,#F9D976 45%,#9FD8C9)'],['Wiese','linear-gradient(170deg,#BFE8C8,#7FC98F 55%,#F7D9A8)'],['Sterne','linear-gradient(170deg,#2B2A5E,#5B4B9E 55%,#F2B33D)']],
+  ranzen:[['Blauer Stoff','linear-gradient(165deg,#2E5E8C,#1E4066)'],['Stundenplan','linear-gradient(165deg,#FFF3D6,#F2B33D 55%,#2E5E8C)'],['Fußball','linear-gradient(165deg,#1E7A4C,#14503A 55%,#2E5E8C)'],['Weltraum','linear-gradient(165deg,#141B3D,#3B2E7A 55%,#1E4066)']],
+  kinder:[['Nokia-Blau','linear-gradient(180deg,#16233A,#101826)'],['Tiefsee','linear-gradient(180deg,#0E2A33,#08141C)'],['Lila Display','linear-gradient(180deg,#241A3D,#120E24)'],['Grau','linear-gradient(180deg,#2A2F3A,#171B22)']],
+  phone:null, /* = WALLS, Freischaltung wie bisher über Handy/Sammlung */
+  future:[['Glas','radial-gradient(90% 60% at 10% 0%,rgba(127,231,255,.5),transparent 60%),radial-gradient(80% 50% at 100% 40%,rgba(180,156,255,.45),transparent 60%),linear-gradient(180deg,#0B2236,#120E2E)'],
+    ['Aurora','radial-gradient(120% 60% at 0% 0%,rgba(123,75,224,.55),transparent 60%),radial-gradient(90% 50% at 100% 40%,rgba(19,179,166,.4),transparent 60%),rgba(14,8,28,.9)'],
+    ['Neon','linear-gradient(160deg,#120C2E,#E5407A 55%,#2BD1E6)'],['Marmor','linear-gradient(160deg,#5A6275,#2A2F3A 50%,#7C8396)']]};
+function vfStage(){
+  const m=typeof kidMode==='function'?kidMode():null;
+  if(m)return m;
+  if(typeof eraOf==='function'&&eraOf()==='glass')return 'future';
+  if(phoneTier()===0)return 'kinder';
+  return 'phone'}
+function vfEnsure(){
+  if(!p)return null;
+  if(!p.hs||typeof p.hs!=='object')p.hs={};
+  if(!p.hs.wall||typeof p.hs.wall!=='object')p.hs.wall={};
+  return p.hs}
+function vfWallList(stage){return stage==='phone'?WALLS:(VF_WALLS[stage]||WALLS)}
+function vfWallIdx(stage){
+  const H=vfEnsure(),L=vfWallList(stage);
+  let i=H&&H.wall[stage]!=null?+H.wall[stage]:(stage==='phone'?(O.wall||0):0);
+  if(!(i>=0&&i<L.length))i=0;
+  if(stage==='phone'&&!wallUsable(i))i=0;
+  return i}
+function vfWall(stage){const L=vfWallList(stage);return L[vfWallIdx(stage)][1]}
+/* Zusatz-Apps in die Ordner aufnehmen, damit alles erreichbar bleibt */
+try{
+  if(typeof INBOXA!=='undefined'&&!APP.inbox)APP.inbox=INBOXA;
+  const vfFoldAdd=(fid,id)=>{const f=FOLD.find(x=>x[0]===fid);if(f&&APP[id]&&!f[3].includes(id))f[3].push(id)};
+  vfFoldAdd('social','zeitung');vfFoldAdd('geld','vermaechtnis');
+  vfFoldAdd('freizeit','unterwelt');vfFoldAdd('system','inbox');
+}catch(e){errLog(e,'vf-fold')}
+const vfClock=()=>typeof clockTxt==='function'?clockTxt():'07:00';
+const vfYear=()=>{try{return typeof yearNow==='function'?yearNow():''}catch(e){return ''}};
+function vfBattery(){
+  if(phoneOld())return 'Akku 9 %';
+  const base=[62,78,86,94][phoneTier()]||78;
+  const used=clockOn()?Math.max(0,Math.min(45,Math.round(((p.clock||420)-420)/20))):0;
+  return 'Akku '+Math.max(8,base-used)+' %'}
+function vfStatus(stage){
+  const kid=stage==='kiste'||stage==='ranzen';
+  const left=kid?(stage==='kiste'?'🧸 Spielzeugkiste':'🎒 Schulranzen')
+    :'<b>'+vfClock()+'</b><span class="vfyr">'+vfYear()+'</span>';
+  const mid=kid?esc(p.first)+' · '+p.age+' Jahre'
+    :(stage==='kinder'?esc(cityName(p.seed)):'<i class="vfnotch" aria-hidden="true"></i>');
+  const right=kid?eur(p.money)
+    :(stage==='kinder'?'Netz':'5G')+' · '+vfBattery();
+  return '<div class="vfstatus" aria-label="Statusleiste"><span class="vfs-l">'+left+'</span>'+
+    '<span class="vfs-m">'+mid+'</span><span class="vfs-r">'+right+'</span></div>'+
+    (stage==='kinder'?'<div class="vfstore" aria-label="Speicher fast voll"><span>Speicher 14 von 16 MB voll</span><i><b style="width:87%"></b></i></div>':'')}
+function vfGreet(stage){
+  const h=clockOn()?Math.floor((p.clock||420)/60)%24:9;
+  const g=p.age<6?'Hallo':h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend';
+  const sub=stage==='kiste'?'Tippe auf etwas, um damit zu spielen.'
+    :stage==='ranzen'?'Alles Wichtige steckt in deinem Ranzen.'
+    :p.age+' Jahre · '+esc(cityName(p.seed))+' · '+eur(p.money)+(p.prison?' · Gefängnis':'');
+  return '<div class="vfgreet"><small>'+sub+'</small><h1>'+g+', '+esc(p.first)+'</h1></div>'}
+function vfChips(){
+  const actTxt=unl()&&p.act>0?'∞ Aktionen':p.act===1?'1 Aktion':p.act+' Aktionen';
+  return '<div class="vfchips" aria-label="Deine Werte">'+
+    '<button data-a="goto" data-g="leben">😊 Glück <b>'+p.st.gl+'</b></button>'+
+    '<button data-a="goto" data-g="leben">❤️ Gesundheit <b>'+p.st.ge+'</b></button>'+
+    '<span>⚡ <b>'+actTxt+'</b> übrig</span></div>'}
+function vfToday(){
+  const F=typeof feed==='function'?feed():[];
+  const last=p.log.filter(e=>!e.t.startsWith('Jahresbilanz')).slice(-1)[0];
+  return '<div class="today vftoday"><div class="tdh"><b>Heute wichtig</b>'+
+    (F.length>3?'<button class="lnk" data-a="goto" data-g="inbox">Alle '+F.length+'</button>':'')+'</div>'+
+    (F.length?F.slice(0,3).map(x=>'<button class="tdi" data-a="goto" data-g="'+x.app+'">'+
+      uiIc(x.app==='inbox'?'inbox':x.app,'sm')+'<span>'+esc(x.t)+'</span>'+svgI('<path d="M9 6l6 6-6 6"/>')+'</button>').join('')
+      :'<div class="tdi none">'+svgI('<path d="M5 12l5 5 9-10"/>')+'<span>Alles erledigt.'+
+        (last?' Zuletzt: '+esc(last.t):'')+'</span></div>')+'</div>'}
+function vfExtras(){
+  let h='';
+  try{h+=fastCard()+fsCard()}catch(e){errLog(e,'vf-fast')}
+  try{h+=pzCard()}catch(e){errLog(e,'vf-ziele')}
+  try{const L=lifeLine();if(L)h+=L.replace('<section class="card llc">','<div class="llc in">').replace(/<\/section>$/,'</div>')}catch(e){errLog(e,'vf-linie')}
+  return h}
+function vfFolderBtns(){
+  return FOLD.map(([fid,n,c,ids])=>{
+    const L=ids.filter(visA);if(!L.length)return '';
+    const b=L.reduce((s,id)=>{const x=badgeOf(id);return s+(typeof x==='number'?x:x?1:0)},0);
+    return '<button class="fold" data-a="hfold" data-g="'+fid+'" aria-label="Ordner '+n+'">'+
+      '<span class="fic">'+L.slice(0,4).map(id=>uiIc(id,'mini')).join('')+
+      (b?'<span class="badge dot"></span>':'')+'</span><b>'+n+'</b><small>'+L.length+' App'+(L.length>1?'s':'')+'</small></button>'}).join('')}
+function vfFolderSheet(){
+  if(!homeF)return '';
+  const f=FOLD.find(x=>x[0]===homeF);if(!f)return '';
+  const L=f[3].filter(visA);
+  return '<div class="fsheet" role="dialog" aria-modal="true" aria-label="Ordner '+f[1]+'">'+
+    '<div class="fsh"><b>'+f[1]+'</b><button class="xbtn" data-a="hfold" data-g="" aria-label="Ordner schließen">×</button></div>'+
+    '<div class="apps">'+L.map(uiAppBtn).join('')+'</div></div>'}
+function vfLockedApps(stage){
+  if(stage!=='kinder')return '';
+  const ids=['klick','casino','bank','boerse','geschaefte','strasse'].filter(id=>APP[id]&&!visA(id));
+  if(!ids.length)return '';
+  return '<div class="hsec">Noch gesperrt</div><div class="apps vflocked">'+ids.map(id=>
+    '<button class="app" disabled aria-label="'+esc(APP[id][1])+' gesperrt">'+
+    uiIc(id).replace('</span>','<span class="vflock" aria-hidden="true">🔒</span></span>')+APP[id][1]+'</button>').join('')+'</div>'}
+function vfAllApps(stage){
+  const ids=orderedApps().map(a=>a[0]).filter(id=>visA(id));
+  if(APP.inbox&&!ids.includes('inbox'))ids.push('inbox');
+  if(editApps){
+    return '<div class="apps edit">'+orderedApps().filter(a=>appVisible(a[0])).map(([id,n,c,ic,bg])=>
+      '<button class="app'+(swapSel===id?' pick':'')+'" data-appname="'+esc(n.toLowerCase())+
+      '" data-a="appswap" data-g="'+id+'"><span class="ic" style="background:'+(bg||hex(c))+'">'+
+      '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg></span>'+n+'</button>').join('')+'</div>'+
+      '<div class="phb"><span class="note">'+(swapSel?'Tippe auf den neuen Platz':'App antippen, dann den neuen Platz')+
+      '</span>'+btn('appreset',null,'Zurücksetzen','g')+btn('appedit',null,'Fertig','o')+'</div>'}
+  return '<div class="apps">'+ids.map(uiAppBtn).join('')+'</div>'+vfLockedApps(stage)}
+function vfWallBtn(stage){
+  return '<button class="vfwallbtn" data-a="vf_walls">🎨 Hintergrund ändern</button>'}
+function vfPhoneHome(stage){
+  const fav=favApps();
+  const page1=vfGreet(stage)+vfChips()+vfToday()+
+    (p.prison?'<p class="pnote">Du sitzt noch '+p.prison+' Jahr(e) im Gefängnis. Einige Apps sind gesperrt.</p>':'')+
+    uxQuickHtml()+
+    (fav.length?'<div class="hsec">Favoriten</div><div class="apps fav">'+fav.map(uiAppBtn).join('')+'</div>':'')+
+    '<div class="hsec">Ordner</div><div class="folds">'+vfFolderBtns()+'</div>';
+  const page2='<div class="hsec hsx">Alle Apps<span class="hsxb">'+
+    '<button class="lnk srbtn" data-a="srch" aria-label="Suchen">'+
+    '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>'+
+    '<button class="lnk" data-a="goto" data-g="einst">Einstellungen</button></span></div>'+
+    appSearchHtml(true)+recentHtml()+homeWidgets()+vfAllApps(stage)+
+    '<div class="phb">'+btn('appedit',null,'Apps anordnen','g')+vfWallBtn(stage)+'</div>';
+  const page3=vfExtras()||'<div class="today vftoday"><div class="tdi none"><span>Hier landen Ziele, Lebenslinie und Erinnerungen.</span></div></div>';
+  return '<section class="phone vf vf-'+stage+' ph'+phoneTier()+(phoneOld()?' old':'')+(curFrame()?' frm':'')+
+    '" style="--wall:'+vfWall(stage)+(curFrame()?';--frame:'+(curFrame()[0]==='#'?'linear-gradient('+curFrame()+','+curFrame()+')':curFrame()):'')+'">'+
+    vfStatus(stage)+dayBar()+
+    '<div class="vf-pages" aria-label="Homescreen-Seiten">'+
+    '<div class="vf-page" data-vfpage="0">'+page1+'</div>'+
+    '<div class="vf-page" data-vfpage="1">'+page2+'</div>'+
+    '<div class="vf-page" data-vfpage="2">'+page3+'</div></div>'+
+    '<div class="vf-dots" role="tablist" aria-label="Seite wählen">'+
+    [0,1,2].map(i=>'<button data-a="vf_page" data-g="'+i+'" aria-label="Seite '+(i+1)+'" aria-selected="'+(i===0)+'"></button>').join('')+'</div>'+
+    vfFolderSheet()+'</section>'}
+function vfKidHome(stage){
+  ensSpar();
+  const T=KIDT[stage].filter(t=>t[2]==='spar'||appVisible(t[2])),used=T.map(t=>t[2]);
+  const more=orderedApps().filter(a=>appVisible(a[0])&&!used.includes(a[0])&&!(p.prison&&!PRISON_APPS.includes(a[0])));
+  const day=['Mo','Di','Mi','Do','Fr'],dn=(p.age+(p.seed||0))%5;
+  const last=p.log.filter(e=>!e.t.startsWith('Jahresbilanz')).slice(-1)[0];
+  const hero='<div class="kwhero">'+kimg(stage)+'<div class="kwht"><b>'+(stage==='kiste'?'Spielzeugkiste':'Schulranzen')+'</b>'+
+    '<span>'+(stage==='kiste'?'Tippe auf etwas, um damit zu spielen.':'Alles, was später das Handy kann. Mit 10 bis 12 gibt es dein erstes Handy.')+'</span>'+
+    '<button class="kwchip" data-a="goto" data-g="spar">'+kimg('sparschwein')+eur(p.money)+'</button></div></div>';
+  const page1=(stage==='ranzen'?'<div class="kwplan" aria-label="Stundenplan">'+day.map((d,i)=>'<span'+(i===dn?' class="now"':'')+'>'+d+'</span>').join('')+'</div>':'')+
+    vfGreet(stage)+hero+vfChips()+
+    (last?'<button class="news" data-a="goto" data-g="leben"><small>Neuigkeit · Alter '+last.a+'</small>'+esc(last.t)+'</button>':'')+
+    uxQuickHtml()+
+    '<div class="kwgrid">'+T.map(([img,n,id])=>{const b=id==='spar'?0:badgeOf(id);
+      return '<button class="kwi" data-a="goto" data-g="'+id+'">'+kimg(img)+'<span>'+n+'</span>'+(b?'<i class="kwb">'+b+'</i>':'')+'</button>'}).join('')+'</div>'+
+    (stage==='ranzen'?'<div class="kwpocket">Vordertasche: '+eur(p.money)+'</div>':'');
+  const page2='<div class="hsec">Mehr</div>'+
+    (more.length?'<div class="kwmore"><div>'+more.map(([id,n,c,ic,bg])=>{const b=badgeOf(id);
+      return '<button class="kwm" data-a="goto" data-g="'+id+'" aria-label="'+esc(n)+'"><span class="ic" style="background:'+(bg||hex(c))+'">'+
+      '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+ic+'</svg>'+(b?badgeTxt(id,b):'')+'</span><em>'+n+'</em></button>'}).join('')+'</div></div>'
+      :'<p class="note">Hier ist noch nichts weiter drin.</p>')+
+    '<div class="phb">'+vfWallBtn(stage)+'</div>';
+  const page3=vfExtras()||'<div class="today vftoday"><div class="tdi none"><span>Hier landen deine Ziele und Erinnerungen.</span></div></div>';
+  return '<section class="phone kidw vf vf-'+stage+' '+stage+'" style="--wall:'+vfWall(stage)+'">'+
+    vfStatus(stage)+
+    '<div class="vf-pages" aria-label="Seiten">'+
+    '<div class="vf-page" data-vfpage="0">'+page1+'</div>'+
+    '<div class="vf-page" data-vfpage="1">'+page2+'</div>'+
+    '<div class="vf-page" data-vfpage="2">'+page3+'</div></div>'+
+    '<div class="vf-dots" role="tablist" aria-label="Seite wählen">'+
+    [0,1,2].map(i=>'<button data-a="vf_page" data-g="'+i+'" aria-label="Seite '+(i+1)+'" aria-selected="'+(i===0)+'"></button>').join('')+'</div>'+
+    '</section>'}
+{const _vh=viewHome;viewHome=function(){
+  if(!p||!p.alive)return _vh();
+  try{
+    const stage=vfStage();
+    if(O.homeClassic){
+      return _vh().replace('<section class="phone','<section class="phone vf vf-classic vf-'+stage);
+    }
+    return (stage==='kiste'||stage==='ranzen')?vfKidHome(stage):vfPhoneHome(stage);
+  }catch(e){errLog(e,'vf-home');return _vh()}}}
+/* ---------- Hintergrundwahl (additiv im Save) ---------- */
+function vfWallCard(){
+  if(!p||!p.alive)return '';
+  const stage=vfStage(),L=vfWallList(stage),cur=vfWallIdx(stage);
+  const stageName={kiste:'Spielzeugkiste',ranzen:'Schulranzen',kinder:'Kinderhandy',phone:'Smartphone',future:'Zukunfts-Handy'}[stage];
+  return '<section class="card"><h2 class="h">Homescreen-Hintergrund</h2>'+
+    '<p class="note" style="margin-bottom:8px">Für deine Stufe: '+stageName+'. Die Wahl wird im Spielstand gespeichert.</p>'+
+    '<div class="walls vfwalls">'+L.map((w,i)=>{
+      const locked=stage==='phone'&&!wallUsable(i);
+      return '<button class="wall" data-a="vf_wall" data-g="'+stage+':'+i+'" aria-pressed="'+(cur===i)+
+        '" aria-label="'+esc(w[0])+(locked?' (gesperrt)':'')+'" title="'+esc(w[0])+'" style="background:'+w[1]+'"'+
+        (locked?' disabled':'')+'>'+(locked?'🔒':'<span>'+esc(w[0])+'</span>')+'</button>'}).join('')+'</div></section>'}
+{const _ve=viewEinst;viewEinst=function(){
+  let h=_ve();
+  try{
+    if(typeof ETITLE!=='undefined'){ETITLE['Homescreen-Hintergrund']='look';ETITLE['Handy-Hintergrund']='look'}
+    h=h.replace('<h2 class="h">Hintergrund</h2>','<h2 class="h">Handy-Hintergrund</h2>');
+    if(typeof einTab!=='undefined'&&einTab!=='look')return h;
+    return h+vfWallCard();
+  }catch(e){errLog(e,'vf-einst');return h}}}
+/* ---------- Aktionen, Animationen, Gesten ---------- */
+let vfAnim='';
+{const f=act;act=function(id,arg){
+  if(id==='vf_page'){
+    try{const pages=document.querySelector('.vf-pages');
+      if(pages)pages.scrollTo({left:(+arg||0)*pages.clientWidth,behavior:lessMotion()?'auto':'smooth'});
+    }catch(e){errLog(e,'vf-page')}
+    return}
+  if(id==='vf_walls'){
+    try{if(typeof einTab!=='undefined')einTab='look'}catch(e){}
+    tab='einst';render();return}
+  if(id==='vf_wall'){
+    try{const [stage,idx]=String(arg||'').split(':'),i=+idx,L=vfWallList(stage);
+      if(L&&i>=0&&i<L.length&&!(stage==='phone'&&!wallUsable(i))){
+        vfEnsure().wall[stage]=i;
+        if(stage==='phone'){O.wall=i;saveO()}
+        save();render();toast('Hintergrund: '+L[i][0])}
+    }catch(e){errLog(e,'vf-wall')}
+    return}
+  if(id==='goto'&&arg&&arg!=='home')vfAnim='app';
+  if(id==='goto'&&arg==='home')vfAnim='home';
+  if(id==='hfold'&&arg)vfAnim='folder';
+  return f(id,arg)}}
+{const _au=ageUp;ageUp=function(){
+  const before=p?p.age:null;
+  const r=_au.apply(this,arguments);
+  try{if(p&&before!=null&&p.age>before&&!noDom()&&!lessMotion()){
+    document.body.classList.remove('vf-yearing');void document.body.offsetWidth;
+    document.body.classList.add('vf-yearing');
+    setTimeout(()=>document.body.classList.remove('vf-yearing'),750);
+  }}catch(e){errLog(e,'vf-year')}
+  return r}}
+if(document.addEventListener){
+  let vfTx=null,vfTy=null;
+  document.addEventListener('touchstart',e=>{
+    const t=e.touches&&e.touches[0];
+    if(t&&t.clientX<28){vfTx=t.clientX;vfTy=t.clientY}else{vfTx=null}
+  },{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(vfTx==null)return;
+    const t=e.changedTouches&&e.changedTouches[0],x0=vfTx;vfTx=null;
+    if(!t||!p||!p.alive)return;
+    const dx=t.clientX-x0;
+    if(dx<70||Math.abs(t.clientY-(vfTy||0))>70)return;
+    try{
+      if(typeof homeF!=='undefined'&&homeF){act('hfold','');return}
+      if(tab==='chats'&&typeof chatSel!=='undefined'&&chatSel){act('chat','');return}
+      if(tab&&tab!=='home')act('goto','home');
+    }catch(err){errLog(err,'vf-back')}
+  },{passive:true});
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape'||!p||!p.alive)return;
+    try{
+      const m=document.getElementById('modal');
+      if(m&&m.classList.contains('on'))return;
+      if(typeof homeF!=='undefined'&&homeF)return; /* Ordner schließt 39b_handy */
+      if(tab&&tab!=='home')act('goto','home');
+    }catch(err){errLog(err,'vf-esc')}});
+}
+/* ---------- Shell: kein Webseiten-Kopf, Dock unten ---------- */
+const VF_ICON={
+  kontakte:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.4 2.5-5.6 5.5-5.6s5.5 2.2 5.5 5.6"/><path d="M16 5.5a3.2 3.2 0 0 1 0 5.6M17.5 14.7c1.9.7 3 2.4 3 5.3"/>',
+  chats:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'};
+function vfDock(){
+  if(!document.querySelectorAll)return;
+  const bar=document.querySelector('.age.tbar');if(!bar)return;
+  const btns=[...bar.querySelectorAll('.tbb')];
+  if(btns.length<4)return;
+  btns.forEach(b=>{if(!b.dataset.vfOrig)b.dataset.vfOrig=b.dataset.g});
+  const byOrig=g=>btns.find(b=>b.dataset.vfOrig===g);
+  const home=tab==='home';
+  bar.classList.toggle('vf-dock',home);
+  const setBtn=(b,g,ic,label)=>{
+    if(!b)return;
+    if(b.dataset.g!==g||b.dataset.vflabel!==label){
+      b.dataset.g=g;b.dataset.vflabel=label;
+      b.innerHTML=svgI(ic)+'<span>'+label+'</span>';
+    }};
+  const mid=bar.querySelector('.tbup');
+  if(home){
+    const stage=vfStage();
+    const kontakte=byOrig('home'),stadt=byOrig('stadt'),chats=byOrig('leben'),inbox=byOrig('inbox');
+    setBtn(kontakte,'familie',VF_ICON.kontakte,'Kontakte');
+    setBtn(chats,'chats',VF_ICON.chats,stage==='kiste'||stage==='ranzen'?'Funkgerät':'Chats');
+    if(inbox)inbox.style.display='none';
+    if(stadt)stadt.style.display=(typeof appVisible==='function'&&!appVisible('stadt'))?'none':'';
+    /* Reihenfolge: Kontakte, Chats, +1 Jahr, Stadt */
+    if(kontakte)bar.appendChild(kontakte);
+    if(chats)bar.appendChild(chats);
+    if(mid)bar.appendChild(mid);
+    if(stadt)bar.appendChild(stadt);
+    if(inbox)bar.appendChild(inbox);
+  }else{
+    btns.forEach(b=>{b.style.display=''});
+    const handy=byOrig('home'),stadt=byOrig('stadt'),ich=byOrig('leben'),inbox=byOrig('inbox');
+    setBtn(handy,'home',IC.phone,'Handy');
+    setBtn(stadt,'stadt',IC.map,'Stadt');
+    setBtn(ich,'leben',IC.user,'Ich');
+    if(handy)bar.appendChild(handy);
+    if(stadt)bar.appendChild(stadt);
+    if(mid)bar.appendChild(mid);
+    if(ich)bar.appendChild(ich);
+    if(inbox)bar.appendChild(inbox);
+  }
+}
+function vfPagesWire(){
+  const pages=document.querySelector?document.querySelector('.vf-pages'):null;
+  if(!pages||pages._vfWire)return;
+  pages._vfWire=1;
+  const dots=[...document.querySelectorAll('.vf-dots button')];
+  const upd=()=>{
+    const i=Math.max(0,Math.min(dots.length-1,Math.round(pages.scrollLeft/Math.max(1,pages.clientWidth))));
+    dots.forEach((d,k)=>d.setAttribute('aria-selected',k===i?'true':'false'))};
+  pages.addEventListener('scroll',()=>{try{upd()}catch(e){}},{passive:true});
+  if(typeof editApps!=='undefined'&&editApps)pages.scrollLeft=pages.clientWidth;
+  upd();
+}
+{const _r=render;render=function(){
+  const r=_r.apply(this,arguments);
+  try{
+    if(document.body&&document.body.classList){
+      const on=!!(p&&p.alive);
+      document.body.classList.toggle('vf-on',on);
+      document.body.classList.toggle('vf-home',on&&tab==='home');
+      document.body.classList.toggle('vf-app',on&&tab!=='home'&&tab!=='stadt');
+      document.body.classList.toggle('vf-city',on&&tab==='stadt');
+      ['kiste','ranzen','kinder','phone','future'].forEach(s=>
+        document.body.classList.toggle('vf-stage-'+s,on&&vfStage()===s));
+      if(vfAnim&&!lessMotion()){
+        document.body.classList.remove('vf-anim-app','vf-anim-home','vf-anim-folder');
+        void document.body.offsetWidth;
+        document.body.classList.add('vf-anim-'+vfAnim);
+        setTimeout(()=>document.body.classList.remove('vf-anim-'+vfAnim),420);
+      }
+      vfAnim='';
+    }
+    vfDock();vfPagesWire();
+    /* Statusleiste auch in Apps (im Handy, kein Webseiten-Kopf) */
+    if(p&&p.alive&&tab!=='home'&&tab!=='stadt'&&document.querySelector){
+      const view=document.getElementById('view');
+      if(view&&!view.querySelector('.vfstatus')){
+        const stage=vfStage();
+        view.insertAdjacentHTML('afterbegin',
+          '<div class="vf-appstatus" style="--wall:'+vfWall(stage)+'">'+vfStatus(stage)+'</div>');
+      }
+    }
+  }catch(e){errLog(e,'vf-render')}
+  return r}}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 41_vollbild.js. */
 }
 </script>
 <script>
