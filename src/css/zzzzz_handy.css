@@ -1,0 +1,77 @@
+/* ================= v7.8: Handy-Handling =================
+   Die Seite selbst scrollt nicht mehr aus dem Bildschirm heraus.
+   Kopfzeile und Tab-Leiste (+1 Jahr) stehen fest, nur der Inhalt
+   dazwischen scrollt — auf der Startansicht im Handy-Rahmen selbst,
+   der die verfügbare Höhe füllt wie ein echtes Telefon.
+   Gilt für alle Stufen (Spielzeugkiste, Schulranzen, Kinderhandy,
+   Smartphone, Zukunft); die Designs bleiben unverändert, nur das
+   Scroll- und Layout-Verhalten ändert sich. */
+
+/* --- App-Shell: Bildschirmhöhe ist die Grenze --- */
+html,body{height:100%}
+body{height:100vh;height:100dvh;overflow:hidden;overscroll-behavior:none}
+#app{height:100vh;height:100dvh;min-height:0;overflow:hidden}
+/* Größere Schrift (Zoom) darf die Leiste nicht aus dem Bild schieben */
+body.fs1 #app{height:calc(100vh/1.1);height:calc(100dvh/1.1)}
+body.fs2 #app{height:calc(100vh/1.22);height:calc(100dvh/1.22)}
+.top{flex:none}
+.age{flex:none}
+nav.tabs{flex:none}
+
+/* --- Interner Scroll-Bereich zwischen Kopf und Leiste --- */
+#view,#view2{min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+#view{flex:1 1 auto}
+#view>*,#view2>*{flex:none}
+#view::-webkit-scrollbar,#view2::-webkit-scrollbar,.phone::-webkit-scrollbar{width:4px}
+#view::-webkit-scrollbar-thumb,#view2::-webkit-scrollbar-thumb,.phone::-webkit-scrollbar-thumb{
+  background:rgba(128,128,160,.45);border-radius:2px}
+
+/* --- Startansicht: der Rahmen füllt die Höhe, Inhalt scrollt darin --- */
+#view:has(>.phone){overflow:hidden}
+#view>.phone{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.phone>*{flex:none}
+body.appdrag #view,body.appdrag .phone{overflow:hidden}
+/* Kleine Höhen: Wisch-Griff kompakt, damit der Rahmen mehr Platz bekommt */
+@media (max-height:700px){.pgrab{min-height:24px;padding:2px 16px;margin-bottom:2px}.pgrab span{display:none}}
+/* Statusleiste im Rahmen läuft nicht ineinander */
+.pstat{gap:8px}.pstat span{white-space:nowrap}
+.pstat span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:380px){.pstat{font-size:11.5px}}
+
+/* --- Stadt: Karte füllt den Platz, Blatt/Liste scrollt intern --- */
+#city{flex:1 1 auto;min-height:160px;height:auto;max-height:none}
+#view2{flex:0 1 auto;max-height:32dvh}
+body.placeopen #city{height:auto;min-height:0}
+body.tb.placeopen #city{height:auto!important;min-height:0!important}
+body.tb.placeopen #view2{max-height:58dvh}
+body.cityfull #city{height:auto!important;min-height:0!important}
+
+/* --- Start-/Todesansicht scrollt in sich, nicht die Seite --- */
+.start{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.home2{min-height:0}
+
+/* --- Ordner: fest in der Bildschirmmitte, Apps sofort sichtbar ---
+   (wird per JS aus dem Handy-Rahmen an #app gehängt, damit kein
+   Scrollen und kein Rahmen-Effekt ihn aus dem Bild schieben kann) */
+.fsheet{position:fixed;left:50%;right:auto;top:50%;bottom:auto;
+  transform:translate(-50%,-50%);width:min(92vw,400px);
+  max-height:min(80dvh,580px);overflow:hidden;z-index:44;
+  box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 100vmax rgba(8,6,18,.55);
+  animation:fsheetIn .22s ease-out}
+@keyframes fsheetIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+.fsheet .apps{gap:12px 6px}
+@media (max-height:700px){.fsheet .app .ic{width:50px;height:50px}.fsheet .app .ic svg{width:24px;height:24px}}
+@media (prefers-reduced-motion:reduce){.fsheet{animation:none}}
+/* Kinderhandy (Retro) behält seine Ordner-Farben auch außerhalb des Rahmens */
+body:has(.phone.ph0:not(.kidw)) .fsheet{background:#131F33;border:1px solid #35507A;border-radius:14px}
+
+/* --- Dialoge bleiben auf dem Bildschirm und scrollen innen --- */
+#modal{padding:max(18px,env(safe-area-inset-top)) 18px max(18px,env(safe-area-inset-bottom))}
+.dlg{max-height:calc(100dvh - 36px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+.dlg.stage{overflow-y:auto;overflow-x:hidden}
+.dlg.srch{max-height:calc(100dvh - 120px)}
+.dlg.story .stc{min-height:min(300px,42dvh)}
+.bubbles{max-height:52dvh}

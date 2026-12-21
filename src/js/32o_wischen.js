@@ -5,9 +5,10 @@ function swGo(to,el,dir){const done=()=>{if(!p||!p.alive)return;tab=to;if(to==='
 function swStart(x,y,t){if(!p||!p.alive||(typeof APD!=='undefined'&&APD&&APD.on))return;const m=document.getElementById('modal');if(m&&m.classList.contains('on'))return;
   let el=null,dir=0;if(tab==='home'&&t.closest&&t.closest('.phone, .pgrab')&&!t.closest('#up')){el=document.querySelector('.phone');dir=1}
   else if(tab==='stadt'&&t.closest&&t.closest('.cgrab')){el=document.getElementById('city');dir=-1}
-  if(!el)return;const top=dir>0&&(t.closest('.pgrab')||y-el.getBoundingClientRect().top<110);Object.assign(SW,{on:true,x,y,el,dir,dy:0,t0:Date.now(),act:false,top})}
+  if(!el)return;const top=dir>0&&(t.closest('.pgrab')||(y-el.getBoundingClientRect().top<110&&el.scrollTop<=2));Object.assign(SW,{on:true,x,y,el,dir,dy:0,t0:Date.now(),act:false,top})}
 function swMove(x,y,ev){if(!SW.on)return;if(typeof APD!=='undefined'&&APD&&APD.on){swCancel();return}const dx=x-SW.x,dy=y-SW.y;
-  if(!SW.act){if(Math.abs(dy)<10)return;if(Math.abs(dx)>Math.abs(dy)||Math.sign(dy)!==SW.dir||(SW.dir>0&&!SW.top&&window.scrollY>2)){SW.on=false;return}SW.act=true}
+  if(!SW.act){if(Math.abs(dy)<10)return;const sc=SW.dir>0?document.querySelector('#view .phone'):null;
+    if(Math.abs(dx)>Math.abs(dy)||Math.sign(dy)!==SW.dir||(SW.dir>0&&!SW.top&&sc&&sc.scrollTop>2)){SW.on=false;return}SW.act=true}
   if(ev&&ev.cancelable)ev.preventDefault();SW.dy=dy;const v=SW.dir>0?Math.max(0,dy):Math.min(0,dy);SW.el.style.transition='none';SW.el.style.transform='translateY('+(v*.55)+'px)';
   const g=document.querySelector(SW.dir>0?'.pgrab':'.cgrab');if(g)g.classList.toggle('ready',Math.abs(v)>90)}
 function swEnd(){if(!SW.on)return;const s=SW;SW.on=false;if(!s.act)return;const g=document.querySelector('.pgrab.ready,.cgrab.ready');if(g)g.classList.remove('ready');

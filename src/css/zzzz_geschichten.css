@@ -1,0 +1,12 @@
+/* Verkettete Geschichten: Karte in der Leben-App */
+.gkcard{background:linear-gradient(170deg,rgba(127,127,220,.14),rgba(240,138,75,.10));
+  border:1px solid rgba(127,127,220,.45)}
+.gksub{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  opacity:.75;margin:12px 0 6px}
+.gkrow{display:flex;gap:10px;align-items:flex-start;background:rgba(127,127,160,.12);
+  border:1px solid rgba(127,127,160,.30);border-radius:14px;padding:10px 12px;margin-top:8px}
+.gkrow.open{border-color:rgba(240,138,75,.55)}
+.gkrow.done{opacity:.85}
+.gkico{font-size:20px;line-height:1.2;flex:0 0 auto}
+.gkrow b{display:block;font-size:14px}
+.gkrow small{display:block;opacity:.75;margin-top:2px;font-size:12px;line-height:1.45}

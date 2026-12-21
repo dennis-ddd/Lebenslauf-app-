@@ -201,4 +201,4 @@ let UX_BUSY=false;
     if(p&&p.alive&&p.act<actBefore)uxRecord(id,arg);
   }catch(e){errLog(e,'ux-act')}
   return r}}
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 39_dynastie.js. */
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 40_geschichten.js. */

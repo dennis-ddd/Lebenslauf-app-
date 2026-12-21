@@ -42,7 +42,7 @@ function pzCard(){if(!p||!p.alive)return '';const S=pzS(),ph=phOf(p.age),G=PZ[ph
   return '<section class="card pzc"><div class="pzh"><b>'+ph[1]+'</b><span>'+n+'/3'+(ph[3]<900?' · noch '+yl+(yl===1?' Jahr':' Jahre'):'')+'</span></div><div class="pzl">'+
     G.map(g=>{const d=S.done[g[0]]!=null;let pr='';if(!d&&g[3]){try{const [c,m]=g[3]();pr='<i style="width:'+Math.round(c/m*100)+'%"></i>'}catch(e){errLog(e)}}
       return '<button class="pzg'+(d?' done':'')+(g===nx?' nx':'')+'" data-a="goto" data-g="'+g[4]+'"><span class="pzk">'+(d?'✓':'')+'</span><span class="pzt">'+esc(g[1])+'<small>'+(d?'mit '+S.done[g[0]]:pzRw(g[5]||{}))+'</small></span>'+(pr?'<span class="pzb">'+pr+'</span>':'')+'</button>'}).join('')+'</div></section>'}
-HOOK.on('view:home',h=>{const c=pzCard();if(!c)return;const i=h.indexOf('<section');return i>=0?h.slice(0,i)+c+h.slice(i):h+c},50,'ziele');
+HOOK.on('view:home',h=>{const c=pzCard();if(!c)return;return handyInPhone(h,c)},50,'ziele');
 /* Lebensende: Gesamtbilanz mit Note */
 function pzGrade(t){return t>=16?['S','Ein Leben wie aus dem Bilderbuch']:t>=12?['A','Ein erfülltes Leben']:t>=8?['B','Ein gutes Leben mit Ecken und Kanten']:['C','Ein Leben voller Umwege']}
 function pzBilanz(){const S=pzS(),tot=PHS.reduce((s,x)=>s+pzCount(x[0]),0),[gr,gt]=pzGrade(tot),tr=((cityModel()||{}).traces||[]).length;

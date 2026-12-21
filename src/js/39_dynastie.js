@@ -215,5 +215,4 @@ function dynTreeHtml(){const D=dynEnsure();
 HOOK.on('view:app',(h,id)=>{if(id!=='familie')return undefined;
   try{if(typeof famTab!=='undefined'&&famTab!=='baum')return undefined;
     return h+dynTreeHtml()}catch(e){errLog(e,'dyn-tree');return undefined}},55,'dynastie');
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 39_dynastie.js. */
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 40_geschichten.js. */
