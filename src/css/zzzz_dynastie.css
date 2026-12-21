@@ -1,0 +1,23 @@
+/* Familien-Dynastie: Todes-Karte, Stammbaum, Wertung */
+.dyn-card{background:linear-gradient(170deg,rgba(240,138,75,.14),rgba(127,127,160,.10));
+  border:1px solid rgba(240,138,75,.45)}
+.dyn-kick{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:#E8862E;margin-bottom:6px}
+.dyn-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:12px;text-align:center}
+.dyn-grid>div{background:rgba(127,127,160,.14);border:1px solid rgba(127,127,160,.30);
+  border-radius:14px;padding:9px 4px}
+.dyn-grid b{display:block;font-size:15px}
+.dyn-grid small{font-size:10px;text-transform:uppercase;letter-spacing:.05em;opacity:.7}
+.dyn-bits{margin-top:12px;background:rgba(127,127,160,.12);border-radius:15px;
+  padding:11px 12px;font-size:13px;line-height:1.55}
+.dyn-heir{display:flex;justify-content:space-between;align-items:center;gap:12px;
+  margin-top:12px;background:rgba(127,127,160,.12);border-radius:15px;padding:11px 12px}
+.dyn-heir small{display:block;opacity:.75;margin-top:2px}
+.dyn-dispute{margin-top:12px;border-radius:15px;padding:12px;font-size:13px;
+  background:rgba(214,69,69,.13);border:1px solid rgba(214,69,69,.5)}
+.dyn-tree{margin-top:12px;display:flex;flex-direction:column;align-items:stretch}
+.dyn-anc{background:rgba(127,127,160,.12);border:1px solid rgba(127,127,160,.30);
+  border-radius:14px;padding:10px 12px}
+.dyn-anc.me{border-color:rgba(240,138,75,.6);background:rgba(240,138,75,.16)}
+.dyn-anc small{display:block;opacity:.75;margin-top:2px}
+.dyn-tree .tl{align-self:center;width:2px;height:14px;background:rgba(127,127,160,.5)}
