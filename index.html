@@ -2571,8 +2571,16 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
 .phone.vf-kinder::after,:root[data-era=retro] .phone.vf-kinder.ph0:not(.kidw)::after{
   font-size:13px;line-height:1.45;padding:4px 0 5px;margin:0 14px 8px}
 .phone.vf-kinder .vf-page[data-vfpage="0"] .uxrow .btn{font-size:12.5px;padding:0 8px;min-width:0;white-space:nowrap}
-/* Kleine Höhen (z. B. 360x640): noch kompakter, Rest scrollt innen */
-@media (max-height:700px){
+/* Kleine Höhen: Seite 1 passt ohne Kompakt-Stufe erst ab 857px
+   Viewport-Höhe (gemessen 412 breit); bei 412x800 lief sie 57px über
+   und die zweite Ordner-Reihe war abgeschnitten. Darum greift die
+   Extra-Kompakt-Stufe schon ab 860px statt erst ab 700px. Nur die
+   allgemeinen Regeln (Begrüßung, Chips, Heute, Schnell-Aktionen,
+   Favoriten, Ordner) rücken vor; die Gegenstand-Regeln für
+   Kiste/Ranzen (großes Hero-Bild, große Kacheln) und das
+   Kinderhandy-Tastenfeld bleiben bei 700px, damit die
+   Altersstufen-Designs bei üblichen Höhen unverändert groß bleiben. */
+@media (max-height:860px){
   .phone.vf .vf-page[data-vfpage="0"]{gap:6px;padding:6px 14px 8px}
   .phone.vf .vfgreet h1{font-size:22px}
   .phone.vf .vfgreet small{font-size:11.5px}
@@ -2593,6 +2601,37 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
   .phone.vf .vf-page[data-vfpage="0"] .ic.mini{width:15px!important;height:15px!important}
   .phone.vf .vf-page[data-vfpage="0"] .fold b{font-size:12px}
   .phone.vf .vf-page[data-vfpage="0"] .fold small{font-size:10px}
+}
+/* Noch kleinere Höhen (z. B. 412x760): Mini-Stufe obendrauf, damit
+   Seite 1 auch dort ohne Innen-Scroll komplett über dem Dock steht.
+   Nur Abstände/Paddings/Icons minimal kleiner, nichts entfernt. */
+@media (max-height:780px){
+  .phone.vf .vf-page[data-vfpage="0"]{gap:5px;padding:5px 14px 7px}
+  .phone.vf .vfgreet h1{font-size:21px}
+  .phone.vf .vfgreet small{font-size:11px}
+  .phone.vf .vfchips button,.phone.vf .vfchips span{font-size:10.5px;padding:4px 6px}
+  .phone.vf .vf-page[data-vfpage="0"] .today{padding:6px 10px}
+  .phone.vf .vf-page[data-vfpage="0"] .tdi{padding:3px 0;font-size:11.5px}
+  .phone.vf .vf-page[data-vfpage="0"] .tdi .ic.sm{width:22px!important;height:22px!important}
+  .phone.vf .vf-page[data-vfpage="0"] .uxqh{margin-bottom:2px}
+  .phone.vf .vf-page[data-vfpage="0"] .uxq{min-height:40px;padding:4px 2px}
+  .phone.vf .vf-page[data-vfpage="0"] .uxq span{font-size:15px}
+  .phone.vf .vf-page[data-vfpage="0"] .uxrow{margin-top:5px}
+  .phone.vf .vf-page[data-vfpage="0"] .uxrow .btn{min-height:30px}
+  .phone.vf .vf-page[data-vfpage="0"] .uxopen{margin-top:5px;padding:5px 9px;font-size:11px}
+  .phone.vf .vf-page[data-vfpage="0"] .hsec{font-size:10.5px}
+  .phone.vf .vf-page[data-vfpage="0"] .apps.fav .app .ic{width:38px;height:38px;border-radius:12px}
+  .phone.vf .vf-page[data-vfpage="0"] .folds{gap:6px}
+  .phone.vf .vf-page[data-vfpage="0"] .fold{padding:4px 3px}
+  .phone.vf .vf-page[data-vfpage="0"] .fic{grid-template-columns:repeat(2,14px);padding:3px}
+  .phone.vf .vf-page[data-vfpage="0"] .ic.mini{width:14px!important;height:14px!important}
+  .phone.vf .vf-page[data-vfpage="0"] .fold b{font-size:11.5px}
+  .phone.vf .vf-page[data-vfpage="0"] .fold small{font-size:9.5px}
+}
+/* Gegenstand-Stufen erst bei wirklich kleinen Höhen verkleinern
+   (z. B. 360x640); darüber bleiben Kiste/Ranzen groß wie entworfen
+   und das Kinderhandy-Tastenfeld klobig. */
+@media (max-height:700px){
   .phone.vf-kiste .vf-page[data-vfpage="0"] .kwhero>img,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero>img{width:56px;height:56px}
   .phone.vf-kiste .vf-page[data-vfpage="0"] .kwi img,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwi img{width:42px;height:42px}
   .phone.vf-kiste .vf-page[data-vfpage="0"] .news,.phone.vf-ranzen .vf-page[data-vfpage="0"] .news{padding:6px 10px}
@@ -5822,6 +5861,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.9.2',t:'Homescreen passt auch mit Browser-Leiste',neu:['Die kompakte erste Homescreen-Seite passt jetzt auch bei geringerer Bildschirmhöhe komplett auf einen Bildschirm, zum Beispiel im Browser mit sichtbarer Leiste: Alle Ordner stehen vollständig über dem Dock, ohne Scrollen innerhalb der Seite','Bei voller Bildschirmhöhe bleibt die Ansicht unverändert großzügig; Spielzeugkiste, Schulranzen und Kinderhandy behalten ihre große Gestaltung und werden erst auf sehr kleinen Bildschirmen kompakter']},
 {v:'7.9.1',t:'Kompakte Homescreen-Seite',neu:['Die erste Homescreen-Seite passt jetzt komplett auf einen Bildschirm, ohne Scrollen: Werte-Chips in einer Zeile, Heute-wichtig mit den zwei wichtigsten Einträgen (alle weiteren über „Alle“), flachere Schnell-Aktionen und alle Ordner vollständig über dem Dock sichtbar','Gilt für alle Stufen: Spielzeugkiste, Schulranzen, Kinderhandy (Tastenfeld flacher), Smartphone und Zukunfts-Handy — Designs und Funktionen unverändert, nur kompakter angeordnet','Auf sehr kleinen Bildschirmen ist die Seite noch kompakter; was nicht passt, scrollt wie bisher innerhalb der Seite']},
 {v:'7.9',big:true,t:'Echtes Handy im Vollbild',neu:['Kein Webseiten-Rahmen mehr: Das Handy füllt den ganzen Bildschirm, mit Statusleiste (Uhr, Jahr, Netz, Akku), Begrüßung und deinen Werten als Chips','Homescreen wie echt: Heute-wichtig-Widget, App-Icons mit Namen, Ordner in der Bildschirmmitte und Seiten zum Wischen mit Seiten-Punkten','Dock unten mit Kontakte, Chats, +1 Jahr und Stadt; Apps öffnen sich im Handy, zurück per Knopf, Escape oder Wischen vom linken Rand','Deine Stufen bleiben: Spielzeugkiste und Schulranzen als Gegenstand im Vollbild, Kinderhandy klobig mit Speicherbalken und Schlössern, Smartphone und Zukunfts-Glas wie entworfen','Hintergrundbilder für den Homescreen zur Wahl, passend zur Lebensphase, in den Einstellungen unter Aussehen — die Wahl bleibt im Spielstand gespeichert','Sanfte Animationen beim App-Öffnen, Ordner und Jahreswechsel, abschaltbar über „Weniger Bewegung“']},
 {v:'7.8',t:'Handy wie ein Handy',neu:['Die Ansicht bleibt jetzt auf dem Bildschirm: Kopfzeile und Leiste unten mit +1 Jahr stehen fest, nur der Inhalt dazwischen scrollt — nichts rutscht mehr oben oder unten aus dem Bild','Auf der Startansicht füllt der Handy-Rahmen die Höhe wie ein echtes Telefon; Ziele, Schnell-Aktionen und Apps scrollen in ihm. Das gilt auch für Spielzeugkiste, Schulranzen und Kinderhandy','Ordner öffnen sich fest in der Bildschirmmitte: Alle Apps sind sofort sichtbar, ohne Scrollen. Tippen daneben oder Escape schließt den Ordner wieder','Auch Stadt, Apps und Dialoge bleiben auf dem Bildschirm und scrollen bei Bedarf innen weiter']},
