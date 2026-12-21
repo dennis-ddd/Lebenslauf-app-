@@ -2491,6 +2491,113 @@ body.vf-stage-kiste .tbup #up,body.vf-stage-ranzen .tbup #up{border-radius:50%!i
 body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent)}
 
 #view>.phone.vf-classic{overflow-y:auto;overflow-x:hidden;padding:14px!important}
+
+/* --- v7.9.1: Kompakte Homescreen-Seite 1 ---
+   Seite 1 passt komplett auf einen Bildschirm (412x915), ohne
+   Innen-Scroll: Chips in einer Zeile, Heute-Widget mit zwei
+   Einträgen, flachere Schnell-Aktionen, Favoriten und alle
+   Ordner vollständig über dem Dock. Nur kompakter angeordnet,
+   keine Funktion entfernt, Designs der Stufen unverändert.
+   Freier Platz verteilt sich gleichmäßig (space-between);
+   bei Überlauf (kleine Höhen) scrollt die Seite wie bisher innen. */
+.phone.vf .vf-page[data-vfpage="0"]{gap:8px;padding:8px 16px 10px;justify-content:space-between}
+.phone.vf .vf-dots{padding:5px 0 7px}
+.phone.vf .dayb{margin-top:1px;font-size:11px}
+.phone.vf .vfgreet{margin-top:0}
+.phone.vf .vfgreet small{font-size:12.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone.vf .vfgreet h1{font-size:clamp(25px,6.9vw,31px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.phone.vf .vfchips{flex-wrap:nowrap;gap:6px}
+.phone.vf .vfchips button,.phone.vf .vfchips span{flex:1 1 0;min-width:0;justify-content:center;
+  padding:6px 8px;font-size:12.5px;gap:5px;white-space:nowrap;overflow:hidden}
+.phone.vf .vfchips button:nth-child(2){flex-grow:1.35}
+.phone.vf .vfchips span{flex-grow:1.15}
+.phone.vf .vf-page[data-vfpage="0"] .today{padding:9px 12px;border-radius:20px}
+.phone.vf .vf-page[data-vfpage="0"] .tdh{margin-bottom:0}
+.phone.vf .vf-page[data-vfpage="0"] .tdi{padding:6px 0;font-size:13px;gap:9px}
+.phone.vf .vf-page[data-vfpage="0"] .tdi .ic.sm{width:28px!important;height:28px!important;border-radius:8px!important}
+.phone.vf .vf-page[data-vfpage="0"] .uxqh{margin:0 2px 5px}
+.phone.vf .vf-page[data-vfpage="0"] .uxqh b{font-size:12px}
+.phone.vf .vf-page[data-vfpage="0"] .uxqh span{font-size:11.5px}
+.phone.vf .vf-page[data-vfpage="0"] .uxqgrid{gap:7px}
+.phone.vf .vf-page[data-vfpage="0"] .uxq{min-height:54px;padding:7px 2px 6px;gap:3px;font-size:11.5px;border-radius:15px}
+.phone.vf .vf-page[data-vfpage="0"] .uxq span{font-size:19px}
+.phone.vf .vf-page[data-vfpage="0"] .uxrow{margin-top:7px;gap:7px}
+.phone.vf .vf-page[data-vfpage="0"] .uxrow .btn{min-height:38px}
+.phone.vf .vf-page[data-vfpage="0"] .uxopen{margin-top:7px;padding:7px 10px;font-size:12px;line-height:1.35;border-radius:12px}
+.phone.vf .vf-page[data-vfpage="0"] .pnote{padding:6px 10px;font-size:12.5px;line-height:1.3;border-radius:12px}
+.phone.vf .vf-page[data-vfpage="0"] .hsec{margin:0 2px -2px;font-size:11.5px}
+.phone.vf .vf-page[data-vfpage="0"] .apps.fav{gap:0 8px}
+.phone.vf .vf-page[data-vfpage="0"] .apps.fav .app{gap:4px;font-size:11.5px}
+.phone.vf .vf-page[data-vfpage="0"] .apps.fav .app .ic{width:52px;height:52px;border-radius:16px}
+.phone.vf .vf-page[data-vfpage="0"] .folds{gap:8px}
+.phone.vf .vf-page[data-vfpage="0"] .fold{padding:7px 4px 6px;gap:2px;border-radius:18px}
+.phone.vf .vf-page[data-vfpage="0"] .fic{grid-template-columns:repeat(2,19px);gap:3px;padding:5px;border-radius:12px;margin-bottom:1px}
+.phone.vf .vf-page[data-vfpage="0"] .ic.mini{width:19px!important;height:19px!important;border-radius:6px!important}
+.phone.vf .vf-page[data-vfpage="0"] .ic.mini .i{width:11px;height:11px}
+.phone.vf .vf-page[data-vfpage="0"] .fold b{font-size:12.5px;line-height:1.15}
+.phone.vf .vf-page[data-vfpage="0"] .fold small{font-size:10.5px;line-height:1.15}
+/* Kiste/Ranzen: Gegenstand bleibt, nur kompakter gestapelt */
+.phone.vf-kiste .vf-page[data-vfpage="0"] .kwhero,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero{padding:5px 12px 5px 4px}
+.phone.vf-kiste .vf-page[data-vfpage="0"] .kwhero>img{width:84px;height:84px}
+.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero>img{width:72px;height:72px}
+.phone.vf-kiste .vf-page[data-vfpage="0"] .kwhero b,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero b{font-size:17px}
+.phone.vf-kiste .vf-page[data-vfpage="0"] .kwhero span,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero span{font-size:12px;line-height:1.3}
+.phone.vf-kiste .vf-page[data-vfpage="0"] .kwchip,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwchip{margin-top:5px}
+.phone.vf-kiste .vf-page[data-vfpage="0"] .news,.phone.vf-ranzen .vf-page[data-vfpage="0"] .news{padding:8px 11px;font-size:13px;line-height:1.35}
+.phone.vf-kiste .vf-page[data-vfpage="0"] .kwgrid,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwgrid{gap:9px}
+.phone.vf-kiste .vf-page[data-vfpage="0"] .kwi{min-height:0;padding:6px 2px 7px;gap:2px}
+.phone.vf-kiste .vf-page[data-vfpage="0"] .kwi img{width:64px;height:64px}
+.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwi{min-height:0;padding:6px 2px 7px;gap:2px}
+.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwi img{width:52px;height:52px}
+.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwplan{padding:6px}
+.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwplan span{padding:4px 0}
+.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwpocket{padding:6px 11px;font-size:12px}
+/* Kinderhandy: Display kompakt, Tastenfeld flacher, bleibt klobig */
+.phone.vf-kinder .vfstatus{padding-top:7px}
+.phone.vf-kinder .vfstore{margin-top:2px;font-size:11px}
+.phone.vf-kinder .vf-page[data-vfpage="0"]{padding:6px 20px 8px;gap:7px}
+.phone.vf-kinder .vfgreet h1{font-size:23px}
+.phone.vf-kinder .vfchips button,.phone.vf-kinder .vfchips span{font-size:11.5px;padding:5px 6px}
+.phone.vf-kinder .vf-page[data-vfpage="0"] .today{padding:8px 10px}
+.phone.vf-kinder .vf-page[data-vfpage="0"] .tdi{padding:5px 0}
+.phone.vf-kinder .vf-page[data-vfpage="0"] .tdi .ic.sm{width:26px!important;height:26px!important}
+.phone.vf-kinder .vf-page[data-vfpage="0"] .uxq{min-height:48px}
+.phone.vf-kinder .vf-page[data-vfpage="0"] .uxq span{font-size:17px}
+.phone.vf-kinder .vf-page[data-vfpage="0"] .uxrow .btn{min-height:34px}
+.phone.vf-kinder .vf-page[data-vfpage="0"] .apps.fav .app .ic{width:46px;height:46px}
+.phone.vf-kinder .vf-page[data-vfpage="0"] .fold{padding:6px 3px 5px}
+.phone.vf-kinder .vf-page[data-vfpage="0"] .fic{grid-template-columns:repeat(2,16px);padding:4px}
+.phone.vf-kinder .vf-page[data-vfpage="0"] .ic.mini{width:16px!important;height:16px!important}
+.phone.vf-kinder::after,:root[data-era=retro] .phone.vf-kinder.ph0:not(.kidw)::after{
+  font-size:13px;line-height:1.45;padding:4px 0 5px;margin:0 14px 8px}
+.phone.vf-kinder .vf-page[data-vfpage="0"] .uxrow .btn{font-size:12.5px;padding:0 8px;min-width:0;white-space:nowrap}
+/* Kleine Höhen (z. B. 360x640): noch kompakter, Rest scrollt innen */
+@media (max-height:700px){
+  .phone.vf .vf-page[data-vfpage="0"]{gap:6px;padding:6px 14px 8px}
+  .phone.vf .vfgreet h1{font-size:22px}
+  .phone.vf .vfgreet small{font-size:11.5px}
+  .phone.vf .vfchips button,.phone.vf .vfchips span{font-size:11px;padding:5px 6px}
+  .phone.vf .vf-page[data-vfpage="0"] .today{padding:7px 10px}
+  .phone.vf .vf-page[data-vfpage="0"] .tdi{padding:4px 0;font-size:12px}
+  .phone.vf .vf-page[data-vfpage="0"] .tdi .ic.sm{width:24px!important;height:24px!important}
+  .phone.vf .vf-page[data-vfpage="0"] .uxqh{margin-bottom:3px}
+  .phone.vf .vf-page[data-vfpage="0"] .uxq{min-height:44px;padding:5px 2px;font-size:11px}
+  .phone.vf .vf-page[data-vfpage="0"] .uxq span{font-size:16px}
+  .phone.vf .vf-page[data-vfpage="0"] .uxrow{margin-top:6px}
+  .phone.vf .vf-page[data-vfpage="0"] .uxrow .btn{min-height:32px;font-size:12.5px}
+  .phone.vf .vf-page[data-vfpage="0"] .uxopen{margin-top:6px;padding:6px 9px;font-size:11.5px}
+  .phone.vf .vf-page[data-vfpage="0"] .hsec{font-size:11px}
+  .phone.vf .vf-page[data-vfpage="0"] .apps.fav .app .ic{width:42px;height:42px;border-radius:13px}
+  .phone.vf .vf-page[data-vfpage="0"] .fold{padding:5px 3px}
+  .phone.vf .vf-page[data-vfpage="0"] .fic{grid-template-columns:repeat(2,15px);padding:4px}
+  .phone.vf .vf-page[data-vfpage="0"] .ic.mini{width:15px!important;height:15px!important}
+  .phone.vf .vf-page[data-vfpage="0"] .fold b{font-size:12px}
+  .phone.vf .vf-page[data-vfpage="0"] .fold small{font-size:10px}
+  .phone.vf-kiste .vf-page[data-vfpage="0"] .kwhero>img,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwhero>img{width:56px;height:56px}
+  .phone.vf-kiste .vf-page[data-vfpage="0"] .kwi img,.phone.vf-ranzen .vf-page[data-vfpage="0"] .kwi img{width:42px;height:42px}
+  .phone.vf-kiste .vf-page[data-vfpage="0"] .news,.phone.vf-ranzen .vf-page[data-vfpage="0"] .news{padding:6px 10px}
+  .phone.vf-kinder::after,:root[data-era=retro] .phone.vf-kinder.ph0:not(.kidw)::after{font-size:12px;line-height:1.35}
+}
 </style>
 </head>
 <body>
@@ -5715,6 +5822,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.9.1',t:'Kompakte Homescreen-Seite',neu:['Die erste Homescreen-Seite passt jetzt komplett auf einen Bildschirm, ohne Scrollen: Werte-Chips in einer Zeile, Heute-wichtig mit den zwei wichtigsten Einträgen (alle weiteren über „Alle“), flachere Schnell-Aktionen und alle Ordner vollständig über dem Dock sichtbar','Gilt für alle Stufen: Spielzeugkiste, Schulranzen, Kinderhandy (Tastenfeld flacher), Smartphone und Zukunfts-Handy — Designs und Funktionen unverändert, nur kompakter angeordnet','Auf sehr kleinen Bildschirmen ist die Seite noch kompakter; was nicht passt, scrollt wie bisher innerhalb der Seite']},
 {v:'7.9',big:true,t:'Echtes Handy im Vollbild',neu:['Kein Webseiten-Rahmen mehr: Das Handy füllt den ganzen Bildschirm, mit Statusleiste (Uhr, Jahr, Netz, Akku), Begrüßung und deinen Werten als Chips','Homescreen wie echt: Heute-wichtig-Widget, App-Icons mit Namen, Ordner in der Bildschirmmitte und Seiten zum Wischen mit Seiten-Punkten','Dock unten mit Kontakte, Chats, +1 Jahr und Stadt; Apps öffnen sich im Handy, zurück per Knopf, Escape oder Wischen vom linken Rand','Deine Stufen bleiben: Spielzeugkiste und Schulranzen als Gegenstand im Vollbild, Kinderhandy klobig mit Speicherbalken und Schlössern, Smartphone und Zukunfts-Glas wie entworfen','Hintergrundbilder für den Homescreen zur Wahl, passend zur Lebensphase, in den Einstellungen unter Aussehen — die Wahl bleibt im Spielstand gespeichert','Sanfte Animationen beim App-Öffnen, Ordner und Jahreswechsel, abschaltbar über „Weniger Bewegung“']},
 {v:'7.8',t:'Handy wie ein Handy',neu:['Die Ansicht bleibt jetzt auf dem Bildschirm: Kopfzeile und Leiste unten mit +1 Jahr stehen fest, nur der Inhalt dazwischen scrollt — nichts rutscht mehr oben oder unten aus dem Bild','Auf der Startansicht füllt der Handy-Rahmen die Höhe wie ein echtes Telefon; Ziele, Schnell-Aktionen und Apps scrollen in ihm. Das gilt auch für Spielzeugkiste, Schulranzen und Kinderhandy','Ordner öffnen sich fest in der Bildschirmmitte: Alle Apps sind sofort sichtbar, ohne Scrollen. Tippen daneben oder Escape schließt den Ordner wieder','Auch Stadt, Apps und Dialoge bleiben auf dem Bildschirm und scrollen bei Bedarf innen weiter']},
 {v:'7.7',big:true,t:'Verkettete Geschichten',neu:['Kleine Entscheidungen säen Geschichten, die Jahre später ernten: Der Fremde am Bahnhof wird Investor, die Schul-Rivalin wird deine Chefin, ein Geheimnis kommt ans Licht, eine alte Schuld wird eingefordert, die erste Liebe kehrt zurück','Zehn Ketten mit Anfang, Rückkehr nach 5 bis 30 Jahren („Vor X Jahren …“) und Auflösung mit echter Entscheidung: gefundene Brieftasche, Nachbarskind, Versprechen unter dem Baum, gerettetes Tier und die Lehrerin, die an dich geglaubt hat','Wie du dich am Anfang entscheidest, verändert die Rückkehr: Wer ehrlich war, wird belohnt — wer gelästert, verraten oder Geld behalten hat, muss sich Jahre später stellen','Altersgerecht: Kinder erleben Versprechen, Brieftasche und gerettetes Tier, Erwachsene Investor und alte Schuld','In der Leben-App siehst du unter „Deine Geschichten“, welche Geschichten noch offen sind und welche du zu Ende erzählt hast — am Lebensende steht die Bilanz am Grab']},
@@ -13270,13 +13378,13 @@ function vfChips(){
   return '<div class="vfchips" aria-label="Deine Werte">'+
     '<button data-a="goto" data-g="leben">😊 Glück <b>'+p.st.gl+'</b></button>'+
     '<button data-a="goto" data-g="leben">❤️ Gesundheit <b>'+p.st.ge+'</b></button>'+
-    '<span>⚡ <b>'+actTxt+'</b> übrig</span></div>'}
+    '<span>⚡ <b>'+actTxt+'</b></span></div>'}
 function vfToday(){
   const F=typeof feed==='function'?feed():[];
   const last=p.log.filter(e=>!e.t.startsWith('Jahresbilanz')).slice(-1)[0];
   return '<div class="today vftoday"><div class="tdh"><b>Heute wichtig</b>'+
-    (F.length>3?'<button class="lnk" data-a="goto" data-g="inbox">Alle '+F.length+'</button>':'')+'</div>'+
-    (F.length?F.slice(0,3).map(x=>'<button class="tdi" data-a="goto" data-g="'+x.app+'">'+
+    (F.length>2?'<button class="lnk" data-a="goto" data-g="inbox">Alle '+F.length+'</button>':'')+'</div>'+
+    (F.length?F.slice(0,2).map(x=>'<button class="tdi" data-a="goto" data-g="'+x.app+'">'+
       uiIc(x.app==='inbox'?'inbox':x.app,'sm')+'<span>'+esc(x.t)+'</span>'+svgI('<path d="M9 6l6 6-6 6"/>')+'</button>').join('')
       :'<div class="tdi none">'+svgI('<path d="M5 12l5 5 9-10"/>')+'<span>Alles erledigt.'+
         (last?' Zuletzt: '+esc(last.t):'')+'</span></div>')+'</div>'}

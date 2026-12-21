@@ -25,11 +25,19 @@ rule('Zukunft Glas',/#view>\.phone\.vf-future\{/);
 rule('Animation App',/@keyframes vfAppIn/);
 rule('Animation Jahreswechsel',/@keyframes vfYear/);
 rule('Reduced Motion',/@media \(prefers-reduced-motion:reduce\)\{[^}]*animation:none!important/);
+// v7.9.1: kompakte Seite 1 (Viewport-Messungen per Puppeteer,
+// ~/workspace/lebenslauf-homescreen-kompakt/messungen.json)
+rule('Kompakte Seite 1',/\.phone\.vf \.vf-page\[data-vfpage="0"\]\{gap:8px;padding:8px 16px 10px;justify-content:space-between\}/);
+rule('Chips in einer Zeile',/\.phone\.vf \.vfchips\{flex-wrap:nowrap;gap:6px\}/);
+rule('Schnell-Aktionen flacher',/\.vf-page\[data-vfpage="0"\] \.uxq\{min-height:54px/);
+rule('Ordner kompakt',/\.vf-page\[data-vfpage="0"\] \.fic\{grid-template-columns:repeat\(2,19px\)/);
+rule('Kinderhandy-Tastenfeld flacher',/:root\[data-era=retro\] \.phone\.vf-kinder\.ph0:not\(\.kidw\)::after\{\s*font-size:13px;line-height:1\.45/);
+rule('Kleine Höhen noch kompakter',/@media \(max-height:700px\)\{[^}]*\.vf-page\[data-vfpage="0"\]\{gap:6px/);
 
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'+
  'global.T={applyCfg,newLife,ageUp,act,viewHome,viewEinst,CHANGES,O,FOLD,vfStage,vfWallIdx,get p(){return p},set p(v){p=v},get tab(){return tab},set tab(v){tab=v}};';eval(src);
-ok('Version 7.9 oben in CHANGES',T.CHANGES[0].v==='7.9');
+ok('Version 7.9.1 oben in CHANGES',T.CHANGES[0].v==='7.9.1');
 const life=(age)=>{T.newLife('Kim','Berger','w',age,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});return T.p};
 
 // --- Erwachsene: Homescreen wie Entwurf ---
@@ -42,6 +50,8 @@ ok('Statusleiste mit Uhr/Jahr/Netz/Akku',h.includes('vfstatus')&&h.includes('vfy
 ok('Begrüßung mit Name',h.includes('vfgreet')&&h.includes('Kim'));
 ok('Werte-Chips Glück/Gesundheit/Aktionen',h.includes('vfchips')&&h.includes('Glück')&&h.includes('Gesundheit')&&h.includes('Aktionen'));
 ok('Heute-wichtig-Widget',h.includes('Heute wichtig'));
+ok('Heute-wichtig höchstens zwei Einträge (Rest über Alle)',
+  (h.split('Heute wichtig')[1].split('Schnell-Aktionen')[0].match(/class="tdi"/g)||[]).length<=2);
 ok('Schnell-Aktionen bleiben',h.includes('uxquick')&&h.includes('Weiter wie letztes Jahr'));
 ok('Drei Homescreen-Seiten',h.includes('vf-pages')&&(h.match(/data-vfpage=/g)||[]).length===3);
 ok('Seiten-Punkte',h.includes('vf-dots')&&h.includes('data-a="vf_page"'));

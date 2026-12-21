@@ -72,13 +72,13 @@ function vfChips(){
   return '<div class="vfchips" aria-label="Deine Werte">'+
     '<button data-a="goto" data-g="leben">😊 Glück <b>'+p.st.gl+'</b></button>'+
     '<button data-a="goto" data-g="leben">❤️ Gesundheit <b>'+p.st.ge+'</b></button>'+
-    '<span>⚡ <b>'+actTxt+'</b> übrig</span></div>'}
+    '<span>⚡ <b>'+actTxt+'</b></span></div>'}
 function vfToday(){
   const F=typeof feed==='function'?feed():[];
   const last=p.log.filter(e=>!e.t.startsWith('Jahresbilanz')).slice(-1)[0];
   return '<div class="today vftoday"><div class="tdh"><b>Heute wichtig</b>'+
-    (F.length>3?'<button class="lnk" data-a="goto" data-g="inbox">Alle '+F.length+'</button>':'')+'</div>'+
-    (F.length?F.slice(0,3).map(x=>'<button class="tdi" data-a="goto" data-g="'+x.app+'">'+
+    (F.length>2?'<button class="lnk" data-a="goto" data-g="inbox">Alle '+F.length+'</button>':'')+'</div>'+
+    (F.length?F.slice(0,2).map(x=>'<button class="tdi" data-a="goto" data-g="'+x.app+'">'+
       uiIc(x.app==='inbox'?'inbox':x.app,'sm')+'<span>'+esc(x.t)+'</span>'+svgI('<path d="M9 6l6 6-6 6"/>')+'</button>').join('')
       :'<div class="tdi none">'+svgI('<path d="M5 12l5 5 9-10"/>')+'<span>Alles erledigt.'+
         (last?' Zuletzt: '+esc(last.t):'')+'</span></div>')+'</div>'}
