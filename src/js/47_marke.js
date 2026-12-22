@@ -64,5 +64,4 @@ HOOK.on('prerender',()=>{try{if(!p)return;
   if(p.spo&&p.spo.club==='SC '+'Nordhafen')p.spo.club='SV Hafenblick';
   if(p.sm&&p.sm.agency&&p.sm.agency.n==='Hype '+'Agency')p.sm.agency.n='Hype Management';
 }catch(e){errLog(e,'marke-namen')}},65,'marke-namen');
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 47_marke.js. */
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 48_start.js. */

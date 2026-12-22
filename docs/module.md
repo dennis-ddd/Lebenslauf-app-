@@ -119,6 +119,7 @@ Das Spiel besteht aus 108 JS-Modulen und 22 CSS-Dateien in `src/`. `build.py` h�
 | 106 | `45_alter.js` | Alter schöner machen: Enkel als Beziehungspersonen, Bucket-List ab 60/Rente, Lebensrückblick mit echten Erinnerungen, Lebensgeschichte als Buch, Ehrenamt und Glück-Stütze durch Inhalte | 46 KB |
 | 107 | `46_stadt_lebendig.js` | Stadt noch lebendiger: Baustellen wachsen über Jahre, Viertel mit Charakter und neue Viertel, Nachbarn mit Namen, Feste/Märkte mit Ständen | 28 KB |
 | 108 | `47_marke.js` | Marke: Stadt bei Sonnenuntergang, Startbildschirm mit Baum/Skyline/Jahreszeit/Großprojekten, Namens-Migration | 6 KB |
+| 109 | `48_start.js` | Erste Minuten (v7.16): Startauswahl Mit 18/Von Anfang an/Überrasch mich, Rückblende durch die Lebensstufen, Vergangenheit (Leute, Erinnerungen, offene Geschichte), sechs Meilenstein-Feiern | 17 KB |
 
 ## CSS-Dateien in Laderreihenfolge
 Spätere Dateien überschreiben frühere Regeln gleicher Spezifität — die `z…`-Namen sind Absicht.
@@ -147,6 +148,7 @@ Spätere Dateien überschreiben frühere Regeln gleicher Spezifität — die `z�
 | 20 | `zzzzzzzzz_alter.css` | 2 KB |
 | 21 | `zzzzzzzzz_stadt_lebendig.css` | 1 KB |
 | 22 | `zzzzzzzzzz_marke.css` | 2 KB |
+| 23 | `zzzzzzzzzzz_start.css` | 4 KB |
 
 ## Bauen und Testen
 

@@ -33,6 +33,7 @@ Das Handy eines Erwachsenen enthält alle Hauptfunktionen – aber als Kind hast
 - **„Klick“**: eigene Social-Media-App mit Feed, Followern, Kanal und Influencer-Karriere
 - **Minispiele** in Schule und Beruf: Quiz, Kopfrechnen, Diagnose, Werkstatt, Merken, Elfmeter und mehr – mit Serien, Schwierigkeitsstufen und eigenen Bühnen
 - **Ereignisse mit Folgen**: Entscheidungen wirken Jahre später nach, die Stadt erinnert sich
+- **Erste Minuten (v7.16)**: Startwahl „Mit 18 starten“ (empfohlen, mit Vergangenheit: Eltern, bester Freund, erste Liebe, offene Geschichte und Rückblende durch Spielzeugkiste, Schulranzen und Kinderhandy), „Von Anfang an“ für die ganze Kindheit oder „Überrasch mich“ — plus Meilenstein-Feiern vom ersten Smartphone bis zum ersten Zeitungsartikel
 - **Eigene Marke (v7.15)**: Startbildschirm „Stadt bei Sonnenuntergang“ mit Baum und Skyline deiner Stadt – Jahreszeit und deine Großprojekte inklusive; dazu eigene Namen statt Fremdbegriffen (App-Laden, Dachfirma, Bande, krumme Touren)
 - **Offline spielbar** als installierbare App (PWA), Spielstand bleibt auf deinem Gerät
 

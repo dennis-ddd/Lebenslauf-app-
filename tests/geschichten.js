@@ -12,7 +12,11 @@ src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){i
 T.O.mini='skip';
 let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};const bad=h=>/undefined|NaN|\[object/.test(h);
 const life=(age)=>{T.newLife('Kim','Berger','w',age,false);
-  T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});return T.p};
+  T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});
+  // v7.16: 18er-Start sät die offene Versprechen-Geschichte (in start18.js
+  // geprüft) — hier isoliert testen, sonst blockiert sie andere Ketten.
+  if(T.p.chain){T.p.chain.open=[];delete T.p.chain.seen.versprechen}
+  return T.p};
 
 // Mindestens 8 Ketten, alle mit Alters-Fenster und Rückkehr-Spanne
 ok('mindestens 8 Ketten',T.GK_DEFS.length>=8);

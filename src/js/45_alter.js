@@ -694,4 +694,4 @@ HOOK.on('act',(id,arg)=>{if(!p)return undefined;
     case 'sen_enkel_hilfe':return show(senEnkelDo('hilfe',arg));
     }}catch(e){errLog(e,'sen-act')}
   return 1},69,'alter');
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 47_marke.js. */
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 48_start.js. */

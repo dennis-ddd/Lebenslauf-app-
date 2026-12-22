@@ -1,0 +1,189 @@
+/* ================= v7.16: Erste Minuten — Start ab 18 =================
+   Dennis' Richtung: Das echte Leben geht mit 16–18 los, Kindheit ist
+   optional. Neue Leben wählen am Start: „Mit 18 starten“ (empfohlen,
+   mit Vergangenheit: Eltern, bester Freund, erste Liebe, Erinnerungen,
+   offene Geschichte), „Von Anfang an“ (Kindheit Jahr für Jahr) oder
+   „Überrasch mich“. Beim 18er-Start läuft eine Rückblende durch die
+   Lebensstufen-Objekte (Spielzeugkiste → Schulranzen → Kinderhandy →
+   Smartphone). Sechs Meilensteine werden gefeiert, sobald sie im echten
+   Spiel passieren: Smartphone (16), erster Job/Lohn, volljährig (18),
+   erste eigene Wohnung, erste Liebe, erster Zeitungsartikel (spätestens
+   mit 21). Zustand additiv in p.start, alte Saves laden unverändert und
+   bekommen keine Rückwärts-Dialoge (Erreichtes gilt als erledigt).
+   Vergangenheit nutzt die vorhandenen Systeme: Beziehungen mit
+   Gedächtnis (p.bz), verkettete Geschichten (p.chain), Chats, Zeitung. */
+const ST_MS=[
+ {id:'smartphone',ico:'📲',n:'Dein erstes Smartphone!',alter:16,
+  x:'Vorbei die Kinderhandy-Zeit: Chats, Klick, Bank, Jobs, Stadtzeitung — alles in deiner Hand. Dein bester Freund schreibt sofort: „Endlich erreichbar!“',
+  opts:[['💬 Antworten: „Bin da!“',()=>{stMem('freund','Du hast dich sofort gemeldet, als das Smartphone kam',1);add('gl',3);return 'Antwort in Sekunden: „Na endlich. Samstag Stadtfest, du bist dabei.“ Auf dich ist Verlass.'}],
+        ['📱 Erst mal alle Apps entdecken',()=>{add('gl',3);return 'Chats, Klick, Bank, Zeitung, Jobs — du richtest dir dein Leben ein wie ein Zuhause.'}]]},
+ {id:'job',ico:'💼',n:'Erster Job, erster Lohn!',alter:17,
+  x:'Müde Füße, lange Schichten — und dann die Nachricht von der Bank: Dein eigenes Geld ist da, zum ersten Mal richtig.',
+  opts:[['🐷 Die Hälfte aufs Sparbuch',()=>{add('gl',3);stMem('papa','Du hast deinen ersten Lohn zur Hälfte gespart',1,'„So fängt es an.“');return 'Papa nickt anerkennend: „So fängt es an.“'}],
+        ['🍕 Pizza für euch beide',()=>{if(p.money>=30)p.money-=30;add('gl',5);stMem('freund','Vom ersten Lohn gab es Pizza für euch beide',2);return 'Zwei Pizzen, kalte Cola, Lachen bis Mitternacht. Bestes Geld der Welt.'}]]},
+ {id:'achtzehn',ico:'🎂',n:'Volljährig!',alter:18,
+  x:'Eigene Verträge, eigener Führerschein, eigene Entscheidungen. Mama drückt dich fest: „Jetzt gehörst du der Welt — aber ruf trotzdem an.“',
+  opts:[['🚗 Führerschein als nächstes Ziel',()=>{add('gl',4);return 'Erste Fahrt mit offenem Fenster und lauter Musik — ein Gefühl wie Fliegen. (Den Führerschein machst du in der Garage-App.)'}],
+        ['🎉 Große Party mit allen',()=>{add('gl',6);stMem('mama','Dein 18. Geburtstag — alle waren da',2);stMem('freund','Deine 18er-Party bleibt unvergessen',2);return 'Alle sind da: Mama, Papa, dein bester Freund — eine Nacht, die bleibt.'}]]},
+ {id:'wohnung',ico:'🔑',n:'Erste eigene Wohnung!',alter:19,
+  x:'Ein Zimmer, eine Matratze, ein wackeliger Tisch — und der Schlüssel in deiner Hand. Die Stadt gehört jetzt ein bisschen dir.',
+  opts:[['🧑‍🤝‍🧑 Freunde zum Einzug einladen',()=>{add('gl',5);stMem('freund','Beim Einzug in deine erste Wohnung war er/sie dabei',2);return 'Matratze getragen, Tisch aufgebaut, Pizza auf dem Boden. Angekommen.'}],
+        ['🛋️ Erst mal allein genießen',()=>{add('gl',4);return 'Stille. Deine Stille. Du stellst eine Pflanze ans Fenster und atmest durch.'}]]},
+ {id:'liebe',ico:'💛',n:'Erste große Liebe',alter:20,
+  x:'Herzklopfen, lange Gespräche, dieses Gefühl, dass die Stadt plötzlich kleiner und heller ist. Manche Geschichten fangen genau so an.',
+  opts:[['☕ „Morgen wieder? Unser Café?“',()=>{add('gl',6);if(p.partner)p.partner.rel=clamp((p.partner.rel||60)+4,0,100);return 'Ein Lächeln, das alles sagt. Manche Leute vergisst man nicht — und sie einen auch nicht.'}],
+        ['😳 Erst mal tief durchatmen',()=>{add('gl',4);return 'Du starrst aufs Handy und grinst wie ein Teenager. Dann tippst du: „Ja. Unbedingt.“'}]]},
+ {id:'zeitung',ico:'🗞️',n:'Du stehst in der Zeitung!',alter:21,
+  x:'Die Stadtzeitung schreibt über dich — mit deinem Namen darunter. Mama schickt dir ein Foto vom Artikel, Papa hat ihn schon an den Kühlschrank gehängt.',
+  opts:[['🎤 Interview geben',()=>{add('gl',5);try{if(typeof addRuf==='function')addRuf(2)}catch(e){errLog(e)}return 'Du erzählst von deiner Stadt und deinen Leuten. Am nächsten Tag grüßen dich Fremde.'}],
+        ['🙂 Bescheiden bleiben',()=>{add('gl',4);stMem('mama','In der Zeitung — und trotzdem bescheiden geblieben',2);return 'Du winkst ab und hilfst lieber zu Hause. Genau deshalb standest du in der Zeitung.'}]]}];
+function stMem(id,t,v,q){try{if(typeof bzRemember==='function')bzRemember(id,t,v,q)}catch(e){errLog(e,'start-mem')}}
+function stPastMem(id,alter,t,v,q){try{const o=typeof bzPerson==='function'?bzPerson(id):null;if(!o)return;
+  if(o.mem.some(m=>m.t===t))return;const m={a:alter,t,v,open:false};if(q)m.q=q;o.mem.push(m)}catch(e){errLog(e,'start-pastmem')}}
+function stMsDone(id){return !!(p&&p.start&&p.start.ms&&p.start.ms[id])}
+function stCond(id){if(!p)return false;
+  switch(id){
+   case 'smartphone':return p.age>=16;
+   case 'job':return p.age>=14&&!!(p.job||p.azubi);
+   case 'achtzehn':return p.age>=18;
+   case 'wohnung':return !!(p.home&&p.home!=='eltern');
+   case 'liebe':return !!p.partner;
+   case 'zeitung':return !!((p.cityR&&p.cityR.head&&p.cityR.head.length)||p.age>=21);
+  }return false}
+function stEnsure(){if(!p)return null;
+  if(!p.start||typeof p.start!=='object')p.start={weg:p.age>=18?'erwachsen':'kindheit',ms:{},past:false};
+  const S=p.start;if(!S.ms||typeof S.ms!=='object')S.ms={};
+  /* Altes Save / schon Erreichtes: still als erledigt markieren, kein Dialog rückwärts.
+     Ausnahme: Alters-Meilensteine in der Zukunft bleiben aktiv. */
+  if(!S.init){S.init=true;
+    if(p.age>16)S.ms.smartphone=S.ms.smartphone||16;
+    if(p.age>18)S.ms.achtzehn=S.ms.achtzehn||18;
+    if(p.job||p.azubi)S.ms.job=S.ms.job||p.age;
+    if(p.home&&p.home!=='eltern')S.ms.wohnung=S.ms.wohnung||p.age;
+    if(p.partner)S.ms.liebe=S.ms.liebe||p.age;
+    if((p.cityR&&p.cityR.head&&p.cityR.head.length)||p.age>21)S.ms.zeitung=S.ms.zeitung||p.age;
+  }
+  return S}
+/* Vergangenheit für den 18er-Start: Leute, Erinnerungen, offene Geschichte */
+function stSeedPast(){const S=stEnsure();if(!S||S.past||p.age!==18)return S;S.past=true;S.weg='erwachsen';
+  S.ms.smartphone=16;S.ms.job=17;S.ms.achtzehn=18;
+  if(!p.items)p.items=[];if(!p.items.some(i=>i==='handy'||i==='handy2'||i==='handy3'))p.items.push('handy');
+  if(!p.rel)p.rel={mama:70,papa:70,freund:65};
+  p.rel.mama=Math.max(p.rel.mama||0,78);p.rel.papa=Math.max(p.rel.papa||0,74);p.rel.freund=Math.max(p.rel.freund||0,76);
+  try{if(typeof bzEnsure==='function')bzEnsure()}catch(e){errLog(e,'start-bz')}
+  stPastMem('mama',4,'Der Turm aus der Spielzeugkiste stand — du hast nie aufgegeben',2,'„Mein Schatz.“');
+  stPastMem('mama',14,'Dein Kinderhandy: klobig, blau leuchtend, Speicher fast voll — aber deins',1);
+  stPastMem('papa',8,'Er hat dir beigebracht, nicht aufzugeben',2);
+  stPastMem('papa',17,'Erster Lohn: Papa war stolz wie Bolle',2,'„So fängt es an.“');
+  const freund=(p.friend||'Jonas').split(' ')[0];
+  stPastMem('freund',6,'Erster Schultag, blauer Schulranzen — ihr saßt nebeneinander',2,'„Wir gegen den Rest.“');
+  stPastMem('freund',16,'Dein erstes Smartphone: erste Nachricht ging an ihn/sie',1);
+  /* Erste große Liebe als Ex-Person mit Erinnerung (Beziehungen-System) */
+  const pool=(p.g==='m'?FN:MN).filter(n=>n!==p.first&&n!==freund);
+  const liebe=pick(pool.length?pool:FN);S.liebe=liebe;
+  try{const o=typeof bzPerson==='function'?bzPerson('ex1'):null;
+    if(o){o.name=liebe+' '+pick(LN.filter(x=>x!==p.last))}}catch(e){errLog(e,'start-ex')}
+  stPastMem('ex1',15,'Erste große Liebe: lange Gespräche, Herzklopfen, ein Versprechen',3,'„Vergiss mich nicht.“');
+  stPastMem('ex1',17,'Es wurde kompliziert — aber vergessen habt ihr euch nie',1);
+  /* Offene Geschichte: Das Versprechen mit dem besten Freund, Rückkehr ~21 */
+  try{if(typeof gkEnsure==='function'){const C=gkEnsure();
+    if(C&&!C.seen.versprechen){C.seen.versprechen=8;
+      C.open.push({uid:++C.n,id:'versprechen',tone:'gut',name:freund,amt:0,
+        what:'du hast '+freund+' versprochen, die Zeitkapsel als Erwachsene zusammen auszugraben',
+        seedAge:8,retAge:20+R(0,2),extra:null})}}}catch(e){errLog(e,'start-chain')}
+  try{if(typeof msg==='function'){msg('freund','18! Na endlich. Samstag Stadtfest, du bist dabei. Keine Widerrede.');
+    msg('mama','Alles Gute, mein Schatz! Ruf an, wenn du angekommen bist. 💛')}}catch(e){errLog(e,'start-msg')}
+  log('Du bist 18 — mit Vergangenheit: Eltern, '+freund+', '+liebe+' und einem Versprechen, das noch wartet.');
+  return S}
+/* ---------- Overlay (Rückblende + Meilensteine) ---------- */
+let stQueue=[],stShowing=false;
+function stConfetti(){try{if(typeof lessMotion==='function'&&lessMotion())return}catch(e){}
+  return '<div class="st-conf" aria-hidden="true">'+Array.from({length:36},(_,i)=>'<i style="left:'+((i*37)%100)+'%;background:'+['#F08A4B','#E85D75','#7C5CFF','#FFD27A','#35C48D','#6FB7FF'][i%6]+';animation-delay:'+((i%9)*.09)+'s"></i>').join('')+'</div>'}
+function stOverlay(html,buttons){try{
+  if(typeof document==='undefined'||!document.body||!document.createElement)return false;
+  const old=document.getElementById('stOverlay');if(old&&old.remove)old.remove();
+  const d=document.createElement('div');d.id='stOverlay';d.className='st-ov';
+  d.innerHTML='<div class="st-card" role="dialog" aria-modal="true">'+html+
+    '<div class="st-btns">'+buttons.map((b,i)=>'<button class="st-btn'+(b.haupt?' haupt':'')+'" data-stb="'+i+'">'+b.label+'</button>').join('')+'</div></div>';
+  document.body.appendChild(d);
+  d.querySelectorAll('[data-stb]').forEach(btn=>btn.onclick=()=>{const b=buttons[+btn.dataset.stb];
+    if(d.remove)d.remove();stShowing=false;if(b.fn)b.fn();stNext()});
+  const first=d.querySelector('.st-btn');if(first&&first.focus)first.focus();
+  return true}catch(e){errLog(e,'start-overlay');return false}}
+function stNext(){if(stShowing||!stQueue.length)return;
+  const modal=typeof document!=='undefined'&&document.getElementById?document.getElementById('modal'):null;
+  if(modal&&modal.classList&&modal.classList.contains('on')){
+    /* Geburtstags-/Ereignis-Dialog erst zu Ende lesen lassen */
+    if((stNext.n=(stNext.n||0)+1)<40)setTimeout(stNext,700);else stNext.n=0;return}
+  stNext.n=0;const job=stQueue.shift();stShowing=true;job()}
+function stFlashback(){const freund=esc((p.friend||'Jonas').split(' ')[0]),liebe=esc((p.start&&p.start.liebe)||'Lena');
+  const html=stConfetti()+'<div class="st-kick">Deine Vergangenheit</div><h2>18 Jahre —<br>im Schnelldurchlauf</h2>'+
+   '<div class="st-rb">'+
+   '<div class="st-rbi" style="animation-delay:.1s"><span>🧸</span><div><b>4 Jahre · Spielzeugkiste</b><small>Der Turm, der fast umfiel. Mama hat\'s nicht vergessen.</small></div></div>'+
+   '<div class="st-rbi" style="animation-delay:.3s"><span>🎒</span><div><b>6 Jahre · Schulranzen</b><small>Erster Schultag. Neben dir: '+freund+'.</small></div></div>'+
+   '<div class="st-rbi" style="animation-delay:.5s"><span>📱</span><div><b>14 Jahre · Kinderhandy</b><small>Klobig, blau leuchtend, Speicher fast voll. Aber deins.</small></div></div>'+
+   '<div class="st-rbi st-rbi-neu" style="animation-delay:.75s"><span>📲</span><div><b>18 Jahre · Dein Smartphone</b><small>Alle Apps, deine Stadt, dein Leben.</small></div></div></div>'+
+   '<p class="st-people">👩‍👦 Mama &amp; Papa · 🧑‍🤝‍🧑 '+freund+' · 💛 '+liebe+' · 🔓 Ein Versprechen wartet noch</p>'+
+   '<p class="st-now"><b>Jetzt beginnt dein Leben.</b></p>';
+  stQueue.unshift(()=>{if(!stOverlay(html,[{label:'📲 Handy entsperren',haupt:true,fn:()=>{try{sfx('big');vib([30,50,30])}catch(e){}}}]))stShowing=false});
+  setTimeout(stNext,60)}
+function stMilestone(id){const m=ST_MS.find(x=>x.id===id);if(!m||stMsDone(id))return false;
+  p.start.ms[id]=p.age;
+  if(id==='zeitung'&&!(p.cityR&&p.cityR.head&&p.cityR.head.length)){
+    try{if(typeof srHeadline==='function')srHeadline('Jung, mutig, von hier: '+p.first+' '+p.last+' nimmt sein Leben in die Hand',
+      'Die Stadtzeitung stellt einen jungen Menschen vor, den man sich merken sollte.','leute')}catch(e){errLog(e,'start-zeitung')}}
+  log('Meilenstein: '+m.n+' ('+p.age+')');
+  try{save()}catch(e){errLog(e)}
+  stQueue.push(()=>{const html=stConfetti()+'<div class="st-kick">🎉 Meilenstein · '+p.age+' Jahre</div>'+
+     '<div class="st-ico">'+m.ico+'</div><h2>'+esc(m.n)+'</h2><p>'+esc(m.x)+'</p>';
+    const btns=m.opts.map(([label,fn])=>({label,haupt:label===m.opts[0][0],fn:()=>{
+      let r='';try{r=fn()||''}catch(e){errLog(e,'start-ms-opt')}
+      if(r)log(r);try{save();render()}catch(e){errLog(e)}
+      if(r)stQueue.unshift(()=>{if(!stOverlay('<div class="st-ico">'+m.ico+'</div><p>'+esc(r)+'</p>',
+        [{label:'Weiter ins echte Leben →',haupt:true}]))stShowing=false})}}));
+    if(!stOverlay(html,btns))stShowing=false;
+    try{sfx('big');vib([30,50,30])}catch(e){}});
+  setTimeout(stNext,450);return true}
+function stCheck(){if(!p||!p.alive||p.prison)return;stEnsure();
+  for(const m of ST_MS){if(!stMsDone(m.id)&&stCond(m.id))stMilestone(m.id)}}
+/* ---------- Startauswahl auf dem Startbildschirm ---------- */
+function stChoiceHtml(){const erw=form.a>=18,kind=form.a===0;
+  return '<section class="card sc st-choice"><div class="sh"><span class="sn">★</span><h2>Wie willst du starten?</h2></div>'+
+   '<p class="note st-hint">Das echte Leben — Jobs, Liebe, Geld, deine Stadt — geht mit <b>16 bis 18</b> so richtig los. Die Kindheit kannst du erleben, musst du aber nicht.</p>'+
+   '<div class="st-stufen" aria-hidden="true"><span>🧸<small>Spielzeugkiste</small></span><i>→</i><span>🎒<small>Schulranzen</small></span><i>→</i><span>📱<small>Kinderhandy</small></span><i>→</i><span>🏙️<small>Deine Stadt</small></span></div>'+
+   '<button class="st-weg haupt'+(erw?' an':'')+'" data-stweg="erwachsen" aria-pressed="'+erw+'"><b>🚀 Mit 18 starten</b><small>Direkt ins echte Leben — mit Vergangenheit, Leuten und offener Geschichte</small><em>Empfohlen</em></button>'+
+   '<button class="st-weg'+(kind?' an':'')+'" data-stweg="kindheit" aria-pressed="'+kind+'"><b>🧸 Von Anfang an</b><small>Kindheit erleben, Jahr für Jahr — von der Spielzeugkiste an</small></button>'+
+   '<button class="st-weg ruhig" data-stweg="zufall"><b>🎲 Überrasch mich</b><small>Der Zufall entscheidet, wo dein Leben beginnt</small></button>'+
+   (form.surprise?'<p class="note st-surprise">'+esc(form.surprise)+'</p>':'')+'</section>'}
+if(typeof form!=='undefined'&&form.weg==null){form.weg='erwachsen';form.a=18}
+{const _rs=renderStart;renderStart=function(){const r=_rs.apply(this,arguments);
+  try{const app=document.getElementById('app');if(!app||!app.querySelector)return r;
+    if(!app.querySelector('#go')||app.querySelector('.st-choice'))return r;
+    const d=document.createElement('div');d.innerHTML=stChoiceHtml();
+    const card=d.firstChild,first=app.querySelector('.card.sc');
+    if(first&&first.parentNode)first.parentNode.insertBefore(card,first);
+    else{const s=app.querySelector('.start');if(s)s.appendChild(card)}
+    card.querySelectorAll('[data-stweg]').forEach(b=>b.onclick=()=>{
+      const fn=document.getElementById('fn'),ln=document.getElementById('ln'),cn=document.getElementById('cn');
+      if(fn)form.fn=fn.value;if(ln)form.ln=ln.value;if(cn)form.cn=cn.value;
+      const weg=b.dataset.stweg;
+      if(weg==='zufall'){const erw=Math.random()<.5;form.weg=erw?'erwachsen':'kindheit';form.a=erw?18:0;
+        form.surprise=erw?'🎲 Überraschung: Du startest mit 18 — direkt ins echte Leben!':'🎲 Überraschung: Du startest von Anfang an — Kindheit erleben!'}
+      else{form.weg=weg;form.a=weg==='erwachsen'?18:0;form.surprise=null}
+      renderStart();
+      const go=document.getElementById('go');
+      if(go&&go.scrollIntoView)setTimeout(()=>go.scrollIntoView({behavior:'smooth',block:'center'}),60);
+    })}
+  catch(e){errLog(e,'start-choice')}
+  return r}}
+/* ---------- Hooks ---------- */
+HOOK.on('life',()=>{try{if(!p)return;stEnsure();
+  if(p.age===18&&(p.gen||1)<=1){stSeedPast();stFlashback()}
+  else if(p.start)p.start.weg=p.age>=18?'erwachsen':'kindheit';
+  try{save()}catch(e){errLog(e)}}catch(e){errLog(e,'start-life')}},60,'start18');
+HOOK.on('prerender',()=>{try{if(p)stEnsure()}catch(e){errLog(e,'start-ensure')}},63,'start18');
+HOOK.on('year',()=>{try{stCheck()}catch(e){errLog(e,'start-year')}},70,'start18');
+HOOK.on('acted',()=>{try{stCheck()}catch(e){errLog(e,'start-acted')}},70,'start18');
+try{if(typeof window!=='undefined')window.__start18={ensure:stEnsure,seedPast:stSeedPast,check:stCheck,ms:ST_MS}}catch(e){errLog(e)}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 48_start.js. */
+}
