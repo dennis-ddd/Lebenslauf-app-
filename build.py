@@ -2,13 +2,20 @@
 """Baut index.html aus den Modulen in src/.
 Aufbau:
   src/shell.html     HTML-Grundgerüst mit Platzhaltern @@CSS@@ und @@JS@@
-  src/css/*.css      Stylesheets (alphabetisch)
-  src/js/*.js        Spielmodule (alphabetisch = Laderreihenfolge, siehe docs/module.md)
+  src/css/*.css      Stylesheets in fester Reihenfolge (CSS_REIHENFOLGE unten)
+  src/js/*.js        Spielmodule in fester Reihenfolge (JS_REIHENFOLGE unten,
+                     siehe docs/module.md). Die Reihenfolge ist bewusst fest
+                     verdrahtet statt alphabetisch: Dateinamen dürfen frei
+                     gewählt werden, entscheidend ist nur die Liste. Neues
+                     Modul = Datei anlegen UND an der gewünschten Stelle in
+                     die Liste eintragen, sonst bricht der Build ab.
 Aufruf: python3 build.py
 
 Vor dem Schreiben prüft der Build und bricht bei Fehlern ab (index.html bleibt
 dann unverändert):
   - Platzhalter @@CSS@@ / @@JS@@ je genau einmal in der Shell
+  - Reihenfolge-Listen und Dateien in src/ stimmen exakt überein (kein Modul
+    ohne Listeneintrag, kein Listeneintrag ohne Datei, keine Dopplung)
   - keine leeren Module
   - keine doppelt deklarierten Funktionen (spätere würde die frühere still
     überschreiben) und keine doppelten Ereignis-IDs QEV.x (Hüllen, die das
@@ -27,8 +34,84 @@ def fail(msg):
     sys.exit(1)
 
 
-css_files = sorted(glob.glob(os.path.join(root, 'src/css/*.css')))
-js_files = sorted(glob.glob(os.path.join(root, 'src/js/*.js')))
+# Feste Lade-Reihenfolge der Stylesheets (spätere Regeln gewinnen).
+CSS_REIHENFOLGE = [
+    '00_fonts.css', 'style.css', 'z_aurora.css',
+    'zz_buehnen.css', 'zz_polish.css', 'zzz_altersdesign.css',
+    'zzzz_a11y.css', 'zzzz_beziehungen.css', 'zzzz_dynastie.css',
+    'zzzz_geschichten.css', 'zzzz_stadt_reagiert.css', 'zzzz_unterwelt.css',
+    'zzzz_ux.css', 'zzzz_vermaechtnis.css', 'zzzzz_handy.css',
+    'zzzzz_vollbild.css', 'zzzzzz_klick2.css', 'zzzzzzz_karrieren.css',
+    'zzzzzzzz_spielstaende.css', 'zzzzzzzzz_alter.css', 'zzzzzzzzz_stadt_lebendig.css',
+    'zzzzzzzzzz_marke.css',
+]
+
+# Feste Lade-Reihenfolge der Spielmodule. Spätere Module dürfen frühere
+# Funktionen umhüllen — Reihenfolge nur bewusst ändern, nie alphabetisch raten.
+JS_REIHENFOLGE = [
+    '00_basis.js', '00_cover.js', '00_d_fehler.js',
+    '00_e_hook.js', '01_daten.js', '02_avatar.js',
+    '03_chats.js', '04_klick_basis.js', '05_geschaefte.js',
+    '06_casino.js', '07_wirtschaft_bank.js', '08_wohnen.js',
+    '09_leben.js', '10_freizeit.js', '11_immobilien.js',
+    '12_klick.js', '13_jahreswechsel.js', '14_ereignisse.js',
+    '15_aktionen.js', '16_stadt_3d.js', '16b_gebaeude.js',
+    '17_darstellung.js', '18_praesentation_welt_kalender.js', '19_minispiele.js',
+    '20_grossereignisse.js', '21_rivale.js', '22_folgen.js',
+    '23_kinder_generationen.js', '24_schule_studium.js', '25_karrieren.js',
+    '26_staedte_aktionen.js', '27_sammlung.js', '28_spielablauf_uhr.js',
+    '29_updates.js', '30_abwechslung.js', '31_tutorial.js',
+    '32_einstellungen_spiel.js', '32b_geschaefte_plus.js', '32c_appstore.js',
+    '32d_leben_plus.js', '32e_geschaefte_ansicht.js', '32f_kosten_post.js',
+    '32g_korrekturen.js', '32i_stadt_nacht.js', '32j_app_ziehen.js',
+    '32k_leben_welt.js', '32l_ausbildung.js', '32m_persoenlich.js',
+    '32n_effekte.js', '32o_wischen.js', '32p_kindheit.js',
+    '32q_altersgerecht.js', '32r_kinderalltag.js', '32s_feinschliff.js',
+    '32t_bilder.js', '32t_kinderwelt.js', '32u_spiele.js',
+    '32v_fuehrerschein.js', '32w_influencer.js', '32x_stadtleben.js',
+    '32y_wirtschaft.js', '32z_ruhm_presse.js', '32zz_oberflaeche2.js',
+    '32zzz_chats_clown.js', '32zzzz_schicksal.js', '32zzzz_wiederkehr.js',
+    '32zzzz_zalter.js', '32zzzz_zavatar.js', '32zzzz_zpolitik.js',
+    '32zzzz_zruhe.js', '32zzzz_zstart.js', '32zzzz_zusammen.js',
+    '32zzzz_zverbindung.js', '32zzzz_zzjugend.js', '32zzzz_zzzchat.js',
+    '32zzzz_zzzzkarte.js', '32zzzz_zzzzstadt.js', '32zzzz_zzzzszenen.js',
+    '32zzzz_zzzzzeit.js', '32zzzz_zzzzzfolgen.js', '32zzzz_zzzzzzcreator.js',
+    '32zzzz_zzzzzzzspeicher.js', '32zzzz_zzzzzzzzfx.js', '32zzzz_zzzzzzzzz_a_stadtmodell.js',
+    '32zzzz_zzzzzzzzz_b_besitz.js', '32zzzz_zzzzzzzzz_c_einsatz.js', '32zzzz_zzzzzzzzz_d_ziele.js',
+    '32zzzz_zzzzzzzzz_e_szenen.js', '32zzzz_zzzzzzzzzz_bruecke.js', '32zzzz_zzzzzzzzzz_wetter.js',
+    '32zzzz_zzzzzzzzzz_x_saison.js', '32zzzz_zzzzzzzzzz_y_buehnen.js', '33_apps_oberflaeche.js',
+    '34_unterwelt.js', '35_vermaechtnis.js', '36_beziehungen.js',
+    '37_stadt_reagiert.js', '38_ux.js', '39_dynastie.js',
+    '39b_handy.js', '40_geschichten.js', '41_vollbild.js',
+    '42_klick2.js', '43_karrieren.js', '44_spielstaende.js',
+    '45_alter.js', '46_stadt_lebendig.js', '47_marke.js',
+]
+
+
+def dateien_in_reihenfolge(ordner, reihenfolge, listenname, endung):
+    # Feste Liste statt Alphabet: Jede Datei in src/ muss genau einmal in der
+    # Liste stehen und umgekehrt. So kann ein neues Modul nie still an einer
+    # alphabetisch zufälligen (und womöglich falschen) Stelle landen.
+    vorhanden = sorted(os.path.basename(f) for f in
+                       glob.glob(os.path.join(root, ordner, '*')))
+    vorhanden = [f for f in vorhanden if f.endswith(endung)
+                 and os.path.isfile(os.path.join(root, ordner, f))]
+    doppelt = sorted({f for f in reihenfolge if reihenfolge.count(f) > 1})
+    if doppelt:
+        fail('%s enthält doppelte Einträge: %s' % (listenname, ', '.join(doppelt)))
+    ohne_eintrag = [f for f in vorhanden if f not in reihenfolge]
+    if ohne_eintrag:
+        fail('Module ohne Eintrag in %s (bitte an der gewünschten Stelle in '
+             'build.py eintragen): %s' % (listenname, ', '.join(ohne_eintrag)))
+    ohne_datei = [f for f in reihenfolge if f not in vorhanden]
+    if ohne_datei:
+        fail('Einträge in %s ohne Datei in %s: %s'
+             % (listenname, ordner, ', '.join(ohne_datei)))
+    return [os.path.join(root, ordner, f) for f in reihenfolge]
+
+
+css_files = dateien_in_reihenfolge('src/css', CSS_REIHENFOLGE, 'CSS_REIHENFOLGE', '.css')
+js_files = dateien_in_reihenfolge('src/js', JS_REIHENFOLGE, 'JS_REIHENFOLGE', '.js')
 if not css_files or not js_files:
     fail('Keine CSS- oder JS-Module in src/ gefunden.')
 for f in css_files + js_files:

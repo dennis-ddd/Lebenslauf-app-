@@ -1,1 +1,4 @@
 tests/spielweisen.json
+screenshots/
+tools/node_modules/
+__pycache__/

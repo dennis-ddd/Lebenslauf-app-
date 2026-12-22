@@ -1,10 +1,10 @@
 # Modul-Übersicht
-Das Spiel besteht aus 108 JS-Modulen und 22 CSS-Dateien in `src/`. `build.py` hängt sie **alphabetisch** aneinander und setzt sie in `src/shell.html` ein — daraus entsteht `index.html` (nie von Hand bearbeiten).
+Das Spiel besteht aus 108 JS-Modulen und 22 CSS-Dateien in `src/`. `build.py` hängt sie in der **festen Reihenfolge** aus `CSS_REIHENFOLGE`/`JS_REIHENFOLGE` in `build.py` aneinander und setzt sie in `src/shell.html` ein — daraus entsteht `index.html` (nie von Hand bearbeiten).
 
 ## Regeln, die man kennen muss
 - **Ein gemeinsamer Namensraum:** Alle JS-Module laufen in einem einzigen Skript-Block. Ein `const`/`let`/`function`-Name darf im ganzen Spiel nur einmal vorkommen. Doppelte Funktionen und doppelte Ereignis-IDs (`QEV.x`) lassen den Build abbrechen; `tests/kollisionen.js` prüft dasselbe noch einmal.
-- **Dateiname = Laderreihenfolge:** Spätere Module dürfen frühere Funktionen umhüllen (Hüllen-Muster: `const alt=fn; fn=function(){…alt()…}`) und `QEV`-Ereignisse erweitern. Deshalb tragen viele späte Module `32zzzz_…`-Namen: Sie müssen nach den Modulen laufen, die sie erweitern, aber vor `33_…` (Oberfläche). **Module nicht umbenennen oder verschieben, ohne die Reihenfolge zu prüfen** — das ändert still das Verhalten.
-- **Neues Modul anlegen:** Name so wählen, dass es alphabetisch an der richtigen Stelle landet (im Zweifel ans Ende der `32zzzz_…`-Kette bzw. als nächste freie Nummer nach `41_…`), Kopfkommentar mit Zweck an den Anfang, dann `python3 build.py` und `node tests/alle.js`.
+- **Liste = Laderreihenfolge:** Spätere Module dürfen frühere Funktionen umhüllen (Hüllen-Muster: `const alt=fn; fn=function(){…alt()…}`) und `QEV`-Ereignisse erweitern. Entscheidend ist allein die Position in `JS_REIHENFOLGE`/`CSS_REIHENFOLGE` in `build.py`, nicht der Dateiname (die vielen `32zzzz_…`-Namen sind nur noch Geschichte). **Einträge in der Liste nicht verschieben, ohne die Reihenfolge zu prüfen** — das ändert still das Verhalten. Umbenennen einer Datei ist dagegen harmlos, wenn der Listeneintrag mit umbenannt wird.
+- **Neues Modul anlegen:** Datei mit Kopfkommentar (Zweck) in `src/js/` bzw. `src/css/` anlegen und den Dateinamen an der gewünschten Stelle in `JS_REIHENFOLGE` bzw. `CSS_REIHENFOLGE` in `build.py` eintragen — ohne Eintrag bricht der Build ab, statt das Modul alphabetisch irgendwo einzusortieren. Dann `python3 build.py` und `node tests/alle.js`. Screenshots zur Sichtprüfung: `node tools/screenshots.js` (siehe `tools/README.md`).
 - **Speicherstand:** Änderungen an `p`-Feldern müssen alte Stände laden können (Reparatur in den Speicher-Modulen, siehe `32zzzz_zzzzzzzspeicher.js` und Test `speichern_feedback.js`).
 
 ## JS-Module in Laderreihenfolge

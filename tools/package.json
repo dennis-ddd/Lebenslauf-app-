@@ -1,0 +1,11 @@
+{
+  "name": "lebenslauf-tools",
+  "private": true,
+  "description": "Werkzeuge für die Entwicklung (Screenshot-Routine). Nicht Teil des Spiels.",
+  "scripts": {
+    "screenshots": "node screenshots.js"
+  },
+  "devDependencies": {
+    "puppeteer": "^26.3.0"
+  }
+}
