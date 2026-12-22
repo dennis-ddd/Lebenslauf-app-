@@ -76,11 +76,11 @@ function cevProject(){const el=document.getElementById('cev');if(!el||!G||!G.L||
 
 /* ---------- Namen aus inhalte/namen.txt (bearbeitbar) ---------- */
 const BANDN=['Die Nachtfalter','Hafenlichter','Die Blauen Stunden','The Kometen','Neonherzen','Sturmvögel'];
-const PROCLUBS=['SC Nordhafen','Borussia Weststadt','FC Altbrück','TuS Südfelde','FC Nordstern','Union Hafenstadt','SV Weißblau','Eintracht Südpark'];
+const PROCLUBS=['SV Hafenblick','Borussia Weststadt','FC Altbrück','TuS Südfelde','FC Nordstern','Union Hafenstadt','SV Weißblau','Eintracht Südpark'];
 function applyNames(txt){const S={};let cur=null;txt.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l||l.startsWith('#'))return;const m=l.match(/^\[(.+)\]$/);if(m){cur=m[1].trim().toLowerCase();S[cur]=[];return}if(cur)S[cur].push(l)});
   const set=(arr,key)=>{const L=S[key];if(L&&L.length){arr.length=0;L.forEach(x=>arr.push(x))}};
   set(FN,'vornamen weiblich');set(MN,'vornamen männlich');set(LN,'nachnamen');set(CITYA,'ortsnamen anfang');set(CITYB,'ortsnamen ende');set(BANDN,'bandnamen');set(SONGW,'songtitel');
-  set(COMPN,'konkurrenten');set(GANGS,'gangs');set(PROCLUBS,'profivereine');set(RTAUNT,'sprüche des rivalen');
+  set(COMPN,'konkurrenten');set(GANGS,'banden');set(PROCLUBS,'profivereine');set(RTAUNT,'sprüche des rivalen');
   (S['gebäude in der stadt']||[]).forEach(l=>{const [k,v]=l.split('=').map(x=>x.trim());if(PL[k]&&v)PL[k].n=v});
   (S['läden']||[]).forEach(l=>{const [k,v]=l.split('=').map(x=>x.trim());if(FR[k]&&v)FR[k].n=v});
   (S['parteien']||[]).forEach((l,i)=>{const [n,d]=l.split('|').map(x=>x.trim());if(PARTIES[i]&&n){PARTIES[i][0]=n;if(d)PARTIES[i][2]=d}})}

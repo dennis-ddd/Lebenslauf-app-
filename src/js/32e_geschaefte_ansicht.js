@@ -8,8 +8,8 @@ function viewBiz(){const raw=bizRaw(),B=p.biz,lock=!!p.prison;if(p.age<18||!B.co
   const grab=(s,t)=>{const o={};s.replace(new RegExp('<!--'+t+':(\\w+)-->([\\s\\S]*?)<!--\\/'+t+'-->','g'),(m,k,v)=>{o[k]=v;return ''});return o};
   const mk=seg('mk'),comps=grab(mk,'K'),mkt=(mk.split('<!--MKT-->')[1]||''),fronts=grab(seg('fr'),'F'),chains=grab(seg('ch'),'C');
   const m=mktOn(),nc=B.comp.length;
-  let h='<section class="card bizhead"><div class="bh1"><span class="fic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><div class="bht"><b>'+esc(B.co.name)+'</b><small>'+(B.hold?'Holding':'GmbH')+' · '+(B.fronts.length+(B.firm?1:0)+(B.shop?1:0)+(B.bank?1:0))+' Unternehmen</small></div>'+
-    (B.hold?'<span class="chip">Holding</span>':btn('holding',null,'Holding · '+eur(HOLD_COST),'',p.money<HOLD_COST||lock))+'</div>'+
+  let h='<section class="card bizhead"><div class="bh1"><span class="fic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><div class="bht"><b>'+esc(B.co.name)+'</b><small>'+(B.hold?'Dachfirma':'GmbH')+' · '+(B.fronts.length+(B.firm?1:0)+(B.shop?1:0)+(B.bank?1:0))+' Unternehmen</small></div>'+
+    (B.hold?'<span class="chip">Dachfirma</span>':btn('holding',null,'Dachfirma · '+eur(HOLD_COST),'',p.money<HOLD_COST||lock))+'</div>'+
     '<div class="bkpi"><div><small>Gewinn pro Jahr</small><b class="up">'+eur(bizExpected())+'</b></div><div><small>Firmenwert</small><b>'+eur(bizValue())+'</b></div></div>'+
     ((B.ph||[]).length>1?'<div class="bph">'+bars(B.ph.slice(-10))+'<small>Gewinn der letzten Jahre</small></div>':'')+
     '<div class="bchips">'+(nc?'<button class="bchip warn" data-a="biztab" data-g="uebersicht">'+nc+' Konkurrent'+(nc>1?'en':'')+'</button>':'')+(m?'<button class="bchip ok" data-a="biztab" data-g="uebersicht">'+MKT[m.k][0]+' läuft</button>':'<button class="bchip" data-a="biztab" data-g="uebersicht">Kein Marketing</button>')+

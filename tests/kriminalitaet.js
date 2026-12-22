@@ -1,5 +1,5 @@
 // Prüft den Kriminalitätsweg „Von der Straße zum Ring“: Unterwelt-App nur wenn man drin ist,
-// fünf Stufen, Fahndung, Coup mit Vorbereitung, Crew/Gebiete/Anwalt, Ausstieg + Vergangenheit,
+// fünf Stufen, Fahndung, krumme Tour mit Vorbereitung, Leute/Gebiete/Anwalt, Ausstieg + Vergangenheit,
 // alte Saves ohne p.crime. Plus Simulation: Kriminell-Bot sitzt nicht mehr Jahrzehnte
 // (vorher Median 46 Gefängnisjahre, 43 % negativ) und kann positiv enden, Risiko bleibt.
 require('./lib/zufall').seed();
@@ -20,8 +20,8 @@ T.act('uw_enter');
 ok('Einstieg legt p.crime additiv an',p.crime&&p.crime.in&&p.crime.rep===0&&p.crime.stage===1);
 ok('App sichtbar wenn drin',T.appVisible('unterwelt'));
 let h=T.viewApp('unterwelt');
-ok('Unterwelt-Ansicht ok',!bad(h)&&h.includes('NÄCHSTER COUP')&&h.includes('Straßenruf')&&h.includes('uwstars'));
-ok('Kacheln vorhanden',h.includes('Coups')&&h.includes('Crew')&&h.includes('Gebiete')&&h.includes('Anwalt'));
+ok('Unterwelt-Ansicht ok',!bad(h)&&h.includes('NÄCHSTE KRUMME TOUR')&&h.includes('Straßenruf')&&h.includes('uwstars'));
+ok('Kacheln vorhanden',h.includes('Krumme Touren')&&h.includes('Leute')&&h.includes('Gebiete')&&h.includes('Anwalt'));
 ok('Stufen-Fortschritt',h.includes('Kleinkram')&&h.includes('Einbrecher'));
 
 // Kind: keine Unterwelt-App
@@ -33,12 +33,12 @@ T.newLife('Kim','Berger','w',30,false);T.applyCfg({act:6,clock:true,ev:'normal',
 p=T.p;p.money=200000;T.act('uw_enter');const c=p.crime;
 c.rep=20;ok('Stufe 2 ab Ruf 15',T.uwStage(c)===2);
 c.rep=50;ok('Stufe 3 braucht Bande',T.uwStage(c)===2);
-T.act('uw_boss');ok('Boss-Beitritt',!!p.gang&&c.stage===3);
-c.rep=100;ok('Stufe 4 braucht Crew',T.uwStage(c)===3);
-T.act('uw_hire');ok('Crew anwerben',c.crew===1&&c.stage===4);
+T.act('uw_boss');ok('Anführer-Beitritt',!!p.gang&&c.stage===3);
+c.rep=100;ok('Stufe 4 braucht Leute',T.uwStage(c)===3);
+T.act('uw_hire');ok('Leute anwerben',c.crew===1&&c.stage===4);
 T.act('uw_terr','0');ok('Gebiet übernehmen',c.terr.length===1);
 c.rep=200;c.crew=4;T.act('uw_terr','1');
-ok('Ring-Boss mit Crew+Gebieten',T.uwStage(c)===5||c.stage===5);
+ok('Ring-Anführer/in mit Leuten+Gebieten',T.uwStage(c)===5||c.stage===5);
 T.act('uw_lawyer','2');ok('Anwalt engagiert',c.lawyer===2);
 
 // Vorbereitung erhöht Chance, Fahndung senkt sie

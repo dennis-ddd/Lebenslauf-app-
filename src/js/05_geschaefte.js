@@ -64,8 +64,8 @@ function bizRaw(){ensureBiz();const B=p.biz,minor=p.age<18,lock=!!p.prison;
   if(!B.co)return h+'<section class="card found"><div class="fic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></div><h2 class="h">Unternehmen gründen</h2><p class="note">Bevor du dein erstes Geschäft kaufst, brauchst du ein eingetragenes Unternehmen. Der Notar setzt den Gesellschaftsvertrag auf ('+eur(2400)+'), das Amtsgericht trägt es ins Handelsregister ein ('+eur(1300)+').</p>'+
     '<input type="text" id="coName" maxlength="28" placeholder="Name des Unternehmens" value="'+esc(drafts.coName||'')+'"><button class="btn o big" data-a="cofound"'+(p.money<CO_COST||lock?' disabled':'')+'>Gründen · '+eur(CO_COST)+'</button></section>'+
     '<p class="note" style="text-align:center">Danach kannst du Geschäfte kaufen, eine Firma aufbauen und an die Börse bringen, einen Onlineshop starten und später sogar eine eigene Bank gründen.</p>';
-  h+='<section class="card co"><div class="fic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></div><div class="ct"><b>'+esc(B.co.name)+'</b><small>'+(B.hold?'Holding · Tech-Startup und eigene Bank freigeschaltet':'GmbH · gegründet mit '+B.co.a+' Jahren')+'</small></div>'+
-    (B.hold?'<span class="chip">Holding</span>':btn('holding',null,'Holding · '+eur(HOLD_COST),'',p.money<HOLD_COST||lock))+'</section>';
+  h+='<section class="card co"><div class="fic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></div><div class="ct"><b>'+esc(B.co.name)+'</b><small>'+(B.hold?'Dachfirma · Tech-Startup und eigene Bank freigeschaltet':'GmbH · gegründet mit '+B.co.a+' Jahren')+'</small></div>'+
+    (B.hold?'<span class="chip">Dachfirma</span>':btn('holding',null,'Dachfirma · '+eur(HOLD_COST),'',p.money<HOLD_COST||lock))+'</section>';
   h+='<!--S:mk-->'+plusTop(lock)+'<!--S:fr-->';
   // Geschäfte
   h+='<h3 class="sec">Geschäfte</h3>'+FRONTS.map(F=>{const own=B.fronts.includes(F.id),lv=flvl(F.id),dm=(B.dem&&B.dem[F.id])||[1],dl=dm[dm.length-1];
@@ -86,7 +86,7 @@ function bizRaw(){ensureBiz();const B=p.biz,minor=p.age<18,lock=!!p.prison;
       '<div class="btns">'+btn('f_ipo',null,f.val>=1e6?'Börsengang':'Börsengang ab 1 Mio. €','o',f.val<1e6||lock)+btn('f_sell',null,'Verkaufen · '+eur(f.val*.8),'g',lock)+'</div>'+
       '<p class="note" style="margin-top:8px">Einstellen und Werbung kosten je 1 Aktion. Jede Person bringt 2 % mehr Wachstum, kostet aber '+eur(empCost(f))+' im Jahr. Beim Börsengang verkaufst du 40 % an Anleger und bekommst das Geld sofort.</p></section>'}}
   else h+='<section class="card"><p class="note" style="margin-bottom:10px">Gründe eine Firma, lass sie wachsen und bring sie an die Börse.</p><input type="text" id="firmName" maxlength="28" placeholder="Name der Firma" value="'+esc(drafts.firmName||'')+'"><div class="flist">'+
-    FIRMS.map(F=>'<button class="fbtn" data-a="firm" data-g="'+F.id+'"'+(p.money<F.cost||(F.hold&&!B.hold)||lock?' disabled':'')+'><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg><span>'+F.n+'</span><b>'+eur(F.cost)+'</b></button>').join('')+'</div><p class="note" style="margin-top:8px">Das Tech-Startup braucht eine Holding im Rücken. Je teurer, desto mehr Wachstum und Risiko.</p></section>';
+    FIRMS.map(F=>'<button class="fbtn" data-a="firm" data-g="'+F.id+'"'+(p.money<F.cost||(F.hold&&!B.hold)||lock?' disabled':'')+'><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg><span>'+F.n+'</span><b>'+eur(F.cost)+'</b></button>').join('')+'</div><p class="note" style="margin-top:8px">Das Tech-Startup braucht eine Dachfirma im Rücken. Je teurer, desto mehr Wachstum und Risiko.</p></section>';
   h+='<!--S:ch-->'+plusFronts(lock);
   h+='<!--S:sh-->';
   // Onlineshop
@@ -102,7 +102,7 @@ function bizRaw(){ensureBiz();const B=p.biz,minor=p.age<18,lock=!!p.prison;
   // Bank
   h+='<h3 class="sec">Eigene Bank</h3>';
   if(B.bank)h+='<section class="card"><div class="fh"><span class="fic sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><div><b>'+esc(B.bank.name)+'</b><small>Privatbank</small></div></div><div class="kv"><div><small>Kundengelder</small><b>'+eur(B.bank.dep)+'</b></div><div><small>Dein Anteil pro Jahr</small><b class="up">'+eur(B.bank.dep*.01*(1+.05*(B.bank.fil||0)))+'</b></div></div></section>'+plusBank(lock);
-  else h+='<section class="card"><p class="note">Deine eigene Privatbank: Kunden bringen ihr Erspartes, du verleihst es weiter und verdienst an der Marge. Die Hälfte des Gewinns fließt jedes Jahr auf dein Konto.</p><p class="note" style="margin-top:6px">'+(B.hold?'':'Die Aufsicht gibt die Lizenz nur an eine Holding. ')+'Lizenz und Startkapital: '+eur(BANK_COST)+'.</p><button class="btn o big" data-a="bankbuy" style="margin-top:10px"'+(!B.hold||p.money<BANK_COST||lock?' disabled':'')+'>Bank gründen · '+eur(BANK_COST)+'</button></section>';
+  else h+='<section class="card"><p class="note">Deine eigene Privatbank: Kunden bringen ihr Erspartes, du verleihst es weiter und verdienst an der Marge. Die Hälfte des Gewinns fließt jedes Jahr auf dein Konto.</p><p class="note" style="margin-top:6px">'+(B.hold?'':'Die Aufsicht gibt die Lizenz nur an eine Dachfirma. ')+'Lizenz und Startkapital: '+eur(BANK_COST)+'.</p><button class="btn o big" data-a="bankbuy" style="margin-top:10px"'+(!B.hold||p.money<BANK_COST||lock?' disabled':'')+'>Bank gründen · '+eur(BANK_COST)+'</button></section>';
   return h;
 }
 

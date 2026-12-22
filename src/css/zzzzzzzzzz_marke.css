@@ -1,0 +1,29 @@
+/* Marke v7.15: Stadt bei Sonnenuntergang (Startbildschirm + Ladebildschirm) */
+.start.marke-start{gap:12px}
+.start.home2.marke-start{background:linear-gradient(180deg,#241633,#17112B)}
+.marke{flex:0 0 auto;position:relative;overflow:hidden;border-radius:28px;text-align:center;color:#FFF6E8;
+  background:linear-gradient(180deg,#2A1B4D 0%,#5B2450 34%,#C94F5E 58%,#F08A4B 78%,#17112B 78.2%);
+  box-shadow:0 18px 44px -18px rgba(23,17,43,.65);padding:14px 14px 0}
+.marke-winter{background:linear-gradient(180deg,#1B2A4D 0%,#3A3A63 36%,#8A5A78 60%,#D98A6B 78%,#141A2B 78.2%)}
+.marke-herbst{background:linear-gradient(180deg,#2A1B3D 0%,#6B2A45 36%,#D96A4B 60%,#F2A65A 78%,#1B1226 78.2%)}
+.marke-fruehling{background:linear-gradient(180deg,#33204D 0%,#7A3A63 36%,#E87A8A 60%,#F6B26B 78%,#1D142E 78.2%)}
+.marke-tree{height:54px;width:auto;display:block;margin:0 auto}
+.marke-titel{margin:2px 0 0;font-size:38px;line-height:1.05;font-weight:900;color:#FFF6E8;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.marke-sub{font-size:16px;font-weight:700;color:#FFE3A3;margin-top:2px}
+.marke-slogan{font-size:14.5px;font-weight:800;color:#3A1730;margin-top:5px;text-shadow:0 1px 0 rgba(255,227,163,.35)}
+.marke-sky{display:block;width:calc(100% + 28px);height:104px;margin:6px -14px 0}
+.marke-meta{background:#17112B;margin:0 -14px;padding:8px 10px 10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.marke-chip{background:rgba(255,246,232,.12);color:#F2EAF8;border:1px solid rgba(255,227,163,.28);
+  border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.marke-av{position:absolute;top:10px;right:10px;width:52px;height:52px;border-radius:50%;overflow:hidden;
+  background:rgba(255,246,232,.16);border:2px solid rgba(255,227,163,.55);display:grid;place-items:center}
+.marke-av svg{width:52px;height:52px}
+#splash.marke-splash{place-items:center;padding:14px;background:linear-gradient(180deg,#241633,#17112B)}
+#splash.marke-splash .marke{width:min(430px,100%)}
+#splash.marke-splash .spl2{background:none;padding:14px 10px 4px}
+@media (max-height:860px){
+  .marke{padding-top:10px}.marke-tree{height:40px}.marke-titel{font-size:32px}
+  .marke-sub{font-size:14.5px}.marke-slogan{font-size:13.5px;margin-top:3px}
+  .marke-sky{height:78px}.marke-av{width:44px;height:44px}.marke-av svg{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){.marke{animation:none!important}}

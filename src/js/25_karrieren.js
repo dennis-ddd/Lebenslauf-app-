@@ -3,9 +3,9 @@ const SPORTS={fussball:'Fußball',basket:'Basketball',tennis:'Tennis',schwimm:'S
 const SLV=['Jugendverein','Amateurliga','Profi 2. Liga','Profi 1. Liga','Nationalteam'];
 const PARTIES=[['Bürgerbündnis','#2B59C3','Ordnung, Wirtschaft, Sicherheit'],['Zukunftsliste','#2FA88F','Klima, Bildung, Digitales'],['Soziale Mitte','#E5527A','Gerechtigkeit, Wohnen, Rente']];
 const POLO=[['Parteimitglied',0,16],['Stadtrat',8000,21],['Bürgermeister/in',95000,25],['Landtag',115000,28],['Bundestag',130000,30],['Minister/in',190000,35]];
-const GANGS=['Hafenwölfe','Nachtfalken','Die Schatten','Rote Kobras'],GR=['Mitläufer/in','Kurier/in','Vollstrecker/in','Rechte Hand','Boss'],GREP=[0,20,50,100,180];
+const GANGS=['Hafenwölfe','Nachtfalken','Die Schatten','Rote Kobras'],GR=['Mitläufer/in','Kurier/in','Vollstrecker/in','Rechte Hand','Anführer/in'],GREP=[0,20,50,100,180];
 const GJ={liefer:['Lieferung','Ein Päckchen ohne Fragen von A nach B.',0,.75,[800,3000],0,'fahren'],schutz:['Schutzgeld eintreiben','Ladenbesitzer „überzeugen“.',1,.6,[2000,6000],1,'kampf'],
- revier:['Revierkampf','Die andere Gang muss aus dem Viertel.',2,.5,[4000,12000],2,'kampf'],coup:['Großer Coup','Ein Lagerhaus voller Ware.',3,.4,[30000,120000],4,'schloss']};
+ revier:['Revierkampf','Die andere Bande muss aus dem Viertel.',2,.5,[4000,12000],2,'kampf'],coup:['Große krumme Tour','Ein Lagerhaus voller Ware.',3,.4,[30000,120000],4,'schloss']};
 const BM=[['handy2','Smartphone Pro',.4],['laptop','Laptop',.4],['uhr','Luxusuhr',.35],['kamera','Kamera',.45]];
 const SONGW=['Mitternacht','Hafenlicht','Kein Zurück','Sommerregen','Neonherz','Leise','Sturm','Für immer jung','Kopfkino','Goldstaub','Zuhause','Funken'];
 let karTab='sport';
@@ -53,7 +53,7 @@ function viewWege(){if(!['sport','musik','politik','gang'].includes(karTab))karT
     if(m.songs.length)h+=card('Deine Songs',m.songs.slice(-8).reverse().map(s=>row('„'+esc(s.t)+'“',(s.rel?'veröffentlicht':'unveröffentlicht')+(s.hit?' · Hit!':''),qbars(s.q,'#8E63D6'))).join(''));
     return h}
   if(karTab==='politik'){const o=p.pol;
-    if(!o)return h+'<section class="card"><h2 class="h">Politik</h2><p class="note">Tritt einer Partei bei, mach dir einen Namen und kandidiere: Stadtrat, Bürgermeister/in, Landtag, Bundestag, Ministeramt. Ab 16 Jahren.</p>'+PARTIES.map((x,i)=>row('<span class="pdot" style="background:'+x[1]+'"></span>'+x[0],x[2],btn('po_join',i,'Beitreten','o',p.age<16||lock||!!p.gang))).join('')+(p.gang?'<p class="note">Mit Gang-Vergangenheit nimmt dich keine Partei.</p>':'')+'</section>';
+    if(!o)return h+'<section class="card"><h2 class="h">Politik</h2><p class="note">Tritt einer Partei bei, mach dir einen Namen und kandidiere: Stadtrat, Bürgermeister/in, Landtag, Bundestag, Ministeramt. Ab 16 Jahren.</p>'+PARTIES.map((x,i)=>row('<span class="pdot" style="background:'+x[1]+'"></span>'+x[0],x[2],btn('po_join',i,'Beitreten','o',p.age<16||lock||!!p.gang))).join('')+(p.gang?'<p class="note">Mit Banden-Vergangenheit nimmt dich keine Partei.</p>':'')+'</section>';
     const P=PARTIES[o.party],L=Math.min(POLO.length-1,o.lvl+1);
     h+='<section class="card"><div class="fh"><span class="fic" style="background:'+P[1]+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6z"/></svg></span><div><b>'+POLO[o.lvl][0]+'</b><small>'+P[0]+' · Ruf: '+rufTxt(p.ruf)+'</small></div></div>'+
       '<div class="stat"><div class="r"><span>Beliebtheit</span><span>'+o.pop+' %</span></div><div class="bar"><i style="width:'+o.pop+'%;background:'+P[1]+'"></i></div></div>'+(o.next?'<div class="stat"><div class="r"><span>Wahlkampf</span><span>'+o.camp+'</span></div><div class="bar"><i style="width:'+Math.min(100,o.camp)+'%;background:#F28C28"></i></div></div><p class="note">Die Wahl ist in '+Math.max(0,o.next-p.age)+' Jahr(en).</p>':'')+'</section>';
@@ -63,7 +63,7 @@ function viewWege(){if(!['sport','musik','politik','gang'].includes(karTab))karT
       '<p class="note" style="margin-top:6px">Die Chance hängt von Beliebtheit, Wahlkampf, Ruf und Charme ab. Ein schlechter Ruf führt zu Skandalen.</p>');
     return h}
   const g=p.gang;
-  if(!g)return h+'<section class="card"><h2 class="h">Untergrund</h2><p class="note">Schließ dich einer Gang an. Aufträge bringen Schwarzgeld und Ansehen in der Gang, aber Fahndung und Gefängnis drohen. Ab 16 Jahren.</p>'+btn('ga_join',null,'Der Gang beitreten','g',p.age<16||lock||!!(p.pol&&p.pol.lvl>=2))+'</section>';
+  if(!g)return h+'<section class="card"><h2 class="h">Untergrund</h2><p class="note">Schließ dich einer Bande an. Aufträge bringen Schwarzgeld und Ansehen in der Bande, aber Fahndung und Gefängnis drohen. Ab 16 Jahren.</p>'+btn('ga_join',null,'Der Bande beitreten','g',p.age<16||lock||!!(p.pol&&p.pol.lvl>=2))+'</section>';
   const nx=GREP[g.rank+1];
   h+='<section class="card gangc"><div class="fh"><span class="fic" style="background:linear-gradient(135deg,#3A3F4B,#111)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg></span><div><b>'+esc(g.n)+'</b><small>'+GR[g.rank]+' · Ansehen '+g.rep+(nx?' von '+nx:'')+'</small></div></div>'+(nx?'<div class="bar"><i style="width:'+clamp((g.rep-GREP[g.rank])/(nx-GREP[g.rank])*100,0,100)+'%;background:#D64545"></i></div>':'')+
     '<p class="note" style="margin-top:6px">Schwarzgeld: '+eur(p.dirty||0)+' · Fahndung '+(p.wanted||0)+' von 5</p></section>';

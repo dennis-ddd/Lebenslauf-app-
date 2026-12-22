@@ -1,7 +1,7 @@
 /* ================= Persönlich: eigene Stadt, Tagebuch, Werte, Lebensfragen ================= */
 
 /* ---------- Eigener Stadtname ---------- */
-{const _cn=cityName;cityName=s=>(p&&p.cityN&&p.cityNS===s)?p.cityN:_cn(s)}
+{const _cn=cityName;cityName=s=>{const n=(p&&p.cityN&&p.cityNS===s)?p.cityN:_cn(s);return n==='Nordhafen'?'Westhafen':n}}
 {const _ca=continueAs;continueAs=function(i){const cn=p&&p.cityN,cs=p&&p.cityNS;const r=_ca(i);if(p&&cn&&!p.cityN){p.cityN=cn;p.cityNS=cs;save()}return r}}
 {const _ve=viewEinst;viewEinst=function(){const h=_ve();if(!p||!p.alive)return h;
   return h+'<section class="card"><h2 class="h">Deine Stadt</h2><p class="note">Gib deiner Heimatstadt einen eigenen Namen. Leer lassen für den zufälligen Namen.</p><div class="cityren"><input type="text" id="cren" maxlength="22" value="'+esc(p.cityN&&p.cityNS===p.seed?p.cityN:'')+'" placeholder="'+esc(cityName(p.seed))+'">'+btn('cityren',null,'Speichern','o')+'</div></section>'}}

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#16141C">
-<meta name="description" content="Lebe ein ganzes Leben in einer zufälligen Stadt: Schule, Job, Liebe, Börse und Social Media.">
+<meta name="description" content="Eine Familiengeschichte über Generationen: Deine Leute vergessen nichts. Menschen mit Gedächtnis, eigene Stadtzeitung und Gegenstände, die mit deinem Alter wachsen – von der Spielzeugkiste bis zum Smartphone.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Lebenslauf">
-<title>Lebenslauf – Lebenssimulator</title>
+<title>Lebenslauf – Eine Familiengeschichte</title>
 <!-- Schriften + Three.js liegen lokal in vendor/ (kein CDN, offlinefaehig) -->
 <style>/* Lokale Schriften (vorher Google Fonts CDN): Fredoka + Nunito, variable woff2,
    Subsets latin + latin-ext (deckt Deutsch inkl. Umlaute/ß und Namen ab).
@@ -624,7 +624,7 @@ small{font-size:max(12.5px,1em*.8)}
 .prod .listseg>div b{display:block;font-weight:900;font-size:16px}.prod .listseg>div small{color:var(--muted);font-weight:600}
 .newprod{display:flex;flex-direction:column;gap:8px}.newprod input{min-height:46px;border-radius:14px;border:2px solid var(--line);padding:0 12px;font:inherit;font-weight:700;background:var(--card);color:var(--ink)}
 
-/* App Store */
+/* App-Laden */
 .app.newapp .ic{animation:appin .7s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes appin{0%{transform:scale(.2) translateY(-20px);opacity:0}100%{transform:none;opacity:1}}
 .badge.nb{background:#0E9F7E;font-size:10px;padding:0 6px;letter-spacing:.04em}
@@ -2729,6 +2729,35 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
 .lebnb .btns,.lebstadt .btns{flex-wrap:wrap}
 .pinm.lebpin .plb{background:rgba(122,62,20,.92);color:#FFE9C4;border-color:rgba(255,196,110,.7)}
 @media (prefers-reduced-motion:reduce){.lebbar i{transition:none}}
+/* Marke v7.15: Stadt bei Sonnenuntergang (Startbildschirm + Ladebildschirm) */
+.start.marke-start{gap:12px}
+.start.home2.marke-start{background:linear-gradient(180deg,#241633,#17112B)}
+.marke{flex:0 0 auto;position:relative;overflow:hidden;border-radius:28px;text-align:center;color:#FFF6E8;
+  background:linear-gradient(180deg,#2A1B4D 0%,#5B2450 34%,#C94F5E 58%,#F08A4B 78%,#17112B 78.2%);
+  box-shadow:0 18px 44px -18px rgba(23,17,43,.65);padding:14px 14px 0}
+.marke-winter{background:linear-gradient(180deg,#1B2A4D 0%,#3A3A63 36%,#8A5A78 60%,#D98A6B 78%,#141A2B 78.2%)}
+.marke-herbst{background:linear-gradient(180deg,#2A1B3D 0%,#6B2A45 36%,#D96A4B 60%,#F2A65A 78%,#1B1226 78.2%)}
+.marke-fruehling{background:linear-gradient(180deg,#33204D 0%,#7A3A63 36%,#E87A8A 60%,#F6B26B 78%,#1D142E 78.2%)}
+.marke-tree{height:54px;width:auto;display:block;margin:0 auto}
+.marke-titel{margin:2px 0 0;font-size:38px;line-height:1.05;font-weight:900;color:#FFF6E8;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.marke-sub{font-size:16px;font-weight:700;color:#FFE3A3;margin-top:2px}
+.marke-slogan{font-size:14.5px;font-weight:800;color:#3A1730;margin-top:5px;text-shadow:0 1px 0 rgba(255,227,163,.35)}
+.marke-sky{display:block;width:calc(100% + 28px);height:104px;margin:6px -14px 0}
+.marke-meta{background:#17112B;margin:0 -14px;padding:8px 10px 10px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.marke-chip{background:rgba(255,246,232,.12);color:#F2EAF8;border:1px solid rgba(255,227,163,.28);
+  border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700}
+.marke-av{position:absolute;top:10px;right:10px;width:52px;height:52px;border-radius:50%;overflow:hidden;
+  background:rgba(255,246,232,.16);border:2px solid rgba(255,227,163,.55);display:grid;place-items:center}
+.marke-av svg{width:52px;height:52px}
+#splash.marke-splash{place-items:center;padding:14px;background:linear-gradient(180deg,#241633,#17112B)}
+#splash.marke-splash .marke{width:min(430px,100%)}
+#splash.marke-splash .spl2{background:none;padding:14px 10px 4px}
+@media (max-height:860px){
+  .marke{padding-top:10px}.marke-tree{height:40px}.marke-titel{font-size:32px}
+  .marke-sub{font-size:14.5px}.marke-slogan{font-size:13.5px;margin-top:3px}
+  .marke-sky{height:78px}.marke-av{width:44px;height:44px}.marke-av svg{width:44px;height:44px}
+}
+@media (prefers-reduced-motion:reduce){.marke{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2877,7 +2906,7 @@ function inSchool(){return !!(p.school||p.study||p.azubi)}
 function stockVal(){return STOCKS.reduce((s,x)=>s+(p.sh[x.id]||0)*p.px[x.id],0)}
 function checkAch(){checkGoals();checkUnlocks();if(p.money>=100000)ach('reich');if(netWorth()>=1e6)ach('mio');if(stockVal()>=10000)ach('aktien');if(p.age>=80)ach('achtzig');if(p.age>=100)ach('hundert')}
 const CITYA=['Neu','Alt','Ober','Nieder','Nord','Süd','West','Ost','Groß','Klein'],CITYB=['hafen','burg','stadt','felde','dorf','brück','heim','au','berg','wald'];
-function cityName(seed){const r=rng(seed+7);return CITYA[Math.floor(r()*CITYA.length)]+CITYB[Math.floor(r()*CITYB.length)]}
+function cityName(seed){const r=rng(seed+7);const n=CITYA[Math.floor(r()*CITYA.length)]+CITYB[Math.floor(r()*CITYB.length)];return n==='Nordhafen'?'Westhafen':n}
 
 /* ---------- Avatar ---------- */
 const STAGES=[0,6,14,18,21,30,50,80],STAGE_N=['Baby','Kind','Teenager','Volljährig','Anfang 20','Mitten im Leben','Best Ager','Senior/in'];
@@ -3187,8 +3216,8 @@ function bizRaw(){ensureBiz();const B=p.biz,minor=p.age<18,lock=!!p.prison;
   if(!B.co)return h+'<section class="card found"><div class="fic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></div><h2 class="h">Unternehmen gründen</h2><p class="note">Bevor du dein erstes Geschäft kaufst, brauchst du ein eingetragenes Unternehmen. Der Notar setzt den Gesellschaftsvertrag auf ('+eur(2400)+'), das Amtsgericht trägt es ins Handelsregister ein ('+eur(1300)+').</p>'+
     '<input type="text" id="coName" maxlength="28" placeholder="Name des Unternehmens" value="'+esc(drafts.coName||'')+'"><button class="btn o big" data-a="cofound"'+(p.money<CO_COST||lock?' disabled':'')+'>Gründen · '+eur(CO_COST)+'</button></section>'+
     '<p class="note" style="text-align:center">Danach kannst du Geschäfte kaufen, eine Firma aufbauen und an die Börse bringen, einen Onlineshop starten und später sogar eine eigene Bank gründen.</p>';
-  h+='<section class="card co"><div class="fic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></div><div class="ct"><b>'+esc(B.co.name)+'</b><small>'+(B.hold?'Holding · Tech-Startup und eigene Bank freigeschaltet':'GmbH · gegründet mit '+B.co.a+' Jahren')+'</small></div>'+
-    (B.hold?'<span class="chip">Holding</span>':btn('holding',null,'Holding · '+eur(HOLD_COST),'',p.money<HOLD_COST||lock))+'</section>';
+  h+='<section class="card co"><div class="fic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></div><div class="ct"><b>'+esc(B.co.name)+'</b><small>'+(B.hold?'Dachfirma · Tech-Startup und eigene Bank freigeschaltet':'GmbH · gegründet mit '+B.co.a+' Jahren')+'</small></div>'+
+    (B.hold?'<span class="chip">Dachfirma</span>':btn('holding',null,'Dachfirma · '+eur(HOLD_COST),'',p.money<HOLD_COST||lock))+'</section>';
   h+='<!--S:mk-->'+plusTop(lock)+'<!--S:fr-->';
   // Geschäfte
   h+='<h3 class="sec">Geschäfte</h3>'+FRONTS.map(F=>{const own=B.fronts.includes(F.id),lv=flvl(F.id),dm=(B.dem&&B.dem[F.id])||[1],dl=dm[dm.length-1];
@@ -3209,7 +3238,7 @@ function bizRaw(){ensureBiz();const B=p.biz,minor=p.age<18,lock=!!p.prison;
       '<div class="btns">'+btn('f_ipo',null,f.val>=1e6?'Börsengang':'Börsengang ab 1 Mio. €','o',f.val<1e6||lock)+btn('f_sell',null,'Verkaufen · '+eur(f.val*.8),'g',lock)+'</div>'+
       '<p class="note" style="margin-top:8px">Einstellen und Werbung kosten je 1 Aktion. Jede Person bringt 2 % mehr Wachstum, kostet aber '+eur(empCost(f))+' im Jahr. Beim Börsengang verkaufst du 40 % an Anleger und bekommst das Geld sofort.</p></section>'}}
   else h+='<section class="card"><p class="note" style="margin-bottom:10px">Gründe eine Firma, lass sie wachsen und bring sie an die Börse.</p><input type="text" id="firmName" maxlength="28" placeholder="Name der Firma" value="'+esc(drafts.firmName||'')+'"><div class="flist">'+
-    FIRMS.map(F=>'<button class="fbtn" data-a="firm" data-g="'+F.id+'"'+(p.money<F.cost||(F.hold&&!B.hold)||lock?' disabled':'')+'><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg><span>'+F.n+'</span><b>'+eur(F.cost)+'</b></button>').join('')+'</div><p class="note" style="margin-top:8px">Das Tech-Startup braucht eine Holding im Rücken. Je teurer, desto mehr Wachstum und Risiko.</p></section>';
+    FIRMS.map(F=>'<button class="fbtn" data-a="firm" data-g="'+F.id+'"'+(p.money<F.cost||(F.hold&&!B.hold)||lock?' disabled':'')+'><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg><span>'+F.n+'</span><b>'+eur(F.cost)+'</b></button>').join('')+'</div><p class="note" style="margin-top:8px">Das Tech-Startup braucht eine Dachfirma im Rücken. Je teurer, desto mehr Wachstum und Risiko.</p></section>';
   h+='<!--S:ch-->'+plusFronts(lock);
   h+='<!--S:sh-->';
   // Onlineshop
@@ -3225,7 +3254,7 @@ function bizRaw(){ensureBiz();const B=p.biz,minor=p.age<18,lock=!!p.prison;
   // Bank
   h+='<h3 class="sec">Eigene Bank</h3>';
   if(B.bank)h+='<section class="card"><div class="fh"><span class="fic sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><div><b>'+esc(B.bank.name)+'</b><small>Privatbank</small></div></div><div class="kv"><div><small>Kundengelder</small><b>'+eur(B.bank.dep)+'</b></div><div><small>Dein Anteil pro Jahr</small><b class="up">'+eur(B.bank.dep*.01*(1+.05*(B.bank.fil||0)))+'</b></div></div></section>'+plusBank(lock);
-  else h+='<section class="card"><p class="note">Deine eigene Privatbank: Kunden bringen ihr Erspartes, du verleihst es weiter und verdienst an der Marge. Die Hälfte des Gewinns fließt jedes Jahr auf dein Konto.</p><p class="note" style="margin-top:6px">'+(B.hold?'':'Die Aufsicht gibt die Lizenz nur an eine Holding. ')+'Lizenz und Startkapital: '+eur(BANK_COST)+'.</p><button class="btn o big" data-a="bankbuy" style="margin-top:10px"'+(!B.hold||p.money<BANK_COST||lock?' disabled':'')+'>Bank gründen · '+eur(BANK_COST)+'</button></section>';
+  else h+='<section class="card"><p class="note">Deine eigene Privatbank: Kunden bringen ihr Erspartes, du verleihst es weiter und verdienst an der Marge. Die Hälfte des Gewinns fließt jedes Jahr auf dein Konto.</p><p class="note" style="margin-top:6px">'+(B.hold?'':'Die Aufsicht gibt die Lizenz nur an eine Dachfirma. ')+'Lizenz und Startkapital: '+eur(BANK_COST)+'.</p><button class="btn o big" data-a="bankbuy" style="margin-top:10px"'+(!B.hold||p.money<BANK_COST||lock?' disabled':'')+'>Bank gründen · '+eur(BANK_COST)+'</button></section>';
   return h;
 }
 
@@ -4063,7 +4092,7 @@ function act3(id,arg){const pr=propSel!=null&&p.props?p.props.find(x=>x.id===pro
 Object.assign(POSTT,{
 outfit:{n:'Outfit des Tages',st:'au',tag:'#ootd',ic:'<path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/>',cap:['Heute so unterwegs','Neues Teil, neues Glück','Was sagt ihr zum Look?']},
 luxus:{n:'Luxus zeigen',st:'au',tag:'#luxury',ic:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',cap:['Kleine Belohnung für mich','Hart gearbeitet, gut gelebt','Man gönnt sich ja sonst nichts'],warn:1},
-party:{n:'Partyfoto',st:'gl',tag:'#nightlife',ic:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',need:()=>p.partyY===p.age,nn:'Erst feiern gehen',cap:['Was für eine Nacht','Die Crew ist komplett','Bis der DJ nach Hause geht']}});
+party:{n:'Partyfoto',st:'gl',tag:'#nightlife',ic:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',need:()=>p.partyY===p.age,nn:'Erst feiern gehen',cap:['Was für eine Nacht','Die Leute sind komplett','Bis der DJ nach Hause geht']}});
 ['selfie','outfit','luxus','party','workout','food','reise','meme','haustier','paar'].forEach(k=>{if(POSTT[k]&&!POSTT[k].ord)POSTT[k].ord=1});
 const PORDER=['selfie','outfit','luxus','party','workout','food','reise','meme','haustier','paar'];
 const PCOL={selfie:'#E5407A',outfit:'#8E63D6',luxus:'#C9A227',party:'#7A2E5A',workout:'#2FA88F',food:'#F08A24',reise:'#2B9ED8',meme:'#3A3F4B',haustier:'#6FBF73',paar:'#E5527A'};
@@ -4487,7 +4516,7 @@ function act(id,arg){
   case 'newcity':movePick();break;
   case 'mode':cityMode=arg;render();break;
   case 'cofound':{ensureBiz();if(p.biz.co||p.age<18||p.prison)return;if(p.money<CO_COST){toast('Die Gründung kostet '+eur(CO_COST)+'.');return}const nm=(drafts.coName||'').trim()||p.last+' GmbH';p.money-=CO_COST;p.biz.co={name:nm,a:p.age};drafts.coName='';ach('unternehmer');done(nm+' ist gegründet und im Handelsregister eingetragen.');break}
-  case 'holding':if(!p.biz.co||p.biz.hold||p.money<HOLD_COST||p.prison)return;p.money-=HOLD_COST;p.biz.hold=true;done(p.biz.co.name+' ist jetzt eine Holding.');break;
+  case 'holding':if(!p.biz.co||p.biz.hold||p.money<HOLD_COST||p.prison)return;p.money-=HOLD_COST;p.biz.hold=true;done(p.biz.co.name+' ist jetzt eine Dachfirma.');break;
   case 'front':{const F=FR[arg];if(!p.biz.co||p.biz.fronts.includes(arg)||p.prison)return;if(p.money<F.cost){toast(F.n+' kostet '+eur(F.cost)+'.');return}p.money-=F.cost;p.biz.fronts.push(arg);done(F.n+' gehört jetzt dir.','buy');break}
   case 'sellfront':{if(!p.biz.fronts.includes(arg))return;p.biz.fronts=p.biz.fronts.filter(k=>k!==arg);const v=Math.round(FR[arg].cost*.7);p.money+=v;done(FR[arg].n+' für '+eur(v)+' verkauft.','sell');break}
   case 'firm':{const F=FI[arg];if(!p.biz.co||p.biz.firm||p.prison||(F.hold&&!p.biz.hold))return;if(p.money<F.cost){toast('Dafür brauchst du '+eur(F.cost)+'.');return}const nm=(drafts.firmName||'').trim()||(p.last+' '+F.n);p.money-=F.cost;p.biz.firm={name:nm,t:arg,val:F.cost,emp:0,mkt:0,yrs:0,ipo:false,hist:[F.cost],last:null};drafts.firmName='';done('Deine Firma '+nm+' ist gestartet.');break}
@@ -5527,7 +5556,7 @@ function rivalYear(){const r=p.rival;if(!r||!O.rival||p.age<6)return;const a=p.a
   if(a===23&&r.edu==='Abitur'&&ch(.6)){r.deg=pick(Object.keys(STUDY));news(r.n+' schließt Studium '+r.deg+' ab','rival')}
   if(a>=18&&!r.job&&ch(.5)){const js=JOBS.filter(j=>!j.part&&j.pay>0&&j.min<=a&&!j.fol&&j.id!=='profi'&&(!j.edu||RANK[r.edu]>=j.edu)&&(!j.deg||j.deg===r.deg)&&(!j.aus||ch(.5)));if(js.length){const j=js.sort((x,y)=>y.pay-x.pay)[Math.min(js.length-1,R(0,2))];r.job=j.t;r.pay=j.pay;news(r.n+' arbeitet jetzt als '+j.t,'rival')}}
   if(r.job){r.pay=Math.round(r.pay*1.03);r.money+=Math.round(r.pay*.18)}if(a>=67&&r.job){r.job='Rentner/in';r.pay=Math.round(r.pay*.45)}
-  if(a>=20&&ch(.03)){r.money+=R(5,50)*10000;news(r.n+' landet einen großen Coup','rival')}else if(a>=20&&ch(.03)&&r.money>20000){r.money=Math.round(r.money*.4);news(r.n+' verliert viel Geld mit Aktien','rival')}
+  if(a>=20&&ch(.03)){r.money+=R(5,50)*10000;news(r.n+' landet eine große krumme Tour','rival')}else if(a>=20&&ch(.03)&&r.money>20000){r.money=Math.round(r.money*.4);news(r.n+' verliert viel Geld mit Aktien','rival')}
   if(a>=13&&ch(.4))r.fol=Math.round(r.fol*1.35+R(30,400));
   if(!r.partner&&a>=22&&a<=40&&ch(.15)){r.partner=true;if(!r.friend)msg('rival','Ich heirate übrigens. Du bist nicht eingeladen.')}if(r.partner&&a>=25&&a<=42&&r.kids<3&&ch(.15))r.kids++;
   if(r.friend){if(ch(.3))msg('rival',pick(['Lust auf ein Bier wie früher?','Danke nochmal für damals.','Wer hätte gedacht, dass wir mal Freunde werden.']));return}
@@ -5709,9 +5738,9 @@ const SPORTS={fussball:'Fußball',basket:'Basketball',tennis:'Tennis',schwimm:'S
 const SLV=['Jugendverein','Amateurliga','Profi 2. Liga','Profi 1. Liga','Nationalteam'];
 const PARTIES=[['Bürgerbündnis','#2B59C3','Ordnung, Wirtschaft, Sicherheit'],['Zukunftsliste','#2FA88F','Klima, Bildung, Digitales'],['Soziale Mitte','#E5527A','Gerechtigkeit, Wohnen, Rente']];
 const POLO=[['Parteimitglied',0,16],['Stadtrat',8000,21],['Bürgermeister/in',95000,25],['Landtag',115000,28],['Bundestag',130000,30],['Minister/in',190000,35]];
-const GANGS=['Hafenwölfe','Nachtfalken','Die Schatten','Rote Kobras'],GR=['Mitläufer/in','Kurier/in','Vollstrecker/in','Rechte Hand','Boss'],GREP=[0,20,50,100,180];
+const GANGS=['Hafenwölfe','Nachtfalken','Die Schatten','Rote Kobras'],GR=['Mitläufer/in','Kurier/in','Vollstrecker/in','Rechte Hand','Anführer/in'],GREP=[0,20,50,100,180];
 const GJ={liefer:['Lieferung','Ein Päckchen ohne Fragen von A nach B.',0,.75,[800,3000],0,'fahren'],schutz:['Schutzgeld eintreiben','Ladenbesitzer „überzeugen“.',1,.6,[2000,6000],1,'kampf'],
- revier:['Revierkampf','Die andere Gang muss aus dem Viertel.',2,.5,[4000,12000],2,'kampf'],coup:['Großer Coup','Ein Lagerhaus voller Ware.',3,.4,[30000,120000],4,'schloss']};
+ revier:['Revierkampf','Die andere Bande muss aus dem Viertel.',2,.5,[4000,12000],2,'kampf'],coup:['Große krumme Tour','Ein Lagerhaus voller Ware.',3,.4,[30000,120000],4,'schloss']};
 const BM=[['handy2','Smartphone Pro',.4],['laptop','Laptop',.4],['uhr','Luxusuhr',.35],['kamera','Kamera',.45]];
 const SONGW=['Mitternacht','Hafenlicht','Kein Zurück','Sommerregen','Neonherz','Leise','Sturm','Für immer jung','Kopfkino','Goldstaub','Zuhause','Funken'];
 let karTab='sport';
@@ -5759,7 +5788,7 @@ function viewWege(){if(!['sport','musik','politik','gang'].includes(karTab))karT
     if(m.songs.length)h+=card('Deine Songs',m.songs.slice(-8).reverse().map(s=>row('„'+esc(s.t)+'“',(s.rel?'veröffentlicht':'unveröffentlicht')+(s.hit?' · Hit!':''),qbars(s.q,'#8E63D6'))).join(''));
     return h}
   if(karTab==='politik'){const o=p.pol;
-    if(!o)return h+'<section class="card"><h2 class="h">Politik</h2><p class="note">Tritt einer Partei bei, mach dir einen Namen und kandidiere: Stadtrat, Bürgermeister/in, Landtag, Bundestag, Ministeramt. Ab 16 Jahren.</p>'+PARTIES.map((x,i)=>row('<span class="pdot" style="background:'+x[1]+'"></span>'+x[0],x[2],btn('po_join',i,'Beitreten','o',p.age<16||lock||!!p.gang))).join('')+(p.gang?'<p class="note">Mit Gang-Vergangenheit nimmt dich keine Partei.</p>':'')+'</section>';
+    if(!o)return h+'<section class="card"><h2 class="h">Politik</h2><p class="note">Tritt einer Partei bei, mach dir einen Namen und kandidiere: Stadtrat, Bürgermeister/in, Landtag, Bundestag, Ministeramt. Ab 16 Jahren.</p>'+PARTIES.map((x,i)=>row('<span class="pdot" style="background:'+x[1]+'"></span>'+x[0],x[2],btn('po_join',i,'Beitreten','o',p.age<16||lock||!!p.gang))).join('')+(p.gang?'<p class="note">Mit Banden-Vergangenheit nimmt dich keine Partei.</p>':'')+'</section>';
     const P=PARTIES[o.party],L=Math.min(POLO.length-1,o.lvl+1);
     h+='<section class="card"><div class="fh"><span class="fic" style="background:'+P[1]+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21h16M6 21V10M10 21V10M14 21V10M18 21V10M3 10l9-6 9 6z"/></svg></span><div><b>'+POLO[o.lvl][0]+'</b><small>'+P[0]+' · Ruf: '+rufTxt(p.ruf)+'</small></div></div>'+
       '<div class="stat"><div class="r"><span>Beliebtheit</span><span>'+o.pop+' %</span></div><div class="bar"><i style="width:'+o.pop+'%;background:'+P[1]+'"></i></div></div>'+(o.next?'<div class="stat"><div class="r"><span>Wahlkampf</span><span>'+o.camp+'</span></div><div class="bar"><i style="width:'+Math.min(100,o.camp)+'%;background:#F28C28"></i></div></div><p class="note">Die Wahl ist in '+Math.max(0,o.next-p.age)+' Jahr(en).</p>':'')+'</section>';
@@ -5769,7 +5798,7 @@ function viewWege(){if(!['sport','musik','politik','gang'].includes(karTab))karT
       '<p class="note" style="margin-top:6px">Die Chance hängt von Beliebtheit, Wahlkampf, Ruf und Charme ab. Ein schlechter Ruf führt zu Skandalen.</p>');
     return h}
   const g=p.gang;
-  if(!g)return h+'<section class="card"><h2 class="h">Untergrund</h2><p class="note">Schließ dich einer Gang an. Aufträge bringen Schwarzgeld und Ansehen in der Gang, aber Fahndung und Gefängnis drohen. Ab 16 Jahren.</p>'+btn('ga_join',null,'Der Gang beitreten','g',p.age<16||lock||!!(p.pol&&p.pol.lvl>=2))+'</section>';
+  if(!g)return h+'<section class="card"><h2 class="h">Untergrund</h2><p class="note">Schließ dich einer Bande an. Aufträge bringen Schwarzgeld und Ansehen in der Bande, aber Fahndung und Gefängnis drohen. Ab 16 Jahren.</p>'+btn('ga_join',null,'Der Bande beitreten','g',p.age<16||lock||!!(p.pol&&p.pol.lvl>=2))+'</section>';
   const nx=GREP[g.rank+1];
   h+='<section class="card gangc"><div class="fh"><span class="fic" style="background:linear-gradient(135deg,#3A3F4B,#111)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg></span><div><b>'+esc(g.n)+'</b><small>'+GR[g.rank]+' · Ansehen '+g.rep+(nx?' von '+nx:'')+'</small></div></div>'+(nx?'<div class="bar"><i style="width:'+clamp((g.rep-GREP[g.rank])/(nx-GREP[g.rank])*100,0,100)+'%;background:#D64545"></i></div>':'')+
     '<p class="note" style="margin-top:6px">Schwarzgeld: '+eur(p.dirty||0)+' · Fahndung '+(p.wanted||0)+' von 5</p></section>';
@@ -5844,7 +5873,7 @@ function act5(id,arg){const lock=!!p.prison;
   case 'ga_join':if(p.gang||p.age<16||lock||(p.pol&&p.pol.lvl>=2))return 1;if(p.pol){p.pol=null;log('Deine Partei hat dich ausgeschlossen.')}p.gang={n:pick(GANGS),rank:0,rep:0};addRuf(-15);done('Du gehörst jetzt zu den '+p.gang.n+'.');return 1;
   case 'ga_job':{const g=p.gang,J=GJ[arg];if(!g||!J||g.rank<J[2]||lock||!useAct())return 1;const before=(p.dirty||0)+p.money,pr=p.prison;
     const r=crime(J[3]+p.sk[J[6]]/300+g.rank*.03,R(J[4][0],J[4][1]),J[5],J[0]+' erledigt');const ok=!p.prison&&(p.dirty||0)+p.money>before;
-    g.rep=Math.max(0,g.rep+(ok?R(6,12):-5));addRuf(-3);p.sk[J[6]]=Math.min(100,p.sk[J[6]]+2);while(g.rank<4&&g.rep>=GREP[g.rank+1]){g.rank++;log('Aufstieg in der Gang: Du bist jetzt '+GR[g.rank]+'.');if(g.rank===4)mile('Boss der '+g.n,'star')}
+    g.rep=Math.max(0,g.rep+(ok?R(6,12):-5));addRuf(-3);p.sk[J[6]]=Math.min(100,p.sk[J[6]]+2);while(g.rank<4&&g.rep>=GREP[g.rank+1]){g.rank++;log('Aufstieg in der Bande: Du bist jetzt '+GR[g.rank]+'.');if(g.rank===4)mile('Anführer/in der '+g.n,'star')}
     if(typeof uwEnsure==='function'){const c=uwEnsure();c.in=true;c.clean=false;c.rep=Math.max(c.rep,g.rep);uwSync()}
     log(r);checkAch();save();render();dialog(J[0],r,[['OK',null]]);return 1}
   case 'ga_buy':{const B=BM.find(x=>x[0]===arg),S=SHOP.find(x=>x.id===arg);if(!B||!S||p.items.includes(arg)||lock)return 1;const c=Math.round(S.pr*B[2]);if(p.money<c)return 1;p.money-=c;addRuf(-3);
@@ -5874,7 +5903,7 @@ const ULD={
  o_gold:['outfit','Goldene Jacke','Erreiche 1 Million Follower.',()=>!!p.ach.star,'#C9A227'],
  o_trikot:['outfit','Nationaltrikot','Werde ins Nationalteam berufen.',()=>!!(p.spo&&p.spo.lvl>=4),'#E0E4EC'],
  o_talar:['outfit','Absolventen-Talar','Schließe ein Studium ab.',()=>!!p.ach.studium,'#1B1F2A'],
- o_leder:['outfit','Lederjacke','Werde Boss einer Gang.',()=>!!(p.gang&&p.gang.rank>=4),'#3A2A20'],
+ o_leder:['outfit','Lederjacke','Werde Anführer/in einer Bande.',()=>!!(p.gang&&p.gang.rank>=4),'#3A2A20'],
  o_amt:['outfit','Amtskette','Werde Bürgermeister/in.',()=>!!(p.pol&&p.pol.lvl>=2),'#2B59C3'],
  o_glitzer:['outfit','Glitzeranzug','Knack den Casino-Jackpot.',()=>!!p.ach.casino,'#B05BD6'],
  f_gold:['frame','Goldrahmen','Werde 100 Jahre alt.',()=>p.age>=100,'#C9A227'],
@@ -5887,7 +5916,7 @@ const ULD={
  m_fanfare:['mel','Fanfare','Zieh in den Bundestag ein.',()=>!!(p.pol&&p.pol.lvl>=4)],
  t_legende:['title','Legende','Sammle 12 Erfolge in einem Leben.',()=>Object.keys(p.ach).length>=12],
  t_tycoon:['title','Tycoon','Bring eine Firma an die Börse.',()=>!!p.ach.ipo],
- t_pate:['title','Pate/Patin','Werde Boss einer Gang.',()=>!!(p.gang&&p.gang.rank>=4)],
+ t_pate:['title','Pate/Patin','Werde Anführer/in einer Bande.',()=>!!(p.gang&&p.gang.rank>=4)],
  t_star:['title','Superstar','Erreiche 1 Million Follower.',()=>!!p.ach.star],
  t_held:['title','Held/in','Rette ein Leben.',()=>msHas('Lebensretter')],
  t_dynastie:['title','Dynastie','Erreiche die dritte Generation.',()=>p.gen>=3],
@@ -5949,6 +5978,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.15',big:true,t:'Eigene Marke: Stadt bei Sonnenuntergang',neu:['Neuer Startbildschirm mit Baum und Stadt-Silhouette bei Sonnenuntergang: „Lebenslauf – Eine Familiengeschichte“ und „Deine Leute vergessen nichts.“ Die Skyline kommt aus deiner Stadt, zeigt die aktuelle Jahreszeit und deine Großprojekte – Baustellen mit Kran, fertige Projekte mit goldenem Zeichen','Eigene Namen statt Fremdbegriffen: Aus dem App Store wird der App-Laden, aus der Holding die Dachfirma, und in der Unterwelt heißen Gang, Boss, Crew und Coups jetzt Bande, Anführer/in, Leute und krumme Touren. Mechanik und Spielstände bleiben gleich','Stadtname bereinigt: Die Kombination „Nordhafen“ gibt es im Stadtgenerator nicht mehr, sie wird zu Westhafen; der SC Nordhafen heißt jetzt SV Hafenblick und die Hype Agency Hype Management. Alle anderen Städte und alte Spielstände bleiben exakt gleich','Beschreibung und Auftritt zeigen jetzt, was das Spiel ausmacht: Familiengeschichte, Menschen mit Gedächtnis, eigene Stadtzeitung und Gegenstände, die mit deinem Alter wachsen']},
 {v:'7.14',big:true,t:'Stadt noch lebendiger: Baustellen, Viertel, Nachbarn und Feste',neu:['Baustellen wachsen über Jahre: Kita, Markthalle, Freibad, Brücke und mehr entstehen in deinen Vierteln — von der Planung über den Rohbau bis zur Eröffnung, mit Kran und Schild in der 3D-Stadt, Lärm zwischendurch und Aufwertung danach. Die Zeitung berichtet über Start und Eröffnung, und als Bürgermeister/in stößt du Projekte selbst an','Viertel mit Charakter: Altstadt, Seeviertel, Neubaugebiet, Südstadt, Hafen und Vorstadt haben jetzt Stimmung, Preisnote und eigene Orte — und wenn die Stadt wächst, werden neue Viertel erschlossen: die Gartenstadt, die Seeterrassen und der Kreativhof','Nachbarn mit Namen: In jedem Viertel wohnt jemand, den du in der Stadt treffen kannst — plaudern, helfen, Kaffee und Kuchen. Sie erinnern sich an dich, über Jahre, und Hilfe geht in beide Richtungen, auch im Alter','Feste und Märkte nach Jahreszeit mit echten Ständen: gebrannte Mandeln auf dem Weihnachtsmarkt, Bühne und Feuerwerk beim Stadtfest, Kürbissuppe beim Erntefest, Ostermarkt im Frühling. Familie und Enkel nimmst du mit, und am Stand triffst du deine Nachbarn','Alte Spielstände laden wie bisher: Baustellen, Nachbarn und neue Viertel kommen einfach dazu, deine Stadt bleibt deine Stadt']},
 {v:'7.13',big:true,t:'Alter schöner machen: Enkel, Bucket-List und Lebensrückblick',neu:['Enkel sind jetzt echte Menschen: Kinder bekommen eigene Kinder, und deine Enkel haben Namen, Alter, Beziehung und Erinnerungen — Einschulung mit Schultüte, Besuche, Geschichten erzählen („Opa, erzähl von früher!“), Geschenke und Hilfe in beide Richtungen. In der Familie-App, im Stammbaum und am Grab sind sie dabei','Bucket-List ab 60 oder in der Rente, aus deinem eigenen Leben gebaut: mit Sara ans Meer, Heißluftballon über deiner Stadt, ein Tag mit dem Enkelkind, Familienfest, Baum pflanzen, Lebensgeschichte aufschreiben. Abhaken kostet Zeit und manchmal Geld, bringt Glück und Legacy — eigene Ziele kannst du hinzufügen','Lebensrückblick mit echten Erinnerungen statt Floskeln: was deine Menschen sich merken, verkettete Geschichten, Zeitungsschlagzeilen, Karrieren und Vermächtnis, Kapitel für Kapitel. „Lebensgeschichte aufschreiben“ macht daraus ein Buch für Kinder, Enkel und die Dynastie — wer als Kind weiterspielt, erbt es','Glück im Alter wird durch Inhalte gestützt statt durch Zahlentricks: Enkelbesuche, offene Ziele, Ehrenamt, Garten und Hobby, Freunde und Rückblick tragen dich — besonders, wenn es dir gerade nicht gut geht. Dazu Ehrenamt ab 50 mit Schichten, neuen Kontakten und Aufwandsentschädigung','Alte Spielstände laden wie bisher: Aus der Enkel-Zahl bei deinen Kindern werden automatisch Enkel-Personen mit plausiblem Alter']},
 {v:'7.12',big:true,t:'Spielstände wie ein Profi: mehrere Leben parallel',neu:['Mehrere Leben nebeneinander spielen: In den Einstellungen (Spiel) und auf dem Startbildschirm steht deine Liste „Meine Leben“ mit Name, Alter, Beruf, Generation, Stadt, Vermögen und „zuletzt gespielt“ — das aktive Leben ist markiert','Neues Leben anlegen, ohne das alte zu löschen, jederzeit wechseln, Leben benennen, kopieren und mit Bestätigung löschen. Jedes Leben wird automatisch in seinem eigenen Spielstand gespeichert, auch der Dynastie-Übergang bleibt im selben Leben','Als Datei sichern: ein einzelnes Leben oder alle zusammen exportieren. Beim Import siehst du erst eine Vorschau (Name, Alter, Beruf, Generation) und entscheidest dann: als neues Leben hinzufügen oder das aktive ersetzen — kaputte oder zu große Dateien werden klar abgelehnt, nichts wird halb importiert','Dein bisheriger Spielstand wird automatisch und verlustfrei zu deinem ersten Leben in der Liste; alte Export-Dateien lassen sich weiterhin importieren']},
@@ -6173,7 +6203,7 @@ function plusTop(lock){const B=p.biz;ensurePlus();const m=mktOn();let h='';
   if(B.comp.length)h+='<h3 class="sec">Konkurrenz</h3>'+B.comp.map(c=>{const F=c.k==='shop'?null:FR[c.k],buy=c.k==='shop'?px$(40000):Math.round(F.cost*.8),q=c.k==='shop'?px$(8000):Math.round(F.profit*.6),cr=crimPast();
     return '<!--K:'+c.k+'--><section class="card comp"><div class="fh"><span class="fic sm" style="background:linear-gradient(135deg,#D64545,#7A1F1F)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg></span><div><b>'+esc(c.n)+'</b><small>gegen '+esc(uName(c.k))+' · −'+Math.round(c.str*100)+' % Umsatz</small></div></div>'+
       '<div class="cpg">'+btn('cpprice',c.k,'Preiskampf · '+eur(px$(10000)),'',lock||p.money<px$(10000))+btn('cpqual',c.k,'Qualität · '+eur(q),'',lock||p.money<q)+btn('cpbuy',c.k,'Aufkaufen · '+eur(buy),'o',lock||p.money<buy)+btn('cprumor',c.k,'Gerüchte streuen','g',lock)+'</div>'+
-      (cr?'<div class="cpdark"><small>Deine Vergangenheit öffnet andere Wege</small><div class="cpg">'+btn('cpsab',c.k,'Sabotage','g',lock||p.act<=0)+btn('cpdruck',c.k,p.gang?'Die Gang schicken':'Einschüchtern','g',lock||p.act<=0)+'</div></div>':'')+'</section><!--/K-->'}).join('');
+      (cr?'<div class="cpdark"><small>Deine Vergangenheit öffnet andere Wege</small><div class="cpg">'+btn('cpsab',c.k,'Sabotage','g',lock||p.act<=0)+btn('cpdruck',c.k,p.gang?'Die Bande schicken':'Einschüchtern','g',lock||p.act<=0)+'</div></div>':'')+'</section><!--/K-->'}).join('');
   h+='<!--MKT--><h3 class="sec">Marketing</h3><section class="card">'+(m?'<div class="listseg"><b>'+MKT[m.k][0]+' läuft</b><span class="chip">+'+Math.round(MKT[m.k][2]*100)+' % Umsatz</span></div><p class="note">Wirkt bis zum nächsten Jahreswechsel auf alle Geschäfte und den Shop.</p>':
     '<p class="note" style="margin-bottom:8px">Eine Kampagne pro Jahr steigert den Umsatz aller Geschäfte und des Shops. Bewertungen steigen leicht.</p>'+Object.keys(MKT).map(k=>row(MKT[k][0],'+'+Math.round(MKT[k][2]*100)+' % Umsatz für ein Jahr',btn('mkt',k,eur(px$(MKT[k][1])),'o',lock||p.money<px$(MKT[k][1])))).join(''))+'</section>';
   return h}
@@ -6229,20 +6259,20 @@ function act8(id,arg){const B=p.biz;if(!B)return 0;ensurePlus();const lock=!!p.p
   case 'supply':{const s=B.shop,c=px$(SUPPLY_COST);if(!s||s.sup||p.money<c||lock)return 1;p.money-=c;s.sup=true;done('Deine eigene Produktion läuft. +15 % Marge.');return 1}
   case 'bankfil':{const bk=B.bank;if(!bk||bk.fil>=12||lock)return 1;const c=Math.round(px$(250000)*(1+.3*bk.fil));if(p.money<c)return 1;p.money-=c;bk.fil++;bk.dep+=px$(600000);done('Neue Filiale der '+bk.name+' in '+cityName(p.seed+bk.fil*104729)+'.');return 1}
   }return 0}
-/* ================= App Store, Altersfreigaben und Speicherplatz ================= */
+/* ================= App-Laden, Altersfreigaben und Speicherplatz ================= */
 // Grund-Apps: immer installiert, erscheinen ab einem Alter
 const APPMIN={tagebuch:6,post:16,leben:0,familie:0,bildung:0,freizeit:0,kalender:0,erfolge:0,einst:0,chats:4,stadt:6,store:8,shop:8,liebe:13,jobs:13,bank:16};
-// Store-Apps: [Kurzbeschreibung, ab Alter, Größe, Bewertung, Funktionen]
+// Laden-Apps: [Kurzbeschreibung, ab Alter, Größe, Bewertung, Funktionen]
 const OPT={
  klick:['Social Media: Posts, Livestreams, Follower und Sponsoren.',13,'48 MB',4.6,['Eigenes Profil mit Posts','Kanal mit Livestreams und Videos','Sponsoren, Merch und Influencer-Karriere']],
  news:['Weltlage, Lokales, Börse und Klatsch, auch über dich.',8,'12 MB',4.2,['Boom, Rezession und Krisen live','Lokale Nachrichten aus deiner Stadt','Promi-Meldungen']],
  boerse:['Aktien kaufen, Kurse verfolgen, Dividenden kassieren.',16,'31 MB',4.4,['Aktien und Kursverläufe','Depot und Dividenden','Mit Pro: Kursalarme']],
- geschaefte:['Gründe Firmen, kauf Läden, eröffne Filialen und einen Onlineshop.',18,'64 MB',4.5,['Unternehmen und Holding','Filialen, Franchise, eigene Produkte','Eigene Bank']],
+ geschaefte:['Gründe Firmen, kauf Läden, eröffne Filialen und einen Onlineshop.',18,'64 MB',4.5,['Unternehmen und Dachfirma','Filialen, Franchise, eigene Produkte','Eigene Bank']],
  casino:['Spielautomaten, Roulette und Blackjack.',18,'90 MB',3.9,['Drei Spiele','Gewinne und Verluste im Jahresrückblick','Nur ab 18']],
  wege:['Sport, Musik, Politik oder Untergrund: besondere Karrieren.',6,'38 MB',4.7,['Vom Jugendverein zum Nationalteam','Band, Album und Tour','Wahlkampf bis zum Ministeramt']],
  wohnen:['Wohnung suchen, Haus kaufen, einrichten und Immobilien vermieten.',16,'55 MB',4.6,['Mieten und kaufen','Einrichtung und Personal','Immobilien als Investment']],
  garage:['Autos kaufen, pflegen und Rennen fahren.',16,'27 MB',4.3,['Autos und Werkstatt','Straßenrennen','Fahrer für mehr Aktionen']],
- strasse:['Kleine Gaunereien bis zu großen Coups. Auf eigenes Risiko.',14,'19 MB',3.6,['Schnelles Geld','Fahndung und Gefängnis','Schwarzgeld']]};
+ strasse:['Kleine Gaunereien bis zu großen krummen Touren. Auf eigenes Risiko.',14,'19 MB',3.6,['Schnelles Geld','Fahndung und Gefängnis','Schwarzgeld']]};
 const APPREQ={garage:()=>p.fs||p.cars.length?null:'Führerschein nötig'};
 const STORE_CAP=[2,4,7,9],PRO_PRICE=4.99;
 let dlId=null,storeSel=null;
@@ -6272,7 +6302,7 @@ function appBtn(id){if(dlId===id)return '<button class="btn sm o dl" disabled><s
 function viewStore(){ensureApps();const cap=appCap(),n=appCount();
   let h='<section class="card stcap"><div class="listseg"><div><b>Speicher</b><small>'+PHONES[phoneTier()][0]+'</small></div><span class="chip">'+n+' von '+cap+' Apps</span></div><div class="bar"><i style="width:'+Math.min(100,n/cap*100)+'%;background:'+(n>=cap?'#D64545':'#0E9F7E')+'"></i></div>'+
     (n>=cap?'<p class="note">Der Speicher ist voll. Lösch eine App oder hol dir ein besseres Handy.</p>'+(phoneTier()<3?btn('goto','shop','Zum Shop','o'):''):'<p class="note">Grund-Apps belegen keinen Speicher. Bessere Handys haben mehr Platz.</p>')+'</section>';
-  h+='<label class="appsearch oncard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" class="storeq" placeholder="App im Store suchen …" autocomplete="off" aria-label="App im Store suchen"></label>'+recentHtml();
+  h+='<label class="appsearch oncard"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" class="storeq" placeholder="App im App-Laden suchen …" autocomplete="off" aria-label="App im App-Laden suchen"></label>'+recentHtml();
   const R=recs();if(R.length)h+='<h3 class="sec">Für dich empfohlen</h3><div class="recs">'+R.map(([k,why])=>'<div class="rec">'+appIc(k)+'<b>'+APP[k][1]+'</b><small>'+esc(why)+'</small>'+appBtn(k)+'</div>').join('')+'</div>';
   h+='<h3 class="sec">Alle Apps</h3>'+Object.keys(OPT).map(k=>{const O2=OPT[k];return '<section class="card stapp'+(storeSel===k?' open':'')+'" data-storename="'+esc((APP[k][1]+' '+O2[0]).toLowerCase())+'"><button class="sthead" data-a="appsel" data-g="'+k+'">'+appIc(k)+'<span class="stt"><b>'+APP[k][1]+'</b><small>'+esc(O2[0])+'</small><span class="stmeta">'+starHtml(O2[3])+' · '+O2[2]+(O2[1]?' · ab '+O2[1]:'')+'</span></span></button>'+
     (storeSel===k?'<ul class="ul2">'+O2[4].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(k==='boerse'&&appInst(k)?row('Börse Pro','Kursalarme bei großen Bewegungen deiner Aktien',p.pro&&p.pro.boerse?'<span class="chip">Gekauft</span>':btn('apppro','boerse',eur2(PRO_PRICE),'',p.money<PRO_PRICE)):'')+(k==='garage'&&!p.fs?row('Fahrschule','ab 17 · '+eur(px$(2500))+' · 1 Aktion',btn('fahrschule',null,'Prüfung machen','o',p.age<17||p.act<=0||p.money<px$(2500)||!!p.prison)):''):'')+
@@ -6281,7 +6311,7 @@ function viewStore(){ensureApps();const cap=appCap(),n=appCount();
   return h}
 function appGate(id){const O2=OPT[id];const l=appLock(id);
   return '<section class="card gate">'+appIc(id,'big')+'<h2 class="h">'+APP[id][1]+'</h2>'+(O2?starHtml(O2[3])+'<p class="note">'+esc(O2[0])+'</p><ul class="ul2">'+O2[4].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><div class="stb">'+appBtn(id)+'</div>'+
-    (!l&&appCount()>=appCap()?'<p class="note">Kein Platz mehr. Lösch eine App im App Store.</p>':''):'<p class="note">Diese App gibt es ab '+(APPMIN[id]||0)+' Jahren.</p>')+'</section>'}
+    (!l&&appCount()>=appCap()?'<p class="note">Kein Platz mehr. Lösch eine App im App-Laden.</p>':''):'<p class="note">Diese App gibt es ab '+(APPMIN[id]||0)+' Jahren.</p>')+'</section>'}
 function act9(id,arg){switch(id){
   case 'appsel':storeSel=storeSel===arg?null:arg;render();return 1;
   case 'appget':{ensureApps();if(!OPT[arg]||appInst(arg)||appLock(arg)||dlId)return 1;if(appCount()>=appCap()){toast('Speicher voll. Lösch eine App oder hol dir ein besseres Handy.');return 1}
@@ -6290,8 +6320,8 @@ function act9(id,arg){switch(id){
   case 'apppro':{if(p.money<PRO_PRICE)return 1;p.money-=PRO_PRICE;p.pro=p.pro||{};p.pro[arg]=1;done('Börse Pro freigeschaltet: Ab jetzt meldet sich die App bei großen Kursbewegungen.');return 1}
   case 'fahrschule':{const c=px$(2500);if(p.fs||p.age<17||p.money<c||p.prison||!useAct())return 1;p.money-=c;if(ch(.6+(p.sk.fahren||0)/200)){p.fs=true;add('gl',8);mile('Führerschein','star');done('Bestanden! Du hast den Führerschein.')}else{add('gl',-4);done('Durchgefallen. Beim nächsten Mal klappt es.')}return 1}
   }return 0}
-TUT.splice(TUT.length-1,0,['Der App Store','Viele Apps lädst du dir erst, wenn du sie brauchst: Klick, Börse, Geschäfte, Casino und mehr. Manche gibt es erst ab einem bestimmten Alter. Bessere Handys haben mehr Speicher.','<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15l3-7 3 7M10 13h4"/>']);
-APPTIP.store='Hier lädst du zusätzliche Apps. Grund-Apps belegen keinen Speicher, Store-Apps schon. Gelöschte Apps behalten ihre Daten.';
+TUT.splice(TUT.length-1,0,['Der App-Laden','Viele Apps lädst du dir erst, wenn du sie brauchst: Klick, Börse, Geschäfte, Casino und mehr. Manche gibt es erst ab einem bestimmten Alter. Bessere Handys haben mehr Speicher.','<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15l3-7 3 7M10 13h4"/>']);
+APPTIP.store='Hier lädst du zusätzliche Apps. Grund-Apps belegen keinen Speicher, Laden-Apps schon. Gelöschte Apps behalten ihre Daten.';
 /* ================= Leben+: Chats, Jobs, Hobbys, Geschwister, Handy, Erinnerungen, Prüfungen, Stadt ================= */
 function spendTime(m){if(!clockOn())return true;if(p.clock+m>DAYEND){toast('Dafür ist es zu spät. Es ist schon '+clockTxt()+'.');return false}p.clock+=m;if(p.clock>=DAYEND-10)p.act=0;return true}
 
@@ -6495,8 +6525,8 @@ function viewBiz(){const raw=bizRaw(),B=p.biz,lock=!!p.prison;if(p.age<18||!B.co
   const grab=(s,t)=>{const o={};s.replace(new RegExp('<!--'+t+':(\\w+)-->([\\s\\S]*?)<!--\\/'+t+'-->','g'),(m,k,v)=>{o[k]=v;return ''});return o};
   const mk=seg('mk'),comps=grab(mk,'K'),mkt=(mk.split('<!--MKT-->')[1]||''),fronts=grab(seg('fr'),'F'),chains=grab(seg('ch'),'C');
   const m=mktOn(),nc=B.comp.length;
-  let h='<section class="card bizhead"><div class="bh1"><span class="fic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><div class="bht"><b>'+esc(B.co.name)+'</b><small>'+(B.hold?'Holding':'GmbH')+' · '+(B.fronts.length+(B.firm?1:0)+(B.shop?1:0)+(B.bank?1:0))+' Unternehmen</small></div>'+
-    (B.hold?'<span class="chip">Holding</span>':btn('holding',null,'Holding · '+eur(HOLD_COST),'',p.money<HOLD_COST||lock))+'</div>'+
+  let h='<section class="card bizhead"><div class="bh1"><span class="fic"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg></span><div class="bht"><b>'+esc(B.co.name)+'</b><small>'+(B.hold?'Dachfirma':'GmbH')+' · '+(B.fronts.length+(B.firm?1:0)+(B.shop?1:0)+(B.bank?1:0))+' Unternehmen</small></div>'+
+    (B.hold?'<span class="chip">Dachfirma</span>':btn('holding',null,'Dachfirma · '+eur(HOLD_COST),'',p.money<HOLD_COST||lock))+'</div>'+
     '<div class="bkpi"><div><small>Gewinn pro Jahr</small><b class="up">'+eur(bizExpected())+'</b></div><div><small>Firmenwert</small><b>'+eur(bizValue())+'</b></div></div>'+
     ((B.ph||[]).length>1?'<div class="bph">'+bars(B.ph.slice(-10))+'<small>Gewinn der letzten Jahre</small></div>':'')+
     '<div class="bchips">'+(nc?'<button class="bchip warn" data-a="biztab" data-g="uebersicht">'+nc+' Konkurrent'+(nc>1?'en':'')+'</button>':'')+(m?'<button class="bchip ok" data-a="biztab" data-g="uebersicht">'+MKT[m.k][0]+' läuft</button>':'<button class="bchip" data-a="biztab" data-g="uebersicht">Kein Marketing</button>')+
@@ -6677,11 +6707,11 @@ function cevProject(){const el=document.getElementById('cev');if(!el||!G||!G.L||
 
 /* ---------- Namen aus inhalte/namen.txt (bearbeitbar) ---------- */
 const BANDN=['Die Nachtfalter','Hafenlichter','Die Blauen Stunden','The Kometen','Neonherzen','Sturmvögel'];
-const PROCLUBS=['SC Nordhafen','Borussia Weststadt','FC Altbrück','TuS Südfelde','FC Nordstern','Union Hafenstadt','SV Weißblau','Eintracht Südpark'];
+const PROCLUBS=['SV Hafenblick','Borussia Weststadt','FC Altbrück','TuS Südfelde','FC Nordstern','Union Hafenstadt','SV Weißblau','Eintracht Südpark'];
 function applyNames(txt){const S={};let cur=null;txt.split(/\r?\n/).forEach(l=>{l=l.trim();if(!l||l.startsWith('#'))return;const m=l.match(/^\[(.+)\]$/);if(m){cur=m[1].trim().toLowerCase();S[cur]=[];return}if(cur)S[cur].push(l)});
   const set=(arr,key)=>{const L=S[key];if(L&&L.length){arr.length=0;L.forEach(x=>arr.push(x))}};
   set(FN,'vornamen weiblich');set(MN,'vornamen männlich');set(LN,'nachnamen');set(CITYA,'ortsnamen anfang');set(CITYB,'ortsnamen ende');set(BANDN,'bandnamen');set(SONGW,'songtitel');
-  set(COMPN,'konkurrenten');set(GANGS,'gangs');set(PROCLUBS,'profivereine');set(RTAUNT,'sprüche des rivalen');
+  set(COMPN,'konkurrenten');set(GANGS,'banden');set(PROCLUBS,'profivereine');set(RTAUNT,'sprüche des rivalen');
   (S['gebäude in der stadt']||[]).forEach(l=>{const [k,v]=l.split('=').map(x=>x.trim());if(PL[k]&&v)PL[k].n=v});
   (S['läden']||[]).forEach(l=>{const [k,v]=l.split('=').map(x=>x.trim());if(FR[k]&&v)FR[k].n=v});
   (S['parteien']||[]).forEach((l,i)=>{const [n,d]=l.split('|').map(x=>x.trim());if(PARTIES[i]&&n){PARTIES[i][0]=n;if(d)PARTIES[i][2]=d}})}
@@ -7080,7 +7110,7 @@ function perkCard(){if(!p||p.age<14)return '';const lock=!!p.prison;
 /* ================= Persönlich: eigene Stadt, Tagebuch, Werte, Lebensfragen ================= */
 
 /* ---------- Eigener Stadtname ---------- */
-{const _cn=cityName;cityName=s=>(p&&p.cityN&&p.cityNS===s)?p.cityN:_cn(s)}
+{const _cn=cityName;cityName=s=>{const n=(p&&p.cityN&&p.cityNS===s)?p.cityN:_cn(s);return n==='Nordhafen'?'Westhafen':n}}
 {const _ca=continueAs;continueAs=function(i){const cn=p&&p.cityN,cs=p&&p.cityNS;const r=_ca(i);if(p&&cn&&!p.cityN){p.cityN=cn;p.cityNS=cs;save()}return r}}
 {const _ve=viewEinst;viewEinst=function(){const h=_ve();if(!p||!p.alive)return h;
   return h+'<section class="card"><h2 class="h">Deine Stadt</h2><p class="note">Gib deiner Heimatstadt einen eigenen Namen. Leer lassen für den zufälligen Namen.</p><div class="cityren"><input type="text" id="cren" maxlength="22" value="'+esc(p.cityN&&p.cityNS===p.seed?p.cityN:'')+'" placeholder="'+esc(cityName(p.seed))+'">'+btn('cityren',null,'Speichern','o')+'</div></section>'}}
@@ -7937,7 +7967,7 @@ QEV.k_beef=()=>E('Diss-Video',(p.rival?esc(p.rival.n):'Ein anderer Creator')+' h
 QEV.k_award=()=>E('Goldener Klick','Du bist für den „Goldenen Klick“ nominiert, den Preis für die besten Creator des Jahres.',()=>!!p.sm,[
   ['Hingehen',()=>{add('gl',5);if(ch(.4)){smGain(p.sm.fol*.1);mile('Goldener Klick gewonnen','star');news(p.sm.h+' gewinnt den Goldenen Klick','welt');add('gl',8);return 'Dein Name wird aufgerufen! Du gewinnst den Goldenen Klick.'}smGain(p.sm.fol*.02);return 'Diesmal gewinnt jemand anderes, aber der Abend war großartig.'}],
   ['Absagen',()=>'Du bleibst zu Hause. Die Gala läuft ohne dich.']]);
-const AGN=['StarLink Talents','Hype Agency','Nordlicht Media','Glow Management'];
+const AGN=['StarLink Talents','Hype Management','Nordlicht Media','Glow Management'];
 QEV.k_agent=()=>E('Agentur-Angebot',pick(AGN)+' will dich unter Vertrag nehmen: 20 % deiner Klick-Einnahmen, dafür bessere Deals und Profi-Verhandlungen.',()=>!!p.sm&&!p.sm.agency,[
   ['Unterschreiben',()=>{p.sm.agency={n:pick(AGN),shady:ch(.15)};return 'Vertrag unterschrieben. Ab jetzt läuft das Business professioneller.'}],
   ['Erst mal ablehnen',()=>{p.sm.agNo=p.age;return 'Du bleibst unabhängig.'}]]);
@@ -11063,7 +11093,7 @@ const APPS=[
 ['erfolge','Erfolge',0x8E63D6,'<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/>'],
 ['post','Post',0xC9A227,'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>','linear-gradient(135deg,#F2B33D,#C9A227)'],
 ['jva','Gefängnis',0x6B7385,'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 3v18M15 3v18M4 12h16"/>','linear-gradient(135deg,#8A8F99,#3A3F4B)'],
-['store','App Store',0x2B9ED8,'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15l3-7 3 7M10 13h4"/>','linear-gradient(135deg,#3FD0A4,#0E9F7E)'],
+['store','App-Laden',0x2B9ED8,'<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15l3-7 3 7M10 13h4"/>','linear-gradient(135deg,#3FD0A4,#0E9F7E)'],
 ['einst','Einstellungen',0x6B7385,'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>']];
 const APP=Object.fromEntries(APPS.map(a=>[a[0],a]));
 const PRISON_APPS=['jva','news','kalender','einst','chats','klick','leben','freizeit','bank','boerse','erfolge','stadt'];
@@ -11257,7 +11287,7 @@ function renderStart(){
   const has=!!(old&&old.alive&&old.st),home=has&&!form.neu;
   const contC=has?'<section class="card contc"><div class="cc1"><span class="cav2">'+avatarSvg(old.age,76,old)+'</span><div class="cc2"><small>Dein Spielstand</small><b>'+esc(old.first+' '+old.last)+'</b><span>'+old.age+' Jahre'+(old.job?' · '+esc(old.job.t):'')+'</span><span>'+eur(old.money)+(old.gen>1?' · Generation '+old.gen:'')+'</span></div></div><button class="btn o big" id="cont">Weiterspielen</button></section>':'';
   const homeA=home&&O.theme==='aurora'?'<div class="start s2 home2"><div class="h2t">Lebenslauf</div><div class="h2av">'+avatarSvg(old.age,150,old)+'</div>'+
-    '<section class="h2card"><b>'+esc(old.first+' '+old.last)+' · '+old.age+'</b><span>'+(old.job?esc(old.job.t):old.age<18?'Schüler/in':'Ohne Job')+' in '+esc(old.cityN&&old.cityNS===old.seed?old.cityN:cityName(old.seed))+'</span>'+
+    '<section class="h2card"><b>'+esc(old.first+' '+old.last)+' · '+old.age+'</b><span>'+(old.job?esc(old.job.t):old.age<18?'Schüler/in':'Ohne Job')+' in '+esc(old.cityN&&old.cityNS===old.seed?(old.cityN==='Nordhafen'?'Westhafen':old.cityN):cityName(old.seed))+'</span>'+
     '<div class="rings h2r">'+Object.keys(STAT).map(k=>'<div class="rw"><div class="ring" style="--v:'+old.st[k]+'"><b>'+old.st[k]+'</b></div><small>'+STAT[k]+'</small></div>').join('')+'</div>'+'<div class="h2st"><div><b>'+eur(old.money)+'</b><small>Vermögen</small></div><div><b>'+((old.kids||[]).length)+'</b><small>Kinder</small></div><div><b>'+(old.gen||1)+'. Gen.</b><small>Familie</small></div></div></section>'+
     '<div class="h2go"><button class="btn o big" id="cont">Weiterspielen</button><button class="btn g newl" id="neu">Neues Leben beginnen</button></div></div>':'';
   if(homeA){app.innerHTML=homeA;}else
@@ -11309,13 +11339,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.ge
 render();
 /* Die schließende Klammer des Gesamt-Blocks steht am Ende von 37_stadt_reagiert.js. */
 /* ================= Unterwelt: Kriminalitätsweg „Von der Straße zum Ring“ =================
-   Fünf Stufen wie eine Karriere: Kleinkram → Einbrecher → Bandenmitglied → Eigene Crew → Ring-Boss.
-   Kern ist die Fahndung (0–5 Sterne, p.wanted): Sie steigt pro Coup, sinkt bei Ruhe und macht
+   Fünf Stufen wie eine Karriere: Kleinkram → Einbrecher → Bandenmitglied → Eigene Leute → Ring-Anführer/in.
+   Kern ist die Fahndung (0–5 Sterne, p.wanted): Sie steigt pro krummer Tour, sinkt bei Ruhe und macht
    Erwischt-Wahrscheinlichkeiten berechenbar statt zufällig. Gefängnis ist kürzer und seltener
    als früher; dafür gibt es Banden-Schulden, Rivalen, Rache und einen echten Ausstieg.
-   Zustand additiv in p.crime, alte Saves laden unverändert. Die vorhandene Gang (p.gang),
+   Zustand additiv in p.crime, alte Saves laden unverändert. Die vorhandene Bande (p.gang),
    Schwarzgeld (p.dirty) und Verstecke bleiben die Basis und werden hier nur ausgebaut. */
-const UW_STAGES=['Kleinkram','Einbrecher','Bandenmitglied','Eigene Crew','Ring-Boss'];
+const UW_STAGES=['Kleinkram','Einbrecher','Bandenmitglied','Eigene Leute','Ring-Anführer/in'];
 const UW_REP=[0,15,40,90,160]; // Straßenruf-Schwellen je Stufe
 const UW_COUPS=[
  // Stufe 1: Kleinkram
@@ -11326,17 +11356,17 @@ const UW_COUPS=[
  [{id:'wohnung',n:'Einbruch: Wohnung',d:'Ein Fenster im Erdgeschoss steht offen.',loot:[900,4500],succ:.64,heat:.55,jail:1,rep:5,sk:'schloss',prep:200},
   {id:'laden',n:'Einbruch: Laden',d:'Nachts durch die Hintertür, Kasse und Ware.',loot:[2500,9000],succ:.58,heat:.65,jail:2,rep:6,sk:'schloss',prep:500},
   {id:'villa2',n:'Einbruch: Villa',d:'Alarmanlage, Hund, aber auch ein Tresor.',loot:[6000,20000],succ:.5,heat:.8,jail:2,rep:8,sk:'schloss',prep:1200}],
- // Stufe 3: Bandenmitglied (Boss gibt Anteil)
- [{id:'liefer2',n:'Lieferung für den Boss',d:'Ein Päckchen ohne Fragen von A nach B.',loot:[2000,6000],succ:.72,heat:.4,jail:1,rep:5,sk:'fahren',prep:300,cut:.3},
+ // Stufe 3: Bandenmitglied (Anführer/in gibt Anteil)
+ [{id:'liefer2',n:'Lieferung für den Anführer',d:'Ein Päckchen ohne Fragen von A nach B.',loot:[2000,6000],succ:.72,heat:.4,jail:1,rep:5,sk:'fahren',prep:300,cut:.3},
   {id:'schutz2',n:'Schutzgeld eintreiben',d:'Ladenbesitzer „überzeugen“.',loot:[4000,12000],succ:.62,heat:.6,jail:1,rep:7,sk:'kampf',prep:500,cut:.3},
   {id:'lager2',n:'Lagerhaus ausräumen',d:'Ware für eine ganze Woche Arbeit.',loot:[10000,35000],succ:.52,heat:.85,jail:2,rep:10,sk:'schloss',prep:2500,cut:.35}],
- // Stufe 4: Eigene Crew
+ // Stufe 4: Eigene Leute
  [{id:'revier2',n:'Revierkampf',d:'Die Rivalen müssen aus deinem Viertel.',loot:[6000,18000],succ:.6,heat:.7,jail:2,rep:10,sk:'kampf',prep:2000},
   {id:'transport',n:'Geldtransport abfangen',d:'Route und Zeit sind bekannt. Der Rest ist Timing.',loot:[15000,45000],succ:.54,heat:.9,jail:3,rep:14,sk:'fahren',prep:6000},
-  {id:'tresor',n:'Tresor einer Filiale',d:'Deine Crew, dein Plan, dein Risiko.',loot:[20000,60000],succ:.5,heat:.95,jail:3,rep:16,sk:'schloss',prep:9000}],
- // Stufe 5: Ring-Boss
+  {id:'tresor',n:'Tresor einer Filiale',d:'Deine Leute, dein Plan, dein Risiko.',loot:[20000,60000],succ:.5,heat:.95,jail:3,rep:16,sk:'schloss',prep:9000}],
+ // Stufe 5: Ring-Anführer/in
  [{id:'hafen2',n:'Container im Hafen',d:'Ein Container, der offiziell nie ankam.',loot:[40000,130000],succ:.5,heat:1,jail:3,rep:18,sk:'charme',prep:20000},
-  {id:'grosscoup',n:'Der große Coup',d:'Monate Planung. Einmal alles.',loot:[70000,220000],succ:.46,heat:1,jail:4,rep:24,sk:'schloss',prep:40000}]];
+  {id:'grosscoup',n:'Die große krumme Tour',d:'Monate Planung. Einmal alles.',loot:[70000,220000],succ:.46,heat:1,jail:4,rep:24,sk:'schloss',prep:40000}]];
 const UW_LAWYER=[['Kein Anwalt',0,0],['Pflichtverteidiger',3000,.12],['Staranwalt',15000,.25],['„Der Professor“',50000,.4]];
 let uwTab='coups';
 function uwEnsure(){if(!p)return null;
@@ -11347,12 +11377,12 @@ function uwEnsure(){if(!p)return null;
   c.stage=uwStage(c);return c}
 function uwStage(c){c=c||p.crime;if(!c)return 1;let s=1;UW_REP.forEach((t,i)=>{if(c.rep>=t)s=i+1});
   if(s>=3&&!p.gang&&!(c.crew>0))s=2;                 // Bandenmitglied nur mit Bande
-  if(s>=4&&!(c.crew>=1))s=3;                          // Eigene Crew braucht Leute
-  if(s>=5&&!(c.crew>=4&&c.terr.length>=2))s=4;        // Ring-Boss braucht Crew und Gebiete
+  if(s>=4&&!(c.crew>=1))s=3;                          // Eigene Leute braucht Leute
+  if(s>=5&&!(c.crew>=4&&c.terr.length>=2))s=4;        // Ring-Anführer/in braucht Leute und Gebiete
   return s}
 function uwSync(){const c=uwEnsure();if(!c)return;c.stage=uwStage(c);
   if(p.gang){p.gang.rep=Math.max(p.gang.rep||0,c.rep);const want=[0,0,1,3,4][c.stage-1]||0;
-    if(p.gang.rank<want){p.gang.rank=want;log('Aufstieg in der Unterwelt: Du bist jetzt '+UW_STAGES[c.stage-1]+'.');if(c.stage>=5)mile('Ring-Boss','star')}}}
+    if(p.gang.rank<want){p.gang.rank=want;log('Aufstieg in der Unterwelt: Du bist jetzt '+UW_STAGES[c.stage-1]+'.');if(c.stage>=5)mile('Ring-Anführer/in','star')}}}
 function uwVisible(){if(!p||!p.alive||p.age<14)return false;
   if(typeof kidMode==='function'&&kidMode())return false;
   const c=p.crime;return !!(c&&c.in&&!c.clean)}
@@ -11381,7 +11411,7 @@ function uwCaught(cp,txt){const c=uwEnsure();c.caught++;c.rep=Math.max(0,c.rep-4
   if(p.money>=bribe)opts.push(['Zeugen „überzeugen“ ('+eur(bribe)+')',()=>{p.money-=bribe;addRuf(-6);
     if(ch(.55+c.rep/500)){p.wanted=Math.max(0,(p.wanted||0)-1);return 'Der Zeuge erinnert sich an nichts mehr. Praktisch.'}
     p.wanted=Math.min(5,(p.wanted||0)+1);return uwJail(jail+1,'Die Einschüchterung fliegt auf. Das Gericht ist nicht amüsiert.')}]);
-  if(c.rep>=40)opts.push(['Die Crew hält dicht',()=>{c.loyal=Math.max(0,c.loyal-18);
+  if(c.rep>=40)opts.push(['Die Leute halten dicht',()=>{c.loyal=Math.max(0,c.loyal-18);
     if(ch(.35+c.loyal/200))return 'Niemand redet. Die Polizei muss dich laufen lassen — deine Leute haben was gut bei dir.';
     return uwJail(jail,'Einer deiner Leute hat geredet.')}]);
   opts.push([cp.jail>0?'Strafe absitzen':'Geldstrafe zahlen',()=>cp.jail>0?uwJail(jail,'Das Gericht verurteilt dich.'):((p.money-=px$(500)),add('gl',-6),'Erwischt! Geldstrafe: '+eur(px$(500))+'.')]);
@@ -11403,9 +11433,9 @@ function uwDoCoup(id){const c=uwEnsure();if(!c||!c.in||p.prison||p.age<14)return
     c.rep+=cp.rep;c.loyal=Math.min(100,c.loyal+4);uwHeat(cp);uwSync();
     p.sk[cp.sk]=Math.min(100,(p.sk[cp.sk]||0)+2);
     let t;
-    if(loot>=1000){p.dirty=(p.dirty||0)+loot;t=cp.n+' geglückt: +'+eur(loot)+' Schwarzgeld.'+(cp.cut?' Der Boss hat seinen Anteil schon genommen.':'')}
+    if(loot>=1000){p.dirty=(p.dirty||0)+loot;t=cp.n+' geglückt: +'+eur(loot)+' Schwarzgeld.'+(cp.cut?' Der Anführer hat seinen Anteil schon genommen.':'')}
     else{p.money+=loot;t=cp.n+' geglückt: +'+eur(loot)+'.'}
-    if(c.stage>=5&&ch(.5))news('Mysteriöser Coup in '+cityName(p.seed),'gross','Die Polizei tappt im Dunkeln. Die Stadt rätselt, wer dahintersteckt.');
+    if(c.stage>=5&&ch(.5))news('Mysteriöse krumme Tour in '+cityName(p.seed),'gross','Die Polizei tappt im Dunkeln. Die Stadt rätselt, wer dahintersteckt.');
     log(t);checkAch();save();render();dialog(cp.n,t+'\n\nFahndung: '+(p.wanted||0)+' von 5 · Straßenruf: '+c.rep,[['Weiter',null]]);
     return t}
   // Fehlschlag: Flucht oder erwischt
@@ -11424,10 +11454,10 @@ function uwYear(){if(!p||!p.alive)return;const c=uwEnsure();if(!c)return;
       p.q.push({id:'uw_warn'});}
     // Zugriff bei hoher Fahndung — aber mit Vorwarnung und Ausweg, kein Zufalls-Knast
     if((p.wanted||0)>=5&&!p.prison&&ch(.35))p.q.push({id:'uw_raid'});
-    // Crew-Lohn und Gebiets-Einnahmen
+    // Lohn für die Leute und Gebiets-Einnahmen
     if(c.crew>0){const wage=c.crew*px$(3500);let pay=wage;
       const fromDirty=Math.min(p.dirty||0,pay);p.dirty-=fromDirty;pay-=fromDirty;p.money-=pay;
-      if(p.money<-20000&&c.loyal<40){c.crew=Math.max(0,c.crew-1);log('Einer deiner Leute geht: Du zahlst zu schlecht. Crew: '+c.crew+'.')}
+      if(p.money<-20000&&c.loyal<40){c.crew=Math.max(0,c.crew-1);log('Einer deiner Leute geht: Du zahlst zu schlecht. Leute: '+c.crew+'.')}
       c.loyal=clamp(c.loyal+(p.money>=0?2:-6),0,100)}
     if(c.terr.length){const inc=c.terr.length*R(6000,14000);p.dirty=(p.dirty||0)+Math.round(px$(inc));
       log('Schutzgeld aus deinen Gebieten: +'+eur(Math.round(px$(inc)))+' Schwarzgeld.')}
@@ -11450,7 +11480,7 @@ function uwYear(){if(!p||!p.alive)return;const c=uwEnsure();if(!c)return;
   uwSync()}
 /* Ereignisse */
 QEV.uw_warn=()=>E('Polizei im Viertel','Ein Bekannter warnt dich: „Die Polizei fragt in deinem Viertel herum. Nach dir.“ Deine Fahndung steht bei '+(p.wanted||0)+' von 5.',
-  ()=>true,[['Ruhig bleiben (dieses Jahr kein Coup)',()=>{const c=uwEnsure();c.quiet=Math.max(c.quiet,1);return 'Du tauchst ab. Keine Coups, keine Spuren.'}],
+  ()=>true,[['Ruhig bleiben (dieses Jahr keine krumme Tour)',()=>{const c=uwEnsure();c.quiet=Math.max(c.quiet,1);return 'Du tauchst ab. Keine krummen Touren, keine Spuren.'}],
   ['Anwalt vorbereiten ('+eur(px$(4000))+')',()=>{p.money-=px$(4000);const c=uwEnsure();c.lawyer=Math.max(c.lawyer,1);return 'Dein Anwalt ist informiert und hat alle Nummern. Falls sie kommen, bist du vorbereitet.'}],
   ['Ignorieren',()=>{p.wanted=Math.min(5,(p.wanted||0)+1);return 'Du machst weiter wie bisher. Die Polizei sammelt weiter.'}]]);
 QEV.uw_raid=()=>E('Zugriff!','Blaulicht vor deiner Tür. Die Fahndung war zu hoch — jetzt steht die Polizei im Flur.',
@@ -11462,13 +11492,13 @@ QEV.uw_raid=()=>E('Zugriff!','Blaulicht vor deiner Tür. Die Fahndung war zu hoc
       return uwJail(R(2,3),'Am Zaun erwischt.')}],
   ['Ergeben',()=>{p.wanted=1;return uwJail(1,'Du ergibst dich. Das Gericht rechnet es dir an.')}]]);
 QEV.uw_rival=()=>E('Rivalen-Bande','Die Konkurrenz will deine Gebiete. Nachts brennt ein Auto vor deinem Versteck — eine Nachricht.',
-  ()=>true,[['Zurückschlagen (Crew)',()=>{const c=uwEnsure();
-      if(ch(.4+Math.min(6,c.crew)*.07+c.rep/500)){c.rep+=8;c.rival=20;return 'Deine Crew gewinnt den Revierkampf. Die Rivalen ziehen sich zurück.'}
-      c.crew=Math.max(0,c.crew-1);add('ge',-10);return 'Der Kampf geht schief. Einer deiner Leute liegt im Krankenhaus, die Crew schrumpft.'}],
+  ()=>true,[['Zurückschlagen (Leute)',()=>{const c=uwEnsure();
+      if(ch(.4+Math.min(6,c.crew)*.07+c.rep/500)){c.rep+=8;c.rival=20;return 'Deine Leute gewinnen den Revierkampf. Die Rivalen ziehen sich zurück.'}
+      c.crew=Math.max(0,c.crew-1);add('ge',-10);return 'Der Kampf geht schief. Einer deiner Leute liegt im Krankenhaus, die Truppe schrumpft.'}],
   ['Gebiet abgeben',()=>{const c=uwEnsure();if(c.terr.length)c.terr.pop();c.rep=Math.max(0,c.rep-8);return 'Du gibst ein Gebiet ab. Frieden, aber dein Ruf leidet.'}],
   ['Verhandeln ('+eur(px$(15000))+')',()=>{p.money-=px$(15000);const c=uwEnsure();c.rival=25;return 'Geld wechselt den Besitzer, die Grenzen werden neu gezogen. Vorerst Ruhe.'}]]);
-QEV.uw_debt=()=>E('Die Bande will ihr Geld','Deine Schulden bei der Bande sind auf '+eur(uwEnsure().debt)+' gewachsen. Der Boss schickt zwei Leute vorbei, die sehr freundlich lächeln.',
-  ()=>true,[['Sofort zahlen',()=>{const c=uwEnsure();if(p.money<c.debt)return 'Du hast nicht genug. Sie geben dir ein Jahr — mit Zinsen.';p.money-=c.debt;c.debt=0;return 'Schulden beglichen. Der Boss nickt anerkennend.'}],
+QEV.uw_debt=()=>E('Die Bande will ihr Geld','Deine Schulden bei der Bande sind auf '+eur(uwEnsure().debt)+' gewachsen. Der Anführer schickt zwei Leute vorbei, die sehr freundlich lächeln.',
+  ()=>true,[['Sofort zahlen',()=>{const c=uwEnsure();if(p.money<c.debt)return 'Du hast nicht genug. Sie geben dir ein Jahr — mit Zinsen.';p.money-=c.debt;c.debt=0;return 'Schulden beglichen. Der Anführer nickt anerkennend.'}],
   ['Aufschub erbitten',()=>{const c=uwEnsure();c.loyal=Math.max(0,c.loyal-15);c.debt=Math.round(c.debt*1.15);return 'Ein Jahr Aufschub. Aber man vergisst nicht, wer schuldet.'}],
   ['Sich verstecken',()=>{add('ge',-12);add('gl',-8);return 'Sie finden dich trotzdem. Krankenhaus statt Friedhof — diesmal.'}]]);
 QEV.uw_past=()=>E('Die Vergangenheit klopft','Ein alter Bekannter aus der Unterwelt steht vor deiner Tür: „Du schuldest uns noch was. Oder wir erzählen deiner Familie alles.“',
@@ -11481,23 +11511,23 @@ HOOK.on('act',(id,arg)=>{
   const c=uwEnsure();if(!c)return 1;const lock=!!p.prison;
   switch(id){
   case 'uw_tab':uwTab=arg;render();return 1;
-  case 'uw_enter':if(p.age<14||lock)return 1;uwEnter();if(p.age>=16&&!p.gang&&c.rep>=25&&!(p.pol&&p.pol.lvl>=2)){/* Boss-Angebot in der App */}
+  case 'uw_enter':if(p.age<14||lock)return 1;uwEnter();if(p.age>=16&&!p.gang&&c.rep>=25&&!(p.pol&&p.pol.lvl>=2)){/* Angebot des Anführers in der App */}
     done('Die Unterwelt-App ist jetzt auf deinem Handy.');return 1;
   case 'uw_boss':{if(p.gang||p.age<16||lock||(p.pol&&p.pol.lvl>=2))return 1;
     if(p.pol){p.pol=null;log('Deine Partei hat dich ausgeschlossen.')}
     p.gang={n:pick(GANGS),rank:0,rep:c.rep};c.in=true;c.clean=false;addRuf(-10);uwSync();
-    done('Der Boss der '+p.gang.n+' nimmt dich auf. Ab jetzt gibt es Aufträge — und einen Anteil für ihn.');return 1}
+    done('Der Anführer der '+p.gang.n+' nimmt dich auf. Ab jetzt gibt es Aufträge — und einen Anteil für ihn.');return 1}
   case 'uw_prep':{if(!c.in||lock||!useAct())return 1;const cp=uwNextCoup();const cost=Math.round(px$(cp.prep)*(c.prep+1));
     if(c.prep>=2){toast('Besser vorbereitet geht nicht.');refundAct();return 1}
     if(p.money<cost){toast('Vorbereitung kostet '+eur(cost)+'.');refundAct();return 1}
     p.money-=cost;c.prep++;done('Vorbereitung Stufe '+c.prep+': Route, Zeiten, Fluchtweg. Erfolgschance steigt, Fahndungs-Risiko sinkt.');return 1}
   case 'uw_coup':if(!c.in||lock||!useAct())return 1;uwDoCoup(arg);return 1;
-  case 'uw_skip':c.coup=null;c.prep=0;done('Du lässt den Coup sausen. Der Boss merkt sich das.');c.loyal=Math.max(0,c.loyal-3);return 1;
+  case 'uw_skip':c.coup=null;c.prep=0;done('Du lässt die Tour sausen. Der Anführer merkt sich das.');c.loyal=Math.max(0,c.loyal-3);return 1;
   case 'uw_hire':{if(!c.in||lock||c.rep<80)return 1;const cost=px$(8000);
     if(p.money<cost){toast('Anwerben kostet '+eur(cost)+' Handgeld.');return 1}
     p.money-=cost;c.crew++;c.loyal=Math.min(100,c.loyal+3);uwSync();
-    done('Neues Crew-Mitglied angeworben. Crew: '+c.crew+' (Lohn '+eur(px$(3500))+' pro Person und Jahr).');return 1}
-  case 'uw_fire':if(c.crew<=0)return 1;c.crew--;c.loyal=Math.max(0,c.loyal-5);done('Crew-Mitglied entlassen. Crew: '+c.crew+'.');return 1;
+    done('Neues Mitglied angeworben. Leute: '+c.crew+' (Lohn '+eur(px$(3500))+' pro Person und Jahr).');return 1}
+  case 'uw_fire':if(c.crew<=0)return 1;c.crew--;c.loyal=Math.max(0,c.loyal-5);done('Mitglied entlassen. Leute: '+c.crew+'.');return 1;
   case 'uw_terr':{if(!c.in||lock||c.rep<90)return 1;
     let idx=arg==='auto'?DIST.findIndex((d,i)=>!c.terr.includes(i)):+arg;
     if(idx<0||c.terr.includes(idx))return 1;const cost=px$(25000);
@@ -11541,24 +11571,24 @@ function viewUnterwelt(){const c=uwEnsure();const lock=!!p.prison;const st=c.sta
   let h='<section class="uw"><div class="uwhead"><div><b>Unterwelt</b><small>'+UW_STAGES[st-1]+(p.gang?' · '+esc(p.gang.n):'')+'</small></div>'+uwStars()+'</div>';
   if((p.wanted||0)>=3)h+='<p class="uwwarn">⚠ Die Polizei fragt in deinem Viertel herum. Fahndung '+(p.wanted||0)+' von 5 — ruhig bleiben senkt sie.</p>';
   else if((p.wanted||0)>0)h+='<p class="uwwarn soft">Fahndung '+(p.wanted||0)+' von 5. Sie sinkt, wenn du die Füße stillhältst.</p>';
-  h+='<div class="uwstats"><div><small>Straßenruf</small><b>'+c.rep+'</b></div><div><small>Crew</small><b>'+c.crew+'</b></div><div><small>Schulden</small><b class="'+(c.debt?'down':'')+'">'+eur(c.debt)+'</b></div></div>';
+  h+='<div class="uwstats"><div><small>Straßenruf</small><b>'+c.rep+'</b></div><div><small>Leute</small><b>'+c.crew+'</b></div><div><small>Schulden</small><b class="'+(c.debt?'down':'')+'">'+eur(c.debt)+'</b></div></div>';
   if(lock)h+='<p class="note">Im Gefängnis läuft hier nichts. Noch '+p.prison+' Jahr(e).</p>';
-  // Boss-Angebot
-  if(!p.gang&&c.rep>=25&&p.age>=16&&st<3)h+='<div class="uwcard gold"><b>Der Boss will dich treffen</b><p>Dein Ruf ist angekommen. Als Bandenmitglied gibt es größere Aufträge — gegen einen Anteil für ihn.</p>'+btn('uw_boss',null,'Boss treffen','o',lock)+'</div>';
-  // Nächster Coup
-  h+='<div class="uwcard coup"><small>NÄCHSTER COUP · STUFE '+st+'</small><b>'+cp.n+'</b><p>'+cp.d+'</p>'+
-    '<div class="uwmeta"><span>Beute '+eur(px$(cp.loot[0]))+'–'+eur(px$(cp.loot[1]))+(cp.cut?' (nach Boss-Anteil)':'')+'</span><span>'+uwRiskTxt(cp)+' ('+Math.round(uwChance(cp)*100)+' %)</span><span>Vorbereitung: '+c.prep+'/2</span></div>'+
+  // Angebot des Anführers
+  if(!p.gang&&c.rep>=25&&p.age>=16&&st<3)h+='<div class="uwcard gold"><b>Der Anführer will dich treffen</b><p>Dein Ruf ist angekommen. Als Bandenmitglied gibt es größere Aufträge — gegen einen Anteil für ihn.</p>'+btn('uw_boss',null,'Anführer treffen','o',lock)+'</div>';
+  // Nächste krumme Tour
+  h+='<div class="uwcard coup"><small>NÄCHSTE KRUMME TOUR · STUFE '+st+'</small><b>'+cp.n+'</b><p>'+cp.d+'</p>'+
+    '<div class="uwmeta"><span>Beute '+eur(px$(cp.loot[0]))+'–'+eur(px$(cp.loot[1]))+(cp.cut?' (nach Anteil des Anführers)':'')+'</span><span>'+uwRiskTxt(cp)+' ('+Math.round(uwChance(cp)*100)+' %)</span><span>Vorbereitung: '+c.prep+'/2</span></div>'+
     '<div class="btns">'+btn('uw_prep',null,'Vorbereiten'+(cp.prep?' ('+eur(Math.round(px$(cp.prep)*(c.prep+1)))+')':''),'g',lock||p.act<=0||c.prep>=2)+
     btn('uw_coup','auto','Durchziehen','o',lock||p.act<=0)+btn('uw_skip',null,'Ablehnen','g',lock)+'</div></div>';
   // Kacheln / Tabs
-  h+='<div class="uwtiles">'+[['coups','Coups','Alle Ziele deiner Stufe'],['crew','Crew',c.crew+' Leute · Loyalität '+c.loyal],['gebiete','Gebiete',c.terr.length+' von '+DIST.length+' Vierteln'],['anwalt','Anwalt',UW_LAWYER[c.lawyer][0]]]
+  h+='<div class="uwtiles">'+[['coups','Krumme Touren','Alle Ziele deiner Stufe'],['crew','Leute',c.crew+' Leute · Loyalität '+c.loyal],['gebiete','Gebiete',c.terr.length+' von '+DIST.length+' Vierteln'],['anwalt','Anwalt',UW_LAWYER[c.lawyer][0]]]
     .map(([k,n,s])=>'<button class="uwtile'+(uwTab===k?' on':'')+'" data-a="uw_tab" data-g="'+k+'"><b>'+n+'</b><small>'+s+'</small></button>').join('')+'</div>';
   if(uwTab==='coups'){h+='<div class="uwcard">'+uwCoupList().map(x=>row(x.n,eur(px$(x.loot[0]))+'–'+eur(px$(x.loot[1]))+' · '+uwRiskTxt(x),btn('uw_coup',x.id,'Machen','o',lock||p.act<=0))).join('')+
     (p.dirty>0?row('Schwarzgeld waschen',eur(p.dirty)+' · du bekommst '+Math.round((c.stage>=5?.78:.62)*100)+' %',btn('uw_wash',null,'Waschen','g',lock)):'')+'</div>'}
   else if(uwTab==='crew'){h+='<div class="uwcard">'+
-    row('Crew-Mitglieder',c.crew+' Leute · Lohn '+eur(px$(3500))+' pro Person/Jahr · Loyalität '+c.loyal+' %',
+    row('Deine Leute',c.crew+' Leute · Lohn '+eur(px$(3500))+' pro Person/Jahr · Loyalität '+c.loyal+' %',
       btn('uw_hire',null,'Anwerben ('+eur(px$(8000))+')','o',lock||c.rep<80)+(c.crew?btn('uw_fire',null,'Entlassen','g',lock):''))+
-    (c.rep<80?'<p class="note">Eigene Crew ab Straßenruf 80. Aktuell: '+c.rep+'.</p>':'')+
+    (c.rep<80?'<p class="note">Eigene Leute ab Straßenruf 80. Aktuell: '+c.rep+'.</p>':'')+
     row('Kredit von der Bande','20.000 € sofort, 20 % Zinsen pro Jahr',btn('uw_loan',null,'Leihen','g',lock))+
     (c.debt>0?row('Schulden tilgen','Offen: '+eur(c.debt),btn('uw_debt',null,'Tilgung zahlen','o',lock||p.money<=0)):'')+'</div>'}
   else if(uwTab==='gebiete'){h+='<div class="uwcard">'+DIST.map((d,i)=>row((c.terr.includes(i)?'★ ':'')+d[0],
@@ -11571,8 +11601,8 @@ function viewUnterwelt(){const c=uwEnsure();const lock=!!p.prison;const st=c.sta
   h+='<div class="uwprog"><div class="listseg"><span>'+UW_STAGES[st-1]+(st<5?' → '+UW_STAGES[st]:' · ganz oben')+'</span><span>'+(nextRep?('Ruf '+c.rep+' / '+nextRep):'Maximalstufe')+'</span></div>'+
     (nextRep?'<div class="bar"><i style="width:'+clamp((c.rep-UW_REP[st-1])/(nextRep-UW_REP[st-1])*100,0,100)+'%"></i></div>':'')+
     (st===2&&!p.gang?'<p class="note">Für die nächste Stufe brauchst du eine Bande (Ruf 25+).</p>':
-     st===3&&c.crew<1?'<p class="note">Für die nächste Stufe brauchst du Ruf 90 und eigene Leute (Crew-Tab).</p>':
-     st===4?'<p class="note">Ring-Boss: Ruf 160, mindestens 4 Crew und 2 Gebiete.</p>':'')+'</div>';
+     st===3&&c.crew<1?'<p class="note">Für die nächste Stufe brauchst du Ruf 90 und eigene Leute (Reiter Leute).</p>':
+     st===4?'<p class="note">Ring-Anführer/in: Ruf 160, mindestens 4 Leute und 2 Gebiete.</p>':'')+'</div>';
   h+='<button class="btn g uwexit" data-a="uw_exit"'+(lock?' disabled':'')+'>Sauber werden — Ausstieg</button>'+
     '<p class="note" style="text-align:center">Ausstieg nur ohne Schulden. Die Bande lässt niemanden gern gehen.</p></section>';
   return h}
@@ -11583,9 +11613,9 @@ function viewUnterwelt(){const c=uwEnsure();const lock=!!p.prison;const st=c.sta
     (p.prison?card('','<p class="note">Im Gefängnis nicht verfügbar.</p>'):viewUnterwelt())}}
 /* Einstieg über die Straße-App */
 HOOK.on('view:app',(h,id)=>{if(id!=='strasse'||p.age<14)return undefined;const c=p.crime;
-  if(c&&c.in&&!c.clean)return h+card('Unterwelt','<p class="note">Deine Coups, Crew und Gebiete warten in der Unterwelt-App.</p>'+btn('goto','unterwelt','Öffnen','o'));
+  if(c&&c.in&&!c.clean)return h+card('Unterwelt','<p class="note">Deine krummen Touren, Leute und Gebiete warten in der Unterwelt-App.</p>'+btn('goto','unterwelt','Öffnen','o'));
   if(c&&c.clean)return h+card('Vergangenheit','<p class="note">Du bist sauber. Die Unterwelt kennt deinen Namen trotzdem noch.</p>'+btn('uw_enter',null,'Wieder einsteigen','g',!!p.prison));
-  return h+card('Unterwelt','<p class="note">Wer hier auffällt, bekommt irgendwann einen Anruf. Ab dann gibt es eine eigene App für Coups, Crew und Gebiete.</p>'+btn('uw_enter',null,'Kontakte knüpfen','g',!!p.prison))},50,'unterwelt-einstieg');
+  return h+card('Unterwelt','<p class="note">Wer hier auffällt, bekommt irgendwann einen Anruf. Ab dann gibt es eine eigene App für krumme Touren, Leute und Gebiete.</p>'+btn('uw_enter',null,'Kontakte knüpfen','g',!!p.prison))},50,'unterwelt-einstieg');
 /* ================= Vermächtnis: Spiel für Reiche statt Geld-Bremse =================
    Schaltet sich ab 1 Mio. € Nettovermögen frei (netWorth(): Konto + Sparen + Festgeld +
    Depot + Immobilien + Geschäfte − Kredite, plus Wiederverkaufswert des Lebensstils).
@@ -11617,7 +11647,7 @@ const VM_LIFE=[
   d:'Pferde, Trainer, Rennbahn. Manchmal gewinnt einer — dann klingelt es richtig.',
   eff:'Glück +2/Jahr · Preisgelder möglich'},
  {id:'yacht',n:'Yacht',ico:'🛥️',cost:1500000,upkeep:120000,resale:.6,pts:30,
-  d:'Liegeplatz im Hafen, Crew, Sprit. Sonnenuntergänge inklusive, Paparazzi leider auch.',
+  d:'Liegeplatz im Hafen, Mannschaft, Sprit. Sonnenuntergänge inklusive, Paparazzi leider auch.',
   eff:'Glück +3, Ruf +1/Jahr'},
  {id:'jet',n:'Privatjet',ico:'🛩️',cost:4000000,upkeep:350000,resale:.55,pts:40,
   d:'Kein Warten mehr am Gate. Dafür Hangar, Piloten und Wartung — jedes Jahr.',
@@ -11745,7 +11775,7 @@ QEV.vm_found=()=>{const L=vmEnsure();if(!L||!L.found||L.decideY===p.age)return n
   return E('Stiftungsrat: Wohin fließt das Geld?','Deine Stiftung schüttet dieses Jahr '+eur(pay)+' aus (5 % des Kapitals von '+eur(L.found.capital)+'). Du entscheidest, wofür.',
   ()=>true,VM_FOCUS.map(([k,n,d])=>[n+' — '+d,()=>vmFoundPayout(k)]))};
 const VM_LIFEEV={
- yacht:()=>E('Regatta im Hafen','Deine Yacht ist zur Regatta gemeldet. Die Crew schaut dich fragend an: selbst steuern?',
+ yacht:()=>E('Regatta im Hafen','Deine Yacht ist zur Regatta gemeldet. Die Mannschaft schaut dich fragend an: selbst steuern?',
   ()=>true,[['Selbst steuern',()=>{if(ch(.5)){addRuf(4);add('gl',8);news(p.first+' '+p.last+' gewinnt die Hafen-Regatta','lokal');return 'Du gewinnst! Champagner auf Deck, dein Name in der Zeitung.'}
       add('gl',3);return 'Letzter Platz, aber der schönste Sonnenuntergang des Jahres.'}],
     ['Zuschauen und feiern',()=>{add('gl',5);addRuf(2);return 'Von Deck aus anfeuern, danach Party im Hafen. So geht Reichtum.'}]]),
@@ -12667,7 +12697,7 @@ function uxPreviewShow(pv,then){
     add('Lebensstil','Yacht, Privatjet, Insel','Bereich','goto','vermaechtnis','vm_tab','leben','yacht jet insel kunst rennstall')}
   if(p.crime&&p.crime.in&&appVisible('unterwelt')){
     add('Anwalt','Dein Anwalt in der Unterwelt','Bereich','goto','unterwelt','uw_tab','anwalt','verteidigung gericht');
-    add('Crew','Deine Crew und Gebiete','Bereich','goto','unterwelt','uw_tab','crew','bande gebiete schutzgeld')}
+    add('Leute','Deine Leute und Gebiete','Bereich','goto','unterwelt','uw_tab','crew','bande gebiete schutzgeld')}
   if(appVisible('zeitung'))add('Zeitung','Schlagzeilen über dich','App','goto','zeitung',null,null,'nachrichten ansehen ehrung buergermeister');
   if(appVisible('familie'))add('Menschen & Erinnerungen','Wer sich was über dich merkt','Bereich','goto','familie',null,null,'beziehungen vertrauen erinnerungen');
   return R}}
@@ -14800,7 +14830,7 @@ function slJob(o){if(!o)return '';if(o.alive===false)return 'verstorben';if(o.pr
   if(o.job&&o.job.t)return o.job.t;if(o.study)return 'Student/in '+(o.study.f||'');if(o.azubi)return 'Azubi';
   if(o.school)return o.school==='Grundschule'?'Grundschüler/in':'Schüler/in';if(o.pension)return 'Rentner/in';
   return o.age<6?'Kleinkind':'ohne Job'}
-function slCity(o){return o&&o.cityN&&o.cityNS===o.seed?o.cityN:cityName((o&&o.seed)||0)}
+function slCity(o){const n=o&&o.cityN&&o.cityNS===o.seed?o.cityN:cityName((o&&o.seed)||0);return n==='Nordhafen'?'Westhafen':n}
 function slPlayedTxt(t){if(!t)return 'noch nie';const d=new Date(t),n=new Date();
   const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();
   const diff=Math.round((day(n)-day(d))/86400000);
@@ -15790,7 +15820,7 @@ HOOK.on('act',(id,arg)=>{if(!p)return undefined;
     case 'sen_enkel_hilfe':return show(senEnkelDo('hilfe',arg));
     }}catch(e){errLog(e,'sen-act')}
   return 1},69,'alter');
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 46_stadt_lebendig.js. */
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 47_marke.js. */
 /* ================= Stadt noch lebendiger =================
    Baustellen wachsen über Jahre (Planung → Rohbau → Ausbau → Eröffnung,
    sichtbar als Kran/Pin in der 3D-Stadt und in der Zeitung), die sechs
@@ -16142,7 +16172,74 @@ function lebMayorProj(typ){const S=lebEnsure();if(!S||S.proj.length>=2)return nu
   if(typ==='strassen')return lebStartProj('bruecke',null,{mayor:true});
   return null}
 try{if(typeof window!=='undefined')window.__leb={ensure:lebEnsure,year:lebYear,meet:lebMeet,fest:lebFestDo,start:lebStartProj,mayor:lebMayorProj}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 46_stadt_lebendig.js. */
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 47_marke.js. */
+/* ================= Marke v7.15: Stadt bei Sonnenuntergang =================
+   Eigener Auftritt zur Abgrenzung: Baum, Skyline mit Kirchturm und warmen
+   Fenstern, „Lebenslauf – Eine Familiengeschichte“, „Deine Leute vergessen
+   nichts.“ Die Silhouette kommt aus dem Seed des aktiven Lebens (gleiche
+   Stadt = gleiche Skyline), Jahreszeit und Großprojekte des aktiven Lebens
+   werden gezeigt. Ohne aktives Leben: stimmige generische Silhouette.
+   Nur Darstellung, keine Save-Änderung (außer der Namens-Migration unten:
+   gespeicherte Alt-Namen werden auf die neuen Namen abgebildet). */
+function markeCity(old){if(!old)return '';const n=old.cityN&&old.cityNS===old.seed?old.cityN:cityName(old.seed||0);
+  return n==='Nordhafen'?'Westhafen':n}
+function markeSeason(old){const year=old?((old.cy0||1990)+(old.age||0)):2026,seed=old?(old.seed||1):7;
+  const si=((year+((seed%4)+4))%4+4)%4;return CW_SEASONS[si]}
+function markeProjects(old){const L=old&&old.leg;if(!L||!L.proj)return [];
+  return VM_PROJ.filter(x=>L.proj[x.id]).map(x=>({n:x.n,ico:x.ico,fertig:L.proj[x.id].state==='fertig'}))}
+function markeSkyline(old){const seed=old?(old.seed||1):7,r=rng(seed*31+17),season=markeSeason(old);
+  const B=[];let x=-4;while(x<356){const w=26+Math.floor(r()*26),h=34+Math.floor(r()*58);B.push([x,w,h]);x+=w+2}
+  let wins='';B.forEach(([bx,bw,bh])=>{for(let wy=132-bh+8;wy<124;wy+=11)for(let wx=bx+5;wx<bx+bw-6;wx+=10)
+    if(r()<.42)wins+='<rect x="'+wx+'" y="'+wy+'" width="4.5" height="6" rx="1"/>'});
+  const roofs=season==='winter'?B.map(([bx,bw,bh])=>'<rect x="'+bx+'" y="'+(132-bh-2)+'" width="'+bw+'" height="3.5" rx="1.5" fill="#EAF2F7"/>').join(''):'';
+  let dots='';if(season!=='sommer'){const col=season==='winter'?'#FFFFFF':season==='herbst'?'#F2A65A':'#F6C6D8';
+    for(let i=0;i<26;i++)dots+='<circle cx="'+Math.floor(r()*360)+'" cy="'+Math.floor(r()*86)+'" r="'+(season==='winter'?1.8:2.4)+'" fill="'+col+'" opacity=".75"/>'}
+  const proj=markeProjects(old),crane=proj.some(x=>!x.fertig)
+    ?'<g stroke="#FFC24D" stroke-width="3" fill="none"><path d="M318 132V44M292 44h52M338 44v16"/></g><rect x="332" y="60" width="12" height="9" fill="#FFC24D"/>':'';
+  const gold=proj.some(x=>x.fertig)?'<circle cx="52" cy="34" r="5" fill="#FFC24D"/><path d="M52 39v10" stroke="#FFC24D" stroke-width="2.5"/>':'';
+  return '<svg class="marke-sky" viewBox="0 0 360 132" preserveAspectRatio="none" aria-hidden="true">'
+    +'<circle cx="238" cy="86" r="34" fill="#FFD27A" opacity=".92"/>'+dots
+    +'<g fill="#241633">'+B.map(([bx,bw,bh])=>'<rect x="'+bx+'" y="'+(132-bh)+'" width="'+bw+'" height="'+bh+'"/>').join('')
+    +'<rect x="282" y="48" width="22" height="84"/><path d="M274 48 L293 8 L312 48 Z"/><rect x="291.5" y="0" width="3" height="12"/></g>'
+    +roofs+'<g fill="#FFD27A">'+wins+'</g>'+crane+gold+'</svg>'}
+function markeBrandHtml(old){const season=markeSeason(old),proj=markeProjects(old),city=markeCity(old);
+  const meta=old?('<span class="marke-chip">📍 '+esc(city)+' · '+CW_SEASON_N[season]+'</span>'
+      +proj.map(x=>'<span class="marke-chip">'+(x.fertig?x.ico:'🏗️')+' '+esc(x.n)+'</span>').join(''))
+    :'<span class="marke-chip">🧸 Spielzeugkiste</span><span class="marke-chip">🎒 Schulranzen</span>'
+      +'<span class="marke-chip">📱 Kinderhandy</span><span class="marke-chip">🌳 Generationen</span>';
+  return '<section class="marke marke-'+season+'" aria-label="Lebenslauf – Eine Familiengeschichte">'
+    +(old?'<span class="marke-av">'+avatarSvg(old.age,52,old)+'</span>':'')
+    +'<svg class="marke-tree" viewBox="0 0 100 92" aria-hidden="true"><g fill="#FFF1D6">'
+    +'<circle cx="50" cy="30" r="24"/><circle cx="30" cy="46" r="18"/><circle cx="70" cy="46" r="18"/><circle cx="50" cy="50" r="20"/></g>'
+    +'<rect x="47" y="58" width="6" height="30" rx="3" fill="#FFF1D6"/></svg>'
+    +'<h1 class="marke-titel">Lebenslauf</h1><div class="marke-sub">Eine Familiengeschichte</div>'
+    +'<div class="marke-slogan">Deine Leute vergessen nichts.</div>'
+    +markeSkyline(old)+'<div class="marke-meta">'+meta+'</div></section>'}
+{const _rs=renderStart;renderStart=function(){const r=_rs.apply(this,arguments);
+  try{const app=document.getElementById('app');if(!app||!app.querySelector)return r;
+    const start=app.querySelector('.start');if(!start||start.querySelector('.marke'))return r;
+    const old=typeof load==='function'?load():null;
+    const d=document.createElement('div');d.innerHTML=markeBrandHtml(old&&old.alive?old:null);
+    const brand=d.firstChild;start.classList.add('marke-start');
+    const hero=start.querySelector('.hero'),h2t=start.querySelector('.h2t'),h2av=start.querySelector('.h2av');
+    if(hero&&hero.replaceWith)hero.replaceWith(brand);
+    else if(h2t&&h2t.replaceWith){h2t.replaceWith(brand);if(h2av&&h2av.remove)h2av.remove()}
+    else start.insertBefore(brand,start.firstChild)}
+  catch(e){errLog(e,'marke-start')}
+  return r}}
+/* Ladebildschirm: gleiche Marke statt altem Cover-Bild. */
+try{const sp=typeof document!=='undefined'&&document.getElementById&&document.getElementById('splash');
+  if(sp&&sp.querySelector){const img=sp.querySelector('.splimg');
+    if(img&&img.replaceWith){const old=typeof load==='function'?load():null;
+      const d=document.createElement('div');d.innerHTML=markeBrandHtml(old&&old.alive?old:null);
+      img.replaceWith(d.firstChild);sp.classList.add('marke-splash')}}}catch(e){errLog(e,'marke-splash')}
+/* Gespeicherte Alt-Namen auf neue Namen abbilden (nur Anzeige-Felder). */
+HOOK.on('prerender',()=>{try{if(!p)return;
+  if(p.cityN==='Nordhafen')p.cityN='Westhafen';
+  if(p.spo&&p.spo.club==='SC '+'Nordhafen')p.spo.club='SV Hafenblick';
+  if(p.sm&&p.sm.agency&&p.sm.agency.n==='Hype '+'Agency')p.sm.agency.n='Hype Management';
+}catch(e){errLog(e,'marke-namen')}},65,'marke-namen');
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 47_marke.js. */
 }
 </script>
 <script>

@@ -1,5 +1,5 @@
 # Modul-Übersicht
-Das Spiel besteht aus 107 JS-Modulen und 21 CSS-Dateien in `src/`. `build.py` hängt sie **alphabetisch** aneinander und setzt sie in `src/shell.html` ein — daraus entsteht `index.html` (nie von Hand bearbeiten).
+Das Spiel besteht aus 108 JS-Modulen und 22 CSS-Dateien in `src/`. `build.py` hängt sie **alphabetisch** aneinander und setzt sie in `src/shell.html` ein — daraus entsteht `index.html` (nie von Hand bearbeiten).
 
 ## Regeln, die man kennen muss
 - **Ein gemeinsamer Namensraum:** Alle JS-Module laufen in einem einzigen Skript-Block. Ein `const`/`let`/`function`-Name darf im ganzen Spiel nur einmal vorkommen. Doppelte Funktionen und doppelte Ereignis-IDs (`QEV.x`) lassen den Build abbrechen; `tests/kollisionen.js` prüft dasselbe noch einmal.
@@ -49,7 +49,7 @@ Das Spiel besteht aus 107 JS-Modulen und 21 CSS-Dateien in `src/`. `build.py` h�
 | 36 | `31_tutorial.js` | Tutorial und App-Tipps | 5 KB |
 | 37 | `32_einstellungen_spiel.js` | Spielablauf im laufenden Spiel | 3 KB |
 | 38 | `32b_geschaefte_plus.js` | Geschäfte+: Filialen, Franchise, Marketing, Konkurrenz, Bewertungen, Produkte, Bankfilialen | 17 KB |
-| 39 | `32c_appstore.js` | App Store, Altersfreigaben und Speicherplatz | 9 KB |
+| 39 | `32c_appstore.js` | App-Laden, Altersfreigaben und Speicherplatz | 9 KB |
 | 40 | `32d_leben_plus.js` | Leben+: Chats, Jobs, Hobbys, Geschwister, Handy, Erinnerungen, Prüfungen, Stadt | 37 KB |
 | 41 | `32e_geschaefte_ansicht.js` | Geschäfte: aufgeräumte Ansicht mit Kopfkarte und Reitern | 6 KB |
 | 42 | `32f_kosten_post.js` | Kosten des Lebens, Steuern und Post | 9 KB |
@@ -118,6 +118,7 @@ Das Spiel besteht aus 107 JS-Modulen und 21 CSS-Dateien in `src/`. `build.py` h�
 | 105 | `44_spielstaende.js` | Spielstände wie ein Profi: mehrere Leben parallel (Liste, wechseln, kopieren, umbenennen, löschen), Export einzeln/alle, Import mit Vorschau, Migration des alten Saves zu Leben 1 | 25 KB |
 | 106 | `45_alter.js` | Alter schöner machen: Enkel als Beziehungspersonen, Bucket-List ab 60/Rente, Lebensrückblick mit echten Erinnerungen, Lebensgeschichte als Buch, Ehrenamt und Glück-Stütze durch Inhalte | 46 KB |
 | 107 | `46_stadt_lebendig.js` | Stadt noch lebendiger: Baustellen wachsen über Jahre, Viertel mit Charakter und neue Viertel, Nachbarn mit Namen, Feste/Märkte mit Ständen | 28 KB |
+| 108 | `47_marke.js` | Marke: Stadt bei Sonnenuntergang, Startbildschirm mit Baum/Skyline/Jahreszeit/Großprojekten, Namens-Migration | 6 KB |
 
 ## CSS-Dateien in Laderreihenfolge
 Spätere Dateien überschreiben frühere Regeln gleicher Spezifität — die `z…`-Namen sind Absicht.
@@ -145,6 +146,7 @@ Spätere Dateien überschreiben frühere Regeln gleicher Spezifität — die `z�
 | 19 | `zzzzzzzz_spielstaende.css` | 1 KB |
 | 20 | `zzzzzzzzz_alter.css` | 2 KB |
 | 21 | `zzzzzzzzz_stadt_lebendig.css` | 1 KB |
+| 22 | `zzzzzzzzzz_marke.css` | 2 KB |
 
 ## Bauen und Testen
 

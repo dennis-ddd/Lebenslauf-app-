@@ -29,7 +29,7 @@ const VM_LIFE=[
   d:'Pferde, Trainer, Rennbahn. Manchmal gewinnt einer — dann klingelt es richtig.',
   eff:'Glück +2/Jahr · Preisgelder möglich'},
  {id:'yacht',n:'Yacht',ico:'🛥️',cost:1500000,upkeep:120000,resale:.6,pts:30,
-  d:'Liegeplatz im Hafen, Crew, Sprit. Sonnenuntergänge inklusive, Paparazzi leider auch.',
+  d:'Liegeplatz im Hafen, Mannschaft, Sprit. Sonnenuntergänge inklusive, Paparazzi leider auch.',
   eff:'Glück +3, Ruf +1/Jahr'},
  {id:'jet',n:'Privatjet',ico:'🛩️',cost:4000000,upkeep:350000,resale:.55,pts:40,
   d:'Kein Warten mehr am Gate. Dafür Hangar, Piloten und Wartung — jedes Jahr.',
@@ -157,7 +157,7 @@ QEV.vm_found=()=>{const L=vmEnsure();if(!L||!L.found||L.decideY===p.age)return n
   return E('Stiftungsrat: Wohin fließt das Geld?','Deine Stiftung schüttet dieses Jahr '+eur(pay)+' aus (5 % des Kapitals von '+eur(L.found.capital)+'). Du entscheidest, wofür.',
   ()=>true,VM_FOCUS.map(([k,n,d])=>[n+' — '+d,()=>vmFoundPayout(k)]))};
 const VM_LIFEEV={
- yacht:()=>E('Regatta im Hafen','Deine Yacht ist zur Regatta gemeldet. Die Crew schaut dich fragend an: selbst steuern?',
+ yacht:()=>E('Regatta im Hafen','Deine Yacht ist zur Regatta gemeldet. Die Mannschaft schaut dich fragend an: selbst steuern?',
   ()=>true,[['Selbst steuern',()=>{if(ch(.5)){addRuf(4);add('gl',8);news(p.first+' '+p.last+' gewinnt die Hafen-Regatta','lokal');return 'Du gewinnst! Champagner auf Deck, dein Name in der Zeitung.'}
       add('gl',3);return 'Letzter Platz, aber der schönste Sonnenuntergang des Jahres.'}],
     ['Zuschauen und feiern',()=>{add('gl',5);addRuf(2);return 'Von Deck aus anfeuern, danach Party im Hafen. So geht Reichtum.'}]]),

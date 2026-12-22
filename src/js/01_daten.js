@@ -85,5 +85,5 @@ function inSchool(){return !!(p.school||p.study||p.azubi)}
 function stockVal(){return STOCKS.reduce((s,x)=>s+(p.sh[x.id]||0)*p.px[x.id],0)}
 function checkAch(){checkGoals();checkUnlocks();if(p.money>=100000)ach('reich');if(netWorth()>=1e6)ach('mio');if(stockVal()>=10000)ach('aktien');if(p.age>=80)ach('achtzig');if(p.age>=100)ach('hundert')}
 const CITYA=['Neu','Alt','Ober','Nieder','Nord','Süd','West','Ost','Groß','Klein'],CITYB=['hafen','burg','stadt','felde','dorf','brück','heim','au','berg','wald'];
-function cityName(seed){const r=rng(seed+7);return CITYA[Math.floor(r()*CITYA.length)]+CITYB[Math.floor(r()*CITYB.length)]}
+function cityName(seed){const r=rng(seed+7);const n=CITYA[Math.floor(r()*CITYA.length)]+CITYB[Math.floor(r()*CITYB.length)];return n==='Nordhafen'?'Westhafen':n}
 

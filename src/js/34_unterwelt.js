@@ -1,11 +1,11 @@
 /* ================= Unterwelt: Kriminalitätsweg „Von der Straße zum Ring“ =================
-   Fünf Stufen wie eine Karriere: Kleinkram → Einbrecher → Bandenmitglied → Eigene Crew → Ring-Boss.
-   Kern ist die Fahndung (0–5 Sterne, p.wanted): Sie steigt pro Coup, sinkt bei Ruhe und macht
+   Fünf Stufen wie eine Karriere: Kleinkram → Einbrecher → Bandenmitglied → Eigene Leute → Ring-Anführer/in.
+   Kern ist die Fahndung (0–5 Sterne, p.wanted): Sie steigt pro krummer Tour, sinkt bei Ruhe und macht
    Erwischt-Wahrscheinlichkeiten berechenbar statt zufällig. Gefängnis ist kürzer und seltener
    als früher; dafür gibt es Banden-Schulden, Rivalen, Rache und einen echten Ausstieg.
-   Zustand additiv in p.crime, alte Saves laden unverändert. Die vorhandene Gang (p.gang),
+   Zustand additiv in p.crime, alte Saves laden unverändert. Die vorhandene Bande (p.gang),
    Schwarzgeld (p.dirty) und Verstecke bleiben die Basis und werden hier nur ausgebaut. */
-const UW_STAGES=['Kleinkram','Einbrecher','Bandenmitglied','Eigene Crew','Ring-Boss'];
+const UW_STAGES=['Kleinkram','Einbrecher','Bandenmitglied','Eigene Leute','Ring-Anführer/in'];
 const UW_REP=[0,15,40,90,160]; // Straßenruf-Schwellen je Stufe
 const UW_COUPS=[
  // Stufe 1: Kleinkram
@@ -16,17 +16,17 @@ const UW_COUPS=[
  [{id:'wohnung',n:'Einbruch: Wohnung',d:'Ein Fenster im Erdgeschoss steht offen.',loot:[900,4500],succ:.64,heat:.55,jail:1,rep:5,sk:'schloss',prep:200},
   {id:'laden',n:'Einbruch: Laden',d:'Nachts durch die Hintertür, Kasse und Ware.',loot:[2500,9000],succ:.58,heat:.65,jail:2,rep:6,sk:'schloss',prep:500},
   {id:'villa2',n:'Einbruch: Villa',d:'Alarmanlage, Hund, aber auch ein Tresor.',loot:[6000,20000],succ:.5,heat:.8,jail:2,rep:8,sk:'schloss',prep:1200}],
- // Stufe 3: Bandenmitglied (Boss gibt Anteil)
- [{id:'liefer2',n:'Lieferung für den Boss',d:'Ein Päckchen ohne Fragen von A nach B.',loot:[2000,6000],succ:.72,heat:.4,jail:1,rep:5,sk:'fahren',prep:300,cut:.3},
+ // Stufe 3: Bandenmitglied (Anführer/in gibt Anteil)
+ [{id:'liefer2',n:'Lieferung für den Anführer',d:'Ein Päckchen ohne Fragen von A nach B.',loot:[2000,6000],succ:.72,heat:.4,jail:1,rep:5,sk:'fahren',prep:300,cut:.3},
   {id:'schutz2',n:'Schutzgeld eintreiben',d:'Ladenbesitzer „überzeugen“.',loot:[4000,12000],succ:.62,heat:.6,jail:1,rep:7,sk:'kampf',prep:500,cut:.3},
   {id:'lager2',n:'Lagerhaus ausräumen',d:'Ware für eine ganze Woche Arbeit.',loot:[10000,35000],succ:.52,heat:.85,jail:2,rep:10,sk:'schloss',prep:2500,cut:.35}],
- // Stufe 4: Eigene Crew
+ // Stufe 4: Eigene Leute
  [{id:'revier2',n:'Revierkampf',d:'Die Rivalen müssen aus deinem Viertel.',loot:[6000,18000],succ:.6,heat:.7,jail:2,rep:10,sk:'kampf',prep:2000},
   {id:'transport',n:'Geldtransport abfangen',d:'Route und Zeit sind bekannt. Der Rest ist Timing.',loot:[15000,45000],succ:.54,heat:.9,jail:3,rep:14,sk:'fahren',prep:6000},
-  {id:'tresor',n:'Tresor einer Filiale',d:'Deine Crew, dein Plan, dein Risiko.',loot:[20000,60000],succ:.5,heat:.95,jail:3,rep:16,sk:'schloss',prep:9000}],
- // Stufe 5: Ring-Boss
+  {id:'tresor',n:'Tresor einer Filiale',d:'Deine Leute, dein Plan, dein Risiko.',loot:[20000,60000],succ:.5,heat:.95,jail:3,rep:16,sk:'schloss',prep:9000}],
+ // Stufe 5: Ring-Anführer/in
  [{id:'hafen2',n:'Container im Hafen',d:'Ein Container, der offiziell nie ankam.',loot:[40000,130000],succ:.5,heat:1,jail:3,rep:18,sk:'charme',prep:20000},
-  {id:'grosscoup',n:'Der große Coup',d:'Monate Planung. Einmal alles.',loot:[70000,220000],succ:.46,heat:1,jail:4,rep:24,sk:'schloss',prep:40000}]];
+  {id:'grosscoup',n:'Die große krumme Tour',d:'Monate Planung. Einmal alles.',loot:[70000,220000],succ:.46,heat:1,jail:4,rep:24,sk:'schloss',prep:40000}]];
 const UW_LAWYER=[['Kein Anwalt',0,0],['Pflichtverteidiger',3000,.12],['Staranwalt',15000,.25],['„Der Professor“',50000,.4]];
 let uwTab='coups';
 function uwEnsure(){if(!p)return null;
@@ -37,12 +37,12 @@ function uwEnsure(){if(!p)return null;
   c.stage=uwStage(c);return c}
 function uwStage(c){c=c||p.crime;if(!c)return 1;let s=1;UW_REP.forEach((t,i)=>{if(c.rep>=t)s=i+1});
   if(s>=3&&!p.gang&&!(c.crew>0))s=2;                 // Bandenmitglied nur mit Bande
-  if(s>=4&&!(c.crew>=1))s=3;                          // Eigene Crew braucht Leute
-  if(s>=5&&!(c.crew>=4&&c.terr.length>=2))s=4;        // Ring-Boss braucht Crew und Gebiete
+  if(s>=4&&!(c.crew>=1))s=3;                          // Eigene Leute braucht Leute
+  if(s>=5&&!(c.crew>=4&&c.terr.length>=2))s=4;        // Ring-Anführer/in braucht Leute und Gebiete
   return s}
 function uwSync(){const c=uwEnsure();if(!c)return;c.stage=uwStage(c);
   if(p.gang){p.gang.rep=Math.max(p.gang.rep||0,c.rep);const want=[0,0,1,3,4][c.stage-1]||0;
-    if(p.gang.rank<want){p.gang.rank=want;log('Aufstieg in der Unterwelt: Du bist jetzt '+UW_STAGES[c.stage-1]+'.');if(c.stage>=5)mile('Ring-Boss','star')}}}
+    if(p.gang.rank<want){p.gang.rank=want;log('Aufstieg in der Unterwelt: Du bist jetzt '+UW_STAGES[c.stage-1]+'.');if(c.stage>=5)mile('Ring-Anführer/in','star')}}}
 function uwVisible(){if(!p||!p.alive||p.age<14)return false;
   if(typeof kidMode==='function'&&kidMode())return false;
   const c=p.crime;return !!(c&&c.in&&!c.clean)}
@@ -71,7 +71,7 @@ function uwCaught(cp,txt){const c=uwEnsure();c.caught++;c.rep=Math.max(0,c.rep-4
   if(p.money>=bribe)opts.push(['Zeugen „überzeugen“ ('+eur(bribe)+')',()=>{p.money-=bribe;addRuf(-6);
     if(ch(.55+c.rep/500)){p.wanted=Math.max(0,(p.wanted||0)-1);return 'Der Zeuge erinnert sich an nichts mehr. Praktisch.'}
     p.wanted=Math.min(5,(p.wanted||0)+1);return uwJail(jail+1,'Die Einschüchterung fliegt auf. Das Gericht ist nicht amüsiert.')}]);
-  if(c.rep>=40)opts.push(['Die Crew hält dicht',()=>{c.loyal=Math.max(0,c.loyal-18);
+  if(c.rep>=40)opts.push(['Die Leute halten dicht',()=>{c.loyal=Math.max(0,c.loyal-18);
     if(ch(.35+c.loyal/200))return 'Niemand redet. Die Polizei muss dich laufen lassen — deine Leute haben was gut bei dir.';
     return uwJail(jail,'Einer deiner Leute hat geredet.')}]);
   opts.push([cp.jail>0?'Strafe absitzen':'Geldstrafe zahlen',()=>cp.jail>0?uwJail(jail,'Das Gericht verurteilt dich.'):((p.money-=px$(500)),add('gl',-6),'Erwischt! Geldstrafe: '+eur(px$(500))+'.')]);
@@ -93,9 +93,9 @@ function uwDoCoup(id){const c=uwEnsure();if(!c||!c.in||p.prison||p.age<14)return
     c.rep+=cp.rep;c.loyal=Math.min(100,c.loyal+4);uwHeat(cp);uwSync();
     p.sk[cp.sk]=Math.min(100,(p.sk[cp.sk]||0)+2);
     let t;
-    if(loot>=1000){p.dirty=(p.dirty||0)+loot;t=cp.n+' geglückt: +'+eur(loot)+' Schwarzgeld.'+(cp.cut?' Der Boss hat seinen Anteil schon genommen.':'')}
+    if(loot>=1000){p.dirty=(p.dirty||0)+loot;t=cp.n+' geglückt: +'+eur(loot)+' Schwarzgeld.'+(cp.cut?' Der Anführer hat seinen Anteil schon genommen.':'')}
     else{p.money+=loot;t=cp.n+' geglückt: +'+eur(loot)+'.'}
-    if(c.stage>=5&&ch(.5))news('Mysteriöser Coup in '+cityName(p.seed),'gross','Die Polizei tappt im Dunkeln. Die Stadt rätselt, wer dahintersteckt.');
+    if(c.stage>=5&&ch(.5))news('Mysteriöse krumme Tour in '+cityName(p.seed),'gross','Die Polizei tappt im Dunkeln. Die Stadt rätselt, wer dahintersteckt.');
     log(t);checkAch();save();render();dialog(cp.n,t+'\n\nFahndung: '+(p.wanted||0)+' von 5 · Straßenruf: '+c.rep,[['Weiter',null]]);
     return t}
   // Fehlschlag: Flucht oder erwischt
@@ -114,10 +114,10 @@ function uwYear(){if(!p||!p.alive)return;const c=uwEnsure();if(!c)return;
       p.q.push({id:'uw_warn'});}
     // Zugriff bei hoher Fahndung — aber mit Vorwarnung und Ausweg, kein Zufalls-Knast
     if((p.wanted||0)>=5&&!p.prison&&ch(.35))p.q.push({id:'uw_raid'});
-    // Crew-Lohn und Gebiets-Einnahmen
+    // Lohn für die Leute und Gebiets-Einnahmen
     if(c.crew>0){const wage=c.crew*px$(3500);let pay=wage;
       const fromDirty=Math.min(p.dirty||0,pay);p.dirty-=fromDirty;pay-=fromDirty;p.money-=pay;
-      if(p.money<-20000&&c.loyal<40){c.crew=Math.max(0,c.crew-1);log('Einer deiner Leute geht: Du zahlst zu schlecht. Crew: '+c.crew+'.')}
+      if(p.money<-20000&&c.loyal<40){c.crew=Math.max(0,c.crew-1);log('Einer deiner Leute geht: Du zahlst zu schlecht. Leute: '+c.crew+'.')}
       c.loyal=clamp(c.loyal+(p.money>=0?2:-6),0,100)}
     if(c.terr.length){const inc=c.terr.length*R(6000,14000);p.dirty=(p.dirty||0)+Math.round(px$(inc));
       log('Schutzgeld aus deinen Gebieten: +'+eur(Math.round(px$(inc)))+' Schwarzgeld.')}
@@ -140,7 +140,7 @@ function uwYear(){if(!p||!p.alive)return;const c=uwEnsure();if(!c)return;
   uwSync()}
 /* Ereignisse */
 QEV.uw_warn=()=>E('Polizei im Viertel','Ein Bekannter warnt dich: „Die Polizei fragt in deinem Viertel herum. Nach dir.“ Deine Fahndung steht bei '+(p.wanted||0)+' von 5.',
-  ()=>true,[['Ruhig bleiben (dieses Jahr kein Coup)',()=>{const c=uwEnsure();c.quiet=Math.max(c.quiet,1);return 'Du tauchst ab. Keine Coups, keine Spuren.'}],
+  ()=>true,[['Ruhig bleiben (dieses Jahr keine krumme Tour)',()=>{const c=uwEnsure();c.quiet=Math.max(c.quiet,1);return 'Du tauchst ab. Keine krummen Touren, keine Spuren.'}],
   ['Anwalt vorbereiten ('+eur(px$(4000))+')',()=>{p.money-=px$(4000);const c=uwEnsure();c.lawyer=Math.max(c.lawyer,1);return 'Dein Anwalt ist informiert und hat alle Nummern. Falls sie kommen, bist du vorbereitet.'}],
   ['Ignorieren',()=>{p.wanted=Math.min(5,(p.wanted||0)+1);return 'Du machst weiter wie bisher. Die Polizei sammelt weiter.'}]]);
 QEV.uw_raid=()=>E('Zugriff!','Blaulicht vor deiner Tür. Die Fahndung war zu hoch — jetzt steht die Polizei im Flur.',
@@ -152,13 +152,13 @@ QEV.uw_raid=()=>E('Zugriff!','Blaulicht vor deiner Tür. Die Fahndung war zu hoc
       return uwJail(R(2,3),'Am Zaun erwischt.')}],
   ['Ergeben',()=>{p.wanted=1;return uwJail(1,'Du ergibst dich. Das Gericht rechnet es dir an.')}]]);
 QEV.uw_rival=()=>E('Rivalen-Bande','Die Konkurrenz will deine Gebiete. Nachts brennt ein Auto vor deinem Versteck — eine Nachricht.',
-  ()=>true,[['Zurückschlagen (Crew)',()=>{const c=uwEnsure();
-      if(ch(.4+Math.min(6,c.crew)*.07+c.rep/500)){c.rep+=8;c.rival=20;return 'Deine Crew gewinnt den Revierkampf. Die Rivalen ziehen sich zurück.'}
-      c.crew=Math.max(0,c.crew-1);add('ge',-10);return 'Der Kampf geht schief. Einer deiner Leute liegt im Krankenhaus, die Crew schrumpft.'}],
+  ()=>true,[['Zurückschlagen (Leute)',()=>{const c=uwEnsure();
+      if(ch(.4+Math.min(6,c.crew)*.07+c.rep/500)){c.rep+=8;c.rival=20;return 'Deine Leute gewinnen den Revierkampf. Die Rivalen ziehen sich zurück.'}
+      c.crew=Math.max(0,c.crew-1);add('ge',-10);return 'Der Kampf geht schief. Einer deiner Leute liegt im Krankenhaus, die Truppe schrumpft.'}],
   ['Gebiet abgeben',()=>{const c=uwEnsure();if(c.terr.length)c.terr.pop();c.rep=Math.max(0,c.rep-8);return 'Du gibst ein Gebiet ab. Frieden, aber dein Ruf leidet.'}],
   ['Verhandeln ('+eur(px$(15000))+')',()=>{p.money-=px$(15000);const c=uwEnsure();c.rival=25;return 'Geld wechselt den Besitzer, die Grenzen werden neu gezogen. Vorerst Ruhe.'}]]);
-QEV.uw_debt=()=>E('Die Bande will ihr Geld','Deine Schulden bei der Bande sind auf '+eur(uwEnsure().debt)+' gewachsen. Der Boss schickt zwei Leute vorbei, die sehr freundlich lächeln.',
-  ()=>true,[['Sofort zahlen',()=>{const c=uwEnsure();if(p.money<c.debt)return 'Du hast nicht genug. Sie geben dir ein Jahr — mit Zinsen.';p.money-=c.debt;c.debt=0;return 'Schulden beglichen. Der Boss nickt anerkennend.'}],
+QEV.uw_debt=()=>E('Die Bande will ihr Geld','Deine Schulden bei der Bande sind auf '+eur(uwEnsure().debt)+' gewachsen. Der Anführer schickt zwei Leute vorbei, die sehr freundlich lächeln.',
+  ()=>true,[['Sofort zahlen',()=>{const c=uwEnsure();if(p.money<c.debt)return 'Du hast nicht genug. Sie geben dir ein Jahr — mit Zinsen.';p.money-=c.debt;c.debt=0;return 'Schulden beglichen. Der Anführer nickt anerkennend.'}],
   ['Aufschub erbitten',()=>{const c=uwEnsure();c.loyal=Math.max(0,c.loyal-15);c.debt=Math.round(c.debt*1.15);return 'Ein Jahr Aufschub. Aber man vergisst nicht, wer schuldet.'}],
   ['Sich verstecken',()=>{add('ge',-12);add('gl',-8);return 'Sie finden dich trotzdem. Krankenhaus statt Friedhof — diesmal.'}]]);
 QEV.uw_past=()=>E('Die Vergangenheit klopft','Ein alter Bekannter aus der Unterwelt steht vor deiner Tür: „Du schuldest uns noch was. Oder wir erzählen deiner Familie alles.“',
@@ -171,23 +171,23 @@ HOOK.on('act',(id,arg)=>{
   const c=uwEnsure();if(!c)return 1;const lock=!!p.prison;
   switch(id){
   case 'uw_tab':uwTab=arg;render();return 1;
-  case 'uw_enter':if(p.age<14||lock)return 1;uwEnter();if(p.age>=16&&!p.gang&&c.rep>=25&&!(p.pol&&p.pol.lvl>=2)){/* Boss-Angebot in der App */}
+  case 'uw_enter':if(p.age<14||lock)return 1;uwEnter();if(p.age>=16&&!p.gang&&c.rep>=25&&!(p.pol&&p.pol.lvl>=2)){/* Angebot des Anführers in der App */}
     done('Die Unterwelt-App ist jetzt auf deinem Handy.');return 1;
   case 'uw_boss':{if(p.gang||p.age<16||lock||(p.pol&&p.pol.lvl>=2))return 1;
     if(p.pol){p.pol=null;log('Deine Partei hat dich ausgeschlossen.')}
     p.gang={n:pick(GANGS),rank:0,rep:c.rep};c.in=true;c.clean=false;addRuf(-10);uwSync();
-    done('Der Boss der '+p.gang.n+' nimmt dich auf. Ab jetzt gibt es Aufträge — und einen Anteil für ihn.');return 1}
+    done('Der Anführer der '+p.gang.n+' nimmt dich auf. Ab jetzt gibt es Aufträge — und einen Anteil für ihn.');return 1}
   case 'uw_prep':{if(!c.in||lock||!useAct())return 1;const cp=uwNextCoup();const cost=Math.round(px$(cp.prep)*(c.prep+1));
     if(c.prep>=2){toast('Besser vorbereitet geht nicht.');refundAct();return 1}
     if(p.money<cost){toast('Vorbereitung kostet '+eur(cost)+'.');refundAct();return 1}
     p.money-=cost;c.prep++;done('Vorbereitung Stufe '+c.prep+': Route, Zeiten, Fluchtweg. Erfolgschance steigt, Fahndungs-Risiko sinkt.');return 1}
   case 'uw_coup':if(!c.in||lock||!useAct())return 1;uwDoCoup(arg);return 1;
-  case 'uw_skip':c.coup=null;c.prep=0;done('Du lässt den Coup sausen. Der Boss merkt sich das.');c.loyal=Math.max(0,c.loyal-3);return 1;
+  case 'uw_skip':c.coup=null;c.prep=0;done('Du lässt die Tour sausen. Der Anführer merkt sich das.');c.loyal=Math.max(0,c.loyal-3);return 1;
   case 'uw_hire':{if(!c.in||lock||c.rep<80)return 1;const cost=px$(8000);
     if(p.money<cost){toast('Anwerben kostet '+eur(cost)+' Handgeld.');return 1}
     p.money-=cost;c.crew++;c.loyal=Math.min(100,c.loyal+3);uwSync();
-    done('Neues Crew-Mitglied angeworben. Crew: '+c.crew+' (Lohn '+eur(px$(3500))+' pro Person und Jahr).');return 1}
-  case 'uw_fire':if(c.crew<=0)return 1;c.crew--;c.loyal=Math.max(0,c.loyal-5);done('Crew-Mitglied entlassen. Crew: '+c.crew+'.');return 1;
+    done('Neues Mitglied angeworben. Leute: '+c.crew+' (Lohn '+eur(px$(3500))+' pro Person und Jahr).');return 1}
+  case 'uw_fire':if(c.crew<=0)return 1;c.crew--;c.loyal=Math.max(0,c.loyal-5);done('Mitglied entlassen. Leute: '+c.crew+'.');return 1;
   case 'uw_terr':{if(!c.in||lock||c.rep<90)return 1;
     let idx=arg==='auto'?DIST.findIndex((d,i)=>!c.terr.includes(i)):+arg;
     if(idx<0||c.terr.includes(idx))return 1;const cost=px$(25000);
@@ -231,24 +231,24 @@ function viewUnterwelt(){const c=uwEnsure();const lock=!!p.prison;const st=c.sta
   let h='<section class="uw"><div class="uwhead"><div><b>Unterwelt</b><small>'+UW_STAGES[st-1]+(p.gang?' · '+esc(p.gang.n):'')+'</small></div>'+uwStars()+'</div>';
   if((p.wanted||0)>=3)h+='<p class="uwwarn">⚠ Die Polizei fragt in deinem Viertel herum. Fahndung '+(p.wanted||0)+' von 5 — ruhig bleiben senkt sie.</p>';
   else if((p.wanted||0)>0)h+='<p class="uwwarn soft">Fahndung '+(p.wanted||0)+' von 5. Sie sinkt, wenn du die Füße stillhältst.</p>';
-  h+='<div class="uwstats"><div><small>Straßenruf</small><b>'+c.rep+'</b></div><div><small>Crew</small><b>'+c.crew+'</b></div><div><small>Schulden</small><b class="'+(c.debt?'down':'')+'">'+eur(c.debt)+'</b></div></div>';
+  h+='<div class="uwstats"><div><small>Straßenruf</small><b>'+c.rep+'</b></div><div><small>Leute</small><b>'+c.crew+'</b></div><div><small>Schulden</small><b class="'+(c.debt?'down':'')+'">'+eur(c.debt)+'</b></div></div>';
   if(lock)h+='<p class="note">Im Gefängnis läuft hier nichts. Noch '+p.prison+' Jahr(e).</p>';
-  // Boss-Angebot
-  if(!p.gang&&c.rep>=25&&p.age>=16&&st<3)h+='<div class="uwcard gold"><b>Der Boss will dich treffen</b><p>Dein Ruf ist angekommen. Als Bandenmitglied gibt es größere Aufträge — gegen einen Anteil für ihn.</p>'+btn('uw_boss',null,'Boss treffen','o',lock)+'</div>';
-  // Nächster Coup
-  h+='<div class="uwcard coup"><small>NÄCHSTER COUP · STUFE '+st+'</small><b>'+cp.n+'</b><p>'+cp.d+'</p>'+
-    '<div class="uwmeta"><span>Beute '+eur(px$(cp.loot[0]))+'–'+eur(px$(cp.loot[1]))+(cp.cut?' (nach Boss-Anteil)':'')+'</span><span>'+uwRiskTxt(cp)+' ('+Math.round(uwChance(cp)*100)+' %)</span><span>Vorbereitung: '+c.prep+'/2</span></div>'+
+  // Angebot des Anführers
+  if(!p.gang&&c.rep>=25&&p.age>=16&&st<3)h+='<div class="uwcard gold"><b>Der Anführer will dich treffen</b><p>Dein Ruf ist angekommen. Als Bandenmitglied gibt es größere Aufträge — gegen einen Anteil für ihn.</p>'+btn('uw_boss',null,'Anführer treffen','o',lock)+'</div>';
+  // Nächste krumme Tour
+  h+='<div class="uwcard coup"><small>NÄCHSTE KRUMME TOUR · STUFE '+st+'</small><b>'+cp.n+'</b><p>'+cp.d+'</p>'+
+    '<div class="uwmeta"><span>Beute '+eur(px$(cp.loot[0]))+'–'+eur(px$(cp.loot[1]))+(cp.cut?' (nach Anteil des Anführers)':'')+'</span><span>'+uwRiskTxt(cp)+' ('+Math.round(uwChance(cp)*100)+' %)</span><span>Vorbereitung: '+c.prep+'/2</span></div>'+
     '<div class="btns">'+btn('uw_prep',null,'Vorbereiten'+(cp.prep?' ('+eur(Math.round(px$(cp.prep)*(c.prep+1)))+')':''),'g',lock||p.act<=0||c.prep>=2)+
     btn('uw_coup','auto','Durchziehen','o',lock||p.act<=0)+btn('uw_skip',null,'Ablehnen','g',lock)+'</div></div>';
   // Kacheln / Tabs
-  h+='<div class="uwtiles">'+[['coups','Coups','Alle Ziele deiner Stufe'],['crew','Crew',c.crew+' Leute · Loyalität '+c.loyal],['gebiete','Gebiete',c.terr.length+' von '+DIST.length+' Vierteln'],['anwalt','Anwalt',UW_LAWYER[c.lawyer][0]]]
+  h+='<div class="uwtiles">'+[['coups','Krumme Touren','Alle Ziele deiner Stufe'],['crew','Leute',c.crew+' Leute · Loyalität '+c.loyal],['gebiete','Gebiete',c.terr.length+' von '+DIST.length+' Vierteln'],['anwalt','Anwalt',UW_LAWYER[c.lawyer][0]]]
     .map(([k,n,s])=>'<button class="uwtile'+(uwTab===k?' on':'')+'" data-a="uw_tab" data-g="'+k+'"><b>'+n+'</b><small>'+s+'</small></button>').join('')+'</div>';
   if(uwTab==='coups'){h+='<div class="uwcard">'+uwCoupList().map(x=>row(x.n,eur(px$(x.loot[0]))+'–'+eur(px$(x.loot[1]))+' · '+uwRiskTxt(x),btn('uw_coup',x.id,'Machen','o',lock||p.act<=0))).join('')+
     (p.dirty>0?row('Schwarzgeld waschen',eur(p.dirty)+' · du bekommst '+Math.round((c.stage>=5?.78:.62)*100)+' %',btn('uw_wash',null,'Waschen','g',lock)):'')+'</div>'}
   else if(uwTab==='crew'){h+='<div class="uwcard">'+
-    row('Crew-Mitglieder',c.crew+' Leute · Lohn '+eur(px$(3500))+' pro Person/Jahr · Loyalität '+c.loyal+' %',
+    row('Deine Leute',c.crew+' Leute · Lohn '+eur(px$(3500))+' pro Person/Jahr · Loyalität '+c.loyal+' %',
       btn('uw_hire',null,'Anwerben ('+eur(px$(8000))+')','o',lock||c.rep<80)+(c.crew?btn('uw_fire',null,'Entlassen','g',lock):''))+
-    (c.rep<80?'<p class="note">Eigene Crew ab Straßenruf 80. Aktuell: '+c.rep+'.</p>':'')+
+    (c.rep<80?'<p class="note">Eigene Leute ab Straßenruf 80. Aktuell: '+c.rep+'.</p>':'')+
     row('Kredit von der Bande','20.000 € sofort, 20 % Zinsen pro Jahr',btn('uw_loan',null,'Leihen','g',lock))+
     (c.debt>0?row('Schulden tilgen','Offen: '+eur(c.debt),btn('uw_debt',null,'Tilgung zahlen','o',lock||p.money<=0)):'')+'</div>'}
   else if(uwTab==='gebiete'){h+='<div class="uwcard">'+DIST.map((d,i)=>row((c.terr.includes(i)?'★ ':'')+d[0],
@@ -261,8 +261,8 @@ function viewUnterwelt(){const c=uwEnsure();const lock=!!p.prison;const st=c.sta
   h+='<div class="uwprog"><div class="listseg"><span>'+UW_STAGES[st-1]+(st<5?' → '+UW_STAGES[st]:' · ganz oben')+'</span><span>'+(nextRep?('Ruf '+c.rep+' / '+nextRep):'Maximalstufe')+'</span></div>'+
     (nextRep?'<div class="bar"><i style="width:'+clamp((c.rep-UW_REP[st-1])/(nextRep-UW_REP[st-1])*100,0,100)+'%"></i></div>':'')+
     (st===2&&!p.gang?'<p class="note">Für die nächste Stufe brauchst du eine Bande (Ruf 25+).</p>':
-     st===3&&c.crew<1?'<p class="note">Für die nächste Stufe brauchst du Ruf 90 und eigene Leute (Crew-Tab).</p>':
-     st===4?'<p class="note">Ring-Boss: Ruf 160, mindestens 4 Crew und 2 Gebiete.</p>':'')+'</div>';
+     st===3&&c.crew<1?'<p class="note">Für die nächste Stufe brauchst du Ruf 90 und eigene Leute (Reiter Leute).</p>':
+     st===4?'<p class="note">Ring-Anführer/in: Ruf 160, mindestens 4 Leute und 2 Gebiete.</p>':'')+'</div>';
   h+='<button class="btn g uwexit" data-a="uw_exit"'+(lock?' disabled':'')+'>Sauber werden — Ausstieg</button>'+
     '<p class="note" style="text-align:center">Ausstieg nur ohne Schulden. Die Bande lässt niemanden gern gehen.</p></section>';
   return h}
@@ -273,6 +273,6 @@ function viewUnterwelt(){const c=uwEnsure();const lock=!!p.prison;const st=c.sta
     (p.prison?card('','<p class="note">Im Gefängnis nicht verfügbar.</p>'):viewUnterwelt())}}
 /* Einstieg über die Straße-App */
 HOOK.on('view:app',(h,id)=>{if(id!=='strasse'||p.age<14)return undefined;const c=p.crime;
-  if(c&&c.in&&!c.clean)return h+card('Unterwelt','<p class="note">Deine Coups, Crew und Gebiete warten in der Unterwelt-App.</p>'+btn('goto','unterwelt','Öffnen','o'));
+  if(c&&c.in&&!c.clean)return h+card('Unterwelt','<p class="note">Deine krummen Touren, Leute und Gebiete warten in der Unterwelt-App.</p>'+btn('goto','unterwelt','Öffnen','o'));
   if(c&&c.clean)return h+card('Vergangenheit','<p class="note">Du bist sauber. Die Unterwelt kennt deinen Namen trotzdem noch.</p>'+btn('uw_enter',null,'Wieder einsteigen','g',!!p.prison));
-  return h+card('Unterwelt','<p class="note">Wer hier auffällt, bekommt irgendwann einen Anruf. Ab dann gibt es eine eigene App für Coups, Crew und Gebiete.</p>'+btn('uw_enter',null,'Kontakte knüpfen','g',!!p.prison))},50,'unterwelt-einstieg');
+  return h+card('Unterwelt','<p class="note">Wer hier auffällt, bekommt irgendwann einen Anruf. Ab dann gibt es eine eigene App für krumme Touren, Leute und Gebiete.</p>'+btn('uw_enter',null,'Kontakte knüpfen','g',!!p.prison))},50,'unterwelt-einstieg');

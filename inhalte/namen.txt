@@ -105,7 +105,7 @@ polizei = Polizei & Gericht
 casino = Casino Goldküste
 jva = Gefängnis
 
-[Gangs]
+[Banden]
 Hafenwölfe
 Nachtfalken
 Die Schatten
@@ -147,7 +147,7 @@ Ein Familienbetrieb
 Ein Discounter
 
 [Profivereine]
-SC Nordhafen
+SV Hafenblick
 Borussia Weststadt
 FC Altbrück
 TuS Südfelde

@@ -7,7 +7,7 @@ function rivalYear(){const r=p.rival;if(!r||!O.rival||p.age<6)return;const a=p.a
   if(a===23&&r.edu==='Abitur'&&ch(.6)){r.deg=pick(Object.keys(STUDY));news(r.n+' schließt Studium '+r.deg+' ab','rival')}
   if(a>=18&&!r.job&&ch(.5)){const js=JOBS.filter(j=>!j.part&&j.pay>0&&j.min<=a&&!j.fol&&j.id!=='profi'&&(!j.edu||RANK[r.edu]>=j.edu)&&(!j.deg||j.deg===r.deg)&&(!j.aus||ch(.5)));if(js.length){const j=js.sort((x,y)=>y.pay-x.pay)[Math.min(js.length-1,R(0,2))];r.job=j.t;r.pay=j.pay;news(r.n+' arbeitet jetzt als '+j.t,'rival')}}
   if(r.job){r.pay=Math.round(r.pay*1.03);r.money+=Math.round(r.pay*.18)}if(a>=67&&r.job){r.job='Rentner/in';r.pay=Math.round(r.pay*.45)}
-  if(a>=20&&ch(.03)){r.money+=R(5,50)*10000;news(r.n+' landet einen großen Coup','rival')}else if(a>=20&&ch(.03)&&r.money>20000){r.money=Math.round(r.money*.4);news(r.n+' verliert viel Geld mit Aktien','rival')}
+  if(a>=20&&ch(.03)){r.money+=R(5,50)*10000;news(r.n+' landet eine große krumme Tour','rival')}else if(a>=20&&ch(.03)&&r.money>20000){r.money=Math.round(r.money*.4);news(r.n+' verliert viel Geld mit Aktien','rival')}
   if(a>=13&&ch(.4))r.fol=Math.round(r.fol*1.35+R(30,400));
   if(!r.partner&&a>=22&&a<=40&&ch(.15)){r.partner=true;if(!r.friend)msg('rival','Ich heirate übrigens. Du bist nicht eingeladen.')}if(r.partner&&a>=25&&a<=42&&r.kids<3&&ch(.15))r.kids++;
   if(r.friend){if(ch(.3))msg('rival',pick(['Lust auf ein Bier wie früher?','Danke nochmal für damals.','Wer hätte gedacht, dass wir mal Freunde werden.']));return}

@@ -109,7 +109,7 @@ function act(id,arg){
   case 'newcity':movePick();break;
   case 'mode':cityMode=arg;render();break;
   case 'cofound':{ensureBiz();if(p.biz.co||p.age<18||p.prison)return;if(p.money<CO_COST){toast('Die Gründung kostet '+eur(CO_COST)+'.');return}const nm=(drafts.coName||'').trim()||p.last+' GmbH';p.money-=CO_COST;p.biz.co={name:nm,a:p.age};drafts.coName='';ach('unternehmer');done(nm+' ist gegründet und im Handelsregister eingetragen.');break}
-  case 'holding':if(!p.biz.co||p.biz.hold||p.money<HOLD_COST||p.prison)return;p.money-=HOLD_COST;p.biz.hold=true;done(p.biz.co.name+' ist jetzt eine Holding.');break;
+  case 'holding':if(!p.biz.co||p.biz.hold||p.money<HOLD_COST||p.prison)return;p.money-=HOLD_COST;p.biz.hold=true;done(p.biz.co.name+' ist jetzt eine Dachfirma.');break;
   case 'front':{const F=FR[arg];if(!p.biz.co||p.biz.fronts.includes(arg)||p.prison)return;if(p.money<F.cost){toast(F.n+' kostet '+eur(F.cost)+'.');return}p.money-=F.cost;p.biz.fronts.push(arg);done(F.n+' gehört jetzt dir.','buy');break}
   case 'sellfront':{if(!p.biz.fronts.includes(arg))return;p.biz.fronts=p.biz.fronts.filter(k=>k!==arg);const v=Math.round(FR[arg].cost*.7);p.money+=v;done(FR[arg].n+' für '+eur(v)+' verkauft.','sell');break}
   case 'firm':{const F=FI[arg];if(!p.biz.co||p.biz.firm||p.prison||(F.hold&&!p.biz.hold))return;if(p.money<F.cost){toast('Dafür brauchst du '+eur(F.cost)+'.');return}const nm=(drafts.firmName||'').trim()||(p.last+' '+F.n);p.money-=F.cost;p.biz.firm={name:nm,t:arg,val:F.cost,emp:0,mkt:0,yrs:0,ipo:false,hist:[F.cost],last:null};drafts.firmName='';done('Deine Firma '+nm+' ist gestartet.');break}

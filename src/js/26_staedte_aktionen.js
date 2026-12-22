@@ -64,7 +64,7 @@ function act5(id,arg){const lock=!!p.prison;
   case 'ga_join':if(p.gang||p.age<16||lock||(p.pol&&p.pol.lvl>=2))return 1;if(p.pol){p.pol=null;log('Deine Partei hat dich ausgeschlossen.')}p.gang={n:pick(GANGS),rank:0,rep:0};addRuf(-15);done('Du gehörst jetzt zu den '+p.gang.n+'.');return 1;
   case 'ga_job':{const g=p.gang,J=GJ[arg];if(!g||!J||g.rank<J[2]||lock||!useAct())return 1;const before=(p.dirty||0)+p.money,pr=p.prison;
     const r=crime(J[3]+p.sk[J[6]]/300+g.rank*.03,R(J[4][0],J[4][1]),J[5],J[0]+' erledigt');const ok=!p.prison&&(p.dirty||0)+p.money>before;
-    g.rep=Math.max(0,g.rep+(ok?R(6,12):-5));addRuf(-3);p.sk[J[6]]=Math.min(100,p.sk[J[6]]+2);while(g.rank<4&&g.rep>=GREP[g.rank+1]){g.rank++;log('Aufstieg in der Gang: Du bist jetzt '+GR[g.rank]+'.');if(g.rank===4)mile('Boss der '+g.n,'star')}
+    g.rep=Math.max(0,g.rep+(ok?R(6,12):-5));addRuf(-3);p.sk[J[6]]=Math.min(100,p.sk[J[6]]+2);while(g.rank<4&&g.rep>=GREP[g.rank+1]){g.rank++;log('Aufstieg in der Bande: Du bist jetzt '+GR[g.rank]+'.');if(g.rank===4)mile('Anführer/in der '+g.n,'star')}
     if(typeof uwEnsure==='function'){const c=uwEnsure();c.in=true;c.clean=false;c.rep=Math.max(c.rep,g.rep);uwSync()}
     log(r);checkAch();save();render();dialog(J[0],r,[['OK',null]]);return 1}
   case 'ga_buy':{const B=BM.find(x=>x[0]===arg),S=SHOP.find(x=>x.id===arg);if(!B||!S||p.items.includes(arg)||lock)return 1;const c=Math.round(S.pr*B[2]);if(p.money<c)return 1;p.money-=c;addRuf(-3);

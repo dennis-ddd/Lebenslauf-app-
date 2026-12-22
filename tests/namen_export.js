@@ -13,6 +13,6 @@ o.push('# ==========================================================','#  Lebens
 sec('Vornamen weiblich','',D.FN);sec('Vornamen männlich','',D.MN);sec('Nachnamen','',D.LN);
 sec('Ortsnamen Anfang','Stadtnamen entstehen aus Anfang + Ende, z. B. Neu + hafen = Neuhafen',D.CITYA);sec('Ortsnamen Ende','',D.CITYB);
 sec('Läden','Kennung = Name. Die Kennung links nicht ändern, nur den Namen rechts.',Object.values(D.FR).map(f=>f.id+' = '+f.n));
-sec('Gebäude in der Stadt','Kennung = Name. Nur den Namen rechts ändern.',Object.entries(D.PL).map(([k,v])=>k+' = '+v.n));sec('Gangs','',D.GANGS);sec('Parteien','Name | Beschreibung (Reihenfolge und Anzahl bitte gleich lassen)',D.PARTIES.map(x=>x[0]+' | '+x[2]));
+sec('Gebäude in der Stadt','Kennung = Name. Nur den Namen rechts ändern.',Object.entries(D.PL).map(([k,v])=>k+' = '+v.n));sec('Banden','',D.GANGS);sec('Parteien','Name | Beschreibung (Reihenfolge und Anzahl bitte gleich lassen)',D.PARTIES.map(x=>x[0]+' | '+x[2]));
 sec('Bandnamen','',D.BANDN);sec('Songtitel','',D.SONGW);sec('Konkurrenten','',D.COMPN);sec('Profivereine','',D.PROCLUBS);sec('Sprüche des Rivalen','',D.RTAUNT);
 require('fs').mkdirSync('inhalte',{recursive:true});require('fs').writeFileSync('inhalte/namen.txt',o.join('\n')+'\n');console.log(o.length);

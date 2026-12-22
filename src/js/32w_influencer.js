@@ -51,7 +51,7 @@ QEV.k_beef=()=>E('Diss-Video',(p.rival?esc(p.rival.n):'Ein anderer Creator')+' h
 QEV.k_award=()=>E('Goldener Klick','Du bist für den „Goldenen Klick“ nominiert, den Preis für die besten Creator des Jahres.',()=>!!p.sm,[
   ['Hingehen',()=>{add('gl',5);if(ch(.4)){smGain(p.sm.fol*.1);mile('Goldener Klick gewonnen','star');news(p.sm.h+' gewinnt den Goldenen Klick','welt');add('gl',8);return 'Dein Name wird aufgerufen! Du gewinnst den Goldenen Klick.'}smGain(p.sm.fol*.02);return 'Diesmal gewinnt jemand anderes, aber der Abend war großartig.'}],
   ['Absagen',()=>'Du bleibst zu Hause. Die Gala läuft ohne dich.']]);
-const AGN=['StarLink Talents','Hype Agency','Nordlicht Media','Glow Management'];
+const AGN=['StarLink Talents','Hype Management','Nordlicht Media','Glow Management'];
 QEV.k_agent=()=>E('Agentur-Angebot',pick(AGN)+' will dich unter Vertrag nehmen: 20 % deiner Klick-Einnahmen, dafür bessere Deals und Profi-Verhandlungen.',()=>!!p.sm&&!p.sm.agency,[
   ['Unterschreiben',()=>{p.sm.agency={n:pick(AGN),shady:ch(.15)};return 'Vertrag unterschrieben. Ab jetzt läuft das Business professioneller.'}],
   ['Erst mal ablehnen',()=>{p.sm.agNo=p.age;return 'Du bleibst unabhängig.'}]]);

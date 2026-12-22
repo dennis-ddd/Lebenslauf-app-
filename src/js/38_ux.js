@@ -159,7 +159,7 @@ function uxPreviewShow(pv,then){
     add('Lebensstil','Yacht, Privatjet, Insel','Bereich','goto','vermaechtnis','vm_tab','leben','yacht jet insel kunst rennstall')}
   if(p.crime&&p.crime.in&&appVisible('unterwelt')){
     add('Anwalt','Dein Anwalt in der Unterwelt','Bereich','goto','unterwelt','uw_tab','anwalt','verteidigung gericht');
-    add('Crew','Deine Crew und Gebiete','Bereich','goto','unterwelt','uw_tab','crew','bande gebiete schutzgeld')}
+    add('Leute','Deine Leute und Gebiete','Bereich','goto','unterwelt','uw_tab','crew','bande gebiete schutzgeld')}
   if(appVisible('zeitung'))add('Zeitung','Schlagzeilen über dich','App','goto','zeitung',null,null,'nachrichten ansehen ehrung buergermeister');
   if(appVisible('familie'))add('Menschen & Erinnerungen','Wer sich was über dich merkt','Bereich','goto','familie',null,null,'beziehungen vertrauen erinnerungen');
   return R}}

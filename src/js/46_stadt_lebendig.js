@@ -349,5 +349,4 @@ function lebMayorProj(typ){const S=lebEnsure();if(!S||S.proj.length>=2)return nu
   if(typ==='strassen')return lebStartProj('bruecke',null,{mayor:true});
   return null}
 try{if(typeof window!=='undefined')window.__leb={ensure:lebEnsure,year:lebYear,meet:lebMeet,fest:lebFestDo,start:lebStartProj,mayor:lebMayorProj}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 46_stadt_lebendig.js. */
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 47_marke.js. */

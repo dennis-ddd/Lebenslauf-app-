@@ -40,7 +40,7 @@ function slJob(o){if(!o)return '';if(o.alive===false)return 'verstorben';if(o.pr
   if(o.job&&o.job.t)return o.job.t;if(o.study)return 'Student/in '+(o.study.f||'');if(o.azubi)return 'Azubi';
   if(o.school)return o.school==='Grundschule'?'Grundschüler/in':'Schüler/in';if(o.pension)return 'Rentner/in';
   return o.age<6?'Kleinkind':'ohne Job'}
-function slCity(o){return o&&o.cityN&&o.cityNS===o.seed?o.cityN:cityName((o&&o.seed)||0)}
+function slCity(o){const n=o&&o.cityN&&o.cityNS===o.seed?o.cityN:cityName((o&&o.seed)||0);return n==='Nordhafen'?'Westhafen':n}
 function slPlayedTxt(t){if(!t)return 'noch nie';const d=new Date(t),n=new Date();
   const day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime();
   const diff=Math.round((day(n)-day(d))/86400000);
