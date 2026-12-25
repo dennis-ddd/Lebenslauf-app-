@@ -49,8 +49,8 @@ pinsProject=function(){const el=document.getElementById('pins');if(!el||!G||!G.L
   for(const b of el.children){const c=G.L.cells[+b.dataset.ci];if(!c)continue;let x0=c.x,z0=c.z,top=c.top||Math.max(2,...c.lots.map(l=>l.h));
     if(b.dataset.li!=null){const l=c.lots[+b.dataset.li];if(l){const q=LW(l.x,l.z);x0=q[0];z0=q[1];top=.44+l.h+2.6}}
     v.set(x0,top+.6,z0).project(G.cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*hh,vis=v.z<1&&x>-40&&x<w+40&&y>-10&&y<hh+60;b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';b.style.display=vis?'':'none';
-    if(vis)L.push({b,x,y,pr:(b.classList.contains('on')?4:0)+(b.classList.contains('home')?3:0)+(b.classList.contains('own')?2:0)+(b.querySelector('.ppl')?1:0)-(b.classList.contains('lm')?1:0)})}
-  L.sort((a,b)=>b.pr-a.pr||a.y-b.y);const R=[];const far=G.dist>95;
+    if(vis)L.push({b,x,y,pr:(b.classList.contains('on')?6:0)+(b.classList.contains('home')?5:0)+(b.classList.contains('own')?4:0)+(['casino','makler','bank','boerse','klinik','park'].includes(b.dataset.g)?3:0)+(b.querySelector('.ppl')?1:0)-(b.classList.contains('lm')?1:0)})}
+  L.sort((a,b)=>b.pr-a.pr||a.y-b.y);const R=[];const far=G.dist>78;
   L.forEach(o=>{const lb=o.b.querySelector('.plb');if(!lb)return;if(far&&o.pr<1){o.b.classList.add('nolbl');return}const lw=(lb._w=lb._w||lb.offsetWidth||80),r=[o.x-lw/2,o.y-58,o.x+lw/2,o.y-38];
     const hit=R.some(q=>r[0]<q[2]+4&&r[2]>q[0]-4&&r[1]<q[3]+2&&r[3]>q[1]-2);o.b.classList.toggle('nolbl',hit);if(!hit)R.push(r)});
   const ct=document.getElementById('ctime');if(ct){const h=cityHour(),n=G.nk>.5;const s=(n?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>':'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>')+

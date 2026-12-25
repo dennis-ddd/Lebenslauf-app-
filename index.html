@@ -2808,6 +2808,34 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
 @media (max-height:700px){.st-card h2{font-size:23px}.st-ico{font-size:44px}.st-rbi span{font-size:28px}
   .st-card{padding:18px 16px 16px}.st-rb{gap:8px;margin-top:12px}}
 @media (prefers-reduced-motion:reduce){.st-ico,.st-rbi,.st-conf i{animation:none!important}.st-conf{display:none}}
+/* Stadt-Design v7.17: Sonnenuntergang-Miniatur, ruhige Schilder, klare UI */
+#city{background:linear-gradient(180deg,#7FA8C9,#F6C98F)}
+#city::after{background:linear-gradient(180deg,rgba(246,201,143,.20),transparent 18%,transparent 82%,rgba(74,58,126,.16));}
+.pinm .plb{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;background:rgba(255,251,242,.96);color:#2A2118;border:1px solid rgba(120,84,40,.18);box-shadow:0 4px 14px rgba(74,44,18,.22);border-radius:999px;padding:3px 9px}
+.pinm[data-g="casino"] .plb{background:#3B145E;color:#FFD93D;border-color:#FFD93D}
+.pinm.home .plb{background:#FFF3C4;color:#6B4A12}
+.pinm.own .plb{background:#FFD166;color:#4A3205}
+.pinm.dl .plb{background:rgba(42,33,24,.55);color:#FFF3C4;border-color:transparent;box-shadow:none}
+.cflt{left:auto;right:10px;top:112px;flex-direction:column;overflow:visible}
+.cflt button{background:rgba(255,251,242,.92);color:#2A2118;border-color:rgba(120,84,40,.18)}
+.cflt button[aria-pressed="true"]{background:#F2A541;color:#2A1602;border-color:#F2A541}
+#sdov{position:absolute;inset:0;pointer-events:none;z-index:5}
+.sd-sign{position:absolute;left:10px;top:10px;background:rgba(255,251,242,.94);border-radius:16px;padding:8px 13px;box-shadow:0 6px 20px rgba(74,44,18,.22);color:#2A2118;max-width:56%}
+.sd-sign b{display:block;font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:19px;line-height:1.05}
+.sd-sign small{display:block;font-size:11.5px;font-weight:700;color:#7A5C42;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-compass{position:absolute;right:14px;top:58px;width:42px;height:42px;border-radius:50%;background:rgba(255,251,242,.94);box-shadow:0 6px 20px rgba(74,44,18,.22);color:#2A2118;text-align:center;font-size:11px;font-weight:900}
+.sd-compass i{display:block;width:0;height:0;margin:6px auto 0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #E4572E}
+.sd-compass span{display:block;line-height:1}
+#sd-map{position:absolute;left:10px;bottom:52px;width:84px;height:84px;border-radius:14px;border:2px solid rgba(255,251,242,.9);box-shadow:0 6px 20px rgba(74,44,18,.28);opacity:.96}
+.sd-over{position:absolute;right:10px;bottom:52px;pointer-events:auto;border:0;border-radius:999px;padding:9px 15px;background:rgba(42,33,24,.82);color:#FFF3C4;font:inherit;font-size:13px;font-weight:900;box-shadow:0 6px 20px rgba(74,44,18,.3)}
+body.placeopen #sd-map,body.placeopen .sd-over{display:none}
+@media (max-height:760px){#sd-map{width:68px;height:68px;bottom:46px}.sd-over{bottom:46px}.cflt{top:88px}}
+body.tb #city{height:calc(100dvh - 178px)!important;min-height:430px!important;max-height:none!important}
+body.tb.placeopen #city{height:calc(100dvh - 230px)!important;min-height:340px!important}
+.pinm.nolbl .pinsv{opacity:.38;transform:scale(.72)}
+.pinm .pinsv{filter:drop-shadow(0 3px 5px rgba(74,44,18,.35))}
+.cflt button{padding:7px 12px!important;font-size:13px!important;min-height:0!important}
+.cevm{width:34px;height:34px;margin:-17px 0 0 -17px;border-width:2px}.cevm .i{width:17px;height:17px}
 </style>
 </head>
 <body>
@@ -4660,7 +4688,7 @@ function layout(seed,opt){
 let G=null;
 const glOK=(()=>{try{const c=document.createElement('canvas');return !!(window.THREE&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}})();
 /* Grafikqualität: auto erkennt das Gerät und stuft bei Ruckeln herunter */
-const GQ={low:{pr:1,aa:false,sh:0,ao:0,far:300,fog:[110,260],cars:10,ped:0,det:0,fps:30},mid:{pr:1.5,aa:true,sh:0,ao:1,far:460,fog:[160,380],cars:18,ped:36,det:1,fps:60},high:{pr:2,aa:true,sh:1,ao:1,far:560,fog:[210,480],cars:26,ped:80,det:1,fps:60}};
+const GQ={low:{pr:1,aa:false,sh:0,ao:0,far:320,fog:[130,290],cars:8,ped:0,det:0,fps:30},mid:{pr:1.5,aa:true,sh:0,ao:1,far:480,fog:[180,400],cars:14,ped:40,det:1,fps:60},high:{pr:2,aa:true,sh:1,ao:1,far:560,fog:[220,500],cars:18,ped:56,det:1,fps:60}};
 function gfxQ(){const o=O.gfx||'auto';if(GQ[o])return o;if(GQ[O.gfxA])return O.gfxA;const N=typeof navigator!=='undefined'?navigator:{},S=typeof screen!=='undefined'?screen:{},m=N.deviceMemory||4,c=N.hardwareConcurrency||4,small=Math.min(S.width||800,S.height||800)<500;return (m<=2||c<=2)?'low':(m>=8&&c>=8&&!small)?'high':'mid'}
 function label(t,col){
   const c=document.createElement('canvas'),x=c.getContext('2d'),F='800 34px Nunito, system-ui, sans-serif';x.font=F;
@@ -4672,7 +4700,7 @@ function initThree(){
   if(G)return true;if(!glOK)return false;
   try{const qn=gfxQ(),q=GQ[qn],r=new THREE.WebGLRenderer({antialias:q.aa,powerPreference:qn==='low'?'low-power':'default'});r.setPixelRatio(Math.min(q.pr,window.devicePixelRatio||1));
     if(q.sh){r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap}
-    G={r,qn,q,cam:new THREE.PerspectiveCamera(45,1,1,q.far),tgt:new THREE.Vector3(),dist:80,yaw:.7,el:.85,goal:null,ptr:new Map(),down:null,pick:[],pm:{},cars:[],seed:null,key:null,run:false,ray:new THREE.Raycaster(),mats:{},nk:0,uni:{night:{value:0},time:{value:0}},disp:[],fps:{n:0,t:0}};
+    G={r,qn,q,cam:new THREE.PerspectiveCamera(45,1,1,q.far),tgt:new THREE.Vector3(),dist:128,yaw:.78,el:.62,goal:null,ptr:new Map(),down:null,pick:[],pm:{},cars:[],seed:null,key:null,run:false,ray:new THREE.Raycaster(),mats:{},nk:0,uni:{night:{value:0},time:{value:0}},disp:[],fps:{n:0,t:0}};
     bindPointers(r.domElement);G.ro=new ResizeObserver(sizeThree);return true}catch(e){G=null;return false}
 }
 /* Qualität geändert: Renderer neu anlegen */
@@ -4703,10 +4731,10 @@ function buildScene(){
   const root=new THREE.Group();root.rotation.y=L.th;root.scale.x=L.sx;s.add(root);G.root=root;
   const ext=L.ext,half=ext/2,lines=[];for(let k=0;k<=NB;k++)lines.push((k-NB/2)*PIT);
   // Boden, Wasser, Straßen
-  const gr=new THREE.Mesh(keep(new THREE.PlaneGeometry(900,900)),mat(0x93B87C));gr.rotation.x=-Math.PI/2;gr.receiveShadow=!!q.sh;root.add(gr);
-  const wm=keep(new THREE.MeshPhongMaterial({color:0x2B7FA8,specular:0xBFE3F2,shininess:120}));G.water=wm;
+  const gr=new THREE.Mesh(keep(new THREE.PlaneGeometry(900,900)),mat(0x8FAE6B));gr.rotation.x=-Math.PI/2;gr.receiveShadow=!!q.sh;root.add(gr);
+  const wm=keep(new THREE.MeshPhongMaterial({color:0x3E7FA6,specular:0xFFD9A8,shininess:120}));G.water=wm;
   const wa=new THREE.Mesh(keep(new THREE.PlaneGeometry(900,420)),wm);wa.rotation.x=-Math.PI/2;wa.position.set(0,.06,half+1.2+210);root.add(wa);
-  const as=new THREE.Mesh(keep(new THREE.PlaneGeometry(ext,ext)),mat(0x4B515E));as.rotation.x=-Math.PI/2;as.position.y=.03;as.receiveShadow=!!q.sh;root.add(as);
+  const as=new THREE.Mesh(keep(new THREE.PlaneGeometry(ext,ext)),mat(0x5A5350));as.rotation.x=-Math.PI/2;as.position.y=.03;as.receiveShadow=!!q.sh;root.add(as);
   // Instanz-Sammler: gleiche Teile werden gemeinsam gezeichnet
   const PO={},o=new THREE.Object3D(),col=new THREE.Color();
   const put=(k,x,y,z,sx,sy,sz,c,ry,kind,mt,rx)=>(PO[k]=PO[k]||[]).push([x,y,z,sx,sy,sz,c,ry||0,kind||0,mt||0,rx||0]);
@@ -4727,7 +4755,7 @@ function buildScene(){
   // Viertel und Gebäude
   const RNG=c=>rng(p.seed*13+c.i*17+c.j*3+5);
   L.cells.forEach((c,ci)=>{const r2=RNG(c),X=c.cx,Z=c.cz,zn=c.zone,pl=c.place;
-    const baseC=zn==='G'||pl==='park'?0x86B96E:zn==='W'?0xD9C9A3:zn==='H'||zn==='I'?0xB9B6AE:0xD9DCE1;
+    const baseC=zn==='G'||pl==='park'?0x7FAE62:zn==='W'?0xE3C99B:zn==='H'||zn==='I'?0xB8AA98:zn==='C'?0xD8C7B4:zn==='B'?0xE0CDB2:zn==='V'?0xCBD8B8:0xDCC9AE;
     box(X,0,Z,BS,.4,BS,baseC);
     const inner=zn==='R'||zn==='V'?(c.dist!=null&&(opt.dw||{})[c.dist]<-.5?0x9FB07F:0x8AB874):zn==='C'||zn==='B'||zn==='T'?0xCBCDD1:null;if(inner&&!(zn==='G'))box(X,.4,Z,BS-1.5,.04,BS-1.5,inner);
     if(zn==='W'){box(X,.4,Z+2.2,BS,.03,BS*.55,0xECD9AC);box(X,.4,Z-3.1,BS,.04,3.4,0xC9C2B8)}
@@ -4801,11 +4829,11 @@ function buildScene(){
   const home=L.cells.find(c=>c.place==='home');G.pin=new THREE.Group();
   const ball=new THREE.Mesh(keep(new THREE.SphereGeometry(1.1,16,12)),keep(new THREE.MeshLambertMaterial({color:0x2B59C3,emissive:0x0d2050})));const cone=new THREE.Mesh(keep(new THREE.ConeGeometry(.7,1.6,12)),mat(0x2B59C3));cone.rotation.x=Math.PI;cone.position.y=-1.4;
   G.pin.add(ball,cone);G.pin.visible=false;G.pin.userData.y=home.top+6.2;G.pin.position.set(home.cx,G.pin.userData.y,home.cz);root.add(G.pin);
-  G.scene=s;G.tgt.set(home.x*.6,0,home.z*.6);G.ck=null;highlight();pinsBuild();
+  G.scene=s;G.tgt.set(0,0,0);G.ck=null;highlight();pinsBuild();
 }
 function sizeThree(){if(!G)return;const cv=document.getElementById('cv');if(!cv)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;G.r.setSize(w,h);G.cam.aspect=w/h;G.cam.updateProjectionMatrix();G.ck=null}
 function updCam(){const c=Math.cos(G.el);G.cam.position.set(G.tgt.x+Math.sin(G.yaw)*c*G.dist,Math.sin(G.el)*G.dist,G.tgt.z+Math.cos(G.yaw)*c*G.dist);G.cam.lookAt(G.tgt)}
-const SKYK=[[0x4E97D8,0xD9EDF7,0xFFF1D6,.9,.75],[0x3B3A7E,0xF79B63,0xFFAB6B,.52,.56],[0x070B24,0x2B2566,0x7A6FD0,.15,.5]];
+const SKYK=[[0x7FA8C9,0xF6C98F,0xFFD9A8,.92,.72],[0x4A3A7E,0xF79B63,0xFFAB6B,.58,.58],[0x070B24,0x2B2566,0x7A6FD0,.15,.5]];
 const _sc={a:null,b:null};
 function skyAt(nk){const a=nk<.5?SKYK[0]:SKYK[1],b=nk<.5?SKYK[1]:SKYK[2],k=nk<.5?nk*2:(nk-.5)*2;_sc.a=_sc.a||new THREE.Color();_sc.b=_sc.b||new THREE.Color();
   G.skyU.top.value.copy(_sc.a.setHex(a[0]).lerp(_sc.b.setHex(b[0]),k));G.skyU.hor.value.copy(_sc.a.setHex(a[1]).lerp(_sc.b.setHex(b[1]),k));G.scene.fog.color.copy(G.skyU.hor.value);G.skyU.bot.value.copy(G.skyU.hor.value).multiplyScalar(.75);
@@ -4817,19 +4845,19 @@ function loop(t){
   if(G.q.fps<60&&G.lf&&t-G.lf<30)return;const dt=Math.min(.06,(t-(G.lt||t))/1000);G.lt=t;G.lf=t;const half=G.L.ext/2,o=_m4.o||(_m4.o=new THREE.Object3D());
   // Leistung beobachten: bei Ruckeln automatisch eine Stufe herunter
   if(!O.gfx||O.gfx==='auto'){const f=G.fps;if(f.n<270){f.n++;if(f.n>30)f.t+=dt;if(f.n===270&&f.t/240>(G.qn==='high'?.024:.034)&&G.qn!=='low'){O.gfxA=G.qn==='high'?'mid':'low';try{saveO&&saveO()}catch(e){errLog(e)}setTimeout(cityReinit,0);return}}}
-  G.cars.forEach((u,i)=>{u.pos+=u.dir*u.sp*dt;if(u.pos>half)u.pos=-half;if(u.pos<-half)u.pos=half;const x=u.ax?u.line:u.pos,z=u.ax?u.pos:u.line,ry=u.ax?(u.dir>0?-Math.PI/2:Math.PI/2):(u.dir>0?0:Math.PI);
+  G.cars.forEach((u,i)=>{u.pos+=u.dir*u.sp*dt;if(u.pos>half-3){u.pos=half-3;u.dir=-1}if(u.pos<-half+3){u.pos=-half+3;u.dir=1}const x=u.ax?u.line:u.pos,z=u.ax?u.pos:u.line,ry=u.ax?(u.dir>0?-Math.PI/2:Math.PI/2):(u.dir>0?0:Math.PI);
     o.rotation.set(0,ry,0);o.scale.set(1,1,1);o.position.set(x,0,z);o.updateMatrix();G.carB.setMatrixAt(i,o.matrix);o.position.y=1.15;o.translateX(-.15);o.updateMatrix();G.carC.setMatrixAt(i,o.matrix);
     const on=G.nk>.35;o.position.set(x,.6,z);o.translateX(1.17);o.scale.set(on?.08:0,on?.18:0,on?.25:0);o.translateZ(-.35);o.updateMatrix();G.carL.setMatrixAt(i*2,o.matrix);o.translateZ(.7);o.updateMatrix();G.carL.setMatrixAt(i*2+1,o.matrix)});
   G.carB.instanceMatrix.needsUpdate=G.carC.instanceMatrix.needsUpdate=G.carL.instanceMatrix.needsUpdate=true;
   if(G.pedB){const near=G.dist<120,hs=BS/2-.45;G.pedB.visible=G.pedH.visible=near;if(near){G.peds.forEach((u,i)=>{u.t=(u.t+u.sp*dt*4+4)%4;const s=Math.floor(u.t),f=u.t-s,a=-hs+f*2*hs;let x,z;
       if(s===0){x=a;z=-hs}else if(s===1){x=hs;z=a}else if(s===2){x=-a;z=hs}else{x=-hs;z=-a}const bob=Math.abs(Math.sin(t/140+i))*.06;
       o.rotation.set(0,0,0);o.scale.set(1,1,1);o.position.set(u.x+x,.44+.45+bob,u.z+z);o.updateMatrix();G.pedB.setMatrixAt(i,o.matrix);o.position.y+=.62;o.updateMatrix();G.pedH.setMatrixAt(i,o.matrix)});G.pedB.instanceMatrix.needsUpdate=G.pedH.instanceMatrix.needsUpdate=true}}
-  if(G.tram){const u=G.tram.userData;u.pos+=4*dt;if(u.pos>half)u.pos=-half;G.tram.position.set(u.pos,0,0)}
-  G.boats.forEach(b=>{const u=b.userData;u.pos+=u.sp*dt;const lim=half*1.6;if(u.pos>lim)u.pos=-lim;if(u.pos<-lim)u.pos=lim;b.position.set(u.pos,Math.sin(t/700+u.z)*.12,u.z)});
+  if(G.tram){const u=G.tram.userData;u.dir=u.dir||1;u.wait=Math.max(0,(u.wait||0)-dt);if(!u.wait)u.pos+=u.dir*4*dt;[-half+6,0,half-6].forEach(st=>{if(Math.abs(u.pos-st)<.12&&u.last!==st){u.last=st;u.wait=.8}});if(u.pos>half-6){u.pos=half-6;u.dir=-1;u.wait=1.2}if(u.pos<-half+6){u.pos=-half+6;u.dir=1;u.wait=1.2}G.tram.position.set(u.pos,0,0);G.tram.rotation.y=u.dir>0?0:Math.PI}
+  G.boats.forEach(b=>{const u=b.userData;u.pos+=u.sp*dt;const lim=half*1.35;if(u.pos>lim){u.pos=lim;u.sp=-Math.abs(u.sp);b.rotation.y=Math.PI}if(u.pos<-lim){u.pos=-lim;u.sp=Math.abs(u.sp);b.rotation.y=0}b.position.set(u.pos,Math.sin(t/700+u.z)*.12,u.z)});
   G.pin.position.y=G.pin.userData.y+Math.sin(t/400)*.5;if(G.selR.visible)G.selR.material.opacity=.55+Math.sin(t/260)*.3;
   const nk=nightK(t);G.nk+=(nk-G.nk)*.05;G.uni.night.value=G.nk;skyAt(G.nk);G.starM.opacity=Math.max(0,G.nk-.45)*1.6;G.glowM.opacity=G.nk*.9;G.lampM.color.setScalar(.92+G.nk*.08);
   if(G.goal){G.tgt.lerp(G.goal,.08);if(G.tgt.distanceTo(G.goal)<.05)G.goal=null}
-  const elGoal=cityMode==='2d'?1.5:.85;G.el+=(elGoal-G.el)*.1;
+  const elGoal=cityMode==='2d'?1.35:.62;G.el+=(elGoal-G.el)*.1;
   updCam();G.sky.position.copy(G.cam.position);G.stars.position.copy(G.cam.position);G.r.render(G.scene,G.cam);
   // Pins nur neu setzen, wenn sich die Kamera bewegt hat (spart DOM-Arbeit)
   const P=G.cam.position,ck=P.x.toFixed(2)+','+P.y.toFixed(2)+','+P.z.toFixed(2)+','+G.tgt.x.toFixed(2)+','+G.tgt.z.toFixed(2);
@@ -4840,7 +4868,7 @@ function bindPointers(el){
   el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);G.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});G.down=G.ptr.size===1?{x:e.clientX,y:e.clientY,t:performance.now(),mv:0}:Object.assign(G.down||{},{mv:99})});
   el.addEventListener('pointermove',e=>{const o=G.ptr.get(e.pointerId);if(!o)return;
     if(G.ptr.size===2){const [a,b]=[...G.ptr.values()];const d0=Math.hypot(a.x-b.x,a.y-b.y),r0=Math.atan2(b.y-a.y,b.x-a.x);o.x=e.clientX;o.y=e.clientY;
-      const [a2,b2]=[...G.ptr.values()];const d1=Math.hypot(a2.x-b2.x,a2.y-b2.y),r1=Math.atan2(b2.y-a2.y,b2.x-a2.x);if(d1>0)G.dist=clamp(G.dist*d0/d1,26,200);if(cityMode!=='2d')G.yaw-=r1-r0;return}
+      const [a2,b2]=[...G.ptr.values()];const d1=Math.hypot(a2.x-b2.x,a2.y-b2.y),r1=Math.atan2(b2.y-a2.y,b2.x-a2.x);if(d1>0)G.dist=clamp(G.dist*d0/d1,18,190);if(cityMode!=='2d')G.yaw-=r1-r0;return}
     const dx=e.clientX-o.x,dy=e.clientY-o.y;o.x=e.clientX;o.y=e.clientY;if(G.down)G.down.mv+=Math.abs(dx)+Math.abs(dy);
     const k=G.dist*.0019,sy=Math.sin(G.yaw),cy=Math.cos(G.yaw),lim=G.L.ext/2;
     G.tgt.x=clamp(G.tgt.x-(cy*dx+sy*dy)*k,-lim,lim);G.tgt.z=clamp(G.tgt.z-(-sy*dx+cy*dy)*k,-lim,lim);G.goal=null});
@@ -4849,7 +4877,7 @@ function bindPointers(el){
       G.ray.setFromCamera({x:(e.clientX-rc.left)/rc.width*2-1,y:-(e.clientY-rc.top)/rc.height*2+1},G.cam);const h=G.ray.intersectObjects(G.pick,false)[0];if(h)selectPlace(h.object.userData.place)}
     if(!G.ptr.size)G.down=null};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{G.ptr.delete(e.pointerId);G.down=null});
-  el.addEventListener('wheel',e=>{e.preventDefault();G.dist=clamp(G.dist*(1+Math.sign(e.deltaY)*.1),26,200)},{passive:false});
+  el.addEventListener('wheel',e=>{e.preventDefault();G.dist=clamp(G.dist*(1+Math.sign(e.deltaY)*.1),18,190)},{passive:false});
 }
 function highlight(){if(!G||!G.L||!G.selR)return;const c=sel&&G.L.cells.find(x=>x.place===sel);G.selR.visible=!!c;if(c)G.selR.position.set(c.cx,.5,c.cz);pinsBuild()}
 function selectPlace(id){sel=id;if(G&&G.L){const c=G.L.cells.find(x=>x.place===id);if(c&&tab==='stadt'&&cityMode!=='list')G.goal=new THREE.Vector3(c.x,0,c.z)}highlight();render()}
@@ -6028,6 +6056,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.17',big:true,t:'Stadt bei Sonnenuntergang: neues Stadt-Design',neu:['Die Stadt sieht jetzt aus wie eine warme Miniatur bei Sonnenuntergang: schräge Ansicht, lange Schatten, klare Straßenachsen, Fluss mit drei Brücken und bebautem Südufer, Park mit Teichen als grüner Anker und Viertel, die man an Farbe und Höhe erkennt','Übersicht durch Gestaltung statt Schild-Flut: In der Übersicht stehen nur die wichtigen Orte wie Zuhause, Casino Goldküste, Immobilienbüro, Hansebank, Börse und Klinikum. Alle Orte findest du über Filter, Liste und Hineinzoomen; 2D ist die steile Übersicht, dazu Minikarte, Kompass und Übersicht-Knopf','Mehr Detail und Leben, aber ruhiger Stadtbetrieb: Markisen und Schaufenster, Dachterrassen, Wassertanks, Antennen, Café-Tische, Ampeln, Bänke, Blumen, Segelboote, Fahrräder auf der Promenade, Rathaus als Landmarke, sichtbare Kauf-Grundstücke mit Zaun und Schild und ein Landschaftsrand mit Feldern, Wald, Bauernhof und Windrad statt Brettspiel-Kante','Autos, Tram, Boote und Fahrräder fahren zu Zielen und Wendepunkten statt ins Nichts zu verschwinden; Feste verteilen sich auf Park, Rathausplatz und Promenade. Alle 24 Orte, deine Immobilien, Firma, Stiftungshaus, Theater, Baustellen, Zeitung, Wetter, Ruf und Bürgermeister bleiben erhalten — alte Spielstände laden wie bisher']},
 {v:'7.16',big:true,t:'Erste Minuten: Mit 18 ins echte Leben',neu:['Neuer Start: „Mit 18 starten“ ist jetzt die empfohlene Wahl — direkt ins echte Leben, aber nicht bei null. Eltern, bester Freund, erste Liebe, Erinnerungen und eine offene Geschichte sind schon da, und eine Rückblende zeigt deine Jahre von der Spielzeugkiste bis zum Smartphone','Kindheit bleibt: „Von Anfang an“ erlebst du jedes Jahr von der Geburt an, „Überrasch mich“ lässt den Zufall entscheiden. Ehrlich gesagt wird es auch: Das echte Leben geht mit 16 bis 18 so richtig los','Meilensteine werden gefeiert, sobald sie passieren: erstes Smartphone mit 16, erster Job und Lohn, volljährig mit 18, erste eigene Wohnung, erste große Liebe und der erste Artikel in der Stadtzeitung — jeder mit einer kleinen Entscheidung, die deine Leute sich merken','Alte Spielstände laden wie bisher und bekommen keine Rückwärts-Feiern: Was du schon erlebt hast, gilt als erledigt, kommende Meilensteine warten auf dich']},
 {v:'7.15',big:true,t:'Eigene Marke: Stadt bei Sonnenuntergang',neu:['Neuer Startbildschirm mit Baum und Stadt-Silhouette bei Sonnenuntergang: „Lebenslauf – Eine Familiengeschichte“ und „Deine Leute vergessen nichts.“ Die Skyline kommt aus deiner Stadt, zeigt die aktuelle Jahreszeit und deine Großprojekte – Baustellen mit Kran, fertige Projekte mit goldenem Zeichen','Eigene Namen statt Fremdbegriffen: Aus dem App Store wird der App-Laden, aus der Holding die Dachfirma, und in der Unterwelt heißen Gang, Boss, Crew und Coups jetzt Bande, Anführer/in, Leute und krumme Touren. Mechanik und Spielstände bleiben gleich','Stadtname bereinigt: Die Kombination „Nordhafen“ gibt es im Stadtgenerator nicht mehr, sie wird zu Westhafen; der SC Nordhafen heißt jetzt SV Hafenblick und die Hype Agency Hype Management. Alle anderen Städte und alte Spielstände bleiben exakt gleich','Beschreibung und Auftritt zeigen jetzt, was das Spiel ausmacht: Familiengeschichte, Menschen mit Gedächtnis, eigene Stadtzeitung und Gegenstände, die mit deinem Alter wachsen']},
 {v:'7.14',big:true,t:'Stadt noch lebendiger: Baustellen, Viertel, Nachbarn und Feste',neu:['Baustellen wachsen über Jahre: Kita, Markthalle, Freibad, Brücke und mehr entstehen in deinen Vierteln — von der Planung über den Rohbau bis zur Eröffnung, mit Kran und Schild in der 3D-Stadt, Lärm zwischendurch und Aufwertung danach. Die Zeitung berichtet über Start und Eröffnung, und als Bürgermeister/in stößt du Projekte selbst an','Viertel mit Charakter: Altstadt, Seeviertel, Neubaugebiet, Südstadt, Hafen und Vorstadt haben jetzt Stimmung, Preisnote und eigene Orte — und wenn die Stadt wächst, werden neue Viertel erschlossen: die Gartenstadt, die Seeterrassen und der Kreativhof','Nachbarn mit Namen: In jedem Viertel wohnt jemand, den du in der Stadt treffen kannst — plaudern, helfen, Kaffee und Kuchen. Sie erinnern sich an dich, über Jahre, und Hilfe geht in beide Richtungen, auch im Alter','Feste und Märkte nach Jahreszeit mit echten Ständen: gebrannte Mandeln auf dem Weihnachtsmarkt, Bühne und Feuerwerk beim Stadtfest, Kürbissuppe beim Erntefest, Ostermarkt im Frühling. Familie und Enkel nimmst du mit, und am Stand triffst du deine Nachbarn','Alte Spielstände laden wie bisher: Baustellen, Nachbarn und neue Viertel kommen einfach dazu, deine Stadt bleibt deine Stadt']},
@@ -8128,8 +8157,8 @@ pinsProject=function(){const el=document.getElementById('pins');if(!el||!G||!G.L
   for(const b of el.children){const c=G.L.cells[+b.dataset.ci];if(!c)continue;let x0=c.x,z0=c.z,top=c.top||Math.max(2,...c.lots.map(l=>l.h));
     if(b.dataset.li!=null){const l=c.lots[+b.dataset.li];if(l){const q=LW(l.x,l.z);x0=q[0];z0=q[1];top=.44+l.h+2.6}}
     v.set(x0,top+.6,z0).project(G.cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*hh,vis=v.z<1&&x>-40&&x<w+40&&y>-10&&y<hh+60;b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';b.style.display=vis?'':'none';
-    if(vis)L.push({b,x,y,pr:(b.classList.contains('on')?4:0)+(b.classList.contains('home')?3:0)+(b.classList.contains('own')?2:0)+(b.querySelector('.ppl')?1:0)-(b.classList.contains('lm')?1:0)})}
-  L.sort((a,b)=>b.pr-a.pr||a.y-b.y);const R=[];const far=G.dist>95;
+    if(vis)L.push({b,x,y,pr:(b.classList.contains('on')?6:0)+(b.classList.contains('home')?5:0)+(b.classList.contains('own')?4:0)+(['casino','makler','bank','boerse','klinik','park'].includes(b.dataset.g)?3:0)+(b.querySelector('.ppl')?1:0)-(b.classList.contains('lm')?1:0)})}
+  L.sort((a,b)=>b.pr-a.pr||a.y-b.y);const R=[];const far=G.dist>78;
   L.forEach(o=>{const lb=o.b.querySelector('.plb');if(!lb)return;if(far&&o.pr<1){o.b.classList.add('nolbl');return}const lw=(lb._w=lb._w||lb.offsetWidth||80),r=[o.x-lw/2,o.y-58,o.x+lw/2,o.y-38];
     const hit=R.some(q=>r[0]<q[2]+4&&r[2]>q[0]-4&&r[1]<q[3]+2&&r[3]>q[1]-2);o.b.classList.toggle('nolbl',hit);if(!hit)R.push(r)});
   const ct=document.getElementById('ctime');if(ct){const h=cityHour(),n=G.nk>.5;const s=(n?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>':'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>')+
@@ -8373,7 +8402,7 @@ HOOK.on('pins',()=>{const el=document.getElementById('pins');if(!el||!G||!G.L)re
     Object.keys(D).forEach(k=>{const C=D[k],x=C.reduce((s,c)=>s+c.x,0)/C.length,z=C.reduce((s,c)=>s+c.z,0)/C.length;const s=document.createElement('span');s.className='pinm dl';s.dataset.x=x;s.dataset.z=z;s.innerHTML='<span class="plb">'+k+'</span>';el.appendChild(s)})}
   el.querySelectorAll('.pinm').forEach(b=>{if(b.classList.contains('dl'))return;const g=b.dataset.g,own=b.classList.contains('own');let ok=true;
     if(cityFl==='arbeit')ok=CATP.arbeit.includes(g);else if(cityFl==='freizeit')ok=CATP.freizeit.includes(g);else if(cityFl==='meine')ok=own||g==='home';else ok=true;b.classList.toggle('fh',!ok)})},50,'pins-viertel-filter');
-{const _pp=pinsProject;pinsProject=function(){_pp();const el=document.getElementById('pins');if(!el||!G)return;const far=G.dist>100,w=el.clientWidth,hh=el.clientHeight,v=(_pv.v2=_pv.v2||new THREE.Vector3());
+{const _pp=pinsProject;pinsProject=function(){_pp();const el=document.getElementById('pins');if(!el||!G)return;const far=G.dist>150,w=el.clientWidth,hh=el.clientHeight,v=(_pv.v2=_pv.v2||new THREE.Vector3());
   el.querySelectorAll('.pinm').forEach(b=>{if(b.classList.contains('fh'))b.style.display='none'});
   el.querySelectorAll('.dl').forEach(b=>{if(!far){b.style.display='none';return}v.set(+b.dataset.x,4,+b.dataset.z).project(G.cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*hh;b.style.display=v.z<1?'':'none';b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'})}}
 /* Jahresrückblick als Story-Karten */
@@ -10679,9 +10708,9 @@ function cwBuild(){if(!G||!G.scene||!G.root||typeof THREE==='undefined')return;
     pts.frustumCulled=false;pts.visible=false;root.add(pts);G.cw.pts=pts}
   /* Wolken: instanzierte, flache Kugeln, ziehen langsam */
   {const nC=q.det?36:18,im=new THREE.InstancedMesh(keep(new THREE.IcosahedronGeometry(1,1)),
-      keep(new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.8})),nC);
+      keep(new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.42})),nC);
     G.cw.cloudData=[];for(let i=0;i<nC;i++){const cl=Math.floor(i/3);
-      G.cw.cloudData.push({x:(R()-.5)*300,y:47+R()*15,z:(R()-.5)*300,sx:5+R()*8,sy:1.4+R()*1.2,sz:3+R()*3,sp:.7+R()*.8,off:(i%3-1)*5,cl})}
+      G.cw.cloudData.push({x:(R()-.5)*300,y:88+R()*18,z:(R()-.5)*300,sx:4+R()*6,sy:1+R()*.8,sz:2.4+R()*2.4,sp:.7+R()*.8,off:(i%3-1)*5,cl})}
     im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;root.add(im);
     G.cw.cloudData.forEach((c,i)=>{o.rotation.set(0,0,0);o.position.set(c.x+c.off,c.y,c.z);o.scale.set(c.sx,c.sy,c.sz);o.updateMatrix();im.setMatrixAt(i,o.matrix)});
     im.instanceMatrix.needsUpdate=true;
@@ -16478,7 +16507,156 @@ HOOK.on('prerender',()=>{try{if(p)stEnsure()}catch(e){errLog(e,'start-ensure')}}
 HOOK.on('year',()=>{try{stCheck()}catch(e){errLog(e,'start-year')}},70,'start18');
 HOOK.on('acted',()=>{try{stCheck()}catch(e){errLog(e,'start-acted')}},70,'start18');
 try{if(typeof window!=='undefined')window.__start18={ensure:stEnsure,seedPast:stSeedPast,check:stCheck,ms:ST_MS}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 48_start.js. */
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 49_stadt_design.js. */
+/* ================= Stadt-Design v7.17: Sonnenuntergang-Miniatur =================
+   Übersicht durch Gestaltung: schräg Ansicht A, warme Palette, klare Achsen,
+   Fluss mit Brücken, Park als Anker, Viertel unterscheidbar, Landschaftsrand.
+   Alle Zusatzdetails sind instanziert (wenige Draw Calls), Detailstufe folgt
+   der Grafikqualität. Orte/Seed/Save kommen aus den echten Spieldaten. */
+const SD_WICHTIG=['home','casino','makler','bank','boerse','klinik','park'];
+function sdPlots(cells,seed){const R=rng(seed*101+17),want=['R','V','C','B','W','H'],out=[];
+  want.forEach(z=>{const C=cells.filter(c=>!c.place&&c.zone===z&&!out.includes(c));if(C.length)out.push(C[Math.floor(R()*C.length)])});
+  return out}
+function sdDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
+  const q=G.q,det=q.det,half=G.L.ext/2,R=rng(p.seed*71+5);
+  const A={box:[],cyl:[],cone:[],sph:[]};
+  const put=(k,x,y,z,sx,sy,sz,c,ry)=>A[k].push([x,y,z,sx,sy,sz,c,ry||0]);
+  const box=(x,y,z,w,h,d,c,ry)=>put('box',x,y+h/2,z,w,h,d,c,ry);
+  const tree=(x,z,s,c)=>{put('cyl',x,.44+.6*s,z,.3*s,1.2*s,.3*s,0x7A5C42);put('sph',x,.44+1.9*s,z,2*s,2.2*s,2*s,c||[0x5E9A52,0x74A95C,0x8FAE4E,0xC9853F][Math.floor(R()*4)],R()*3)};
+  /* Landschaftsrand: Felder, Hügel, Wald, Vorstadt, Bauernhof, Windrad */
+  const feld=[0xB7C47A,0xD9C27A,0x9DBE6E,0xCBB46E,0xA8C686];
+  for(let i=0;i<(det?26:12);i++){const a=R()*Math.PI*2,d=half+34+R()*90,x=Math.cos(a)*d,z=Math.sin(a)*d;
+    if(z>half+8&&z<half+70)continue;box(x,0,z,26+R()*30,.25,18+R()*24,feld[i%feld.length],R()*.8)}
+  for(let i=0;i<(det?70:28);i++){const a=R()*Math.PI*2,d=half+22+R()*105,x=Math.cos(a)*d,z=Math.sin(a)*d;
+    if(z>half+6&&z<half+64)continue;tree(x,z,.9+R()*1.1)}
+  [[-half-26,-half-18],[half+24,-half-24],[-half-30,10],[half+30,-6]].forEach(([x,z])=>{
+    put('sph',x,0,z,42,7,30,0x7FAE62,R())});
+  for(let i=0;i<(det?14:6);i++){const side=i%2?1:-1,x=side*(half+14+R()*26),z=-half+R()*G.L.ext;
+    box(x,0,z,5,3,4,[0xF2E3C8,0xEAD8BE,0xE6EEF2][i%3]);put('cone',x,4.4,z,6,2.4,5,0xB5563F,Math.PI/4);tree(x+4,z+3,.8)}
+  {const x=-half-34,z=-half+18;box(x,0,z,9,4,6,0xB5563F);put('cone',x,5.6,z,10,3,7,0x7A3B2E,Math.PI/4);
+   put('cyl',x+7,3.5,z,3,7,3,0xD8D2C4);put('cone',x+7,8,z,3.6,2,3.6,0x8A8F99);
+   for(let i=0;i<5;i++)put('cyl',x-8+i*3,.8,z+8,1.6,1.6,1.6,0xE8C97A)}
+  G.sdWind=new THREE.Group();
+  {const x=half+38,z=-half+8;put('cyl',x,9,z,.7,18,.7,0xF4F4F4);G.sdWind.position.set(x,18.4,z);
+   for(let i=0;i<3;i++){const b=new THREE.Mesh(keep(new THREE.BoxGeometry(.45,7,.12)),mat(0xF8F8F8));
+     b.position.y=3.2;const h=new THREE.Group();h.rotation.z=i*Math.PI*2/3;h.add(b);G.sdWind.add(h)}G.root.add(G.sdWind)}
+  /* Flussachse: Promenade, drei Brücken, bebautes Südufer */
+  box(0,.18,half+3.4,G.L.ext+18,.36,4.6,0xD9C6A3);
+  for(let x=-half;x<=half;x+=7){put('cyl',x,1.8,half+4.8,.14,3.2,.14,0x3B3550);put('sph',x,3.55,half+4.8,.55,.55,.55,0xFFF2CF);
+    if(det&&R()<.7)tree(x+3,half+2.4,.65)}
+  [-.58,0,.58].forEach((f,bi)=>{const x=f*G.L.ext;box(x,.35,half+22,5.2,.7,42,0xC9B79A);
+    box(x,.72,half+22,3.6,.08,42,0x5A5350);
+    for(let z=half+4;z<half+42;z+=6){put('cyl',x-2.4,1.6,z,.16,2.6,.16,0x6B5A44);put('cyl',x+2.4,1.6,z,.16,2.6,.16,0x6B5A44);
+      put('sph',x-2.4,3.05,z,.42,.42,.42,0xFFF2CF);put('sph',x+2.4,3.05,z,.42,.42,.42,0xFFF2CF)}
+    if(bi===1){put('cyl',x-3,5,half+14,.35,10,.35,0xE8E2D0);put('cyl',x+3,5,half+14,.35,10,.35,0xE8E2D0);
+      put('cyl',x-3,5,half+30,.35,10,.35,0xE8E2D0);put('cyl',x+3,5,half+30,.35,10,.35,0xE8E2D0)}});
+  box(0,.15,half+46,G.L.ext+24,.3,10,0xCDB894);
+  for(let i=0;i<(det?16:8);i++){const x=-half+6+i*(G.L.ext-12)/15,z=half+54+(i%2)*9;
+    if(Math.abs(x)<7)continue;box(x,0,z,6,3+R()*5,5,[0xF2E3C8,0xE8CDB0,0xDCE6D6,0xE6D3D3][i%4]);
+    put('cone',x,3.8+R()*5,z,7,2,6,0xA85A44,Math.PI/4);tree(x+4.4,z+2,.7)}
+  /* Rathaus als Landmarke auf einer freien Innenstadt-Zelle */
+  const rc=G.L.cells.filter(c=>!c.place&&c.zone==='C').sort((a,b)=>Math.hypot(a.cx,a.cz)-Math.hypot(b.cx,b.cz))[0];
+  if(rc){rc.lm='Rathaus';const X=rc.cx-2.6,Z=rc.cz-2.6;
+    box(X,.44,Z,4.6,7,4.2,0xE8DCC2);put('cone',X,8.6,Z,5.4,2.6,5,0x8A4A3A,Math.PI/4);
+    box(X+2.8,.44,Z,1.7,12,1.7,0xEFE3C8);put('cone',X+2.8,13.8,Z,2.2,3,2.2,0x3E6E8E,Math.PI/4);
+    put('sph',X+2.8,10.6,Z+.9,.9,.9,.18,0xFFF7E0);box(X+2.8,15.4,Z,.12,2,.12,0x6B5A44);
+    box(X+3.5,16.1,Z,1.4,.8,.06,0xE4572E)}
+  /* Kaufbare Grundstücke: grüne Bauplätze mit Zaun, Baum, Schild */
+  sdPlots(G.L.cells,p.seed).forEach(c=>{const X=c.cx,Z=c.cz;
+    box(X,.46,Z,BS-1.2,.07,BS-1.2,0x86B96E);
+    [[0,-4.2,BS-1,.18],[0,4.2,BS-1,.18],[-4.2,0,.18,BS-1],[4.2,0,.18,BS-1]].forEach(([a,b,w,d])=>box(X+a,.5,Z+b,w,.75,d,0xF4EFE2));
+    tree(X-2.8,Z-2.6,.85);box(X+2.7,.5,Z+3.4,.14,1.7,.14,0x6B5A44);box(X+2.7,1.9,Z+3.4,2.1,1.05,.12,0xFFF3C4);
+    put('sph',X+2.7,2.45,Z+3.48,.42,.42,.1,0x3BB273)});
+  /* Detail/leben je Zelle, instanziert */
+  G.L.cells.forEach(c=>{const X=c.cx,Z=c.cz,pl=c.place;
+    c.lots.forEach(l=>{const top=.44+l.h;
+      if(det&&l.h>5&&R()<.75)put('cyl',l.x+l.w*.28,top+.75,l.z-l.d*.22,1.15,1.5,1.15,0xB8B2A6);
+      if(det&&R()<.6)box(l.x-l.w*.3,top,l.z+l.d*.25,1.1,.65,1.1,0xC9C2B4);
+      if(det&&l.h>9&&R()<.5){put('cyl',l.x,top+2.2,l.z,.09,4.4,.09,0x8A8F99);put('sph',l.x,top+4.5,l.z,.28,.28,.28,0xFF5A4F)}
+      if(det&&l.h<7&&R()<.55){box(l.x+l.w*.3,top,l.z-.8,.55,1.5,.55,0xA85A44)}
+      if((c.zone==='B'||pl==='mall'||pl==='kiosk'||pl==='casino')&&det){
+        box(l.x,.44+2.15,l.z+l.d/2+.55,Math.min(l.w,6),.14,1.15,pl==='casino'?0x6E2FA0:[0xE4572E,0x3BB273,0xF2C14E,0x2B59C3][Math.floor(R()*4)]);
+        box(l.x,.44+.75,l.z+l.d/2+.06,Math.min(l.w*.82,5),1.5,.1,0xFFE2A6)}
+      if(det&&l.h>4&&l.h<15&&R()<.5)for(let k=0;k<3;k++)
+        box(l.x-l.w/2+1+k*(l.w-2)/2,.44+l.h*.45,l.z+l.d/2+.35,1.15,.14,.7,0xD8CFB8)});
+    if(det&&(c.zone==='B'||pl==='park'||pl==='casino'))for(let k=0;k<3;k++){const x=X-3+k*3,z=Z+4.1;
+      put('cyl',x,1.15,z,.08,1.5,.08,0x6B5A44);put('cone',x,2.05,z,1.9,.55,1.9,[0xE4572E,0xF2C14E,0x3BB273][k]);
+      put('cyl',x,.72,z,1.05,.12,1.05,0xF4EFE2)}
+    if(det&&R()<.65){box(X+4.35,.44,Z-4.35,.22,2.5,.22,0x3B3550);
+      put('sph',X+4.35,3.15,Z-4.35,.34,.34,.34,0xE5484D);put('sph',X+4.35,2.72,Z-4.35,.34,.34,.34,0xF2C14E);
+      put('sph',X+4.35,2.29,Z-4.35,.34,.34,.34,0x3BB273)}
+    if(det&&R()<.5)box(X-4.35,.44,Z+4.35,1.5,.32,.45,0x8A6A4A);
+    if(det&&R()<.4)for(let k=0;k<4;k++)put('sph',X-3.6+k*.55,.72,Z-4.45,.42,.42,.42,[0xE88EB3,0xF2C14E,0xE4572E,0xFFFFFF][k]);
+    if(pl==='park'){put('cyl',X-2.7,.5,Z+2.7,2.7,.14,2.7,0x56B8E0);box(X-2.7,.56,Z+2.7,3.1,.16,.75,0xC9B79A);
+      for(let k=0;k<10;k++)put('sph',X-4+R()*8,.62,Z-4+R()*8,.35,.3,.35,0x8FCB7A)}
+    if(pl==='casino'){box(X,.44+c.lots[0].h+.15,Z,5.6,.55,.3,0x6E2FA0);
+      for(let k=0;k<8;k++)put('sph',X-2.6+k*.75,.44+c.lots[0].h+.48,Z+.2,.3,.3,.3,k%2?0xFFD93D:0xFF6BD6)}
+    if(pl==='home'){for(let k=0;k<6;k++)box(X-4+k*1.6,.44,Z+4.45,1.25,.75,.28,0x3E7A45);
+      box(X,.44,Z+3.2,1.15,.05,2.6,0xD8CFB8)}
+  });
+  /* Feste verteilt: Park + Rathausplatz + Promenade, nicht vermehrt */
+  const opt=typeof cityOpts==='function'?cityOpts():{};
+  if(opt.fest){const spots=[];const pc=G.L.cells.find(c=>c.place==='park');if(pc)spots.push([pc.cx,pc.cz]);
+    if(rc)spots.push([rc.cx+2.4,rc.cz+3]);spots.push([-half*.35,half+3.4]);
+    spots.forEach(([X,Z],si)=>{for(let k=0;k<4;k++){const x=X-3.6+k*2.4;
+      box(x,.44,Z+2.8,1.9,1.25,1.25,0xF4EFE2);put('cone',x,2.25,Z+2.8,2.4,.8,1.8,[0xE4572E,0xF2C14E,0x3BB273,0x6E2FA0][(k+si)%4],Math.PI/4)}
+      for(let k=0;k<10;k++)put('sph',X-4.5+k,3.1+Math.sin(k)*.25,Z+4.4,.26,.26,.26,[0xFF6B6B,0xFFD93D,0x6BCB77,0x4D96FF][k%4])})}
+  /* Instanzen erzeugen: 4 Draw Calls für alle Zusatzdetails */
+  const GEO={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(.5,.5,1,9),
+    cone:new THREE.ConeGeometry(.5,1,8),sph:new THREE.IcosahedronGeometry(.5,1)};
+  const lam=keep(new THREE.MeshLambertMaterial({color:0xffffff})),o=new THREE.Object3D(),col=new THREE.Color();
+  G.sdCount=0;Object.keys(A).forEach(k=>{const L=A[k];if(!L.length)return;G.sdCount+=L.length;
+    const im=new THREE.InstancedMesh(keep(GEO[k]),lam,L.length);
+    L.forEach((a,i)=>{o.position.set(a[0],a[1],a[2]);o.rotation.set(0,a[7],0);o.scale.set(a[3],a[4],a[5]);
+      o.updateMatrix();im.setMatrixAt(i,o.matrix);im.setColorAt(i,col.setHex(a[6]))});
+    if(im.instanceColor)im.instanceColor.needsUpdate=true;im.frustumCulled=false;G.root.add(im)});
+  /* Fahrräder auf der Promenade, Wendepunkte an den Brücken */
+  G.sdBikes=[];const nb=det?5:2;
+  G.sdBikeB=new THREE.InstancedMesh(keep(new THREE.BoxGeometry(1.15,.12,.3)),lam,nb);
+  G.sdBikeR=new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(.34,.34,.09,10)),lam,nb*2);
+  for(let i=0;i<nb;i++){G.sdBikes.push({x:(R()-.5)*G.L.ext*.8,dir:i%2?1:-1,sp:2.6+R()*1.4});
+    G.sdBikeB.setColorAt(i,col.setHex([0xE4572E,0x2B59C3,0xF2C14E,0x3BB273,0x6E2FA0][i%5]))}
+  if(G.sdBikeB.instanceColor)G.sdBikeB.instanceColor.needsUpdate=true;
+  [G.sdBikeB,G.sdBikeR].forEach(m=>{m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;G.root.add(m)});
+  pinsBuild();sdOverlay()}
+function sdOverlay(){const cw=document.getElementById('city');if(!cw||document.getElementById('sdov'))return;
+  const d=document.createElement('div');d.id='sdov';d.innerHTML=
+   '<div class="sd-sign"><b id="sd-city"></b><small id="sd-sub"></small></div>'+
+   '<div class="sd-compass" aria-hidden="true"><i></i><span>N</span></div>'+
+   '<canvas id="sd-map" width="112" height="112" aria-label="Minikarte"></canvas>'+
+   '<button class="sd-over" data-a="sd_over">Übersicht</button>';
+  cw.appendChild(d);sdOverlaySync()}
+function sdOverlaySync(){const c=document.getElementById('sd-city');if(!c||!p)return;
+  c.textContent=cityName(p.seed);
+  const sub=document.getElementById('sd-sub'),opt=typeof cityOpts==='function'?cityOpts():{};
+  let w='';try{const cw=typeof cwState==='function'?cwState():null;if(cw)w=({fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst',winter:'Winter'}[cw.season]||cw.season)+' · '+({sonnig:'Sonnig',bewoelkt:'Bewölkt',regen:'Regen',schnee:'Schnee'}[cw.weather]||cw.weather)}catch(e){}
+  sub.textContent=[w,opt.fest?'Stadtfest':'',typeof clockTxt==='function'&&clockOn()?clockTxt():''].filter(Boolean).join(' · ');
+  const cv=document.getElementById('sd-map');if(cv&&G&&G.L){const x=cv.getContext('2d');x.clearRect(0,0,112,112);
+    x.fillStyle='#EFE3C8';x.fillRect(0,0,112,112);
+    const ZC={R:'#E8D8B8',V:'#CBD8B8',G:'#7FAE62',C:'#D8BFA0',B:'#E8C9A0',I:'#B8AA98',H:'#9AB8C8',W:'#E3C99B',T:'#C9C2B8'};
+    G.L.cells.forEach(cell=>{x.fillStyle=cell.place==='home'?'#2B59C3':ZC[cell.zone]||'#DDD';
+      x.fillRect(8+cell.i*12,8+cell.j*11,10,9)});
+    x.fillStyle='#3E7FA6';x.fillRect(0,98,112,14);x.fillStyle='#FFF3C4';
+    [.21,.5,.79].forEach(f=>x.fillRect(f*112-2,92,4,18));
+    x.fillStyle='#14263B';x.font='700 9px Nunito,sans-serif';x.fillText('Karte · '+cityName(p.seed),6,11)}}
+{const _bs=buildScene;buildScene=function(){const r=_bs.apply(this,arguments);
+  try{sdDraw()}catch(e){errLog(e,'stadt-design')}return r}}
+{const _r=render;render=function(){_r();try{sdOverlay();sdOverlaySync()}catch(e){errLog(e,'sd-ov')}}}
+{const _act=act;act=function(id,arg){if(id==='sd_over'){if(G){G.goal=new THREE.Vector3(0,0,0);G.dist=128;G.yaw=.78;sel=null;highlight();render()}return}
+  return _act(id,arg)}}
+/* Fahrräder + Windrad animieren, solange die Stadt läuft */
+(function sdAnim(t){if(typeof requestAnimationFrame==='function')requestAnimationFrame(sdAnim);if(!G||!G.run||!G.sdBikes)return;
+  const dt=Math.min(.05,(t-(G.sdT||t))/1000);G.sdT=t;const half=G.L.ext/2,o=_m4.o||(_m4.o=new THREE.Object3D()),col=new THREE.Color();
+  if(G.sdWind)G.sdWind.rotation.z+=dt*.7;
+  G.sdBikes.forEach((b,i)=>{b.x+=b.dir*b.sp*dt;if(b.x>half*.82){b.x=half*.82;b.dir=-1}if(b.x<-half*.82){b.x=-half*.82;b.dir=1}
+    o.rotation.set(0,b.dir>0?0:Math.PI,0);o.scale.set(1,1,1);o.position.set(b.x,.95,half+3.2);o.updateMatrix();
+    G.sdBikeB.setMatrixAt(i,o.matrix);
+    [-.45,.45].forEach((dx,k)=>{o.position.set(b.x+dx*b.dir,.62,half+3.2);o.rotation.set(Math.PI/2,0,0);o.updateMatrix();
+      G.sdBikeR.setMatrixAt(i*2+k,o.matrix);G.sdBikeR.setColorAt(i*2+k,col.setHex(0x222831))})});
+  G.sdBikeB.instanceMatrix.needsUpdate=true;G.sdBikeR.instanceMatrix.needsUpdate=true;
+  if(G.sdBikeR.instanceColor)G.sdBikeR.instanceColor.needsUpdate=true})(0);
+try{if(typeof window!=='undefined')window.__stadtDesign={info:()=>G&&G.r?{calls:G.r.info.render.calls,triangles:G.r.info.render.triangles,dist:G.dist,el:G.el,sd:G.sdCount||0,cars:G.cars.length,peds:(G.peds||[]).length}:null,plots:()=>G?sdPlots(G.L.cells,p.seed).length:0}}catch(e){errLog(e)}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 49_stadt_design.js. */
 }
 </script>
 <script>

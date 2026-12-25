@@ -87,9 +87,9 @@ function cwBuild(){if(!G||!G.scene||!G.root||typeof THREE==='undefined')return;
     pts.frustumCulled=false;pts.visible=false;root.add(pts);G.cw.pts=pts}
   /* Wolken: instanzierte, flache Kugeln, ziehen langsam */
   {const nC=q.det?36:18,im=new THREE.InstancedMesh(keep(new THREE.IcosahedronGeometry(1,1)),
-      keep(new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.8})),nC);
+      keep(new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.42})),nC);
     G.cw.cloudData=[];for(let i=0;i<nC;i++){const cl=Math.floor(i/3);
-      G.cw.cloudData.push({x:(R()-.5)*300,y:47+R()*15,z:(R()-.5)*300,sx:5+R()*8,sy:1.4+R()*1.2,sz:3+R()*3,sp:.7+R()*.8,off:(i%3-1)*5,cl})}
+      G.cw.cloudData.push({x:(R()-.5)*300,y:88+R()*18,z:(R()-.5)*300,sx:4+R()*6,sy:1+R()*.8,sz:2.4+R()*2.4,sp:.7+R()*.8,off:(i%3-1)*5,cl})}
     im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);im.frustumCulled=false;root.add(im);
     G.cw.cloudData.forEach((c,i)=>{o.rotation.set(0,0,0);o.position.set(c.x+c.off,c.y,c.z);o.scale.set(c.sx,c.sy,c.sz);o.updateMatrix();im.setMatrixAt(i,o.matrix)});
     im.instanceMatrix.needsUpdate=true;

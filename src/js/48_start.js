@@ -185,5 +185,4 @@ HOOK.on('prerender',()=>{try{if(p)stEnsure()}catch(e){errLog(e,'start-ensure')}}
 HOOK.on('year',()=>{try{stCheck()}catch(e){errLog(e,'start-year')}},70,'start18');
 HOOK.on('acted',()=>{try{stCheck()}catch(e){errLog(e,'start-acted')}},70,'start18');
 try{if(typeof window!=='undefined')window.__start18={ensure:stEnsure,seedPast:stSeedPast,check:stCheck,ms:ST_MS}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 48_start.js. */
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 49_stadt_design.js. */

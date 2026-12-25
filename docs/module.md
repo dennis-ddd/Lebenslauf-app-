@@ -120,6 +120,7 @@ Das Spiel besteht aus 108 JS-Modulen und 22 CSS-Dateien in `src/`. `build.py` h�
 | 107 | `46_stadt_lebendig.js` | Stadt noch lebendiger: Baustellen wachsen über Jahre, Viertel mit Charakter und neue Viertel, Nachbarn mit Namen, Feste/Märkte mit Ständen | 28 KB |
 | 108 | `47_marke.js` | Marke: Stadt bei Sonnenuntergang, Startbildschirm mit Baum/Skyline/Jahreszeit/Großprojekten, Namens-Migration | 6 KB |
 | 109 | `48_start.js` | Erste Minuten (v7.16): Startauswahl Mit 18/Von Anfang an/Überrasch mich, Rückblende durch die Lebensstufen, Vergangenheit (Leute, Erinnerungen, offene Geschichte), sechs Meilenstein-Feiern | 17 KB |
+| 110 | `49_stadt_design.js` | Stadt-Design v7.17: Sonnenuntergang-Miniatur, Brücken/Promenade/Südufer, Landschaftsrand, Kauf-Grundstücke, Rathaus, Detail-Instanzen, Fahrräder, Minikarte/Kompass/Übersicht | 12 KB |
 
 ## CSS-Dateien in Laderreihenfolge
 Spätere Dateien überschreiben frühere Regeln gleicher Spezifität — die `z…`-Namen sind Absicht.
@@ -149,6 +150,7 @@ Spätere Dateien überschreiben frühere Regeln gleicher Spezifität — die `z�
 | 21 | `zzzzzzzzz_stadt_lebendig.css` | 1 KB |
 | 22 | `zzzzzzzzzz_marke.css` | 2 KB |
 | 23 | `zzzzzzzzzzz_start.css` | 4 KB |
+| 24 | `zzzzzzzzzzzz_stadt_design.css` | 3 KB |
 
 ## Bauen und Testen
 
