@@ -2965,6 +2965,18 @@ body.cityfull #city{position:fixed!important;inset:0!important;height:auto!impor
 .ls2-ausbildung p{margin:6px 0;font-size:13px;line-height:1.4}
 .ls2-open{font-weight:800}.ls2-jobs{opacity:.92}
 .kidw .ls2-ausbildung{background:rgba(255,248,235,.92);color:#2b2118;border-color:rgba(180,154,94,.4)}
+/* Spotlight-Tutorial v7.24: nur ein Punkt leuchtet, Rest abgedunkelt */
+.spot-overlay{position:fixed;inset:0;z-index:70;background:rgba(8,6,18,.62);pointer-events:auto}
+.spot-on{position:relative!important;z-index:75!important;outline:3px solid #ffb347!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,179,71,.35),0 0 28px 8px rgba(255,179,71,.75)!important;border-radius:14px}
+.spot-tut{z-index:90}
+.spot-card{padding:13px 15px}
+.spot-card h2{font-size:19px;margin:3px 0 4px}
+.spot-card p{font-size:14px}
+.spot-bar{height:5px;background:rgba(255,255,255,.18);border-radius:99px;margin:10px 0 9px;overflow:hidden}
+.spot-bar i{display:block;height:100%;background:#ffb347;border-radius:99px}
+.spot-lock{opacity:.32!important;filter:grayscale(1);pointer-events:none!important}
+body.spot-citylock .tbar .tbb[data-g="stadt"]{opacity:1}
+.spot-card .ls2-tut-btns{display:flex;gap:7px}.spot-card .ls2-tut-btns .btn{flex:1;padding:11px 4px;font-size:13px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -3194,7 +3206,7 @@ const COMS=['Wie schön!','Mega!!','Will ich auch','Bester Account','Wo ist das?
 const BRANDS=[['FitFuel','Proteinriegel'],['Glanz Kosmetik','Gesichtscreme'],['Brausebude','Limonade'],['Pixelhaus Games','ihr neues Spiel'],['NordWind Energie','Ökostrom'],['Ökofarm','Müsli'],['Hansebank','ein Girokonto'],['TurboNet','einen Handytarif'],['Schuhwerk','Sneaker']];
 let smTab='profil',chatSel=null;
 const kfmt=n=>{n=Math.round(n);return n>=1e6?(n/1e6).toFixed(n>=1e7?0:1).replace('.',',')+' Mio.':n>=10000?Math.round(n/1000)+' Tsd.':n.toLocaleString('de-DE')};
-function smGain(f){const o=lvIdx(p.sm.fol);p.sm.fol=Math.max(0,Math.round(p.sm.fol+f));const n=lvIdx(p.sm.fol);
+function smGain(f){if(f>0)f=f/(1+p.sm.fol/1500000);const o=lvIdx(p.sm.fol);p.sm.fol=Math.max(0,Math.round(p.sm.fol+f));const n=lvIdx(p.sm.fol);
   if(n>o){log('Klick: Du bist jetzt '+LV[n][1]+'!');toast('Neues Level: '+LV[n][1]);msg('freund','Du bist jetzt '+LV[n][1]+'?! Ich kenn dich noch von früher, haha.')}
   if(p.sm.fol>=10000)ach('micro');if(p.sm.fol>=1e6)ach('star')}
 const fillT=t=>t.replace('{pet}',p.pets[0]?p.pets[0].n:'').replace('{partner}',p.partner?p.partner.name:'');
@@ -4358,7 +4370,8 @@ const SPONS=[['Blitz Energy','Energydrink',1000,.22],['ThronSeat','Gaming-Stühl
 const STUDIO={merch:['Merch-Kollektion','Shirts, Hoodies, Tassen mit deinem Namen. Bringt jedes Jahr Geld, je größer die Community.',5000,0],mods:['Moderatoren','Halten deinen Chat sauber: Shitstorm-Risiko nur noch ein Drittel, Community +5 pro Jahr.',0,8000],
 cutter:['Cutter/in','Schneidet deine Videos: 1,5× Aufrufe.',0,12000],manager:['Manager/in','Verhandelt für dich: +1 Sponsor-Platz und +20 % Sponsorengeld, nimmt dafür 15 %.',0,0]};
 let chSub='live',chFmt='immer';
-function ensureSm(){const sm=p.sm;if(!sm)return;if(sm.pl==null){sm.pl=6;sm.vl=3;sm.mood='echt';sm.spon=[];sm.studio={};sm.nposts=sm.posts.length;sm.follows=R(80,300);sm.earn=0}
+function smStorm(txt){const sm=p.sm;if(!sm)return;ensureSm();sm.stormY=p.age;sm.storms=(sm.storms||0)+1;sm.trust=Math.max(5,sm.trust-15);sm.deals=[];if(sm.spon&&sm.spon.length&&ch(.6)){const weg=sm.spon.splice(R(0,sm.spon.length-1),1)[0];log('Shitstorm: Sponsor '+weg+' steigt aus.')}try{if(typeof news==='function')news('Shitstorm um '+p.first+' '+p.last,'leute','Ein Post sorgt für Ärger. Sponsoren prüfen ihre Verträge.')}catch(e){errLog(e,'storm-news')}log(txt||'Shitstorm! Follower und Sponsoren wenden sich ab.')}
+function ensureSm(){const sm=p.sm;if(!sm)return;if(sm.storms==null)sm.storms=0;if(sm.pl==null){sm.pl=6;sm.vl=3;sm.mood='echt';sm.spon=[];sm.studio={};sm.nposts=sm.posts.length;sm.follows=R(80,300);sm.earn=0}
   if(!sm.ch)sm.ch=null;if(!sm.priv||typeof sm.priv!=='object')sm.priv={react:{},follow:{},saved:{},posted:{}};if(!sm.priv.react)sm.priv.react={};if(!sm.priv.follow)sm.priv.follow={};if(!sm.priv.saved)sm.priv.saved={};if(!sm.priv.posted)sm.priv.posted={};}
 const postBudget=()=>6+(p.job&&p.job.id==='influ'?2:0),streamBudget=()=>4+(p.job&&p.job.id==='influ'?2:0);
 function smJoin(){if(p.sm||p.age<13)return;p.sm={h:'@'+(p.first+'.'+p.last).toLowerCase().replace(/[^a-z0-9äöüß.]/g,''),fol:R(20,60),likes:0,subs:0,views:0,yv:0,posts:[],vids:[],streams:[],trust:80,deals:[],dyr:0,active:false,nf:0,pl:postBudget(),vl:3,mood:'echt',spon:[],studio:{},nposts:0,follows:R(80,300),earn:0,ch:null}}
@@ -4372,7 +4385,7 @@ function doPost(type){const T=POSTT[type],sm=p.sm;if(!sm||p.prison||(T.need&&!T.
   const base=140+sm.fol*.07/(1+sm.fol/60000);let nf=Math.round(base*q*(.8+Math.random()*.6));
   let likes=Math.round((sm.fol+nf)*.12*q+R(5,25)),note='';
   if(m==='echt')sm.trust=Math.min(100,sm.trust+2);if(m==='edel')sm.trust=Math.max(10,sm.trust-1);
-  if((m==='wild'&&ch(.08))||(T.warn&&ch(.05))){nf=-Math.round(sm.fol*.06);sm.trust=Math.max(10,sm.trust-8);note='Shitstorm in den Kommentaren!';add('gl',-4)}
+  if(p.age-(sm.stormY||-99)>=3&&((m==='wild'&&ch(.07))||(T.warn&&ch(.05)))){nf=-Math.round(sm.fol*.15);note='Shitstorm in den Kommentaren! Sponsoren und Zeitung schauen hin.';add('gl',-6);smStorm('Shitstorm nach deinem Post: Follower springen ab, Deals platzen.')}
   smGain(nf);sm.likes+=Math.max(0,likes);sm.active=true;add('gl',R(1,3));
   const post={ty:type,cap:(()=>{const last=p.sm.posts[0];const pool=T.cap.filter(c=>!last||last.ty!==type||!last.cap.startsWith(fillT(c)));return fillT(pick(pool.length?pool:T.cap))})()+' '+T.tag,likes:Math.max(0,likes),nf,a:p.age,viral,com:(()=>{const c=shuffle(COMS.slice());return shuffle(FANS.slice()).slice(0,2).map((f,i)=>[f,c[i]])})(),id:R(1,1e9)};
   const priv=klPrivateReaction(type,note);if(priv)post.com.unshift(priv.com);
@@ -4405,8 +4418,8 @@ function doLive(){const sm=p.sm;if(!sm||p.prison||!sm.ch)return;ensureSm();const
   const viewers=Math.round((c.subs*.1/(1+c.subs/120000)+sm.fol*.012/(1+sm.fol/120000)+30)*eq*(.6+sv/100*.6)*F[2]*sM*(.7+c.com/100*.6)*smMult()*(.75+Math.random()*.5)*KB.live);
   let ns=Math.round(viewers*(.25+Math.random()*.2)*(F[6]&&chFmt==='charity'?1.2:1)),don=Math.round(viewers*(.3+Math.random()*.9));
   c.com=clamp(c.com+F[3]+(c.streak>=5?1:0),0,100);if(chFmt==='marathon')add('ge',-6);
-  const risk=F[4]*(sm.studio.mods?.33:1)*(sm.mood==='wild'?1.5:1)*KB.risk;
-  if(ch(risk)){ns=-Math.round(c.subs*.05);smGain(-sm.fol*.08);c.com=Math.max(0,c.com-15);sm.trust=Math.max(10,sm.trust-10);don=Math.round(don/3);txt.push('Shitstorm! Ein Satz kam falsch an.');add('gl',-6)}
+  const risk=(p.age-(sm.stormY||-99)>=3?F[4]:0)*(sm.studio.mods?.33:1)*(sm.mood==='wild'?1.5:1)*KB.risk;
+  if(ch(risk)){ns=-Math.round(c.subs*.12);smGain(-sm.fol*.15);c.com=Math.max(0,c.com-20);don=Math.round(don/4);txt.push('Shitstorm! Ein Satz kam falsch an. Sponsoren prüfen ihre Verträge.');add('gl',-8);smStorm('Shitstorm im Stream: Abos und Follower brechen ein.')}
   else{smGain(viewers*.08);add('gl',R(2,5))}
   c.subs=Math.max(0,c.subs+ns);sm.subs=c.subs;c.streams++;c.rec=Math.max(c.rec,viewers);c.vh.push(viewers);if(c.vh.length>12)c.vh.shift();
   if(chFmt==='charity'){sm.trust=Math.min(100,sm.trust+10);add('gl',8);txt.push('Du hast '+eur(don)+' für einen guten Zweck gesammelt.');log('Charity-Stream: '+eur(don)+' gespendet.');don=0}
@@ -4417,18 +4430,19 @@ function doLive(){const sm=p.sm;if(!sm||p.prison||!sm.ch)return;ensureSm();const
   log('Stream ('+F[0]+'): '+kfmt(viewers)+' Zuschauer, '+(ns>=0?'+':'')+kfmt(ns)+' Abos.');save();render();
   htmlDialog('<h2>'+(viewers>=c.rec&&c.streams>1?'Neuer Rekord!':'Stream beendet')+'</h2><p>'+txt.join(' ')+'</p><div class="gain"><span><b>'+kfmt(viewers)+'</b>Zuschauer</span><span><b>'+(ns>=0?'+':'')+kfmt(ns)+'</b>Abos</span><span><b>'+eur(don)+'</b>Spenden</span></div>','Weiter');
 }
-function sponPay(S){const sm=p.sm,c=sm.ch;return Math.round(((sm.fol+(c?c.subs:0)*3)*S[3]/10)*(sm.studio.manager?1.2:1)/10)*10+200}
+function sponPay(S){const sm=p.sm,c=sm.ch,reach=sm.fol+(c?c.subs:0)*3;return Math.round((reach/(1+reach/3000000)*S[3]/10)*(sm.studio.manager?1.2:1)/10)*10+200}
 function smYear(){const sm=p.sm;if(!sm)return 0;ensureSm();let inc=0;
-  inc+=Math.round(sm.yv*.01);if(sm.fol>=1000)inc+=Math.round(sm.fol*.02);
+  inc+=Math.round(sm.yv*.01);if(sm.fol>=1000)inc+=Math.round(sm.fol*.02/(1+sm.fol/2000000));
+  const big=sm.fol>=100000||(sm.ch&&sm.ch.subs>=50000);if(big&&sm.stormY!==p.age){let risk=.05+(sm.trust<50?.08:0)+(sm.spon.some(k=>{const S=SPONS.find(x=>x[0]===k);return S&&S[4]})?.08:0);if(sm.studio.mods)risk*=.5;if(p.age-(sm.stormY||-99)>=3&&ch(Math.min(.25,risk))){smGain(-sm.fol*.18);if(sm.ch)sm.ch.subs=Math.max(0,Math.round(sm.ch.subs*.88));smStorm('Shitstorm-Jahr: Alte Posts kommen zurück, die Zeitung berichtet, Sponsoren werden nervös.')}}
   const c=sm.ch;if(c){inc+=Math.round(c.subs*1.5/(1+c.subs/300000));const miss=c.plan.filter(i=>!c.done.includes(i)).length;if(miss){c.streak=0;c.com=Math.max(0,c.com-8*miss);log('Klick: '+miss+' geplante(r) Stream(s) ausgefallen. Die Community ist enttäuscht.')}
     if(sm.studio.mods)c.com=Math.min(100,c.com+5);c.hist.push(c.subs);if(c.hist.length>30)c.hist.shift();c.sl=streamBudget();c.done=[];c.ann=[]}
   let sp=0;sm.spon.forEach(k=>{const S=SPONS.find(x=>x[0]===k);if(!S)return;sp+=sponPay(S);if(S[4]){sm.trust=Math.max(10,sm.trust-8);if(c)c.com=Math.max(0,c.com-5)}});
   if(sm.studio.manager)sp=Math.round(sp*.85);inc+=sp;
   if(sm.studio.merch)inc+=merchInc(sm,c);
-  let cost=(sm.studio.mods?px$(STUDIO.mods[3]):0)+(sm.studio.cutter?px$(STUDIO.cutter[3]):0);inc-=cost;
+  let cost=(sm.studio.mods?px$(STUDIO.mods[3]):0)+(sm.studio.cutter?px$(STUDIO.cutter[3]):0);if(sm.fol>=100000)cost+=Math.min(90000,Math.round(sm.fol*.012));inc-=cost;if(sm.stormY===p.age)inc=Math.round(inc*.55);
   if(!sm.active&&sm.fol>50){smGain(-sm.fol*.08);log('Klick: Ohne neue Inhalte sind dir Follower verloren gegangen.')}
   sm.trust=Math.min(100,sm.trust+5);sm.yv=0;sm.active=false;sm.dyr=0;sm.pl=postBudget();sm.vl=3;sm.earn+=Math.max(0,inc);
-  sm.deals=[];if(sm.fol>=1000){const n=R(1,2);shuffle(BRANDS.slice()).slice(0,n).forEach(b=>sm.deals.push({b:b[0],pr:b[1],pay:Math.round(sm.fol*R(4,12)/1000)*10+50}));sm.nf+=n}
+  sm.deals=[];if(sm.fol>=1000&&sm.stormY!==p.age){const n=R(1,2);shuffle(BRANDS.slice()).slice(0,n).forEach(b=>sm.deals.push({b:b[0],pr:b[1],pay:Math.round(sm.fol/(1+sm.fol/1000000)*R(4,12)/1000)*10+50}));sm.nf+=n}
   return inc;
 }
 function bestPost(){const sm=p.sm;let best=null,bs=-1;
@@ -4704,7 +4718,7 @@ function viewKlick(){
   if(smTab==='biz'){const max=3+(sm.studio.manager?1:0),reach=sm.fol+(c?c.subs*3:0);
     const spY=sm.spon.reduce((s,k)=>{const S=SPONS.find(x=>x[0]===k);return s+(S?sponPay(S):0)},0);
     const est=Math.round((sm.studio.manager?spY*.85:spY)+(sm.studio.merch?merchInc(sm,c):0)+(sm.fol>=1000?sm.fol*.02:0)+(c?c.subs*1.5/(1+c.subs/300000):0));
-    h+=card('Business auf einen Blick',row('Geschätzt pro Jahr',eur(est)+' aus Sponsoren, Merch, Creator-Fonds und Abos')+row('Reichweite',kfmt(reach)+' · Follower + 3 × Abos')+(sm.deals.length?row('Offene Anfragen',sm.deals.length+' einmalige Anfrage(n) unten annehmen oder ablehnen'):''));
+    h+=card('Business auf einen Blick',row('Geschätzt pro Jahr',eur(est)+' aus Sponsoren, Merch, Creator-Fonds und Abos')+row('Reichweite',kfmt(reach)+' · Follower + 3 × Abos')+row('Shitstorm-Risiko',sm.stormY===p.age?'Gerade im Shitstorm: Einkommen und Deals gedrosselt':(sm.fol>=100000?'Großer Account: alte Posts können zurückkommen, Sponsoren steigen dann aus':'Wächst mit Reichweite, wildem Stil und dubiosen Sponsoren'))+(sm.deals.length?row('Offene Anfragen',sm.deals.length+' einmalige Anfrage(n) unten annehmen oder ablehnen'):''));
 
     h+='<div class="listseg" style="padding:0 4px"><h3 class="sec" style="margin:0">Sponsoren</h3><b class="note">'+sm.spon.length+'/'+max+'</b></div>'+SPONS.map(S=>{const on=sm.spon.includes(S[0]),need=reach<S[2],full=!on&&sm.spon.length>=max;
       return '<section class="card sprow'+(need?' dim':'')+'"><span class="vb'+(S[4]?' risky':'')+'">'+(S[4]?'!':'✓')+'</span><div class="ct"><b>'+S[0]+'</b><small>'+S[1]+' · '+(need?'ab '+kfmt(S[2])+' Reichweite':eur(sponPay(S))+'/Jahr')+(S[4]?' · schadet Glaubwürdigkeit':'')+'</small></div>'+
@@ -4958,7 +4972,7 @@ function act(id,arg){
   case 'work':shift();break;
   case 'quit':if(!p.job)return;{const t=p.job.t;p.job=null;done('Du hast als '+t+' gekündigt.')}break;
   case 'study':if(p.edu!=='Abitur'||inSchool()||p.age<17||p.prison||p.deg)return;if(p.job&&!p.job.part)p.job=null;p.study={f:arg,left:STUDY[arg]};done('Du studierst jetzt '+arg+'.');break;
-  case 'azubi':if(RANK[p.edu]<1||inSchool()||p.aus||p.prison)return;if(p.job&&!p.job.part)p.job=null;p.azubi={left:3};done('Du hast eine Ausbildung begonnen.');break;
+  case 'azubi':if(RANK[p.edu]<1||inSchool()||p.aus||p.prison)return;if(p.job&&!p.job.part)p.job=null;p.azubi={left:(p.start&&p.start.azubiAngebot)?2:3};done(p.azubi.left===2?'Du hast die verkürzte Ausbildung aus deinem Angebot begonnen (2 Jahre).':'Du hast eine Ausbildung begonnen.');break;
   case 'time':if(!p.partner||!useAct())return;p.partner.rel=Math.min(100,p.partner.rel+R(6,12));add('gl',3);done('Schöne Zeit mit '+p.partner.name+'.');break;
   case 'propose':if(!p.partner||p.partner.mar||p.age<18||p.prison||!useAct())return;
     if(ch(p.partner.rel/110+p.sk.charme/300)){p.partner.mar=true;p.money-=8000;add('gl',15);ach('heirat');msg('partner','Bester Tag meines Lebens!');done(p.partner.name+' hat Ja gesagt! Die Hochzeit kostet 8.000 €.')}else{p.partner.rel-=10;add('gl',-8);done(p.partner.name+' hat Nein gesagt …')}break;
@@ -6491,6 +6505,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.24',t:'Balance mit Risiko · Spotlight-Tutorial',neu:['Influencer-Risiko: Shitstorms kosten Follower, Deals und Sponsoren, die Zeitung berichtet, und große Reichweite wächst langsamer — stark bleibt möglich, risikofrei nicht mehr','Start mit 18 ausgeglichen: verkürzte Ausbildung als Angebot, zwei Startkontakte und ein kleiner Vergangenheits-Bonus, kein Geldgeschenk','Neues Spotlight-Tutorial: 19 Schritte durch Einstellungen, untere Leiste, wichtigste Apps und Stadtfunktionen — immer leuchtet nur ein Punkt, unten steht die kurze Erklärung. Im Stadt-Teil ist nur die Stadt offen. Alte Spielstände laden wie bisher']},
 {v:'7.23',t:'Weniger Wiederholungen',neu:['Chatnachrichten, Klick-Captions, Zeitung und Aktions-Texte wiederholen sich seltener: mehr Varianten, Abklingzeiten und kein gleicher Eintrag zweimal direkt hintereinander','Keine Balance-Änderung, alte Spielstände laden wie bisher']},
 {v:'7.22',t:'Leute vergessen nichts · Stadt reagiert',neu:['Menschen merken sich jetzt sichtbarer, was zählt: Auf jeder Personen-Karte stehen die wichtigsten Erinnerungen als Chips, der Grund für Vertrauen oder Groll und eine ehrliche Folge-Andeutung. Gute Taten kommen später als Tipp, Einführung oder Hilfe zurück; Groll kann als kalte Schulter, Familien-Gespräch oder kritischer Klick-Post wieder auftauchen — jede Erinnerung höchstens einmal','Vergeben heißt nicht vergessen: Ehrlich reparieren, Geschenke und Zeit senken den Groll, aber die Erinnerung bleibt auf der Karte. Jahre später kann ein starker Moment als Jahrestag zurückkommen, und dein Kind hört die Geschichte','Die Stadt reagiert jetzt in ihren Vierteln: Altstadt, Seeviertel, Neubaugebiet, Südstadt, Hafen und Vorstadt haben Stolz, Sicherheit und Wohlstand. Immobilien, Business, Stiftung, Sport, großer Klick-Post, Rathaus und Stadtfest heben sie langsam; Kriminalität drückt Sicherheit. Alles mit Caps und Abklingen, keine Geld-Flut','Sichtbar in der Stadt selbst: Wimpel und ruhige Menschen bei Stolz, Schilder und kühles Licht bei Sorgen, Marktstand und warmes Licht bei Wohlstand — plus Schlagzeile in der Zeitung, lokaler Klick-Bezug und Rückmeldung wie „Südstadt redet über deine Stiftung“. Alte Spielstände laden wie bisher und leiten Erinnerungen und Viertelwerte aus vorhandenen Daten ab','Start ohne Sprung: Nach jeder Auswahl bleibst du an derselben Stelle, die Auswahl ist grün markiert und oben siehst du den Fortschritt. Danach kurzes Mini-Tutorial mit kleiner Stadtansicht: Zuhause, Jobcenter/Berufsschule, Büropark, Bank, Fitnessstudio und Einkaufen werden nacheinander gezeigt, überspringbar, nur einmal pro neuem Leben. Auf dem Handy steht jetzt Ausbildung direkt sichtbar mit aktuellem Stand, Fortschritt, nächstem Schritt und besseren Jobs']},
 {v:'7.21',t:'Klick wie Instagram & TikTok: Feed, Stories, Profil',neu:['Klick sieht jetzt aus wie bekannte Social Apps: oben Stories, darunter einzelne Post- und Reel-Karten mit Avatar, Bild, Herz-, Kommentar-, Teilen- und Speichern-Zeichen. Likes und Kommentare stehen pro Post an der Karte — keine komischen Summen mehr im Feed-Kopf','Profil wie bei Instagram: Avatar mit Farb-Ring, Posts-, Follower- und Gefolgt-Zahlen, Bio und ein Grid deiner eigenen Posts und Reels. Tippe aufs Grid, um einen Post groß zu sehen. Heute auf Klick mit bester Wahl und Business bleiben','Freunde und Familie posten selbst im Feed — aber nur, wem du folgst. Wenn du gerade etwas mit ihnen gemacht hast, taucht das aktuell in ihrem Post auf. Auf ihre Posts reagieren stärkt die Beziehung, deine Posts bekommen Kommentare von deinen Leuten','Der Feed hängt an deinem Leben statt an neuen Inseln: Stadtfest, Zeitung, Sportverein, Familie, Karriere und Casino-Gewinn (Spielgeld) kannst du freiwillig als eigenen Post teilen — kleiner Posten-Knopf im Feed und direkt in der jeweiligen App, kein Auto-Post. Ereignis-Posts bringen Geld über Sponsoren und Creator-Fonds: ehrlich klein bei wenig Followern, mehr bei Reichweite. Alte Spielstände laden wie bisher']},
@@ -16871,6 +16886,10 @@ function stSeedPast(){const S=stEnsure();if(!S||S.past||p.age!==18)return S;S.pa
   if(!p.items)p.items=[];if(!p.items.some(i=>i==='handy'||i==='handy2'||i==='handy3'))p.items.push('handy');
   if(!p.rel)p.rel={mama:70,papa:70,freund:65};
   p.rel.mama=Math.max(p.rel.mama||0,78);p.rel.papa=Math.max(p.rel.papa||0,74);p.rel.freund=Math.max(p.rel.freund||0,76);
+  /* Ausgleich ohne Geldgeschenk: Abschluss, Ausbildungs-Angebot, 2 Startkontakte */
+  if(!p.edu||p.edu==='keine')p.edu=(p.st&&p.st.in>=55)?'Abitur':'Realschule';p.school=null;S.edu=p.edu;S.azubiAngebot=true;
+  if(p.st)p.st.in=clamp((p.st.in||50)+6,0,100);p.sk=p.sk||{};p.sk.charme=(p.sk.charme||0)+12;p.sk.form=(p.sk.form||0)+10;
+  S.kontakte=[];try{if(typeof fkMake==='function'&&typeof fkAdd==='function'){['Schule','Verein'].forEach((from,i)=>{if((p.fk||[]).length<6){const f=fkMake(from);f.cl=i?58:62;f.since=i?14:12;fkAdd(f);S.kontakte.push(f.n)}})}}catch(e){errLog(e,'start-kontakte')}
   try{if(typeof bzEnsure==='function')bzEnsure()}catch(e){errLog(e,'start-bz')}
   stPastMem('mama',4,'Der Turm aus der Spielzeugkiste stand — du hast nie aufgegeben',2,'„Mein Schatz.“');
   stPastMem('mama',14,'Dein Kinderhandy: klobig, blau leuchtend, Speicher fast voll — aber deins',1);
@@ -16882,6 +16901,7 @@ function stSeedPast(){const S=stEnsure();if(!S||S.past||p.age!==18)return S;S.pa
   /* Erste große Liebe als Ex-Person mit Erinnerung (Beziehungen-System) */
   const pool=(p.g==='m'?FN:MN).filter(n=>n!==p.first&&n!==freund);
   const liebe=pick(pool.length?pool:FN);S.liebe=liebe;
+  (p.fk||[]).forEach(f=>{if(f.n&&f.n.split(' ')[0]===liebe)f.n=pick((f.g==='w'?FN:MN).filter(n=>n!==liebe&&n!==freund))+' '+f.n.split(' ').slice(1).join(' ')});S.kontakte=(p.fk||[]).slice(-2).map(f=>f.n);
   try{const o=typeof bzPerson==='function'?bzPerson('ex1'):null;
     if(o){o.name=liebe+' '+pick(LN.filter(x=>x!==p.last))}}catch(e){errLog(e,'start-ex')}
   stPastMem('ex1',15,'Erste große Liebe: lange Gespräche, Herzklopfen, ein Versprechen',3,'„Vergiss mich nicht.“');
@@ -16894,7 +16914,7 @@ function stSeedPast(){const S=stEnsure();if(!S||S.past||p.age!==18)return S;S.pa
         seedAge:8,retAge:20+R(0,2),extra:null})}}}catch(e){errLog(e,'start-chain')}
   try{if(typeof msg==='function'){msg('freund','18! Na endlich. Samstag Stadtfest, du bist dabei. Keine Widerrede.');
     msg('mama','Alles Gute, mein Schatz! Ruf an, wenn du angekommen bist. 💛')}}catch(e){errLog(e,'start-msg')}
-  log('Du bist 18 — mit Vergangenheit: Eltern, '+freund+', '+liebe+' und einem Versprechen, das noch wartet.');
+  log('Du bist 18 — mit '+p.edu+', Ausbildungs-Angebot, Eltern, '+freund+', '+(S.kontakte&&S.kontakte.length?S.kontakte.join(' und ')+', ':'')+liebe+' und einem Versprechen, das noch wartet.');
   return S}
 /* ---------- Overlay (Rückblende + Meilensteine) ---------- */
 let stQueue=[],stShowing=false;
@@ -16924,7 +16944,7 @@ function stFlashback(){const freund=esc((p.friend||'Jonas').split(' ')[0]),liebe
    '<div class="st-rbi" style="animation-delay:.3s"><span>🎒</span><div><b>6 Jahre · Schulranzen</b><small>Erster Schultag. Neben dir: '+freund+'.</small></div></div>'+
    '<div class="st-rbi" style="animation-delay:.5s"><span>📱</span><div><b>14 Jahre · Kinderhandy</b><small>Klobig, blau leuchtend, Speicher fast voll. Aber deins.</small></div></div>'+
    '<div class="st-rbi st-rbi-neu" style="animation-delay:.75s"><span>📲</span><div><b>18 Jahre · Dein Smartphone</b><small>Alle Apps, deine Stadt, dein Leben.</small></div></div></div>'+
-   '<p class="st-people">👩‍👦 Mama &amp; Papa · 🧑‍🤝‍🧑 '+freund+' · 💛 '+liebe+' · 🔓 Ein Versprechen wartet noch</p>'+
+   '<p class="st-people">🎓 '+esc((p.start&&p.start.edu)||p.edu||'Schulabschluss')+' · 🛠️ Ausbildungs-Angebot liegt bereit<br>👩‍👦 Mama &amp; Papa · 🧑‍🤝‍🧑 '+freund+((p.start&&p.start.kontakte&&p.start.kontakte.length)?' · 👥 '+esc(p.start.kontakte.join(' & ')):'')+' · 💛 '+liebe+'</p>'+
    '<p class="st-now"><b>Jetzt beginnt dein Leben.</b></p>';
   stQueue.unshift(()=>{if(!stOverlay(html,[{label:'📲 Handy entsperren',haupt:true,fn:()=>{try{sfx('big');vib([30,50,30])}catch(e){} if(!(typeof ls2StartTutorial==='function'&&ls2StartTutorial()))stFirstDecision()}}]))stShowing=false});
   setTimeout(stNext,60)}
@@ -17780,7 +17800,108 @@ HOOK.on('view:app',(h,id)=>{if(id!=='bildung')return undefined;
 try{if(typeof window!=='undefined')window.__startTutorial={
   steps:ls2TutorialSteps,start:ls2StartTutorial,ausbildung:ls2AusbildungInfo,
   progress:ls2StartProgressHtml}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 51_start_tutorial_ausbildung.js. */
+/* Gesamt-Block wird am Ende von 52_spotlight_tutorial.js geschlossen. */
+/* ================= Spotlight-Tutorial v7.24 =================
+   Dennis' Freigabe: 19 Schritte, pro Schritt leuchtet nur EIN Punkt,
+   kleine Beschreibung unten, Weiter/Zurück/Überspringen, Fortschritt.
+   Einstellungen -> untere Leiste -> wichtigste Apps -> Stadtfunktionen.
+   Im Stadt-Teil ist nur die Stadt offen: Handy/Ich/Mitteilungen/+1 Jahr
+   sind funktional gesperrt (Klicks und goto-Aktionen werden geblockt),
+   nicht nur optisch abgedunkelt. Ehrliche Aktionen-Erklärung. */
+const SPOT_STEPS=[
+ {phase:'Einstellungen',t:'⚡ Aktionen pro Jahr',x:'Jede wichtige Sache kostet 1 Aktion. Mehr Aktionen = mehr Leben pro Jahr — Leute, Liebe, Gesundheit, Klick. Ehrlich: Reich wirst du durch Ausbildung und Job, nicht durch Aktionen.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Aktionen pro Jahr')},
+ {phase:'Einstellungen',t:'🕐 Tagesuhr',x:'Jede Aktion kostet Zeit. Um 3 Uhr nachts ist Schluss — dann geht es am nächsten Tag weiter.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>document.querySelector('[data-a="cfgclock"]')},
+ {phase:'Einstellungen',t:'🎲 Ereignisse',x:'Wie viel Zufall dein Leben bekommt: oft, normal, selten oder aus.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Zufallsereignisse')},
+ {phase:'Einstellungen',t:'🏠 Herkunft',x:'Arm, normal oder reich — Startgeld und Chancen ändern sich. Herkunft gilt für ein neues Leben, alles andere hier kannst du später jederzeit ändern.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotByText('.note','Herkunft')},
+ {phase:'Untere Leiste',t:'📱 Handy',x:'Deine Apps: Ausbildung, Jobs, Klick, Chats und Geld. Als Kind ist das noch Schulranzen oder Kinderhandy.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('home')},
+ {phase:'Untere Leiste',t:'🏙️ Stadt',x:'Hier passiert dein Leben: Gebäude antippen und los.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('stadt')},
+ {phase:'Untere Leiste',t:'+1 Jahr',x:'Der wichtigste Knopf: Ein Jahr vergeht. Schule, Gehalt und Beförderung laufen dabei weitgehend automatisch.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>document.getElementById('up')},
+ {phase:'Untere Leiste',t:'🙂 Ich',x:'Du selbst: Fähigkeiten, Gesundheit, Glück und deine Geschichte.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('leben')},
+ {phase:'Untere Leiste',t:'🔔 Mitteilungen',x:'Nachrichten, Rechnungen und alles, was deine Aufmerksamkeit braucht.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('inbox')},
+ {phase:'Wichtigste Apps',t:'🎓 Ausbildung',x:'Dein Weg zu gutem Geld: Ausbildung oder Studium für bessere Jobs.',go:()=>{homeF=null;tab='home';render()},find:()=>document.querySelector('.ls2-ausbildung')||spotApp('bildung')},
+ {phase:'Wichtigste Apps',t:'💼 Jobs',x:'Arbeit finden, Gehalt und Karriere. Gehalt kommt jedes Jahr automatisch.',go:()=>spotFolder('karriere'),find:()=>spotApp('jobs')},
+ {phase:'Wichtigste Apps',t:'📸 Klick',x:'Dein Social-Media: posten, Follower sammeln, als Influencer Geld verdienen — mit Risiko.',go:()=>spotFolder('social'),find:()=>spotApp('klick')},
+ {phase:'Wichtigste Apps',t:'💬 Chats',x:'Nachrichten von deinen Leuten — antworte, sonst merken sie sich das.',go:()=>spotFolder('social'),find:()=>spotApp('chats')},
+ {phase:'Wichtigste Apps',t:'👥 Kontakte & Familie',x:'Freunde und Familie pflegen. Sie vergessen nichts — Gutes wie Schlechtes.',go:()=>spotFolder('leben'),find:()=>spotApp('familie')},
+ {phase:'Wichtigste Apps',t:'🏦 Geld',x:'Konto, Sparen und Schulden auf einen Blick.',go:()=>spotFolder('geld'),find:()=>spotApp('bank')},
+ {phase:'Stadtfunktionen',city:1,t:'🏠 Zuhause',x:'Wohnen und Rückzug. Hier startest du jeden Tag. In diesem Teil ist nur die Stadt offen — Handy, Ich, Mitteilungen und +1 Jahr sind gesperrt.',go:()=>spotCity('home'),find:()=>spotPin('home')},
+ {phase:'Stadtfunktionen',city:1,t:'💼 Jobcenter',x:'Jobs und Ausbildung findest du hier — der Anfang deiner Karriere.',go:()=>spotCity('jobcenter'),find:()=>spotPin('jobcenter')},
+ {phase:'Stadtfunktionen',city:1,t:'🏦 Hansebank',x:'Konto, Sparen und Kredit.',go:()=>spotCity('bank'),find:()=>spotPin('bank')},
+ {phase:'Stadtfunktionen',city:1,t:'🏋️ Fitness',x:'Form und Gesundheit trainieren.',go:()=>spotCity('fitness'),find:()=>spotPin('fitness')}];
+function spotAfterLabel(txt){const els=[...document.querySelectorAll('.sl')];
+  const l=els.find(e=>e.textContent.trim()===txt);return l?l.nextElementSibling||l:null}
+function spotByText(sel,txt){return [...document.querySelectorAll(sel)].find(e=>e.textContent.includes(txt))||null}
+function spotNav(g){return document.querySelector('.tbar .tbb[data-g="'+g+'"]')}
+function spotApp(id){return document.querySelector('.app[data-a="goto"][data-g="'+id+'"]')}
+function spotFolder(f){homeF=f;tab='home';render()}
+function spotCity(id){homeF=null;tab='stadt';cityMode='3d';
+  if(typeof selectPlace==='function')selectPlace(id);else{sel=id;render()}}
+function spotPin(id){return document.querySelector('.pinm[data-g="'+id+'"]')||
+  document.querySelector('#view2 .pcard')||document.getElementById('city')}
+function spotCleanup(){document.querySelectorAll('.spot-on').forEach(e=>e.classList.remove('spot-on'));
+  document.querySelectorAll('.spot-lock').forEach(e=>{e.classList.remove('spot-lock');
+    if(e.removeAttribute)e.removeAttribute('aria-disabled')});
+  const o=document.getElementById('spotOverlay');if(o&&o.remove)o.remove();
+  const c=document.getElementById('ls2Tut');if(c&&c.remove)c.remove();
+  if(document.body&&document.body.classList)document.body.classList.remove('spot-citylock')}
+function spotLockNav(on){document.querySelectorAll('.tbar .tbb,#up').forEach(e=>{
+  const g=e.dataset?e.dataset.g:null,locked=on&&g!=='stadt';
+  e.classList.toggle('spot-lock',!!locked);
+  if(locked)e.setAttribute('aria-disabled','true');else e.removeAttribute('aria-disabled')});
+  if(document.body&&document.body.classList)
+    document.body.classList.toggle('spot-citylock',!!on)}
+/* Funktionale Sperre: goto aus der Stadt heraus und +1 Jahr blocken. */
+{const _act=act;act=function(id,arg){
+  if(ls2TutActive&&SPOT_STEPS[ls2TutStep]&&SPOT_STEPS[ls2TutStep].city){
+    if(id==='goto'&&arg!=='stadt'){try{toast('Nur die Stadt ist offen — erst das Stadt-Tutorial fertig machen.')}catch(e){}return}
+    if(id==='age'||id==='ageup'||id==='up'){try{toast('Erst das Stadt-Tutorial fertig machen.')}catch(e){}return}}
+  return _act.apply(this,arguments)}}
+try{document.addEventListener('click',e=>{
+  if(!ls2TutActive||!SPOT_STEPS[ls2TutStep]||!SPOT_STEPS[ls2TutStep].city)return;
+  const t=e.target&&e.target.closest?e.target.closest('.tbar .tbb,#up'):null;
+  if(t&&(!t.dataset||t.dataset.g!=='stadt')){e.preventDefault();e.stopPropagation();
+    try{toast('Nur die Stadt ist offen — erst das Stadt-Tutorial fertig machen.')}catch(err){}}
+},true)}catch(e){errLog(e,'spot-lock')}
+ls2TutorialDone=function(){if(!p)return;stEnsure();
+  p.start.tutCity='done';p.start.tutPending=false;ls2TutActive=false;
+  spotCleanup();homeF=null;
+  try{save()}catch(e){errLog(e)}
+  if(p.age===18&&typeof stFirstDecision==='function'&&stFirstDecision())return;
+  tab='home';sel=null;render()};
+ls2TutorialShow=function(){if(!p||!p.alive)return false;
+  const s=SPOT_STEPS[ls2TutStep];
+  if(!s){ls2TutorialDone();return false}
+  spotCleanup();
+  try{s.go()}catch(e){errLog(e,'spot-go')}
+  /* Sperre + Abdunkelung sofort, nicht erst nach der Render-Verzögerung */
+  try{const ov0=document.createElement('div');ov0.id='spotOverlay';ov0.className='spot-overlay';
+    document.body.appendChild(ov0);spotLockNav(!!s.city)}catch(e){errLog(e,'spot-early')}
+  setTimeout(()=>{try{
+    spotCleanup();
+    const ov=document.createElement('div');ov.id='spotOverlay';ov.className='spot-overlay';
+    document.body.appendChild(ov);
+    let el=null;try{el=s.find()}catch(e){errLog(e,'spot-find')}
+    if(el){el.classList.add('spot-on');
+      if(el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'auto'})}
+    spotLockNav(!!s.city);
+    const d=document.createElement('div');d.id='ls2Tut';d.className='ls2-tut spot-tut';
+    d.innerHTML='<div class="ls2-tut-card spot-card" role="dialog" aria-label="Tutorial">'+
+      '<small>'+esc(s.phase)+' · Schritt '+(ls2TutStep+1)+' von '+SPOT_STEPS.length+'</small>'+
+      '<h2>'+esc(s.t)+'</h2><p>'+esc(s.x)+'</p>'+
+      '<div class="spot-bar"><i style="width:'+Math.round((ls2TutStep+1)/SPOT_STEPS.length*100)+'%"></i></div>'+
+      '<div class="ls2-tut-btns"><button class="btn g" id="spotBack"'+(ls2TutStep===0?' disabled':'')+'>Zurück</button>'+
+      '<button class="btn g" id="spotSkip">Überspringen</button>'+
+      '<button class="btn o" id="spotNext">'+(ls2TutStep===SPOT_STEPS.length-1?'Los ins Leben':'Weiter')+'</button></div></div>';
+    document.body.appendChild(d);
+    document.getElementById('spotSkip').onclick=()=>ls2TutorialDone();
+    document.getElementById('spotBack').onclick=()=>{if(ls2TutStep>0){ls2TutStep--;ls2TutorialShow()}};
+    document.getElementById('spotNext').onclick=()=>{ls2TutStep++;
+      if(ls2TutStep>=SPOT_STEPS.length)ls2TutorialDone();else ls2TutorialShow()};
+  }catch(e){errLog(e,'spot-show')}},380);
+  return true};
+try{if(typeof window!=='undefined')window.__spotTutorial={steps:SPOT_STEPS,
+  show:i=>{ls2TutActive=true;ls2TutStep=i||0;return ls2TutorialShow()}}}catch(e){errLog(e)}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 52_spotlight_tutorial.js. */
 }
 </script>
 <script>

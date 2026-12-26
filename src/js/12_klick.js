@@ -21,7 +21,8 @@ const SPONS=[['Blitz Energy','Energydrink',1000,.22],['ThronSeat','Gaming-Stühl
 const STUDIO={merch:['Merch-Kollektion','Shirts, Hoodies, Tassen mit deinem Namen. Bringt jedes Jahr Geld, je größer die Community.',5000,0],mods:['Moderatoren','Halten deinen Chat sauber: Shitstorm-Risiko nur noch ein Drittel, Community +5 pro Jahr.',0,8000],
 cutter:['Cutter/in','Schneidet deine Videos: 1,5× Aufrufe.',0,12000],manager:['Manager/in','Verhandelt für dich: +1 Sponsor-Platz und +20 % Sponsorengeld, nimmt dafür 15 %.',0,0]};
 let chSub='live',chFmt='immer';
-function ensureSm(){const sm=p.sm;if(!sm)return;if(sm.pl==null){sm.pl=6;sm.vl=3;sm.mood='echt';sm.spon=[];sm.studio={};sm.nposts=sm.posts.length;sm.follows=R(80,300);sm.earn=0}
+function smStorm(txt){const sm=p.sm;if(!sm)return;ensureSm();sm.stormY=p.age;sm.storms=(sm.storms||0)+1;sm.trust=Math.max(5,sm.trust-15);sm.deals=[];if(sm.spon&&sm.spon.length&&ch(.6)){const weg=sm.spon.splice(R(0,sm.spon.length-1),1)[0];log('Shitstorm: Sponsor '+weg+' steigt aus.')}try{if(typeof news==='function')news('Shitstorm um '+p.first+' '+p.last,'leute','Ein Post sorgt für Ärger. Sponsoren prüfen ihre Verträge.')}catch(e){errLog(e,'storm-news')}log(txt||'Shitstorm! Follower und Sponsoren wenden sich ab.')}
+function ensureSm(){const sm=p.sm;if(!sm)return;if(sm.storms==null)sm.storms=0;if(sm.pl==null){sm.pl=6;sm.vl=3;sm.mood='echt';sm.spon=[];sm.studio={};sm.nposts=sm.posts.length;sm.follows=R(80,300);sm.earn=0}
   if(!sm.ch)sm.ch=null;if(!sm.priv||typeof sm.priv!=='object')sm.priv={react:{},follow:{},saved:{},posted:{}};if(!sm.priv.react)sm.priv.react={};if(!sm.priv.follow)sm.priv.follow={};if(!sm.priv.saved)sm.priv.saved={};if(!sm.priv.posted)sm.priv.posted={};}
 const postBudget=()=>6+(p.job&&p.job.id==='influ'?2:0),streamBudget=()=>4+(p.job&&p.job.id==='influ'?2:0);
 function smJoin(){if(p.sm||p.age<13)return;p.sm={h:'@'+(p.first+'.'+p.last).toLowerCase().replace(/[^a-z0-9äöüß.]/g,''),fol:R(20,60),likes:0,subs:0,views:0,yv:0,posts:[],vids:[],streams:[],trust:80,deals:[],dyr:0,active:false,nf:0,pl:postBudget(),vl:3,mood:'echt',spon:[],studio:{},nposts:0,follows:R(80,300),earn:0,ch:null}}
@@ -35,7 +36,7 @@ function doPost(type){const T=POSTT[type],sm=p.sm;if(!sm||p.prison||(T.need&&!T.
   const base=140+sm.fol*.07/(1+sm.fol/60000);let nf=Math.round(base*q*(.8+Math.random()*.6));
   let likes=Math.round((sm.fol+nf)*.12*q+R(5,25)),note='';
   if(m==='echt')sm.trust=Math.min(100,sm.trust+2);if(m==='edel')sm.trust=Math.max(10,sm.trust-1);
-  if((m==='wild'&&ch(.08))||(T.warn&&ch(.05))){nf=-Math.round(sm.fol*.06);sm.trust=Math.max(10,sm.trust-8);note='Shitstorm in den Kommentaren!';add('gl',-4)}
+  if(p.age-(sm.stormY||-99)>=3&&((m==='wild'&&ch(.07))||(T.warn&&ch(.05)))){nf=-Math.round(sm.fol*.15);note='Shitstorm in den Kommentaren! Sponsoren und Zeitung schauen hin.';add('gl',-6);smStorm('Shitstorm nach deinem Post: Follower springen ab, Deals platzen.')}
   smGain(nf);sm.likes+=Math.max(0,likes);sm.active=true;add('gl',R(1,3));
   const post={ty:type,cap:(()=>{const last=p.sm.posts[0];const pool=T.cap.filter(c=>!last||last.ty!==type||!last.cap.startsWith(fillT(c)));return fillT(pick(pool.length?pool:T.cap))})()+' '+T.tag,likes:Math.max(0,likes),nf,a:p.age,viral,com:(()=>{const c=shuffle(COMS.slice());return shuffle(FANS.slice()).slice(0,2).map((f,i)=>[f,c[i]])})(),id:R(1,1e9)};
   const priv=klPrivateReaction(type,note);if(priv)post.com.unshift(priv.com);
@@ -68,8 +69,8 @@ function doLive(){const sm=p.sm;if(!sm||p.prison||!sm.ch)return;ensureSm();const
   const viewers=Math.round((c.subs*.1/(1+c.subs/120000)+sm.fol*.012/(1+sm.fol/120000)+30)*eq*(.6+sv/100*.6)*F[2]*sM*(.7+c.com/100*.6)*smMult()*(.75+Math.random()*.5)*KB.live);
   let ns=Math.round(viewers*(.25+Math.random()*.2)*(F[6]&&chFmt==='charity'?1.2:1)),don=Math.round(viewers*(.3+Math.random()*.9));
   c.com=clamp(c.com+F[3]+(c.streak>=5?1:0),0,100);if(chFmt==='marathon')add('ge',-6);
-  const risk=F[4]*(sm.studio.mods?.33:1)*(sm.mood==='wild'?1.5:1)*KB.risk;
-  if(ch(risk)){ns=-Math.round(c.subs*.05);smGain(-sm.fol*.08);c.com=Math.max(0,c.com-15);sm.trust=Math.max(10,sm.trust-10);don=Math.round(don/3);txt.push('Shitstorm! Ein Satz kam falsch an.');add('gl',-6)}
+  const risk=(p.age-(sm.stormY||-99)>=3?F[4]:0)*(sm.studio.mods?.33:1)*(sm.mood==='wild'?1.5:1)*KB.risk;
+  if(ch(risk)){ns=-Math.round(c.subs*.12);smGain(-sm.fol*.15);c.com=Math.max(0,c.com-20);don=Math.round(don/4);txt.push('Shitstorm! Ein Satz kam falsch an. Sponsoren prüfen ihre Verträge.');add('gl',-8);smStorm('Shitstorm im Stream: Abos und Follower brechen ein.')}
   else{smGain(viewers*.08);add('gl',R(2,5))}
   c.subs=Math.max(0,c.subs+ns);sm.subs=c.subs;c.streams++;c.rec=Math.max(c.rec,viewers);c.vh.push(viewers);if(c.vh.length>12)c.vh.shift();
   if(chFmt==='charity'){sm.trust=Math.min(100,sm.trust+10);add('gl',8);txt.push('Du hast '+eur(don)+' für einen guten Zweck gesammelt.');log('Charity-Stream: '+eur(don)+' gespendet.');don=0}
@@ -80,18 +81,19 @@ function doLive(){const sm=p.sm;if(!sm||p.prison||!sm.ch)return;ensureSm();const
   log('Stream ('+F[0]+'): '+kfmt(viewers)+' Zuschauer, '+(ns>=0?'+':'')+kfmt(ns)+' Abos.');save();render();
   htmlDialog('<h2>'+(viewers>=c.rec&&c.streams>1?'Neuer Rekord!':'Stream beendet')+'</h2><p>'+txt.join(' ')+'</p><div class="gain"><span><b>'+kfmt(viewers)+'</b>Zuschauer</span><span><b>'+(ns>=0?'+':'')+kfmt(ns)+'</b>Abos</span><span><b>'+eur(don)+'</b>Spenden</span></div>','Weiter');
 }
-function sponPay(S){const sm=p.sm,c=sm.ch;return Math.round(((sm.fol+(c?c.subs:0)*3)*S[3]/10)*(sm.studio.manager?1.2:1)/10)*10+200}
+function sponPay(S){const sm=p.sm,c=sm.ch,reach=sm.fol+(c?c.subs:0)*3;return Math.round((reach/(1+reach/3000000)*S[3]/10)*(sm.studio.manager?1.2:1)/10)*10+200}
 function smYear(){const sm=p.sm;if(!sm)return 0;ensureSm();let inc=0;
-  inc+=Math.round(sm.yv*.01);if(sm.fol>=1000)inc+=Math.round(sm.fol*.02);
+  inc+=Math.round(sm.yv*.01);if(sm.fol>=1000)inc+=Math.round(sm.fol*.02/(1+sm.fol/2000000));
+  const big=sm.fol>=100000||(sm.ch&&sm.ch.subs>=50000);if(big&&sm.stormY!==p.age){let risk=.05+(sm.trust<50?.08:0)+(sm.spon.some(k=>{const S=SPONS.find(x=>x[0]===k);return S&&S[4]})?.08:0);if(sm.studio.mods)risk*=.5;if(p.age-(sm.stormY||-99)>=3&&ch(Math.min(.25,risk))){smGain(-sm.fol*.18);if(sm.ch)sm.ch.subs=Math.max(0,Math.round(sm.ch.subs*.88));smStorm('Shitstorm-Jahr: Alte Posts kommen zurück, die Zeitung berichtet, Sponsoren werden nervös.')}}
   const c=sm.ch;if(c){inc+=Math.round(c.subs*1.5/(1+c.subs/300000));const miss=c.plan.filter(i=>!c.done.includes(i)).length;if(miss){c.streak=0;c.com=Math.max(0,c.com-8*miss);log('Klick: '+miss+' geplante(r) Stream(s) ausgefallen. Die Community ist enttäuscht.')}
     if(sm.studio.mods)c.com=Math.min(100,c.com+5);c.hist.push(c.subs);if(c.hist.length>30)c.hist.shift();c.sl=streamBudget();c.done=[];c.ann=[]}
   let sp=0;sm.spon.forEach(k=>{const S=SPONS.find(x=>x[0]===k);if(!S)return;sp+=sponPay(S);if(S[4]){sm.trust=Math.max(10,sm.trust-8);if(c)c.com=Math.max(0,c.com-5)}});
   if(sm.studio.manager)sp=Math.round(sp*.85);inc+=sp;
   if(sm.studio.merch)inc+=merchInc(sm,c);
-  let cost=(sm.studio.mods?px$(STUDIO.mods[3]):0)+(sm.studio.cutter?px$(STUDIO.cutter[3]):0);inc-=cost;
+  let cost=(sm.studio.mods?px$(STUDIO.mods[3]):0)+(sm.studio.cutter?px$(STUDIO.cutter[3]):0);if(sm.fol>=100000)cost+=Math.min(90000,Math.round(sm.fol*.012));inc-=cost;if(sm.stormY===p.age)inc=Math.round(inc*.55);
   if(!sm.active&&sm.fol>50){smGain(-sm.fol*.08);log('Klick: Ohne neue Inhalte sind dir Follower verloren gegangen.')}
   sm.trust=Math.min(100,sm.trust+5);sm.yv=0;sm.active=false;sm.dyr=0;sm.pl=postBudget();sm.vl=3;sm.earn+=Math.max(0,inc);
-  sm.deals=[];if(sm.fol>=1000){const n=R(1,2);shuffle(BRANDS.slice()).slice(0,n).forEach(b=>sm.deals.push({b:b[0],pr:b[1],pay:Math.round(sm.fol*R(4,12)/1000)*10+50}));sm.nf+=n}
+  sm.deals=[];if(sm.fol>=1000&&sm.stormY!==p.age){const n=R(1,2);shuffle(BRANDS.slice()).slice(0,n).forEach(b=>sm.deals.push({b:b[0],pr:b[1],pay:Math.round(sm.fol/(1+sm.fol/1000000)*R(4,12)/1000)*10+50}));sm.nf+=n}
   return inc;
 }
 function bestPost(){const sm=p.sm;let best=null,bs=-1;
@@ -367,7 +369,7 @@ function viewKlick(){
   if(smTab==='biz'){const max=3+(sm.studio.manager?1:0),reach=sm.fol+(c?c.subs*3:0);
     const spY=sm.spon.reduce((s,k)=>{const S=SPONS.find(x=>x[0]===k);return s+(S?sponPay(S):0)},0);
     const est=Math.round((sm.studio.manager?spY*.85:spY)+(sm.studio.merch?merchInc(sm,c):0)+(sm.fol>=1000?sm.fol*.02:0)+(c?c.subs*1.5/(1+c.subs/300000):0));
-    h+=card('Business auf einen Blick',row('Geschätzt pro Jahr',eur(est)+' aus Sponsoren, Merch, Creator-Fonds und Abos')+row('Reichweite',kfmt(reach)+' · Follower + 3 × Abos')+(sm.deals.length?row('Offene Anfragen',sm.deals.length+' einmalige Anfrage(n) unten annehmen oder ablehnen'):''));
+    h+=card('Business auf einen Blick',row('Geschätzt pro Jahr',eur(est)+' aus Sponsoren, Merch, Creator-Fonds und Abos')+row('Reichweite',kfmt(reach)+' · Follower + 3 × Abos')+row('Shitstorm-Risiko',sm.stormY===p.age?'Gerade im Shitstorm: Einkommen und Deals gedrosselt':(sm.fol>=100000?'Großer Account: alte Posts können zurückkommen, Sponsoren steigen dann aus':'Wächst mit Reichweite, wildem Stil und dubiosen Sponsoren'))+(sm.deals.length?row('Offene Anfragen',sm.deals.length+' einmalige Anfrage(n) unten annehmen oder ablehnen'):''));
 
     h+='<div class="listseg" style="padding:0 4px"><h3 class="sec" style="margin:0">Sponsoren</h3><b class="note">'+sm.spon.length+'/'+max+'</b></div>'+SPONS.map(S=>{const on=sm.spon.includes(S[0]),need=reach<S[2],full=!on&&sm.spon.length>=max;
       return '<section class="card sprow'+(need?' dim':'')+'"><span class="vb'+(S[4]?' risky':'')+'">'+(S[4]?'!':'✓')+'</span><div class="ct"><b>'+S[0]+'</b><small>'+S[1]+' · '+(need?'ab '+kfmt(S[2])+' Reichweite':eur(sponPay(S))+'/Jahr')+(S[4]?' · schadet Glaubwürdigkeit':'')+'</small></div>'+

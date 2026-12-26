@@ -65,7 +65,7 @@ function act(id,arg){
   case 'work':shift();break;
   case 'quit':if(!p.job)return;{const t=p.job.t;p.job=null;done('Du hast als '+t+' gekündigt.')}break;
   case 'study':if(p.edu!=='Abitur'||inSchool()||p.age<17||p.prison||p.deg)return;if(p.job&&!p.job.part)p.job=null;p.study={f:arg,left:STUDY[arg]};done('Du studierst jetzt '+arg+'.');break;
-  case 'azubi':if(RANK[p.edu]<1||inSchool()||p.aus||p.prison)return;if(p.job&&!p.job.part)p.job=null;p.azubi={left:3};done('Du hast eine Ausbildung begonnen.');break;
+  case 'azubi':if(RANK[p.edu]<1||inSchool()||p.aus||p.prison)return;if(p.job&&!p.job.part)p.job=null;p.azubi={left:(p.start&&p.start.azubiAngebot)?2:3};done(p.azubi.left===2?'Du hast die verkürzte Ausbildung aus deinem Angebot begonnen (2 Jahre).':'Du hast eine Ausbildung begonnen.');break;
   case 'time':if(!p.partner||!useAct())return;p.partner.rel=Math.min(100,p.partner.rel+R(6,12));add('gl',3);done('Schöne Zeit mit '+p.partner.name+'.');break;
   case 'propose':if(!p.partner||p.partner.mar||p.age<18||p.prison||!useAct())return;
     if(ch(p.partner.rel/110+p.sk.charme/300)){p.partner.mar=true;p.money-=8000;add('gl',15);ach('heirat');msg('partner','Bester Tag meines Lebens!');done(p.partner.name+' hat Ja gesagt! Die Hochzeit kostet 8.000 €.')}else{p.partner.rel-=10;add('gl',-8);done(p.partner.name+' hat Nein gesagt …')}break;

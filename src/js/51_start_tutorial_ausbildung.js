@@ -180,5 +180,4 @@ HOOK.on('view:app',(h,id)=>{if(id!=='bildung')return undefined;
 try{if(typeof window!=='undefined')window.__startTutorial={
   steps:ls2TutorialSteps,start:ls2StartTutorial,ausbildung:ls2AusbildungInfo,
   progress:ls2StartProgressHtml}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 51_start_tutorial_ausbildung.js. */
-}
+/* Gesamt-Block wird am Ende von 52_spotlight_tutorial.js geschlossen. */

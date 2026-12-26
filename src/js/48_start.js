@@ -70,6 +70,10 @@ function stSeedPast(){const S=stEnsure();if(!S||S.past||p.age!==18)return S;S.pa
   if(!p.items)p.items=[];if(!p.items.some(i=>i==='handy'||i==='handy2'||i==='handy3'))p.items.push('handy');
   if(!p.rel)p.rel={mama:70,papa:70,freund:65};
   p.rel.mama=Math.max(p.rel.mama||0,78);p.rel.papa=Math.max(p.rel.papa||0,74);p.rel.freund=Math.max(p.rel.freund||0,76);
+  /* Ausgleich ohne Geldgeschenk: Abschluss, Ausbildungs-Angebot, 2 Startkontakte */
+  if(!p.edu||p.edu==='keine')p.edu=(p.st&&p.st.in>=55)?'Abitur':'Realschule';p.school=null;S.edu=p.edu;S.azubiAngebot=true;
+  if(p.st)p.st.in=clamp((p.st.in||50)+6,0,100);p.sk=p.sk||{};p.sk.charme=(p.sk.charme||0)+12;p.sk.form=(p.sk.form||0)+10;
+  S.kontakte=[];try{if(typeof fkMake==='function'&&typeof fkAdd==='function'){['Schule','Verein'].forEach((from,i)=>{if((p.fk||[]).length<6){const f=fkMake(from);f.cl=i?58:62;f.since=i?14:12;fkAdd(f);S.kontakte.push(f.n)}})}}catch(e){errLog(e,'start-kontakte')}
   try{if(typeof bzEnsure==='function')bzEnsure()}catch(e){errLog(e,'start-bz')}
   stPastMem('mama',4,'Der Turm aus der Spielzeugkiste stand — du hast nie aufgegeben',2,'„Mein Schatz.“');
   stPastMem('mama',14,'Dein Kinderhandy: klobig, blau leuchtend, Speicher fast voll — aber deins',1);
@@ -81,6 +85,7 @@ function stSeedPast(){const S=stEnsure();if(!S||S.past||p.age!==18)return S;S.pa
   /* Erste große Liebe als Ex-Person mit Erinnerung (Beziehungen-System) */
   const pool=(p.g==='m'?FN:MN).filter(n=>n!==p.first&&n!==freund);
   const liebe=pick(pool.length?pool:FN);S.liebe=liebe;
+  (p.fk||[]).forEach(f=>{if(f.n&&f.n.split(' ')[0]===liebe)f.n=pick((f.g==='w'?FN:MN).filter(n=>n!==liebe&&n!==freund))+' '+f.n.split(' ').slice(1).join(' ')});S.kontakte=(p.fk||[]).slice(-2).map(f=>f.n);
   try{const o=typeof bzPerson==='function'?bzPerson('ex1'):null;
     if(o){o.name=liebe+' '+pick(LN.filter(x=>x!==p.last))}}catch(e){errLog(e,'start-ex')}
   stPastMem('ex1',15,'Erste große Liebe: lange Gespräche, Herzklopfen, ein Versprechen',3,'„Vergiss mich nicht.“');
@@ -93,7 +98,7 @@ function stSeedPast(){const S=stEnsure();if(!S||S.past||p.age!==18)return S;S.pa
         seedAge:8,retAge:20+R(0,2),extra:null})}}}catch(e){errLog(e,'start-chain')}
   try{if(typeof msg==='function'){msg('freund','18! Na endlich. Samstag Stadtfest, du bist dabei. Keine Widerrede.');
     msg('mama','Alles Gute, mein Schatz! Ruf an, wenn du angekommen bist. 💛')}}catch(e){errLog(e,'start-msg')}
-  log('Du bist 18 — mit Vergangenheit: Eltern, '+freund+', '+liebe+' und einem Versprechen, das noch wartet.');
+  log('Du bist 18 — mit '+p.edu+', Ausbildungs-Angebot, Eltern, '+freund+', '+(S.kontakte&&S.kontakte.length?S.kontakte.join(' und ')+', ':'')+liebe+' und einem Versprechen, das noch wartet.');
   return S}
 /* ---------- Overlay (Rückblende + Meilensteine) ---------- */
 let stQueue=[],stShowing=false;
@@ -123,7 +128,7 @@ function stFlashback(){const freund=esc((p.friend||'Jonas').split(' ')[0]),liebe
    '<div class="st-rbi" style="animation-delay:.3s"><span>🎒</span><div><b>6 Jahre · Schulranzen</b><small>Erster Schultag. Neben dir: '+freund+'.</small></div></div>'+
    '<div class="st-rbi" style="animation-delay:.5s"><span>📱</span><div><b>14 Jahre · Kinderhandy</b><small>Klobig, blau leuchtend, Speicher fast voll. Aber deins.</small></div></div>'+
    '<div class="st-rbi st-rbi-neu" style="animation-delay:.75s"><span>📲</span><div><b>18 Jahre · Dein Smartphone</b><small>Alle Apps, deine Stadt, dein Leben.</small></div></div></div>'+
-   '<p class="st-people">👩‍👦 Mama &amp; Papa · 🧑‍🤝‍🧑 '+freund+' · 💛 '+liebe+' · 🔓 Ein Versprechen wartet noch</p>'+
+   '<p class="st-people">🎓 '+esc((p.start&&p.start.edu)||p.edu||'Schulabschluss')+' · 🛠️ Ausbildungs-Angebot liegt bereit<br>👩‍👦 Mama &amp; Papa · 🧑‍🤝‍🧑 '+freund+((p.start&&p.start.kontakte&&p.start.kontakte.length)?' · 👥 '+esc(p.start.kontakte.join(' & ')):'')+' · 💛 '+liebe+'</p>'+
    '<p class="st-now"><b>Jetzt beginnt dein Leben.</b></p>';
   stQueue.unshift(()=>{if(!stOverlay(html,[{label:'📲 Handy entsperren',haupt:true,fn:()=>{try{sfx('big');vib([30,50,30])}catch(e){} if(!(typeof ls2StartTutorial==='function'&&ls2StartTutorial()))stFirstDecision()}}]))stShowing=false});
   setTimeout(stNext,60)}
