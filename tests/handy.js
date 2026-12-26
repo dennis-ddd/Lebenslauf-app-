@@ -31,7 +31,7 @@ rule('Startansicht scrollt innen',/\.start\{flex:1 1 auto;min-height:0;overflow-
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'+
  'global.T={applyCfg,newLife,ageUp,act,viewHome,handyInPhone,CHANGES,O,get p(){return p},set p(v){p=v}};';eval(src);
-ok('Version 7.20 oben in CHANGES',T.CHANGES[0].v==='7.20');
+ok('Version 7.22 oben in CHANGES',T.CHANGES[0].v==='7.22');
 const life=(age)=>{T.newLife('Kim','Berger','w',age,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});return T.p};
 const inPhone=(h,marker)=>{const ph=h.indexOf('<section class="phone'),m=h.indexOf(marker);
   return ph>=0&&m>ph&&h.includes('vf-pages')};

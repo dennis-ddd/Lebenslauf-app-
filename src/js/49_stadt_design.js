@@ -180,4 +180,4 @@ function sdTick(t,dt){if(!G||!G.run||!G.sdBikes)return;
   G.sdBikeB.instanceMatrix.needsUpdate=true;G.sdBikeR.instanceMatrix.needsUpdate=true}
 try{if(typeof window!=='undefined')window.__stadtDesign={info:()=>G&&G.r?{calls:G.r.info.render.calls,triangles:G.r.info.render.triangles,dist:G.dist,el:G.el,sd:G.sdCount||0,cars:G.cars.length,peds:(G.peds||[]).length}:null,plots:()=>G?G.L.cells.filter(c=>c.sd==='plot').length:0,yaw:()=>G?G.yaw:null,mode:()=>cityMode}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks steht am Ende von 49_stadt_design.js. */
-}
+/* Gesamt-Block geht in 50_leute_stadt.js weiter. */

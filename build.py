@@ -43,7 +43,7 @@ CSS_REIHENFOLGE = [
     'zzzz_ux.css', 'zzzz_vermaechtnis.css', 'zzzzz_handy.css',
     'zzzzz_vollbild.css', 'zzzzzz_klick2.css', 'zzzzzzz_karrieren.css',
     'zzzzzzzz_spielstaende.css', 'zzzzzzzzz_alter.css', 'zzzzzzzzz_stadt_lebendig.css',
-    'zzzzzzzzzz_marke.css', 'zzzzzzzzzzz_start.css', 'zzzzzzzzzzzz_stadt_design.css',
+    'zzzzzzzzzz_marke.css', 'zzzzzzzzzzz_start.css', 'zzzzzzzzzzzz_stadt_design.css', 'zzzzzzzzzzzzz_leute_stadt.css', 'zzzzzzzzzzzzzz_start_tutorial.css',
 ]
 
 # Feste Lade-Reihenfolge der Spielmodule. Spätere Module dürfen frühere
@@ -84,7 +84,7 @@ JS_REIHENFOLGE = [
     '37_stadt_reagiert.js', '38_ux.js', '39_dynastie.js',
     '39b_handy.js', '40_geschichten.js', '41_vollbild.js',
     '42_klick2.js', '43_karrieren.js', '44_spielstaende.js',
-    '45_alter.js', '46_stadt_lebendig.js', '47_marke.js', '48_start.js', '49_stadt_design.js',
+    '45_alter.js', '46_stadt_lebendig.js', '47_marke.js', '48_start.js', '49_stadt_design.js', '50_leute_stadt.js', '51_start_tutorial_ausbildung.js',
 ]
 
 

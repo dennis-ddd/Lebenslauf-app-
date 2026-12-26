@@ -172,8 +172,32 @@ function postArt(po){const ty=po.ty,seed=po.id!=null?po.id:(po.cap||'')+'|'+po.a
 }
 function pk0(arr,seed){return arr[klHash(seed)%arr.length]}
 const HEART='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#E5527A"/></svg>';
-function postCard(po,inDlg){return '<article class="post'+(inDlg?' dlgpost':'')+'"><header><span class="pav">'+avatarSvg(po.a,36)+'</span><span><b>'+esc(p.sm.h)+'</b><small>Alter '+po.a+(po.viral?' · viral':'')+'</small></span></header>'+postArt(po)+
-  '<div class="pbody"><div class="likes">'+HEART+'<b>'+kfmt(po.likes)+'</b> Likes · '+(po.nf>=0?'+':'')+kfmt(po.nf)+' Follower</div><p><b>'+esc(p.sm.h)+'</b> '+esc(po.cap)+'</p>'+po.com.map(c=>'<p class="com"><b>'+esc(c[0])+'</b> '+esc(c[1])+'</p>').join('')+'</div></article>'}
+/* Aktions-Icons wie in bekannten Social Apps: Herz, Kommentar, Teilen, Speichern */
+const KL_IC={
+heart:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+comment:'M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z',
+share:'M22 2L11 13M22 2l-7 20-4-9-9-4z',
+save:'M6 3h12v18l-6-4.5L6 21z',
+play:'M8 5v14l11-7z',
+grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'};
+function klIc(n,filled){return '<svg class="kl-ic'+(filled?' on':'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+KL_IC[n]+'"/></svg>'}
+function klSaved(key){return !!(p.sm&&p.sm.priv&&p.sm.priv.saved&&p.sm.priv.saved[key])}
+/* Aktionszeile unter jedem Post/Reel. Herz ist bei fremden Posts der
+   Reagieren-Knopf (Beziehung), Teilen/Speichern wirken wirklich (Toast bzw.
+   gespeicherter Zustand), Kommentar zeigt die Zahl pro Post. */
+function klActions(o){const saved=klSaved(o.key);
+  const heart=o.heartAct?'<button class="kl-act" data-a="'+o.heartAct+'" data-g="'+esc(o.heartArg)+'" aria-label="Reagieren" aria-pressed="'+!!o.liked+'"'+(o.liked||p.prison?' disabled':'')+'>'+klIc('heart',o.liked)+'</button>'
+    :'<span class="kl-act" aria-hidden="true">'+klIc('heart',o.liked)+'</span>';
+  return '<div class="kl-actions">'+heart+
+    '<span class="kl-act" aria-label="'+o.comments+' Kommentare">'+klIc('comment')+'<small>'+kfmt(o.comments)+'</small></span>'+
+    '<button class="kl-act" data-a="klshare" data-g="'+esc(o.key)+'" aria-label="Teilen">'+klIc('share')+'</button>'+
+    '<button class="kl-act kl-save" data-a="klsave" data-g="'+esc(o.key)+'" aria-label="'+(saved?'Gespeichert':'Speichern')+'" aria-pressed="'+saved+'">'+klIc('save',saved)+'</button></div>'}
+const klWhen=a=>a===p.age?'dieses Jahr':'mit '+a+' Jahren';
+function postCard(po,inDlg){const com=po.com||[];
+  return '<article class="post kl-post'+(inDlg?' dlgpost':'')+'"><header><span class="kl-ring sm"><i>'+avatarSvg(po.a,34)+'</i></span><span class="kl-ph"><b>'+esc(p.sm.h)+(po.viral?' <span class="kl-viral">viral</span>':'')+'</b><small>'+klWhen(po.a)+'</small></span><span class="kl-dots" aria-hidden="true">•••</span></header>'+postArt(po)+
+  '<div class="pbody">'+klActions({key:'post:'+(po.id!=null?po.id:po.cap),liked:true,comments:com.length})+
+  '<div class="likes"><b>'+kfmt(po.likes)+' Likes</b></div><p><b>'+esc(p.sm.h)+'</b> '+esc(po.cap)+'</p>'+
+  com.map(c=>'<p class="com"><b>'+esc(c[0])+'</b> '+esc(c[1])+'</p>').join('')+'</div></article>'}
 function vidRow(v){const V=VIDT[v.g],seed=v.g+'|'+v.t+'|'+v.a+'|'+v.views;
   return '<div class="vrow"><div class="thumb">'+klSvg(v.g,seed,'v'+klHash(seed),'thumbart')+
   '<svg class="thumbplay" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#000" opacity=".38"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg><span>'+V.n+'</span></div><div><b>'+esc(v.t)+'</b><small>'+kfmt(v.views)+' Aufrufe · +'+kfmt(v.ns)+' Abos · Alter '+v.a+(v.viral?' · viral':'')+'</small></div></div>'}

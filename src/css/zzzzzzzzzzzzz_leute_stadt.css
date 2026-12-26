@@ -1,0 +1,14 @@
+/* Leute vergessen nichts · Stadt reagiert */
+.ls-memory{color:#2b2118;margin:10px 0;padding:10px;border-radius:14px;background:rgba(255,248,235,.72);border:1px solid rgba(180,154,94,.28)}
+.ls-memory p{margin:6px 0;font-size:13px;line-height:1.35}
+.ls-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ls-chip{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.ls-chip.good{background:#e9f7ee}.ls-chip.bad{background:#fdecec}
+.ls-bad{color:#9b2c2c;font-weight:700}.ls-good{color:#276749;font-weight:700}
+.ls-grudge{font-weight:800;color:#9b2c2c}
+.ls-city .ls-talk{font-size:17px;font-weight:900;line-height:1.3;margin:8px 0}
+.ls-districts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ls-dist{color:inherit;padding:9px;border-radius:13px;background:rgba(255,255,255,.66);border:1px solid var(--line);min-width:0}
+.ls-dist b{display:block;font-size:13px}.ls-dist span{display:block;font-weight:800;font-size:12px}
+.ls-dist small{display:block;color:var(--muted);font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+@media(max-width:380px){.ls-districts{grid-template-columns:1fr}}

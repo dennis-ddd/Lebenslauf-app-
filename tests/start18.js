@@ -20,7 +20,7 @@ ok('Build-Listen enthalten neues Modul',fs.readFileSync(path.join(root,'build.py
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'
  +'global.T={applyCfg,newLife,act,CHANGES,HOOK,stEnsure,stSeedPast,stCheck,stChoiceHtml,stFirstDecision,ST_MS,bzPeople,get p(){return p},set p(v){p=v},get form(){return form}};';eval(src);
-ok('Version 7.20 oben in CHANGES',T.CHANGES[0].v==='7.20');
+ok('Version 7.22 oben in CHANGES',T.CHANGES[0].v==='7.22');
 ok('Standard-Start ist 18 (empfohlen)',T.form.a===18&&T.form.weg==='erwachsen');
 let h=T.stChoiceHtml();
 ok('Startauswahl: drei Wege + ehrlicher Hinweis',h.includes('Mit 18 starten')&&h.includes('Von Anfang an')

@@ -227,8 +227,7 @@ function k2EntryCard(){const K=k2Ensure(),gate=k2Gate();
   if(gate)return '<section class="card k2entry"><h2 class="h">🔴 Live & Kooperationen</h2><p class="note">'+esc(gate)+'</p></section>';
   return '<section class="card k2entry"><div class="listseg"><h2 class="h" style="margin:0">🔴 Live & Kooperationen</h2>'+
     (K.storm?'<span class="chip k2warn">Streit mit '+esc(K.storm.h)+'</span>':'<span class="chip">'+K.count+'/3 Streams</span>')+'</div>'+
-    '<p class="note">Livestreams mit Chat, gemeinsame Posts und Streams mit anderen Creatorn — und Streit, der in der Zeitung landet.</p>'+
-    '<div class="btns">'+btn('k2_open',null,K.storm?'Streit ansehen':'Live gehen & kooperieren','o')+'</div></section>'}
+    '<div class="btns" style="margin-top:8px">'+btn('k2_open',null,K.storm?'Streit ansehen':'Live gehen & kooperieren','o')+'</div></section>'}
 function k2View(){const K=k2Ensure(),sm=p.sm,gate=k2Gate();
   let h='<div class="btns" style="margin-bottom:8px">'+btn('k2_close',null,'← Zurück zum Profil','g')+'</div>';
   h+='<section class="card k2hero"><div class="k2live"><span class="k2dot"></span>LIVE</div>'+
@@ -264,8 +263,10 @@ HOOK.on('view:app',(h,id)=>{if(id!=='klick'||!p.sm)return undefined;
   try{k2Ensure();
     if(k2Open){const i=h.indexOf('<div class="seg kl-tabs">');
       return (i>=0?h.slice(0,i):h)+k2View()}
-    if(smTab==='profil'){const i=h.indexOf('<section class="kl-prof">');
-      if(i>=0)return h.slice(0,i)+k2EntryCard()+h.slice(i)}
+    if(smTab==='profil'){const i=h.indexOf('<div class="kl-gridhead">');
+      if(i>=0)return h.slice(0,i)+k2EntryCard()+h.slice(i);
+      const j=h.indexOf('<section class="kl-prof">');
+      if(j>=0)return h.slice(0,j)+k2EntryCard()+h.slice(j)}
   }catch(e){errLog(e,'klick2-view')}
   return undefined},64,'klick2');
 HOOK.on('act',(id,arg)=>{if(!String(id).startsWith('k2_'))return undefined;

@@ -1,0 +1,22 @@
+/* Start ohne Sprung, Stadt-Mini-Tutorial, Ausbildung auf dem Handy */
+.ls2-progress{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 11px;margin:10px 0;border-radius:16px;background:rgba(20,16,32,.88);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.ls2-progress span{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;opacity:.72}
+.ls2-progress span i{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.16);font-style:normal}
+.ls2-progress span.done{opacity:1;color:#8ef0b3}.ls2-progress span.done i{background:#2f9e5f;color:#fff}
+.ls2-progress b{margin-left:auto;font-size:11px}
+.ls2-selected{outline:3px solid #35c48d!important;outline-offset:2px;box-shadow:0 0 0 5px rgba(53,196,141,.18)}
+.ls2-tut{position:fixed;left:12px;right:12px;bottom:92px;z-index:80;display:flex;justify-content:center;pointer-events:none}
+.ls2-tut-card{pointer-events:auto;width:min(430px,100%);padding:16px;border-radius:22px;background:rgba(24,18,38,.94);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 50px rgba(0,0,0,.38)}
+.ls2-tut-card small{font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a}
+.ls2-tut-card h2{margin:6px 0;font-size:24px}.ls2-tut-card p{margin:0;line-height:1.45}
+.ls2-dots{display:flex;gap:6px;margin:13px 0}.ls2-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28)}
+.ls2-dots i.on{background:#ffd27a;transform:scale(1.25)}
+.ls2-tut-btns{display:flex;gap:10px}.ls2-tut-btns .btn{flex:1}
+.ls2-ausbildung{margin:10px 0;padding:13px;border-radius:18px;background:linear-gradient(135deg,rgba(63,142,219,.20),rgba(53,196,141,.16));border:1px solid rgba(63,142,219,.35);color:inherit;text-align:left}
+.ls2-aus-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ls2-aus-head b{font-size:16px}.ls2-aus-head span{font-weight:800;text-align:right}
+.ls2-bar{height:9px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden;margin:9px 0}
+.ls2-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3f8edb,#35c48d)}
+.ls2-ausbildung p{margin:6px 0;font-size:13px;line-height:1.4}
+.ls2-open{font-weight:800}.ls2-jobs{opacity:.92}
+.kidw .ls2-ausbildung{background:rgba(255,248,235,.92);color:#2b2118;border-color:rgba(180,154,94,.4)}

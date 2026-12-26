@@ -15,3 +15,76 @@
 .k2warn{background:rgba(229,64,74,.16)!important;color:#B71C2E!important}
 .k2koop .t small{display:block}
 .k2koop .t b small{display:inline;opacity:.75;font-weight:600}
+
+
+/* Klick wie Instagram/TikTok: Stories, Post-/Reel-Karten, Profil-Grid.
+   Likes/Kommentare stehen pro Post an der Karte, keine Summen im Feed-Kopf. */
+.kl-tabs{border-radius:999px!important;padding:4px}
+.kl-tabs button{border-radius:999px!important;font-size:14px;padding:0 2px}
+.kl-feedhead{display:flex;align-items:baseline;justify-content:space-between;padding:2px 4px 0}
+.kl-feedhead b{font-size:26px;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#F08A24,#E5407A,#8E63D6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kl-feedhead span{font-weight:800;color:var(--muted);font-size:14px}
+.kl-stories{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 12px;scrollbar-width:none}
+.kl-stories::-webkit-scrollbar{display:none}
+.kl-story{flex:0 0 auto;width:70px;text-align:center;position:relative}
+.kl-ring{display:grid;place-items:center;width:58px;height:58px;margin:0 auto;border-radius:50%;padding:3px;background:linear-gradient(135deg,#FF9A4C,#E5407A,#8E63D6);flex:none}
+.kl-ring.sm{width:40px;height:40px;padding:2px;margin:0}
+.kl-ring.big{width:82px;height:82px;margin:0}
+.kl-ring.own{background:var(--line)}
+.kl-story.fresh .kl-ring{box-shadow:0 6px 16px rgba(229,64,122,.35)}
+.kl-ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:light-dark(#FFFFFF,#241E33);font-style:normal;font-weight:900;color:light-dark(#C2185B,#FF9EBB);border:2px solid light-dark(#FFFFFF,#241E33);overflow:hidden;font-size:15px}
+.kl-ring i svg{display:block;border-radius:50%}
+.kl-story small{display:block;margin-top:4px;font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kl-story em{position:absolute;top:-2px;right:2px;background:#E5407A;color:#fff;font-size:9px;font-style:normal;font-weight:900;padding:2px 6px;border-radius:999px;text-transform:uppercase}
+.kl-story em.plus{top:auto;bottom:16px;right:6px;width:20px;height:20px;padding:0;display:grid;place-items:center;font-size:15px;border:2px solid var(--card)}
+.kl-post{margin-bottom:14px;border-radius:22px}
+.kl-post header{gap:10px}
+.kl-ph{flex:1;min-width:0}
+.kl-ph b,.kl-ph small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kl-dots{color:var(--muted);font-weight:900;letter-spacing:2px;flex:none}
+.kl-viral{background:#E5407A;color:#fff;font-size:10px;font-weight:900;padding:1px 7px;border-radius:999px;vertical-align:2px}
+.kl-actions{display:flex;align-items:center;gap:14px;padding:2px 0 4px}
+.kl-act{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:4px 2px;color:var(--ink);font:inherit;cursor:pointer}
+.kl-act small{font-weight:800;font-size:13px;color:var(--muted)}
+.kl-act:disabled{cursor:default;opacity:1}
+.kl-save{margin-left:auto}
+.kl-ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.kl-ic.on{fill:#E5407A;stroke:#E5407A}
+.kl-save .kl-ic.on{fill:var(--ink);stroke:var(--ink)}
+.kl-post .likes{font-size:15px}
+.kl-reactnote{display:block;margin-top:6px;color:var(--muted);font-weight:600;font-size:13px}
+.kl-connectbtn{margin-top:8px}
+.kl-reelmedia{position:relative}
+.kl-reelmedia .reelart{height:320px}
+.kl-play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.kl-play .kl-ic{width:58px;height:58px;fill:rgba(255,255,255,.92);stroke:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+.kl-views{position:absolute;left:12px;bottom:10px;color:#fff;font-weight:900;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.kl-pava{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#FF9A4C,#E5407A);color:#fff;font-weight:900;flex:none}
+.kl-privnote{background:rgba(229,64,122,.12);border-radius:14px;padding:9px 12px;font-weight:700}
+/* Profil wie Instagram: Avatar + Zahlen, Bio, Buttons, Grid */
+.kl-prof{border-radius:26px;background:var(--card);color:var(--ink);box-shadow:0 8px 24px rgba(30,24,40,.08);padding:16px}
+.kl-prof .kl-top{gap:16px}
+.kl-prof .kl-stats{flex:1;background:none;padding:0}
+.kl-prof .kl-stats b{font-size:19px}
+.kl-prof .kl-stats small{color:var(--muted);font-size:13px}
+.kl-bio{display:flex;flex-direction:column;gap:1px;font-size:14px}
+.kl-bio b{font-size:16px}
+.kl-bio small{color:var(--muted);font-weight:700}
+.kl-biotrust{color:var(--muted);font-weight:600;font-size:13px}
+.kl-prof .kl-prog{background:var(--line);height:6px}
+.kl-prof .kl-prog i{background:linear-gradient(90deg,#FF9A4C,#E5407A,#8E63D6)}
+.kl-profbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kl-prof .kl-next{color:var(--muted);font-size:13px}
+.kl-gridhead{display:flex;justify-content:center;gap:44px;padding:4px 0 8px;font-weight:800;color:var(--muted)}
+.kl-gridhead span{display:inline-flex;align-items:center;gap:6px}
+.kl-gridhead .kl-ic{width:19px;height:19px}
+.kl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-radius:18px;overflow:hidden;margin-bottom:14px}
+.kl-tile{position:relative;border:0;padding:0;background:var(--soft);aspect-ratio:1;cursor:pointer;overflow:hidden;min-width:0}
+.kl-tile .art{width:100%;height:100%}
+.kl-tilemeta{position:absolute;left:7px;bottom:6px;display:inline-flex;align-items:center;gap:4px;color:#fff;font-weight:900;font-size:12px;text-shadow:0 1px 6px rgba(0,0,0,.65)}
+.kl-gridempty{text-align:center;padding:14px 10px 18px}
+.post{border-radius:22px}
+.pcard2{border-radius:20px}
+.kl-postbar{border:1px solid rgba(229,64,122,.4);background:linear-gradient(135deg,rgba(240,138,36,.14),rgba(229,64,122,.14))}
+.kl-suggest .t{min-width:0}
+.kl-suggest b,.kl-suggest small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}

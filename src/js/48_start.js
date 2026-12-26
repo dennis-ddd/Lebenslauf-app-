@@ -125,7 +125,7 @@ function stFlashback(){const freund=esc((p.friend||'Jonas').split(' ')[0]),liebe
    '<div class="st-rbi st-rbi-neu" style="animation-delay:.75s"><span>📲</span><div><b>18 Jahre · Dein Smartphone</b><small>Alle Apps, deine Stadt, dein Leben.</small></div></div></div>'+
    '<p class="st-people">👩‍👦 Mama &amp; Papa · 🧑‍🤝‍🧑 '+freund+' · 💛 '+liebe+' · 🔓 Ein Versprechen wartet noch</p>'+
    '<p class="st-now"><b>Jetzt beginnt dein Leben.</b></p>';
-  stQueue.unshift(()=>{if(!stOverlay(html,[{label:'📲 Handy entsperren',haupt:true,fn:()=>{try{sfx('big');vib([30,50,30])}catch(e){} stFirstDecision()}}]))stShowing=false});
+  stQueue.unshift(()=>{if(!stOverlay(html,[{label:'📲 Handy entsperren',haupt:true,fn:()=>{try{sfx('big');vib([30,50,30])}catch(e){} if(!(typeof ls2StartTutorial==='function'&&ls2StartTutorial()))stFirstDecision()}}]))stShowing=false});
   setTimeout(stNext,60)}
 function stFirstDecision(){const S=stEnsure();if(!S||S.firstChoice||p.age!==18)return false;
  const freund=esc((p.friend||'Jonas').split(' ')[0]);
@@ -179,8 +179,10 @@ if(typeof form!=='undefined'&&form.weg==null){form.weg='erwachsen';form.a=18}
         form.surprise=erw?'🎲 Überraschung: Du startest mit 18 — direkt ins echte Leben!':'🎲 Überraschung: Du startest von Anfang an — Kindheit erleben!'}
       else{form.weg=weg;form.a=weg==='erwachsen'?18:0;form.surprise=null}
       renderStart();
-      const go=document.getElementById('go');
-      if(go&&go.scrollIntoView)setTimeout(()=>go.scrollIntoView({behavior:'smooth',block:'center'}),60);
+      /* Kein Sprung zum Seitenanfang und nicht ans Ende: Scroll-Position
+         bleibt (51), nur sanft zur nächsten Auswahlkarte führen. */
+      const next=document.querySelector('.card.sc:not(.st-choice)');
+      if(next&&next.scrollIntoView)setTimeout(()=>next.scrollIntoView({behavior:'smooth',block:'start'}),60);
     })}
   catch(e){errLog(e,'start-choice')}
   return r}}

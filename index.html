@@ -2668,6 +2668,79 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
 .k2warn{background:rgba(229,64,74,.16)!important;color:#B71C2E!important}
 .k2koop .t small{display:block}
 .k2koop .t b small{display:inline;opacity:.75;font-weight:600}
+
+
+/* Klick wie Instagram/TikTok: Stories, Post-/Reel-Karten, Profil-Grid.
+   Likes/Kommentare stehen pro Post an der Karte, keine Summen im Feed-Kopf. */
+.kl-tabs{border-radius:999px!important;padding:4px}
+.kl-tabs button{border-radius:999px!important;font-size:14px;padding:0 2px}
+.kl-feedhead{display:flex;align-items:baseline;justify-content:space-between;padding:2px 4px 0}
+.kl-feedhead b{font-size:26px;font-weight:900;letter-spacing:-.02em;background:linear-gradient(90deg,#F08A24,#E5407A,#8E63D6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.kl-feedhead span{font-weight:800;color:var(--muted);font-size:14px}
+.kl-stories{display:flex;gap:14px;overflow-x:auto;padding:8px 2px 12px;scrollbar-width:none}
+.kl-stories::-webkit-scrollbar{display:none}
+.kl-story{flex:0 0 auto;width:70px;text-align:center;position:relative}
+.kl-ring{display:grid;place-items:center;width:58px;height:58px;margin:0 auto;border-radius:50%;padding:3px;background:linear-gradient(135deg,#FF9A4C,#E5407A,#8E63D6);flex:none}
+.kl-ring.sm{width:40px;height:40px;padding:2px;margin:0}
+.kl-ring.big{width:82px;height:82px;margin:0}
+.kl-ring.own{background:var(--line)}
+.kl-story.fresh .kl-ring{box-shadow:0 6px 16px rgba(229,64,122,.35)}
+.kl-ring i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;background:light-dark(#FFFFFF,#241E33);font-style:normal;font-weight:900;color:light-dark(#C2185B,#FF9EBB);border:2px solid light-dark(#FFFFFF,#241E33);overflow:hidden;font-size:15px}
+.kl-ring i svg{display:block;border-radius:50%}
+.kl-story small{display:block;margin-top:4px;font-weight:700;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kl-story em{position:absolute;top:-2px;right:2px;background:#E5407A;color:#fff;font-size:9px;font-style:normal;font-weight:900;padding:2px 6px;border-radius:999px;text-transform:uppercase}
+.kl-story em.plus{top:auto;bottom:16px;right:6px;width:20px;height:20px;padding:0;display:grid;place-items:center;font-size:15px;border:2px solid var(--card)}
+.kl-post{margin-bottom:14px;border-radius:22px}
+.kl-post header{gap:10px}
+.kl-ph{flex:1;min-width:0}
+.kl-ph b,.kl-ph small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kl-dots{color:var(--muted);font-weight:900;letter-spacing:2px;flex:none}
+.kl-viral{background:#E5407A;color:#fff;font-size:10px;font-weight:900;padding:1px 7px;border-radius:999px;vertical-align:2px}
+.kl-actions{display:flex;align-items:center;gap:14px;padding:2px 0 4px}
+.kl-act{display:inline-flex;align-items:center;gap:5px;background:none;border:0;padding:4px 2px;color:var(--ink);font:inherit;cursor:pointer}
+.kl-act small{font-weight:800;font-size:13px;color:var(--muted)}
+.kl-act:disabled{cursor:default;opacity:1}
+.kl-save{margin-left:auto}
+.kl-ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.kl-ic.on{fill:#E5407A;stroke:#E5407A}
+.kl-save .kl-ic.on{fill:var(--ink);stroke:var(--ink)}
+.kl-post .likes{font-size:15px}
+.kl-reactnote{display:block;margin-top:6px;color:var(--muted);font-weight:600;font-size:13px}
+.kl-connectbtn{margin-top:8px}
+.kl-reelmedia{position:relative}
+.kl-reelmedia .reelart{height:320px}
+.kl-play{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.kl-play .kl-ic{width:58px;height:58px;fill:rgba(255,255,255,.92);stroke:none;filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+.kl-views{position:absolute;left:12px;bottom:10px;color:#fff;font-weight:900;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.kl-pava{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#FF9A4C,#E5407A);color:#fff;font-weight:900;flex:none}
+.kl-privnote{background:rgba(229,64,122,.12);border-radius:14px;padding:9px 12px;font-weight:700}
+/* Profil wie Instagram: Avatar + Zahlen, Bio, Buttons, Grid */
+.kl-prof{border-radius:26px;background:var(--card);color:var(--ink);box-shadow:0 8px 24px rgba(30,24,40,.08);padding:16px}
+.kl-prof .kl-top{gap:16px}
+.kl-prof .kl-stats{flex:1;background:none;padding:0}
+.kl-prof .kl-stats b{font-size:19px}
+.kl-prof .kl-stats small{color:var(--muted);font-size:13px}
+.kl-bio{display:flex;flex-direction:column;gap:1px;font-size:14px}
+.kl-bio b{font-size:16px}
+.kl-bio small{color:var(--muted);font-weight:700}
+.kl-biotrust{color:var(--muted);font-weight:600;font-size:13px}
+.kl-prof .kl-prog{background:var(--line);height:6px}
+.kl-prof .kl-prog i{background:linear-gradient(90deg,#FF9A4C,#E5407A,#8E63D6)}
+.kl-profbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kl-prof .kl-next{color:var(--muted);font-size:13px}
+.kl-gridhead{display:flex;justify-content:center;gap:44px;padding:4px 0 8px;font-weight:800;color:var(--muted)}
+.kl-gridhead span{display:inline-flex;align-items:center;gap:6px}
+.kl-gridhead .kl-ic{width:19px;height:19px}
+.kl-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;border-radius:18px;overflow:hidden;margin-bottom:14px}
+.kl-tile{position:relative;border:0;padding:0;background:var(--soft);aspect-ratio:1;cursor:pointer;overflow:hidden;min-width:0}
+.kl-tile .art{width:100%;height:100%}
+.kl-tilemeta{position:absolute;left:7px;bottom:6px;display:inline-flex;align-items:center;gap:4px;color:#fff;font-weight:900;font-size:12px;text-shadow:0 1px 6px rgba(0,0,0,.65)}
+.kl-gridempty{text-align:center;padding:14px 10px 18px}
+.post{border-radius:22px}
+.pcard2{border-radius:20px}
+.kl-postbar{border:1px solid rgba(229,64,122,.4);background:linear-gradient(135deg,rgba(240,138,36,.14),rgba(229,64,122,.14))}
+.kl-suggest .t{min-width:0}
+.kl-suggest b,.kl-suggest small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* Neue Karrieren: Handwerk, Sport, Politik */
 .nkhero{background:linear-gradient(150deg,rgba(242,140,40,.16),rgba(180,83,9,.10));border:1px solid rgba(242,140,40,.35)}
 .nkcard{border:1px solid rgba(59,178,115,.30)}
@@ -2856,6 +2929,42 @@ body.cityfull #city{position:fixed!important;inset:0!important;height:auto!impor
   body.tb:not(.cityfull) #city{flex:none!important;height:calc(100dvh - 218px)!important;min-height:380px!important}
   body.sd-2d #sd-map{width:68px;height:68px;bottom:52px}
 }
+/* Leute vergessen nichts · Stadt reagiert */
+.ls-memory{color:#2b2118;margin:10px 0;padding:10px;border-radius:14px;background:rgba(255,248,235,.72);border:1px solid rgba(180,154,94,.28)}
+.ls-memory p{margin:6px 0;font-size:13px;line-height:1.35}
+.ls-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.ls-chip{font-size:11px;font-weight:800;padding:4px 8px;border-radius:999px;background:#fff;border:1px solid var(--line)}
+.ls-chip.good{background:#e9f7ee}.ls-chip.bad{background:#fdecec}
+.ls-bad{color:#9b2c2c;font-weight:700}.ls-good{color:#276749;font-weight:700}
+.ls-grudge{font-weight:800;color:#9b2c2c}
+.ls-city .ls-talk{font-size:17px;font-weight:900;line-height:1.3;margin:8px 0}
+.ls-districts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.ls-dist{color:inherit;padding:9px;border-radius:13px;background:rgba(255,255,255,.66);border:1px solid var(--line);min-width:0}
+.ls-dist b{display:block;font-size:13px}.ls-dist span{display:block;font-weight:800;font-size:12px}
+.ls-dist small{display:block;color:var(--muted);font-size:11px;line-height:1.3;overflow-wrap:anywhere}
+@media(max-width:380px){.ls-districts{grid-template-columns:1fr}}
+/* Start ohne Sprung, Stadt-Mini-Tutorial, Ausbildung auf dem Handy */
+.ls2-progress{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 11px;margin:10px 0;border-radius:16px;background:rgba(20,16,32,.88);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
+.ls2-progress span{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;opacity:.72}
+.ls2-progress span i{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.16);font-style:normal}
+.ls2-progress span.done{opacity:1;color:#8ef0b3}.ls2-progress span.done i{background:#2f9e5f;color:#fff}
+.ls2-progress b{margin-left:auto;font-size:11px}
+.ls2-selected{outline:3px solid #35c48d!important;outline-offset:2px;box-shadow:0 0 0 5px rgba(53,196,141,.18)}
+.ls2-tut{position:fixed;left:12px;right:12px;bottom:92px;z-index:80;display:flex;justify-content:center;pointer-events:none}
+.ls2-tut-card{pointer-events:auto;width:min(430px,100%);padding:16px;border-radius:22px;background:rgba(24,18,38,.94);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 50px rgba(0,0,0,.38)}
+.ls2-tut-card small{font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:#ffd27a}
+.ls2-tut-card h2{margin:6px 0;font-size:24px}.ls2-tut-card p{margin:0;line-height:1.45}
+.ls2-dots{display:flex;gap:6px;margin:13px 0}.ls2-dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28)}
+.ls2-dots i.on{background:#ffd27a;transform:scale(1.25)}
+.ls2-tut-btns{display:flex;gap:10px}.ls2-tut-btns .btn{flex:1}
+.ls2-ausbildung{margin:10px 0;padding:13px;border-radius:18px;background:linear-gradient(135deg,rgba(63,142,219,.20),rgba(53,196,141,.16));border:1px solid rgba(63,142,219,.35);color:inherit;text-align:left}
+.ls2-aus-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.ls2-aus-head b{font-size:16px}.ls2-aus-head span{font-weight:800;text-align:right}
+.ls2-bar{height:9px;border-radius:999px;background:rgba(127,127,127,.25);overflow:hidden;margin:9px 0}
+.ls2-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#3f8edb,#35c48d)}
+.ls2-ausbildung p{margin:6px 0;font-size:13px;line-height:1.4}
+.ls2-open{font-weight:800}.ls2-jobs{opacity:.92}
+.kidw .ls2-ausbildung{background:rgba(255,248,235,.92);color:#2b2118;border-color:rgba(180,154,94,.4)}
 </style>
 </head>
 <body>
@@ -3235,8 +3344,32 @@ function postArt(po){const ty=po.ty,seed=po.id!=null?po.id:(po.cap||'')+'|'+po.a
 }
 function pk0(arr,seed){return arr[klHash(seed)%arr.length]}
 const HEART='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" fill="#E5527A"/></svg>';
-function postCard(po,inDlg){return '<article class="post'+(inDlg?' dlgpost':'')+'"><header><span class="pav">'+avatarSvg(po.a,36)+'</span><span><b>'+esc(p.sm.h)+'</b><small>Alter '+po.a+(po.viral?' · viral':'')+'</small></span></header>'+postArt(po)+
-  '<div class="pbody"><div class="likes">'+HEART+'<b>'+kfmt(po.likes)+'</b> Likes · '+(po.nf>=0?'+':'')+kfmt(po.nf)+' Follower</div><p><b>'+esc(p.sm.h)+'</b> '+esc(po.cap)+'</p>'+po.com.map(c=>'<p class="com"><b>'+esc(c[0])+'</b> '+esc(c[1])+'</p>').join('')+'</div></article>'}
+/* Aktions-Icons wie in bekannten Social Apps: Herz, Kommentar, Teilen, Speichern */
+const KL_IC={
+heart:'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+comment:'M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z',
+share:'M22 2L11 13M22 2l-7 20-4-9-9-4z',
+save:'M6 3h12v18l-6-4.5L6 21z',
+play:'M8 5v14l11-7z',
+grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'};
+function klIc(n,filled){return '<svg class="kl-ic'+(filled?' on':'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+KL_IC[n]+'"/></svg>'}
+function klSaved(key){return !!(p.sm&&p.sm.priv&&p.sm.priv.saved&&p.sm.priv.saved[key])}
+/* Aktionszeile unter jedem Post/Reel. Herz ist bei fremden Posts der
+   Reagieren-Knopf (Beziehung), Teilen/Speichern wirken wirklich (Toast bzw.
+   gespeicherter Zustand), Kommentar zeigt die Zahl pro Post. */
+function klActions(o){const saved=klSaved(o.key);
+  const heart=o.heartAct?'<button class="kl-act" data-a="'+o.heartAct+'" data-g="'+esc(o.heartArg)+'" aria-label="Reagieren" aria-pressed="'+!!o.liked+'"'+(o.liked||p.prison?' disabled':'')+'>'+klIc('heart',o.liked)+'</button>'
+    :'<span class="kl-act" aria-hidden="true">'+klIc('heart',o.liked)+'</span>';
+  return '<div class="kl-actions">'+heart+
+    '<span class="kl-act" aria-label="'+o.comments+' Kommentare">'+klIc('comment')+'<small>'+kfmt(o.comments)+'</small></span>'+
+    '<button class="kl-act" data-a="klshare" data-g="'+esc(o.key)+'" aria-label="Teilen">'+klIc('share')+'</button>'+
+    '<button class="kl-act kl-save" data-a="klsave" data-g="'+esc(o.key)+'" aria-label="'+(saved?'Gespeichert':'Speichern')+'" aria-pressed="'+saved+'">'+klIc('save',saved)+'</button></div>'}
+const klWhen=a=>a===p.age?'dieses Jahr':'mit '+a+' Jahren';
+function postCard(po,inDlg){const com=po.com||[];
+  return '<article class="post kl-post'+(inDlg?' dlgpost':'')+'"><header><span class="kl-ring sm"><i>'+avatarSvg(po.a,34)+'</i></span><span class="kl-ph"><b>'+esc(p.sm.h)+(po.viral?' <span class="kl-viral">viral</span>':'')+'</b><small>'+klWhen(po.a)+'</small></span><span class="kl-dots" aria-hidden="true">•••</span></header>'+postArt(po)+
+  '<div class="pbody">'+klActions({key:'post:'+(po.id!=null?po.id:po.cap),liked:true,comments:com.length})+
+  '<div class="likes"><b>'+kfmt(po.likes)+' Likes</b></div><p><b>'+esc(p.sm.h)+'</b> '+esc(po.cap)+'</p>'+
+  com.map(c=>'<p class="com"><b>'+esc(c[0])+'</b> '+esc(c[1])+'</p>').join('')+'</div></article>'}
 function vidRow(v){const V=VIDT[v.g],seed=v.g+'|'+v.t+'|'+v.a+'|'+v.views;
   return '<div class="vrow"><div class="thumb">'+klSvg(v.g,seed,'v'+klHash(seed),'thumbart')+
   '<svg class="thumbplay" viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#000" opacity=".38"/><path d="M10 8l6 4-6 4z" fill="#fff"/></svg><span>'+V.n+'</span></div><div><b>'+esc(v.t)+'</b><small>'+kfmt(v.views)+' Aufrufe · +'+kfmt(v.ns)+' Abos · Alter '+v.a+(v.viral?' · viral':'')+'</small></div></div>'}
@@ -4226,7 +4359,7 @@ const STUDIO={merch:['Merch-Kollektion','Shirts, Hoodies, Tassen mit deinem Name
 cutter:['Cutter/in','Schneidet deine Videos: 1,5× Aufrufe.',0,12000],manager:['Manager/in','Verhandelt für dich: +1 Sponsor-Platz und +20 % Sponsorengeld, nimmt dafür 15 %.',0,0]};
 let chSub='live',chFmt='immer';
 function ensureSm(){const sm=p.sm;if(!sm)return;if(sm.pl==null){sm.pl=6;sm.vl=3;sm.mood='echt';sm.spon=[];sm.studio={};sm.nposts=sm.posts.length;sm.follows=R(80,300);sm.earn=0}
-  if(!sm.ch)sm.ch=null;}
+  if(!sm.ch)sm.ch=null;if(!sm.priv||typeof sm.priv!=='object')sm.priv={react:{},follow:{},saved:{},posted:{}};if(!sm.priv.react)sm.priv.react={};if(!sm.priv.follow)sm.priv.follow={};if(!sm.priv.saved)sm.priv.saved={};if(!sm.priv.posted)sm.priv.posted={};}
 const postBudget=()=>6+(p.job&&p.job.id==='influ'?2:0),streamBudget=()=>4+(p.job&&p.job.id==='influ'?2:0);
 function smJoin(){if(p.sm||p.age<13)return;p.sm={h:'@'+(p.first+'.'+p.last).toLowerCase().replace(/[^a-z0-9äöüß.]/g,''),fol:R(20,60),likes:0,subs:0,views:0,yv:0,posts:[],vids:[],streams:[],trust:80,deals:[],dyr:0,active:false,nf:0,pl:postBudget(),vl:3,mood:'echt',spon:[],studio:{},nposts:0,follows:R(80,300),earn:0,ch:null}}
 function smMult(){return (p.job&&p.job.id==='influ'?1.5:1)*(p.sm.trust/80)}
@@ -4242,10 +4375,11 @@ function doPost(type){const T=POSTT[type],sm=p.sm;if(!sm||p.prison||(T.need&&!T.
   if((m==='wild'&&ch(.08))||(T.warn&&ch(.05))){nf=-Math.round(sm.fol*.06);sm.trust=Math.max(10,sm.trust-8);note='Shitstorm in den Kommentaren!';add('gl',-4)}
   smGain(nf);sm.likes+=Math.max(0,likes);sm.active=true;add('gl',R(1,3));
   const post={ty:type,cap:fillT(pick(T.cap))+' '+T.tag,likes:Math.max(0,likes),nf,a:p.age,viral,com:(()=>{const c=shuffle(COMS.slice());return shuffle(FANS.slice()).slice(0,2).map((f,i)=>[f,c[i]])})(),id:R(1,1e9)};
+  const priv=klPrivateReaction(type,note);if(priv)post.com.unshift(priv.com);
   sm.posts.unshift(post);sm.posts=sm.posts.slice(0,15);
   if(viral){ach('viral');msg('freund','Alter, dein Post ist überall!! '+kfmt(likes)+' Likes!')}
   log('Neuer Post ('+T.n+'): '+kfmt(likes)+' Likes, '+(nf>=0?'+':'')+kfmt(nf)+' Follower.'+(viral?' Viral!':''));checkAch();save();render();
-  htmlDialog('<h2>'+(note?'Autsch!':viral?'Viral gegangen!':'Gepostet!')+'</h2>'+(note?'<p>'+note+'</p>':'')+postCard(post,true)+'<div class="gain"><span><b>'+(nf>=0?'+':'')+kfmt(nf)+'</b>Follower</span><span><b>'+kfmt(likes)+'</b>Likes</span>'+(trend?'<span><b>2×</b>Trend</span>':'')+'</div>','Weiter');
+  htmlDialog('<h2>'+(note?'Autsch!':viral?'Viral gegangen!':'Gepostet!')+'</h2>'+(note?'<p>'+note+'</p>':'')+(priv?'<p class="kl-privnote">'+esc(priv.txt)+'</p>':'')+postCard(post,true)+'<div class="gain"><span><b>'+(nf>=0?'+':'')+kfmt(nf)+'</b>Follower</span><span><b>'+kfmt(likes)+'</b>Likes</span>'+(trend?'<span><b>2×</b>Trend</span>':'')+'</div>','Weiter');
 }
 function doVideo(g){const V=VIDT[g],sm=p.sm;if(!sm||p.prison||!sm.ch)return;ensureSm();
   if(!(p.items.includes('handy')||p.items.includes('kamera')||p.items.includes('laptop'))){toast('Du brauchst ein Smartphone, eine Kamera oder einen Laptop aus dem Shop.');return}
@@ -4297,29 +4431,240 @@ function smYear(){const sm=p.sm;if(!sm)return 0;ensureSm();let inc=0;
   sm.deals=[];if(sm.fol>=1000){const n=R(1,2);shuffle(BRANDS.slice()).slice(0,n).forEach(b=>sm.deals.push({b:b[0],pr:b[1],pay:Math.round(sm.fol*R(4,12)/1000)*10+50}));sm.nf+=n}
   return inc;
 }
+function bestPost(){const sm=p.sm;let best=null,bs=-1;
+  PORDER.filter(k=>POSTT[k]).forEach(k=>{const P=POSTT[k];if(P.need&&!P.need())return;
+    const sc=postQ(k)*moodF(sm.mood,k)*(p.trend===k?2:1);if(sc>bs){bs=sc;best=k}});
+  return best}
 function qbars(q,col){const n=Math.round(clamp(q,0,1)*5);return '<span class="qb">'+[0,1,2,3,4].map(i=>'<i style="background:'+(i<n?col:'var(--line)')+'"></i>').join('')+'</span>'}
+
+
+/* --- Privatleben auf Klick: Freunde & Familie posten, reagieren wirkt auf Beziehungen --- */
+function klPeople(){if(typeof bzPeople!=='function')return[];
+  try{return bzPeople().filter(x=>!['rival','mentor'].includes(x.id)&&!String(x.id).startsWith('ex')).slice(0,6)}catch(e){return[]}}
+function klHandle(x){return '@'+String(x.n).toLowerCase().replace(/[^a-z0-9äöüß]+/g,'.').replace(/^\.|\.$/g,'')}
+function klInitials(n){return String(n).split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()}
+const KLPOST={mama:['food','Sonntagskuchen ist fertig. Wer kommt vorbei?','Der Garten blüht. Endlich.','Alte Fotos gefunden — ihr wart so klein!'],
+papa:['reise','Werkstatt-Tag. Läuft wieder alles.','Früh los, die Straße gehört uns.','Grillen am Wochenende?'],
+freund:['party','Was für eine Nacht. Mehr davon!','Neuer Lieblingssong, rauf und runter.','Spontan-Trip geplant. Wer ist dabei?'],
+partner:['paar','Mein Lieblingsmensch und ich.','Kaffee, Sonne, gute Gespräche.','Heute einfach mal dankbar.'],
+kid:['selfie','Neuer Rekord!','Bestes Wochenende seit langem.','Habt ihr das auch gesehen?'],
+sib:['meme','Familienchat eskaliert wieder.','Alte Geschichten, neue Lacher.','Wer erinnert sich noch daran?'],
+fk:['reise','Lange nichts gehört — Grüße aus der Ferne!','Neues Kapitel, neue Stadt.','Man sieht sich. Hoffentlich bald.']};
+function klPersonPost(x){const kind=x.id.startsWith('kid')?'kid':x.id.startsWith('sib')?'sib':x.id.startsWith('fk:')?'fk':x.id;
+  const o=p.bz&&p.bz.people?p.bz.people[x.id]:null;
+  const mem=o?(o.mem||[]).filter(m=>m.a>=p.age-1).sort((a,b)=>b.a-a.a||Math.abs(b.v)-Math.abs(a.v))[0]:null;
+  const P=KLPOST[kind]||KLPOST.fk,h=klHash(x.id+':'+p.age+':'+(p.seed||0));
+  let cap,when;
+  if(mem&&mem.a===p.age){when='gerade eben · mit dir';
+    cap=mem.v>=0?'Das war ein schöner Moment mit dir: '+mem.t+'.':'Manchmal ist es nicht leicht. '+mem.t+'.'}
+  else if(mem){when='letztes Jahr · mit dir';
+    cap=mem.v>=0?'Ich denke noch gern daran: '+mem.t+'.':'Das sitzt noch: '+mem.t+'.'}
+  else{when='diese Woche';cap=P[1+(h%(P.length-1))]}
+  return {x,ty:P[0],cap,when,likes:12+(h%180),fresh:!!(mem&&mem.a===p.age)}}
+function klFollowed(x){ensureSm();return !!(p.sm.priv.follow&&p.sm.priv.follow[x.id])}
+function klStories(){const L=klPeople().filter(klFollowed);
+  /* Eigene Story immer zuerst, danach nur Leute, denen man folgt */
+  return '<div class="kl-stories" aria-label="Stories">'+
+    '<div class="kl-story own"><span class="kl-ring own"><i>'+avatarSvg(p.age,48)+'</i></span><small>Deine Story</small><em class="plus">+</em></div>'+
+    L.map(x=>{const pp=klPersonPost(x);
+    return '<div class="kl-story'+(pp.fresh?' fresh':'')+'"><span class="kl-ring"><i>'+esc(klInitials(x.n))+'</i></span><small>'+esc(String(x.n).split(' ')[0])+'</small>'+(pp.fresh?'<em>neu</em>':'')+'</div>'}).join('')+
+    (typeof klConnectStories==='function'?klConnectStories():'')+'</div>'}
+function klPeopleFeed(){const all=klPeople();if(!all.length)return '';
+  const L=all.filter(klFollowed),rest=all.filter(x=>!klFollowed(x));
+  const posts=L.map(klPersonPost).sort((a,b)=>(b.fresh-a.fresh)||b.likes-a.likes).slice(0,4);
+  let h=posts.map(pp=>{const x=pp.x,reacted=p.sm.priv.react[x.id]===p.age,hh=klHash(x.id+':'+p.age);
+    const comments=4+hh%36,fan=FANS[hh%FANS.length],com=COMS[(hh>>>3)%COMS.length];
+    return '<article class="post kl-post kl-ppost"><header><span class="kl-ring sm"><i>'+esc(klInitials(x.n))+'</i></span><span class="kl-ph"><b>'+esc(klHandle(x))+'</b><small>'+esc(x.n)+' · '+esc(x.role)+' · '+pp.when+'</small></span><span class="kl-dots" aria-hidden="true">•••</span></header>'+
+    klSvg(pp.ty,x.id+':'+p.age,'kp'+klHash(x.id+p.age),'art')+
+    '<div class="pbody">'+klActions({key:'person:'+x.id+':'+p.age,heartAct:'klreact',heartArg:x.id,liked:reacted,comments})+
+    '<div class="likes"><b>'+kfmt(pp.likes+(reacted?1:0))+' Likes</b></div><p><b>'+esc(klHandle(x))+'</b> '+esc(pp.cap)+'</p>'+
+    '<p class="com"><b>'+esc(fan)+'</b> '+esc(com)+'</p>'+
+    '<small class="kl-reactnote">'+(reacted?'Das hat '+esc(String(x.n).split(' ')[0])+' gefreut. Beziehung +2.':'Tippe aufs Herz: Reagieren stärkt eure Beziehung.')+'</small></div></article>'}).join('');
+  return h}
+/* Vorschläge ans Feed-Ende, wie bei Instagram */
+function klSuggest(){const rest=klPeople().filter(x=>!klFollowed(x));if(!rest.length)return '';
+  return '<h3 class="sec">Deine Leute finden</h3><p class="note">Folge Freunden und Familie, dann erscheinen ihre Posts und Stories in deinem Feed.</p>'+rest.map(x=>'<section class="card sprow"><span class="kl-pava">'+esc(klInitials(x.n))+'</span><div class="ct"><b>'+esc(x.n)+'</b><small>'+esc(klHandle(x))+' · '+esc(x.role)+'</small></div><button class="btn o" data-a="klfollow" data-g="'+esc(x.id)+'">Folgen</button></section>').join('')}
+/* Reel-Karte im Feed: hohes Video-Feld mit Play-Zeichen, Aufrufe statt Summe */
+function klReelCard(v,i){const V=VIDT[v.g],seed=v.g+'|'+v.t+'|'+v.a+'|'+v.views,hh=klHash(seed);
+  return '<article class="post kl-post kl-reel"><header><span class="kl-ring sm"><i>'+avatarSvg(v.a,34)+'</i></span><span class="kl-ph"><b>'+esc(p.sm.h)+'</b><small>Reel · '+V.n+' · '+klWhen(v.a)+'</small></span><span class="kl-dots" aria-hidden="true">•••</span></header>'+
+  '<div class="kl-reelmedia">'+klSvg(v.g,seed,'kr'+hh,'art reelart')+'<span class="kl-play">'+klIc('play',true)+'</span><span class="kl-views">▶ '+kfmt(v.views)+'</span></div>'+
+  '<div class="pbody">'+klActions({key:'reel:'+i+':'+v.t,liked:true,comments:3+hh%48})+
+  '<div class="likes"><b>'+kfmt(v.views)+' Aufrufe</b></div><p><b>'+esc(p.sm.h)+'</b> '+esc(v.t)+'</p></div></article>'}
+/* Profil-Grid wie bei Instagram: eigene Posts und Reels, 3 Spalten */
+function klGrid(){const sm=p.sm,tiles=[];
+  sm.posts.forEach((po,i)=>tiles.push({a:po.a,html:'<button class="kl-tile" data-a="klopen" data-g="p'+i+'" aria-label="Post öffnen: '+esc(po.cap)+'">'+postArt(po)+'<span class="kl-tilemeta">'+HEART.replace('18','13').replace('18','13')+kfmt(po.likes)+'</span></button>'}));
+  (sm.vids||[]).forEach((v,i)=>{const seed=v.g+'|'+v.t+'|'+v.a+'|'+v.views;
+    tiles.push({a:v.a,html:'<button class="kl-tile" data-a="klopen" data-g="v'+i+'" aria-label="Reel öffnen: '+esc(v.t)+'">'+klSvg(v.g,seed,'kg'+klHash(seed),'art tileart')+'<span class="kl-tilemeta">▶ '+kfmt(v.views)+'</span></button>'})});
+  tiles.sort((x,y)=>y.a-x.a);
+  return '<div class="kl-gridhead"><span>'+klIc('grid')+' Posts</span><span>'+klIc('play')+' Reels</span></div>'+
+    (tiles.length?'<div class="kl-grid">'+tiles.slice(0,18).map(t=>t.html).join('')+'</div>'
+      :'<p class="note kl-gridempty">Noch keine Posts. Dein erster Post landet hier im Grid — leg unten los!</p>')}
+/* --- Connects: Ereignisse aus vorhandenen Systemen, freiwillig posten ---
+   Keine neuen Inseln/Währungen: Stadtfest (p.fest), Zeitung (p.news),
+   Sport (p.spo/Turniere), Familie (Beziehungs-Erinnerungen), Karriere
+   (p.job), Casino (p.yr.casino, Spielgeld). Stadt/Zeitung/Verein posten
+   von sich aus über dich im Feed; DEIN Post entsteht nur, wenn du auf
+   „Posten“ tippst (Vorschlag im Feed + kleiner Button in der Quell-App).
+   Geld läuft über das vorhandene Klick-Einkommen (p.money, sm.earn,
+   p.yr.social wie Deals/Spenden): 2 Cent pro Like, Sponsor-Bonus obendrauf.
+   Ehrlich klein bei wenig Followern, mehr bei Reichweite. */
+function klPostPay(likes){const sm=p.sm,spon=sm&&sm.spon?Math.min(3,sm.spon.length):0;
+  return Math.max(0,Math.round(likes*.02*(1+spon*.25)*((sm?sm.trust:80)/80)))}
+function klConnects(){const L=[],sm=p.sm;if(!sm)return L;
+  const mk=(key,label,ty,ownCap,app,appLabel,mult,ext)=>{const hh=klHash(key+':'+p.age+':'+(p.seed||0));
+    const likes=Math.round((sm.fol*.06*(mult||1))+12+hh%30);
+    L.push({key,label,ty,ownCap,app,appLabel,ext:ext||null,likes,comments:3+hh%42,pay:klPostPay(likes),
+      posted:!!(sm.priv.posted&&sm.priv.posted[key]===p.age)})};
+  if(p.fest&&p.fest.a===p.age&&!p.prison)
+    mk('fest',p.fest.titel+' in der '+p.fest.ort,'party',
+      p.fest.titel+'! 🎪 Musik, Essen und die halbe Stadt ist da. #'+String(p.fest.titel).toLowerCase(),
+      'stadt','Zur Stadt',1.4,
+      {handle:'@'+String(cityName(p.seed)).toLowerCase().replace(/[^a-z0-9äöüß]+/g,'.'),name:cityName(p.seed),sub:'Stadt · dieses Jahr',
+       cap:p.fest.banner+'! Musik, Essen und die halbe Stadt ist da. Komm vorbei: '+p.fest.ort+'. #'+String(p.fest.titel).toLowerCase()});
+  const headline=(p.news||[]).find(n=>n.me&&n.a>=p.age-1);
+  if(headline)
+    mk('news','Zeitung: '+headline.t,'reise',
+      'Stehe in der Zeitung! 🗞️ „'+headline.t+'“ — danke an alle, die dabei waren.',
+      'news','Zur Zeitung',1.2,
+      {handle:'@stadtzeitung',name:'Stadtzeitung',sub:'Zeitung · '+(headline.a===p.age?'diese Woche':'letztes Jahr'),
+       cap:'🗞️ '+headline.t+(headline.x?' — '+headline.x:'')});
+  if(p.spo&&SPORTS[p.spo.s])
+    mk('sport',SPORTS[p.spo.s]+' beim '+(p.spo.club||'Verein'),'workout',
+      SPORTS[p.spo.s]+' beim '+(p.spo.club||'Verein')+': '+SLV[p.spo.lvl]+(p.spo.inj?' — gerade verletzt, aber ich komme zurück!':' — weiter geht\'s!')+' 🏅 #'+SPORTS[p.spo.s].toLowerCase(),
+      'sport','Zur Sport-App',1.1,
+      {handle:'@'+String(p.spo.club||'verein').toLowerCase().replace(/[^a-z0-9äöüß]+/g,'.'),name:p.spo.club||'Dein Verein',sub:'Sport · '+SPORTS[p.spo.s],
+       cap:(p.job&&p.job.id==='sport'?'Unser Profi ':'Unser Talent ')+p.first+' '+p.last+': '+SLV[p.spo.lvl]+', '+kfmt(p.spo.fans||0)+' Fans'+(p.spo.inj?' — gerade verletzt, gute Besserung!':' — weiter geht\'s!')+' #'+SPORTS[p.spo.s].toLowerCase()});
+  else{const t=Object.keys(TURN).find(k=>p.once&&p.once['t_'+k]===p.age);
+    if(t)mk('turnier',TURN[t][0],'workout','Beim '+TURN[t][0]+' dabei gewesen! 🏅 #sport','sport','Zur Sport-App',.8,
+      {handle:'@sport.stadt',name:'Sport in der Stadt',sub:'Turnier · dieses Jahr',
+       cap:p.first+' '+p.last+' war beim '+TURN[t][0]+' dabei. Starke Leistung! #sport'})}
+  const fam=klPeople().map(x=>{const o=p.bz&&p.bz.people?p.bz.people[x.id]:null;
+      const mem=o?(o.mem||[]).find(m=>m.a===p.age&&m.v>0):null;return mem?{x,mem}:null}).find(Boolean);
+  if(fam)mk('familie','Moment mit '+String(fam.x.n).split(' ')[0],'paar',
+    'Schöner Moment mit '+String(fam.x.n).split(' ')[0]+': '+fam.mem.t+'. ❤️ #familie','familie','Zur Familie',.9,null);
+  if(p.job&&p.age>=16&&p.job.id!=='influ')
+    mk('job',(p.job.yrs>0?p.job.yrs+' Jahre als ':'Neuer Job: ')+p.job.t,'outfit',
+      (p.job.yrs>0?p.job.yrs+' Jahre als ':'Neuer Job: ')+p.job.t+'. Läuft. #arbeit','wege','Zur Karriere',.9,null);
+  if(p.yr&&p.yr.casino>=1000&&p.age>=18)
+    mk('casino','Casino-Gewinn (Spielgeld)','luxus',
+      'Großer Abend im Casino Goldküste: '+eur(p.yr.casino)+' Spielgeld gewonnen! 🎰','casino','Zum Casino',1.3,null);
+  return L}
+/* Freiwillig posten: echter eigener Post (Feed + Profil-Grid), Geld über
+   das vorhandene Klick-Einkommen. Einmal pro Ereignis und Jahr, kein Zwang,
+   kostet keinen Post-Slot aus dem Jahresbudget. */
+function klPostEvent(key){const sm=p.sm;if(!sm||p.prison)return{ok:false};
+  ensureSm();const c=klConnects().find(x=>x.key===key);
+  if(!c||c.posted)return{ok:false,txt:'Dieses Ereignis hast du schon gepostet.'};
+  sm.priv.posted[key]=p.age;
+  const hh=klHash(key+':'+p.age),nf=Math.round(c.likes*.02);
+  const post={ty:c.ty,cap:c.ownCap,likes:c.likes,nf,a:p.age,viral:false,id:hh,
+    com:shuffle(FANS.slice()).slice(0,2).map((f,i)=>[f,COMS[(hh>>>(i*3))%COMS.length]])};
+  const priv=klPrivateReaction(c.ty,'');if(priv)post.com.unshift(priv.com);
+  sm.posts.unshift(post);sm.posts=sm.posts.slice(0,15);sm.nposts++;sm.likes+=c.likes;sm.active=true;
+  smGain(nf);
+  if(c.pay>0){p.money+=c.pay;sm.earn+=c.pay;if(p.yr)p.yr.social=(p.yr.social||0)+c.pay}
+  log('Klick: Ereignis gepostet ('+c.label+'): '+kfmt(c.likes)+' Likes'+(c.pay?', '+eur(c.pay)+' verdient':'')+'.');
+  save();render();
+  htmlDialog('<h2>Gepostet!</h2>'+(priv?'<p class="kl-privnote">'+esc(priv.txt)+'</p>':'')+postCard(post,true)+
+    '<div class="gain"><span><b>'+kfmt(c.likes)+'</b>Likes</span><span><b>+'+kfmt(nf)+'</b>Follower</span><span><b>'+eur(c.pay)+'</b>verdient</span></div>'+
+    '<p class="note">Verdient über Creator-Fonds und Sponsoren — mehr Follower, mehr Likes, mehr Geld.</p>','Weiter');
+  return{ok:true,post,pay:c.pay,likes:c.likes,nf}}
+/* Vorschlags-Karte im Feed: nur, was noch nicht gepostet ist */
+function klPostSuggest(){const L=klConnects().filter(c=>!c.posted);if(!L.length)return '';
+  return card('Aus deinem Leben — posten?','<p class="note" style="margin-bottom:6px">Freiwillig: Tippe auf Posten, dann erscheint es als dein Post im Feed und Profil. Likes bringen Geld über deine Sponsoren und den Creator-Fonds.</p>'+
+    L.map(c=>'<div class="row kl-suggest"><div class="t"><b>'+esc(c.label)+'</b><small>ca. '+kfmt(c.likes)+' Likes · ca. '+eur(c.pay)+' verdienen</small></div>'+
+      '<button class="btn sm o" data-a="klpost" data-g="'+c.key+'">Posten</button></div>').join(''))}
+/* Kleiner Button in der Quell-App (Sport, Stadt, Zeitung, Familie,
+   Karriere, Casino), solange das Ereignis noch nicht gepostet ist. */
+function klPostBar(appId){if(!p||!p.sm||p.prison)return '';
+  const c=klConnects().find(x=>x.app===appId&&!x.posted);if(!c)return '';
+  return '<section class="card kl-postbar"><div class="row" style="border:0;padding:0"><div class="t"><b>📸 '+esc(c.label)+'</b>'+
+    '<small>Auf Klick posten? ca. '+kfmt(c.likes)+' Likes · ca. '+eur(c.pay)+' verdienen</small></div>'+
+    '<button class="btn sm o" data-a="klpost" data-g="'+c.key+'">Posten</button></div></section>'}
+HOOK.on('view:app',(h,id)=>{if(!['sport','stadt','news','familie','wege','casino'].includes(id))return undefined;
+  try{const bar=klPostBar(id);if(bar){const i=h.indexOf('<section');return i>=0?h.slice(0,i)+bar+h.slice(i):bar+h}}catch(e){errLog(e,'klick-postbar')}
+  return undefined},63,'klick-postbar');
+/* Fremde Accounts (Stadt, Zeitung, Verein) posten über dich — das ist
+   kein Auto-Post von dir, dein eigener Post bleibt freiwillig. */
+function klConnectFeed(){return klConnects().filter(c=>c.ext).slice(0,3).map(c=>{const liked=p.sm.priv.react['connect:'+c.key]===p.age,hh=klHash(c.key+p.age);
+  return '<article class="post kl-post kl-connect"><header><span class="kl-ring sm"><i>'+esc(klInitials(c.ext.name))+'</i></span><span class="kl-ph"><b>'+esc(c.ext.handle)+'</b><small>'+esc(c.ext.name)+' · '+esc(c.ext.sub)+'</small></span><span class="kl-dots" aria-hidden="true">•••</span></header>'+
+  klSvg(c.ty,c.key+':'+p.age,'kc'+hh,'art')+
+  '<div class="pbody">'+klActions({key:'connect:'+c.key,heartAct:'kllike',heartArg:c.key,liked,comments:c.comments})+
+  '<div class="likes"><b>'+kfmt(c.likes+(liked?1:0))+' Likes</b></div><p><b>'+esc(c.ext.handle)+'</b> '+esc(c.ext.cap)+'</p>'+
+  '<p class="com"><b>'+esc(FANS[hh%FANS.length])+'</b> '+esc(COMS[(hh>>>3)%COMS.length])+'</p>'+
+  '<div class="kl-connectbtn"><button class="btn sm g" data-a="goto" data-g="'+c.app+'">'+c.appLabel+' →</button></div></div></article>'}).join('')}
+function klConnectStories(){const L=[];
+  if(p.fest&&p.fest.a===p.age)L.push([p.fest.titel,'🎪']);
+  if(p.spo&&SPORTS[p.spo.s])L.push([SPORTS[p.spo.s],'🏅']);
+  if((p.news||[]).some(n=>n.me&&n.a>=p.age-1))L.push(['Zeitung','🗞️']);
+  return L.map(s=>'<div class="kl-story connect"><span class="kl-ring"><i>'+s[1]+'</i></span><small>'+esc(s[0])+'</small></div>').join('')}
+function klPrivateCard(){const L=klPeople();if(!L.length)return '';
+  const fresh=L.map(klPersonPost).filter(x=>x.fresh);
+  return card('Privatleben auf Klick',
+    row('Deine Leute',L.map(x=>esc(String(x.n).split(' ')[0])+(klFollowed(x)?' ✓':'')).join(', ')+' — nur wem du folgst, erscheint im Feed')+
+    row('Aktuell',fresh.filter(x=>klFollowed(x.x)).length?fresh.filter(x=>klFollowed(x.x)).map(x=>esc(String(x.x.n).split(' ')[0])).join(', ')+' hat gerade etwas mit dir gepostet — schau in den Feed':'Folge deinen Leuten im Feed, dann taucht Aktuelles von ihnen dort auf')+
+    row('Wirkung','Auf ihre Posts reagieren stärkt die Beziehung. Deine Posts bekommen Kommentare von deinen Leuten — schöne wie kritische.'))}
+function klPrivateReaction(type,note){const L=klPeople(),find=id=>L.find(x=>x.id===id);
+  const partner=find('partner'),freund=find('freund'),mama=find('mama');
+  const hit=(x,txt,rel)=>{if(!x)return null;
+    try{if(typeof bzRel==='function')bzRel(x.id,rel);else if(typeof relUp==='function')relUp(x.id,rel)}catch(e){}
+    try{if(typeof bzRemember==='function'&&rel!==0)bzRemember(x.id,rel>0?'Dein Klick-Post hat mich gefreut':'Dein Klick-Post hat mich beschäftigt',rel>0?1:-1)}catch(e){}
+    return {com:[klHandle(x),txt],txt:x.n+(rel>0?' freut sich über deinen Post. Beziehung +'+rel+'.':rel<0?' findet den Post nicht so gut. Beziehung '+rel+'.':' hat kommentiert.')}};
+  if(note)return hit(mama||freund,'Geht es dir gut? Ruf mich mal an.',-1)||hit(partner,'Das war zu viel. Lass uns reden.',-1);
+  switch(type){
+    case 'paar':return hit(partner,'Mein Lieblingsmensch ❤️',3);
+    case 'party':return hit(freund,'Beste Nacht! Nächstes Mal bin ich wieder dabei.',1);
+    case 'food':return hit(mama,'Sieht aus wie bei mir zu Hause. Stolz auf dich!',1);
+    case 'workout':return hit(freund,'Stark! Morgen trainieren wir zusammen?',1);
+    case 'meme':return hit(freund,'Ich musste laut lachen 😂',1);
+    case 'reise':return hit(partner||freund,'Nimm mich nächstes Mal mit!',1);
+    case 'luxus':return hit(mama||freund,'Gönn dir — aber pass auf dein Geld auf.',0);
+    case 'haustier':return hit(mama||freund,'Wie süß! Grüß das Tier von mir.',1);
+    default:return hit(partner||freund,'Schönes Foto! Steht dir gut.',1)}}
 function viewKlick(){
   if(!p.sm)return '<section class="kl-hero"><div class="kl-logo">Klick</div><p>Teile dein Leben, streame live, sammle Follower und mach daraus deinen Beruf.</p><div class="kl-steps"><span>Posts</span><span>Livestreams</span><span>Videos</span><span>Sponsoren</span><span>Merch</span></div>'+
     (p.age<13?'<p class="kl-note">Ein Konto gibt es ab 13 Jahren.</p>':'<button class="btn big kl-btn" data-a="smjoin">Konto erstellen</button>')+'</section>';
   ensureSm();const sm=p.sm,c=sm.ch,lock=!!p.prison;if(!['profil','feed','kanal','biz'].includes(smTab))smTab='profil';
-  let h='<div class="seg kl-tabs">'+[['profil','Profil'],['feed','Feed'],['kanal','Kanal'],['biz','Business'+(sm.deals.length?' ('+sm.deals.length+')':'')]].map(([k,l])=>'<button data-a="smtab" data-g="'+k+'" aria-pressed="'+(smTab===k)+'">'+l+'</button>').join('')+'</div>';
+  let h='<div class="seg kl-tabs">'+[['feed','Feed'],['profil','Profil'],['kanal','Kanal'],['biz','Business'+(sm.deals.length?' ('+sm.deals.length+')':'')]].map(([k,l])=>'<button data-a="smtab" data-g="'+k+'" aria-pressed="'+(smTab===k)+'">'+l+'</button>').join('')+'</div>';
   if(smTab==='profil'){const li=lvIdx(sm.fol),nx=LV[li+1],prog=nx?clamp((sm.fol-LV[li][0])/(nx[0]-LV[li][0])*100,0,100):100;
     const sp=sm.spon.reduce((s,k)=>{const S=SPONS.find(x=>x[0]===k);return s+(S?sponPay(S):0)},0);
     const nisTy=(typeof NIS!=='undefined'&&sm.nis&&NIS[sm.nis])?NIS[sm.nis].post[0]:'party';
-    h+='<section class="kl-prof">'+klBanner(nisTy,sm.h,'klp')+'<div class="kl-top"><span class="kl-av">'+avatarSvg(p.age,72)+'</span><div><b>'+esc(p.first+' '+p.last)+'</b><small>'+esc(sm.h)+'</small><span class="kl-lv">'+LV[li][1]+'</span></div></div>'+
-      '<div class="kl-stats four"><div><b>'+kfmt(sm.fol)+'</b><small>Follower</small></div><div><b>'+sm.nposts+'</b><small>Posts</small></div><div><b>'+sm.follows+'</b><small>Folgt</small></div><div><b>'+kfmt(sm.earn)+'</b><small>verdient €</small></div></div>'+
-      '<div class="kl-prog"><i style="width:'+prog.toFixed(1)+'%"></i></div><small class="kl-next">'+(nx?'Noch '+kfmt(nx[0]-sm.fol)+' Follower bis '+nx[1]:'Höchstes Level erreicht')+'</small>'+
-      '<div class="kl-trust"><span>Glaubwürdigkeit</span><span class="kbar"><i style="width:'+sm.trust+'%"></i></span><b>'+sm.trust+' %</b></div>'+(sp?'<small class="kl-next">Sponsoren bringen etwa '+eur(sp)+' im Jahr.</small>':'')+'</section>';
+    const bp=bestPost();
+    const nis=(typeof NIS!=='undefined'&&sm.nis&&NIS[sm.nis])?NIS[sm.nis].n:null;
+    h+='<section class="kl-prof"><div class="kl-top"><span class="kl-ring big"><i>'+avatarSvg(p.age,72)+'</i></span>'+
+      '<div class="kl-stats"><div><b>'+sm.nposts+'</b><small>Posts</small></div><div><b>'+kfmt(sm.fol)+'</b><small>Follower</small></div><div><b>'+sm.follows+'</b><small>Gefolgt</small></div></div></div>'+
+      '<div class="kl-bio"><b>'+esc(p.first+' '+p.last)+'</b><small>'+esc(sm.h)+'</small>'+
+      '<span>'+LV[li][1]+(nis?' · '+esc(nis):'')+' · Stimmung: '+MOODS[sm.mood][0]+'</span>'+
+      '<span class="kl-biotrust">Glaubwürdigkeit '+sm.trust+' %'+(nx?' · noch '+kfmt(nx[0]-sm.fol)+' Follower bis '+nx[1]:' · höchstes Level')+'</span></div>'+
+      '<div class="kl-prog"><i style="width:'+prog.toFixed(1)+'%"></i></div>'+
+      '<div class="kl-profbtns"><button class="btn o" data-a="klnewpost">Neuer Post</button><button class="btn g" data-a="klshare" data-g="profil">Profil teilen</button></div>'+
+      (sp?'<small class="kl-next">Sponsoren bringen etwa '+eur(sp)+' im Jahr — Details im Business-Tab.</small>':'')+'</section>';
+    h+=klGrid();
+    h+=card('Heute auf Klick',
+      row('Posts',sm.pl+' von '+postBudget()+' in diesem Jahr übrig')+
+      (c?row('Videos und Streams',sm.vl+' Videos · '+c.sl+' von '+streamBudget()+' Streams übrig'):row('Kanal','Noch kein Kanal — im Kanal-Tab starten, dann gehen Videos und Livestreams'))+
+      (bp&&sm.pl>0?row('Beste Wahl jetzt',POSTT[bp].n+(p.trend===bp?' · Trend des Jahres, doppelte Reichweite':' · passt am besten zu dir und deiner Stimmung'),btn('post',bp,'Posten','o',lock)):''));
+    h+=klPrivateCard();
     const T=POSTT[p.trend];h+='<div class="trend"><b>Trend des Jahres: '+T.n+' '+T.tag+'</b><span>Doppelte Reichweite für diese Posts</span></div>';
     if(p.job&&p.job.id==='influ')h+='<div class="trend pro"><b>Vollzeit-Influencer/in</b><span>1,5× Reichweite, 2 Posts und 2 Streams mehr pro Jahr, 2 Aktionen mehr</span></div>';
     else if(sm.fol>=10000||(c&&c.subs>=5000))h+='<button class="trend pro" data-a="goto" data-g="jobs"><b>Mach es zum Beruf!</b><span>Du kannst jetzt Influencer/in werden. Zur Jobs-App</span></button>';
     else h+='<div class="trend pro"><b>Ziel: Influencer/in</b><span>Ab 10.000 Followern oder 5.000 Abos wird es dein Beruf. Noch '+kfmt(10000-sm.fol)+' Follower.</span></div>';
     h+='<section class="card"><h2 class="h">Stimmung des Posts</h2><div class="moods">'+Object.keys(MOODS).map(k=>'<button class="mood" data-a="mood" data-g="'+k+'" aria-pressed="'+(sm.mood===k)+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+MOODS[k][1]+'</svg>'+MOODS[k][0]+'</button>').join('')+'</div><p class="note" style="margin-top:6px">'+MOODS[sm.mood][2]+'</p></section>';
     h+='<div class="listseg" style="padding:0 4px"><h3 class="sec" style="margin:0">Neuer Post</h3><b class="note">'+sm.pl+' von '+postBudget()+' übrig</b></div><div class="pgrid">'+PORDER.filter(k=>POSTT[k]).map(k=>{const P=POSTT[k],no=P.need&&!P.need(),q=postQ(k);
-      return '<button class="pcard2'+(p.trend===k?' hot':'')+'" data-a="post" data-g="'+k+'"'+(no||sm.pl<=0||lock?' disabled':'')+'><span class="pic" style="background:'+PCOL[k]+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P.ic+'</svg></span>'+(p.trend===k?'<span class="hotf">Trend</span>':P.warn?'<span class="warnf">!</span>':'')+'<b>'+P.n+'</b>'+(no?'<small>'+(P.nn||(k==='paar'?'Braucht Partner':'Braucht Haustier'))+'</small>':P.cost&&p.travelY!==p.age?'<small>'+eur(P.cost)+'</small>':'')+qbars(q,PCOL[k])+'</button>'}).join('')+'</div>'+
+      return '<button class="pcard2'+(p.trend===k?' hot':'')+'" data-a="post" data-g="'+k+'"'+(no||sm.pl<=0||lock?' disabled':'')+'><span class="pic" style="background:'+PCOL[k]+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+P.ic+'</svg></span>'+(k===bp&&!no?'<span class="hotf">Beste Wahl</span>':p.trend===k?'<span class="hotf">Trend</span>':P.warn?'<span class="warnf">!</span>':'')+'<b>'+P.n+'</b>'+(no?'<small>'+(P.nn||(k==='paar'?'Braucht Partner':'Braucht Haustier'))+'</small>':P.cost&&p.travelY!==p.age?'<small>'+eur(P.cost)+'</small>':'')+qbars(q,PCOL[k])+'</button>'}).join('')+'</div>'+
       '<p class="note">Posts kosten keine Aktion. Die Balken zeigen, wie gut dir der Post gelingt: Selfies leben vom Aussehen, Outfits vom Stil, Luxus vom Vermögen, Workouts von der Form.</p>';
   }
-  if(smTab==='feed')h+=sm.posts.length?sm.posts.map(x=>postCard(x)).join(''):card('','<p class="note">Noch keine Posts. Leg im Profil los!</p>');
+  if(smTab==='feed'){/* Wie Instagram/TikTok: Stories oben, darunter einzelne
+       Post- und Reel-Karten. Keine Summen im Feed-Kopf — Likes und
+       Kommentare stehen pro Post an der Karte. */
+    h+='<div class="kl-feedhead"><b>Klick</b><span>Für dich</span></div>'+klStories()+klPostSuggest();
+    h+=klPeopleFeed();
+    h+=klConnectFeed();
+    h+=sm.posts.map(x=>postCard(x)).join('');
+    h+=(sm.vids||[]).slice(0,3).map((v,i)=>klReelCard(v,i)).join('');
+    if(!sm.posts.length&&!(sm.vids||[]).length)
+      h+=card('','<p class="note">Noch keine eigenen Posts. Leg im Profil los — sie erscheinen dann hier im Feed und im Grid deines Profils!</p><div class="btns">'+btn('smtab','profil','Zum Profil','o')+'</div>');
+    h+=klSuggest()}
   if(smTab==='kanal'){
     if(!c){h+='<section class="card chcreate"><span class="fic" style="background:linear-gradient(135deg,#9B5CFF,#6C3BE0)"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2"/><path d="M16.2 7.8a6 6 0 0 1 0 8.4M7.8 16.2a6 6 0 0 1 0-8.4M19 5a10 10 0 0 1 0 14M5 19A10 10 0 0 1 5 5"/></svg></span><h2 class="h">Eigenen Kanal starten</h2><p class="note">Streame live, lade Videos hoch, sammle Abos und Spenden. Ab 13 Jahren mit Smartphone. Laptop und Streaming-Setup aus dem Shop machen es besser.</p>'+
       '<input type="text" id="chName" maxlength="28" placeholder="Name deines Kanals" value="'+esc(drafts.chName||(p.first+' '+p.last+' Live'))+'"><div class="mt">Thema</div><div class="amts">'+Object.keys(CATS).map(k=>'<button class="amt" data-a="chcat" data-g="'+k+'" aria-pressed="'+((drafts.chCat||'gaming')===k)+'">'+CATS[k][0]+'</button>').join('')+'</div>'+
@@ -4357,6 +4702,10 @@ function viewKlick(){
     }
   }
   if(smTab==='biz'){const max=3+(sm.studio.manager?1:0),reach=sm.fol+(c?c.subs*3:0);
+    const spY=sm.spon.reduce((s,k)=>{const S=SPONS.find(x=>x[0]===k);return s+(S?sponPay(S):0)},0);
+    const est=Math.round((sm.studio.manager?spY*.85:spY)+(sm.studio.merch?merchInc(sm,c):0)+(sm.fol>=1000?sm.fol*.02:0)+(c?c.subs*1.5/(1+c.subs/300000):0));
+    h+=card('Business auf einen Blick',row('Geschätzt pro Jahr',eur(est)+' aus Sponsoren, Merch, Creator-Fonds und Abos')+row('Reichweite',kfmt(reach)+' · Follower + 3 × Abos')+(sm.deals.length?row('Offene Anfragen',sm.deals.length+' einmalige Anfrage(n) unten annehmen oder ablehnen'):''));
+
     h+='<div class="listseg" style="padding:0 4px"><h3 class="sec" style="margin:0">Sponsoren</h3><b class="note">'+sm.spon.length+'/'+max+'</b></div>'+SPONS.map(S=>{const on=sm.spon.includes(S[0]),need=reach<S[2],full=!on&&sm.spon.length>=max;
       return '<section class="card sprow'+(need?' dim':'')+'"><span class="vb'+(S[4]?' risky':'')+'">'+(S[4]?'!':'✓')+'</span><div class="ct"><b>'+S[0]+'</b><small>'+S[1]+' · '+(need?'ab '+kfmt(S[2])+' Reichweite':eur(sponPay(S))+'/Jahr')+(S[4]?' · schadet Glaubwürdigkeit':'')+'</small></div>'+
         (on?btn('spon',S[0],'Beenden','g'):need||full?'<span class="lock">'+(need?'Gesperrt':'Voll')+'</span>':btn('spon',S[0],'Unterschreiben','o',lock))+'</section>'}).join('')+'<p class="note">Reichweite = Follower + 3 × Abos. Sponsoren zahlen jedes Jahr, solange der Vertrag läuft.</p>';
@@ -4367,6 +4716,29 @@ function viewKlick(){
 }
 function act4(id,arg){const sm=p.sm;
   switch(id){
+  case 'klfollow':{if(!sm)return 1;ensureSm();const x=klPeople().find(y=>y.id===arg);if(!x)return 1;
+    if(sm.priv.follow[arg]){delete sm.priv.follow[arg];sm.follows=Math.max(0,(sm.follows||0)-1);toast('Du folgst '+x.n+' nicht mehr. Ihre Posts verschwinden aus deinem Feed.')}
+    else{sm.priv.follow[arg]=1;sm.follows=(sm.follows||0)+1;toast('Du folgst jetzt '+x.n+'. Ihre Posts erscheinen in deinem Feed.')}
+    save();render();return 1}
+  case 'klreact':{if(!sm||p.prison)return 1;ensureSm();const x=klPeople().find(y=>y.id===arg);if(x&&!klFollowed(x))return 1;
+    if(!x||sm.priv.react[arg]===p.age)return 1;sm.priv.react[arg]=p.age;
+    try{if(typeof bzRel==='function')bzRel(arg,2);else if(typeof relUp==='function')relUp(arg,2)}catch(e){}
+    try{if(typeof bzRemember==='function')bzRemember(arg,'Du hast auf meinen Klick-Post reagiert, statt nur zu scrollen',1)}catch(e){}
+    add('gl',1);toast(x.n+' freut sich über deine Reaktion. Beziehung +2.');save();render();return 1}
+  case 'klpost':{const r=klPostEvent(arg);if(!r.ok)toast(r.txt||'Geht gerade nicht.');return 1}
+  case 'kllike':{if(!sm)return 1;ensureSm();const k='connect:'+arg;
+    if(sm.priv.react[k]===p.age)delete sm.priv.react[k];else sm.priv.react[k]=p.age;
+    save();render();return 1}
+  case 'klsave':{if(!sm)return 1;ensureSm();
+    if(sm.priv.saved[arg]){delete sm.priv.saved[arg];toast('Aus den gespeicherten Posts entfernt.')}
+    else{sm.priv.saved[arg]=1;toast('Gespeichert. Du findest den Post über das Lesezeichen wieder.')}
+    save();render();return 1}
+  case 'klshare':toast(arg==='profil'?'Link zu deinem Profil kopiert — schick ihn deinen Leuten.':'Link zum Post kopiert — schick ihn deinen Leuten.');return 1;
+  case 'klnewpost':{try{const el=document.querySelector('.pgrid');if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}return 1}
+  case 'klopen':{if(!sm)return 1;const kind=String(arg||'')[0],i=+String(arg||'').slice(1);
+    if(kind==='p'&&sm.posts[i])htmlDialog(postCard(sm.posts[i],true),'Schließen');
+    else if(kind==='v'&&(sm.vids||[])[i])htmlDialog(klReelCard(sm.vids[i],i),'Schließen');
+    return 1}
   case 'mood':if(sm){sm.mood=arg;render()}return 1;
   case 'chcat':drafts.chCat=arg;render();return 1;
   case 'chcreate':{if(!sm||sm.ch||p.age<13||p.prison)return 1;const nm=(drafts.chName||'').trim()||p.first+' '+p.last+' Live';sm.ch={name:nm,cat:drafts.chCat||'gaming',subs:sm.subs||0,streams:0,rec:0,earn:0,com:60,streak:0,plan:[2],ann:[],done:[],goal:null,once:{},hist:[sm.subs||0],vh:[],sl:streamBudget(),plq:0};chSub='live';done('Dein Kanal „'+nm+'“ ist online.');return 1}
@@ -6119,6 +6491,8 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.22',t:'Leute vergessen nichts · Stadt reagiert',neu:['Menschen merken sich jetzt sichtbarer, was zählt: Auf jeder Personen-Karte stehen die wichtigsten Erinnerungen als Chips, der Grund für Vertrauen oder Groll und eine ehrliche Folge-Andeutung. Gute Taten kommen später als Tipp, Einführung oder Hilfe zurück; Groll kann als kalte Schulter, Familien-Gespräch oder kritischer Klick-Post wieder auftauchen — jede Erinnerung höchstens einmal','Vergeben heißt nicht vergessen: Ehrlich reparieren, Geschenke und Zeit senken den Groll, aber die Erinnerung bleibt auf der Karte. Jahre später kann ein starker Moment als Jahrestag zurückkommen, und dein Kind hört die Geschichte','Die Stadt reagiert jetzt in ihren Vierteln: Altstadt, Seeviertel, Neubaugebiet, Südstadt, Hafen und Vorstadt haben Stolz, Sicherheit und Wohlstand. Immobilien, Business, Stiftung, Sport, großer Klick-Post, Rathaus und Stadtfest heben sie langsam; Kriminalität drückt Sicherheit. Alles mit Caps und Abklingen, keine Geld-Flut','Sichtbar in der Stadt selbst: Wimpel und ruhige Menschen bei Stolz, Schilder und kühles Licht bei Sorgen, Marktstand und warmes Licht bei Wohlstand — plus Schlagzeile in der Zeitung, lokaler Klick-Bezug und Rückmeldung wie „Südstadt redet über deine Stiftung“. Alte Spielstände laden wie bisher und leiten Erinnerungen und Viertelwerte aus vorhandenen Daten ab','Start ohne Sprung: Nach jeder Auswahl bleibst du an derselben Stelle, die Auswahl ist grün markiert und oben siehst du den Fortschritt. Danach kurzes Mini-Tutorial mit kleiner Stadtansicht: Zuhause, Jobcenter/Berufsschule, Büropark, Bank, Fitnessstudio und Einkaufen werden nacheinander gezeigt, überspringbar, nur einmal pro neuem Leben. Auf dem Handy steht jetzt Ausbildung direkt sichtbar mit aktuellem Stand, Fortschritt, nächstem Schritt und besseren Jobs']},
+{v:'7.21',t:'Klick wie Instagram & TikTok: Feed, Stories, Profil',neu:['Klick sieht jetzt aus wie bekannte Social Apps: oben Stories, darunter einzelne Post- und Reel-Karten mit Avatar, Bild, Herz-, Kommentar-, Teilen- und Speichern-Zeichen. Likes und Kommentare stehen pro Post an der Karte — keine komischen Summen mehr im Feed-Kopf','Profil wie bei Instagram: Avatar mit Farb-Ring, Posts-, Follower- und Gefolgt-Zahlen, Bio und ein Grid deiner eigenen Posts und Reels. Tippe aufs Grid, um einen Post groß zu sehen. Heute auf Klick mit bester Wahl und Business bleiben','Freunde und Familie posten selbst im Feed — aber nur, wem du folgst. Wenn du gerade etwas mit ihnen gemacht hast, taucht das aktuell in ihrem Post auf. Auf ihre Posts reagieren stärkt die Beziehung, deine Posts bekommen Kommentare von deinen Leuten','Der Feed hängt an deinem Leben statt an neuen Inseln: Stadtfest, Zeitung, Sportverein, Familie, Karriere und Casino-Gewinn (Spielgeld) kannst du freiwillig als eigenen Post teilen — kleiner Posten-Knopf im Feed und direkt in der jeweiligen App, kein Auto-Post. Ereignis-Posts bringen Geld über Sponsoren und Creator-Fonds: ehrlich klein bei wenig Followern, mehr bei Reichweite. Alte Spielstände laden wie bisher']},
 {v:'7.20',t:'Sport-App: alles Sportliche an einem Ort',neu:['Neue Sport-App auf dem Handy: Training, Joggen, Fitnessstudio mit Schwerpunkt, Verein und Turniere — alles, was es schon gab, jetzt simpel in einer Liste statt im Freizeit-Tab versteckt','Deine Sport-Karriere wird oben in der Sport-App angezeigt: Sportart, Stufe, Verein, Können, Fans und Titel. Gespielt wird sie wie bisher in der Karriere-App','Alte Spielstände laden wie bisher, nichts geht verloren']},
 {v:'7.19',big:true,t:'Erste Minuten: schneller rein, erste Entscheidung',neu:['Startbildschirm sagt jetzt klar: In 60 Sekunden bist du 18 — mit Leuten, Vergangenheit und einer ersten Entscheidung','Nach der Rückblende kommt direkt: Was machst du zuerst? Job suchen, bestem Freund antworten oder Stadt erkunden. Kein Tutorial-Wand, nur ein Anfang mit klarem nächsten Schritt','Kindheit bleibt optional, Mit 18 bleibt empfohlen, Meilensteine und alte Spielstände bleiben unverändert']},
 {v:'7.18',big:true,t:'Stadt-Design fertig: große Stadt, ruhige Übersicht',neu:['Die Stadt füllt jetzt die Fläche statt nur die obere Hälfte: schräge Standard-Ansicht mit Fluss vorn, Übersicht-Knopf für die ganze Stadt und 2D als steile Übersicht mit achsparallelen Straßen, Kompass und Minikarte. Doppelte Wetter- und Zeit-Chips sind raus, Filter stehen als eine Zeile unten','Wichtige Orte bleiben findbar: Zuhause, Casino Goldküste, Immobilienbüro, Hansebank, Börse, Klinikum, Stadtpark und Rathaus bekommen ihre Schilder in der Übersicht, ohne unter Stadtschild, Filtern oder Knöpfen zu verschwinden. Alle 24 Orte bleiben über Filter, Liste und Hineinzoomen erreichbar','Rathaus und Kauf-Grundstücke stehen jetzt auf echten freien Bauplätzen statt in fremden Häusern. Grundstücke zeigen Zaun, Baum und Schild, sind antipppbar und führen ins Immobilienbüro; deine eigenen Immobilien und Firmen belegen diese Plätze nicht','Ruhiger, aber lebendiger Stadtbetrieb: Autos wenden an Kreuzungen auf die richtige Spur, Boote bleiben zwischen den Brücken, Fußgänger sind auch in der Übersicht sichtbar und haben im Zoom Arme und Beine. Schatten gibt es jetzt auch in mittlerer Grafik, und bei Ruckeln stuft das Spiel weiter automatisch herunter. Alte Spielstände laden wie bisher']},
@@ -14230,8 +14604,7 @@ function k2EntryCard(){const K=k2Ensure(),gate=k2Gate();
   if(gate)return '<section class="card k2entry"><h2 class="h">🔴 Live & Kooperationen</h2><p class="note">'+esc(gate)+'</p></section>';
   return '<section class="card k2entry"><div class="listseg"><h2 class="h" style="margin:0">🔴 Live & Kooperationen</h2>'+
     (K.storm?'<span class="chip k2warn">Streit mit '+esc(K.storm.h)+'</span>':'<span class="chip">'+K.count+'/3 Streams</span>')+'</div>'+
-    '<p class="note">Livestreams mit Chat, gemeinsame Posts und Streams mit anderen Creatorn — und Streit, der in der Zeitung landet.</p>'+
-    '<div class="btns">'+btn('k2_open',null,K.storm?'Streit ansehen':'Live gehen & kooperieren','o')+'</div></section>'}
+    '<div class="btns" style="margin-top:8px">'+btn('k2_open',null,K.storm?'Streit ansehen':'Live gehen & kooperieren','o')+'</div></section>'}
 function k2View(){const K=k2Ensure(),sm=p.sm,gate=k2Gate();
   let h='<div class="btns" style="margin-bottom:8px">'+btn('k2_close',null,'← Zurück zum Profil','g')+'</div>';
   h+='<section class="card k2hero"><div class="k2live"><span class="k2dot"></span>LIVE</div>'+
@@ -14267,8 +14640,10 @@ HOOK.on('view:app',(h,id)=>{if(id!=='klick'||!p.sm)return undefined;
   try{k2Ensure();
     if(k2Open){const i=h.indexOf('<div class="seg kl-tabs">');
       return (i>=0?h.slice(0,i):h)+k2View()}
-    if(smTab==='profil'){const i=h.indexOf('<section class="kl-prof">');
-      if(i>=0)return h.slice(0,i)+k2EntryCard()+h.slice(i)}
+    if(smTab==='profil'){const i=h.indexOf('<div class="kl-gridhead">');
+      if(i>=0)return h.slice(0,i)+k2EntryCard()+h.slice(i);
+      const j=h.indexOf('<section class="kl-prof">');
+      if(j>=0)return h.slice(0,j)+k2EntryCard()+h.slice(j)}
   }catch(e){errLog(e,'klick2-view')}
   return undefined},64,'klick2');
 HOOK.on('act',(id,arg)=>{if(!String(id).startsWith('k2_'))return undefined;
@@ -16543,7 +16918,7 @@ function stFlashback(){const freund=esc((p.friend||'Jonas').split(' ')[0]),liebe
    '<div class="st-rbi st-rbi-neu" style="animation-delay:.75s"><span>📲</span><div><b>18 Jahre · Dein Smartphone</b><small>Alle Apps, deine Stadt, dein Leben.</small></div></div></div>'+
    '<p class="st-people">👩‍👦 Mama &amp; Papa · 🧑‍🤝‍🧑 '+freund+' · 💛 '+liebe+' · 🔓 Ein Versprechen wartet noch</p>'+
    '<p class="st-now"><b>Jetzt beginnt dein Leben.</b></p>';
-  stQueue.unshift(()=>{if(!stOverlay(html,[{label:'📲 Handy entsperren',haupt:true,fn:()=>{try{sfx('big');vib([30,50,30])}catch(e){} stFirstDecision()}}]))stShowing=false});
+  stQueue.unshift(()=>{if(!stOverlay(html,[{label:'📲 Handy entsperren',haupt:true,fn:()=>{try{sfx('big');vib([30,50,30])}catch(e){} if(!(typeof ls2StartTutorial==='function'&&ls2StartTutorial()))stFirstDecision()}}]))stShowing=false});
   setTimeout(stNext,60)}
 function stFirstDecision(){const S=stEnsure();if(!S||S.firstChoice||p.age!==18)return false;
  const freund=esc((p.friend||'Jonas').split(' ')[0]);
@@ -16597,8 +16972,10 @@ if(typeof form!=='undefined'&&form.weg==null){form.weg='erwachsen';form.a=18}
         form.surprise=erw?'🎲 Überraschung: Du startest mit 18 — direkt ins echte Leben!':'🎲 Überraschung: Du startest von Anfang an — Kindheit erleben!'}
       else{form.weg=weg;form.a=weg==='erwachsen'?18:0;form.surprise=null}
       renderStart();
-      const go=document.getElementById('go');
-      if(go&&go.scrollIntoView)setTimeout(()=>go.scrollIntoView({behavior:'smooth',block:'center'}),60);
+      /* Kein Sprung zum Seitenanfang und nicht ans Ende: Scroll-Position
+         bleibt (51), nur sanft zur nächsten Auswahlkarte führen. */
+      const next=document.querySelector('.card.sc:not(.st-choice)');
+      if(next&&next.scrollIntoView)setTimeout(()=>next.scrollIntoView({behavior:'smooth',block:'start'}),60);
     })}
   catch(e){errLog(e,'start-choice')}
   return r}}
@@ -16794,6 +17171,608 @@ function sdTick(t,dt){if(!G||!G.run||!G.sdBikes)return;
   G.sdBikeB.instanceMatrix.needsUpdate=true;G.sdBikeR.instanceMatrix.needsUpdate=true}
 try{if(typeof window!=='undefined')window.__stadtDesign={info:()=>G&&G.r?{calls:G.r.info.render.calls,triangles:G.r.info.render.triangles,dist:G.dist,el:G.el,sd:G.sdCount||0,cars:G.cars.length,peds:(G.peds||[]).length}:null,plots:()=>G?G.L.cells.filter(c=>c.sd==='plot').length:0,yaw:()=>G?G.yaw:null,mode:()=>cityMode}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks steht am Ende von 49_stadt_design.js. */
+/* Gesamt-Block geht in 50_leute_stadt.js weiter. */
+/* ================= Leute vergessen nichts · Stadt reagiert (v7.22) =================
+   Vertieft vorhandene Systeme statt neuer Inseln:
+   - Beziehungen mit Gedächtnis (36): Erinnerungen bekommen Art/Wichtigkeit/
+     Fälligkeit, Groll wird sichtbar und reparierbar („vergeben, nicht
+     vergessen“), verzögerte Folgen lösen höchstens einmal aus.
+   - Stadt reagiert (37): Viertel bekommen Stolz/Sicherheit/Wohlstand mit
+     Caps und Abklingen, gespeist aus Immobilien/Business/Vermächtnis,
+     Sport, Klick, Rathaus/Fest und Kriminalität. Sichtbar in der Stadt
+     selbst (Wimpel, Menschen, Schilder, Licht) plus Zeitung/Klick.
+   Zustand nur additiv: p.bz.* und p.cityR.dist/talk. Alte Saves laden und
+   leiten Erinnerungen/Viertelwerte aus vorhandenen Daten ab. */
+const LS_DIST_CAP=50,LS_TALK_MAX=6;
+function lsHash(s){let h=2166136261;const t=String(s);for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return Math.abs(h)}
+function lsKind(t,v){t=String(t||'').toLowerCase();
+  if(/entschuldig|versöhn|wiedergut|rechnung beglichen|frieden/.test(t))return'repair';
+  if(/hochzeit|antrag|geboren|geburt|eltern geworden|liebe|date|paar/.test(t))return'liebe';
+  if(/gefängnis|polizei|kriminal|casino|schulden|geld|testament|erbe/.test(t))return'krise';
+  if(/sport|turnier|marathon|box|verein|training/.test(t))return'sport';
+  if(/job|karriere|beförderung|firma|stiftung|projekt|straße|rathaus|ehren/.test(t))return'karriere';
+  if(/klick|post|stream|follower/.test(t))return'klick';
+  if(/geburtstag|einladung|angerufen|gemeldet|besuch|zeit|tag|treffen/.test(t))return'naehe';
+  return v>0?'gut':v<0?'wunde':'moment'}
+function lsDue(id,m){if(Math.abs(m.v)<2||m.done)return null;
+  const h=lsHash(id+'|'+m.t+'|'+m.a);
+  /* Starke Momente tauchen auch Jahre später wieder auf (Jahrestag),
+     sonst verzögert nach 1–5 Jahren — nie sofort, nie jedes Jahr. */
+  if(Math.abs(m.v)>=3&&h%3===0)return m.a+10;
+  return m.a+1+(h%(m.v>0?5:4))}
+function lsNormMem(id,m){if(!m||typeof m!=='object')return m;
+  m.a=Math.max(0,Math.round(+m.a||0));m.v=clamp(Math.round(+m.v||0),-3,3);
+  m.t=String(m.t||'Ein gemeinsamer Moment');
+  if(!m.mid)m.mid='m'+lsHash(id+'|'+m.t+'|'+m.a).toString(36);
+  if(!m.kind)m.kind=lsKind(m.t,m.v);
+  m.imp=Math.abs(m.v);
+  if(m.open==null)m.open=m.v<=-2;
+  if(m.forgiven==null)m.forgiven=false;
+  if(m.done==null)m.done=0;
+  if(m.due==null)m.due=lsDue(id,m);
+  return m}
+function lsEnsure(){if(!p)return null;
+  try{bzEnsure();srEnsure()}catch(e){errLog(e,'ls-ensure-base')}
+  const B=p.bz,S=p.cityR;if(!B||!S)return null;
+  if(!B.lsSeen||typeof B.lsSeen!=='object')B.lsSeen={};
+  if(B.lsYear==null)B.lsYear=-1;
+  Object.keys(B.people||{}).forEach(id=>{const o=B.people[id];
+    if(o&&Array.isArray(o.mem))o.mem.forEach(m=>lsNormMem(id,m))});
+  if(!B.lsSeeded){B.lsSeeded=true;lsSeedFromSave()}
+  if(!S.dist||typeof S.dist!=='object')S.dist={};
+  if(!Array.isArray(S.talk))S.talk=[];
+  DIST.forEach((d,i)=>{let x=S.dist[i];
+    if(!x||typeof x!=='object'){x=S.dist[i]=lsSeedDistrict(i)}
+    ['stolz','sicherheit','wohl'].forEach(k=>{x[k]=clamp(Math.round(+x[k]||0),-LS_DIST_CAP,LS_DIST_CAP)});
+    if(x.y==null)x.y=-1;if(x.pulseY==null)x.pulseY=-1;if(x.pulseN==null)x.pulseN=0});
+  if(S.lsYear==null)S.lsYear=-1;
+  if(S.lsEventY==null)S.lsEventY=-1;
+  return{people:B,city:S}}
+function lsSeedFromSave(){const add=(id,t,v,a)=>{try{const o=bzPerson(id);if(!o)return;
+    if(o.mem.some(m=>m.t===t))return;
+    const m=lsNormMem(id,{a:Math.max(0,Math.min(p.age,a==null?p.age:a)),t,v,open:v<=-2});
+    o.mem.push(m);while(o.mem.length>BZ_MAXMEM)o.mem.splice(0,1)}catch(e){errLog(e,'ls-seed')}};
+  if(p.partner&&p.partner.mar)add('partner','Die Hochzeit — ein Versprechen vor allen Leuten',3,Math.max(18,p.age-2));
+  if(p.job&&p.age>=18)add(p.partner?'partner':'freund','Der Weg in den Beruf: '+p.job.t,2,Math.max(16,p.age-(p.job.yrs||0)));
+  if(p.sm&&(p.sm.fol||0)>=10000)add('freund','Dein Klick-Kanal wurde richtig groß',2,p.age);
+  if(p.leg&&p.leg.found)add('freund','Deine Stiftung hilft Menschen in der Stadt',2,p.age);
+  if(p.prison||(p.wanted||0)>=3){if(p.partner)add('partner','Polizei und Gefängnis haben euer Leben verändert',-2,p.age);
+    if(!p.parentsGone)add('mama','Die Sorgen um dich und die Polizei',-1,p.age)}
+  if((p.props||[]).length&&p.friend)add('freund','Du hast dir Immobilien aufgebaut und davon erzählt',1,p.age);
+  if(p.spo&&p.friend)add('freund','Dein Sport im Verein gehört zu deinem Leben',1,p.age)}
+function lsSeedDistrict(i){let stolz=0,sicherheit=0,wohl=0;
+  try{const mood=typeof srMood==='function'?srMood(i):0;
+    stolz=Math.round(mood*.25);sicherheit=Math.round(mood*.15);
+    wohl=Math.round(((p.cityS&&p.cityS.dw&&p.cityS.dw[i])||0)*18);
+    (p.props||[]).forEach(pr=>{if(pr.d===i)wohl+=6});
+    if(p.leg&&p.leg.proj&&p.leg.proj.viertel&&p.leg.proj.viertel.state==='fertig'&&p.leg.proj.viertel.dist===i){stolz+=18;wohl+=10;sicherheit+=6}
+    if(p.crime&&p.crime.in&&!p.crime.clean&&(p.crime.terr||[]).includes(i)){sicherheit-=28;stolz-=12}
+    if((p.wanted||0)>=3&&i===4)sicherheit-=10;
+  }catch(e){errLog(e,'ls-dist-seed')}
+  return{stolz:clamp(stolz,-LS_DIST_CAP,LS_DIST_CAP),
+    sicherheit:clamp(sicherheit,-LS_DIST_CAP,LS_DIST_CAP),
+    wohl:clamp(wohl,-LS_DIST_CAP,LS_DIST_CAP),y:-1,pulseY:-1,pulseN:0}}
+/* Erinnerungen ab jetzt immer normalisiert speichern */
+{const _bzRemember=bzRemember;bzRemember=function(id,t,v,q){
+  const m=_bzRemember(id,t,v,q);if(m)lsNormMem(id,m);return m}}
+function lsMemories(id){const B=p&&p.bz,o=B&&B.people&&B.people[id];
+  return o&&Array.isArray(o.mem)?o.mem.map(m=>lsNormMem(id,m)):[]}
+function lsGrudge(id){return lsMemories(id).reduce((s,m)=>{
+  if(m.v>=0)return s;const age=Math.max(0,p.age-m.a);
+  let w=Math.abs(m.v)*10*(m.open?1.25:.75)*(m.forgiven?.35:1);
+  w*=Math.max(.45,1-age*.035);return s+w},0)}
+function lsWarmth(id){return lsMemories(id).reduce((s,m)=>{
+  if(m.v<=0)return s;const age=Math.max(0,p.age-m.a);
+  return s+m.v*8*Math.max(.5,1-age*.03)},0)}
+function lsReason(id){const mem=lsMemories(id);
+  const wound=mem.filter(m=>m.v<0).sort((a,b)=>(b.open-a.open)||Math.abs(b.v)-Math.abs(a.v)||b.a-a.a)[0];
+  const good=mem.filter(m=>m.v>0).sort((a,b)=>b.v-a.v||b.a-a.a)[0];
+  if(wound&&lsGrudge(id)>=18)return{bad:true,txt:'Grund für Groll: mit '+wound.a+' — '+wound.t+(wound.forgiven?' (vergeben, nicht vergessen)':'')};
+  if(good)return{bad:false,txt:'Grund für Vertrauen: mit '+good.a+' — '+good.t};
+  return{bad:false,txt:'Noch kein starker Grund für Vertrauen oder Groll. Kleine Momente zählen.'}}
+function lsForecast(id){const mem=lsMemories(id),g=lsGrudge(id),tr=bzTrust(id);
+  const due=mem.filter(m=>!m.done&&m.due!=null&&Math.abs(m.v)>=2).sort((a,b)=>a.due-b.due)[0];
+  if(g>=28)return'Folge-Andeutung: Das sitzt tief. Ohne Reparatur kann es später kalt, öffentlich oder familiär zurückkommen.';
+  if(g>=14)return'Folge-Andeutung: Nicht vergessen. Eine ehrliche Reparatur würde den Groll senken, die Erinnerung bleibt.';
+  if(due&&due.v>0)return'Folge-Andeutung: Gute Taten kommen oft zurück — als Tipp, Einführung oder Hilfe, wenn du sie brauchst.';
+  if(tr>=70)return'Folge-Andeutung: Diese Person würde in einer Krise eher für dich da sein.';
+  return'Folge-Andeutung: Noch offen. Zeit, Hilfe und ehrliche Gespräche formen, was bleibt.'}
+/* Vertrauen: vergebene Wunden zählen weniger, bleiben aber sichtbar */
+{const _bzTrust=bzTrust;bzTrust=function(id){let v=_bzTrust(id);
+  try{const forgiven=lsMemories(id).filter(m=>m.v<0&&m.forgiven).length;
+    v+=Math.min(9,forgiven*3)-Math.min(8,Math.round(lsGrudge(id)/9))}catch(e){errLog(e,'ls-trust')}
+  return clamp(Math.round(v),0,100)}}
+{const _bzMood=bzMood;bzMood=function(id){const base=_bzMood(id);
+  try{const g=lsGrudge(id);
+    if(g>=30&&base!=='wütend')return'verletzt';
+    if(g>=16&&['warm','zugewandt','dankbar'].includes(base))return'vorsichtig';
+    if(lsMemories(id).some(m=>m.forgiven&&p.age-m.a<=3)&&base==='distanziert')return'vorsichtig'}catch(e){errLog(e,'ls-mood')}
+  return base}}
+function lsForgive(id,amount,reason){const mem=lsMemories(id)
+    .filter(m=>m.v<0&&(m.open||!m.forgiven))
+    .sort((a,b)=>(b.open-a.open)||Math.abs(b.v)-Math.abs(a.v)||b.a-a.a);
+  let left=amount||1,changed=0;
+  mem.forEach(m=>{if(left<=0)return;left--;
+    if(m.open){m.open=false;changed++}
+    if(!m.forgiven){m.forgiven=true;changed++}
+    m.v=Math.max(-1,m.v+1)});
+  if(changed&&reason){const m=bzRemember(id,reason,2,'„Vergeben. Aber nicht vergessen.“');
+    if(m)m.done=1}
+  return changed}
+function lsRepair(id){lsEnsure();const x=bzFind(id);if(!x)return{ok:false,txt:'Person nicht gefunden.'};
+  if(p.prison)return{ok:false,txt:'Das geht nicht aus dem Gefängnis.'};
+  if(lsGrudge(id)<8)return{ok:false,txt:'Bei '+x.n+' gibt es gerade keinen Groll zu reparieren.'};
+  const cost=px$(p.age<18?0:300);
+  if(p.money<cost)return{ok:false,txt:'Eine ehrliche Geste kostet '+eur(cost)+' (Essen, Fahrt, Zeit).'};
+  CUR='familie';if(!useAct())return{ok:false,txt:'Keine Aktion mehr übrig.'};
+  p.money-=cost;
+  const chance=clamp(.45+bzTrust(id)/220-lsGrudge(id)/180,.15,.9);
+  if(ch(chance)){lsForgive(id,2,'Du hast dich ehrlich entschuldigt und es wiedergemacht');
+    bzRel(id,10);add('gl',4);
+    return{ok:true,txt:x.n+' vergibt dir. „Vergeben. Aber nicht vergessen.“ Der Groll sinkt, die Erinnerung bleibt.'}}
+  const m=bzRemember(id,'Die Entschuldigung kam ehrlich, aber noch zu früh',-1);
+  if(m)m.done=1;bzRel(id,-2);
+  return{ok:false,txt:x.n+' hört dich an. „Gib mir Zeit.“ Der Groll ist noch da, aber die Tür ist nicht zu.'}}
+HOOK.on('act',(id,arg)=>{if(id!=='ls_repair')return undefined;
+  try{const r=lsRepair(arg);if(r.ok)done(r.txt);else{toast(r.txt);render()}}catch(e){errLog(e,'ls-repair')}
+  return 1},44,'leute-stadt');
+/* Personenkarte: Chips, Grund, ehrliche Folge-Andeutung, Reparaturweg */
+{const _bzCard=bzCard;bzCard=function(x){let h=_bzCard(x);
+  try{lsEnsure();const mem=lsMemories(x.id).slice()
+      .sort((a,b)=>Math.abs(b.v)-Math.abs(a.v)||b.a-a.a).slice(0,3);
+    const reason=lsReason(x.id),g=Math.round(lsGrudge(x.id));
+    const chips=mem.length?'<div class="ls-chips">'+mem.map(m=>
+      '<span class="ls-chip '+(m.v>0?'good':m.v<0?'bad':'')+'">'+
+      (m.v>0?'💛':m.v<0?'💔':'📝')+' mit '+m.a+' · '+esc(m.kind)+
+      (m.forgiven?' · vergeben':'')+'</span>').join('')+'</div>':'';
+    const box='<div class="ls-memory">'+chips+
+      '<p class="'+(reason.bad?'ls-bad':'ls-good')+'">'+esc(reason.txt)+'.</p>'+
+      '<p>'+esc(lsForecast(x.id))+'</p>'+
+      (g>=8?'<p class="ls-grudge">Groll: '+g+' — Reparatur senkt ihn, löscht aber nichts.</p>':'')+
+      '</div>';
+    const btns='<div class="btns">';
+    const i=h.lastIndexOf(btns);
+    if(i>=0)h=h.slice(0,i)+box+h.slice(i);
+    if(g>=8){const repair=btn('ls_repair',x.id,'Ehrlich reparieren · 1 Aktion'+(p.age>=18?' · '+eur(px$(300)):''),'o',!!p.prison||p.act<=0);
+      h=h.replace('</div></section>',repair+'</div></section>')}
+  }catch(e){errLog(e,'ls-card')}
+  return h}}
+/* ---------- Verzögerte Folgen: gedeckelt, jede Erinnerung höchstens einmal ---------- */
+function lsMemoryYear(){lsEnsure();const B=p.bz;
+  if(!p.alive||p.age<8||B.lsYear===p.age)return null;
+  if((p.q||[]).some(q=>['ls_memory','bz_help','bz_rechnung','bz_bruch','bz_return'].includes(q.id)))return null;
+  const cand=[];
+  bzPeople().forEach(x=>{lsMemories(x.id).forEach(m=>{
+    if(!m.done&&m.due!=null&&m.due<=p.age&&Math.abs(m.v)>=2&&m.a<p.age)
+      cand.push({x,m,score:Math.abs(m.v)*10-(p.age-m.due)})})});
+  if(!cand.length)return null;
+  cand.sort((a,b)=>b.score-a.score);
+  const c=cand[0];c.m.done=1;B.lsYear=p.age;
+  const d={id:c.x.id,mid:c.m.mid,kind:c.m.kind};
+  p.q.push({id:'ls_memory',d});return d}
+QEV.ls_memory=d=>{lsEnsure();const x=bzFind(d&&d.id);if(!x)return null;
+  const m=lsMemories(x.id).find(y=>y.mid===(d&&d.mid))||
+    lsMemories(x.id).filter(y=>Math.abs(y.v)>=2).slice(-1)[0];
+  if(!m)return null;const n=x.n,crisis=p.money<0||p.prison>0||(p.st&&p.st.ge<35);
+  const anniversary=p.age-m.a>=9;
+  const followed=!!(p.sm&&p.sm.priv&&p.sm.priv.follow&&p.sm.priv.follow[x.id]);
+  if(m.v>0)return E(anniversary?'Jahrestag mit '+n:n+' hat es nicht vergessen',
+    n+' meldet sich: „Mit '+m.a+': '+m.t+'. Das habe ich nicht vergessen.“'+
+    (anniversary&&p.kids&&p.kids.length?' Dein Kind hört die Geschichte zum ersten Mal und schaut dich mit großen Augen an.':'')+
+    (crisis?' Jetzt, wo es dir schlecht geht, will '+n+' helfen.':' '+n+' hat einen Tipp und eine Einführung für dich.'),
+    ()=>true,[
+    [crisis?'Hilfe annehmen':'Tipp und Einführung annehmen',()=>{
+      const amt=px$(crisis?R(2,6)*1000:R(1,4)*1000);p.money+=amt;
+      bzRel(x.id,8);add('gl',6);
+      const nm=bzRemember(x.id,'Die alte gute Tat ist zurückgekommen',2);if(nm)nm.done=1;
+      return n+' hilft dir mit '+eur(amt)+' und Kontakten. Gute Taten kommen zurück.'}],
+    ['Zeit miteinander verbringen',()=>{bzRel(x.id,10);add('gl',7);
+      const nm=bzRemember(x.id,'Ihr habt die alte Geschichte zusammen gefeiert',2);if(nm)nm.done=1;
+      return 'Ein Abend voller Geschichten. Manche Momente werden mit den Jahren größer.'}],
+    ['Höflich ablehnen',()=>{bzRel(x.id,-3);add('gl',-2);
+      return n+' nickt. „Melde dich, wenn du mich brauchst.“'}]]);
+  const channel=x.id==='rival'?'als Rivale/Rivalin meldet sich zurück':
+    followed?'postet auf Klick einen spitzen, ehrlichen Beitrag':
+    ['mama','papa','partner'].includes(x.id)||x.id.startsWith('kid')||x.id.startsWith('sib')?
+      'spricht es beim Familien-Gespräch an':'zeigt dir die kalte Schulter';
+  return E(n+' hat es nicht vergessen',
+    n+' '+channel+': „Mit '+m.a+': '+m.t+'. Das sitzt noch.“'+
+    (anniversary?' Jahre später steht es wieder im Raum.':''),
+    ()=>true,[
+    ['Ehrlich reparieren',()=>{const cost=px$(p.age<18?0:500);
+      if(p.money<cost)return 'Für eine echte Geste fehlen dir '+eur(cost)+'. '+n+' wartet nicht ewig.';
+      p.money-=cost;lsForgive(x.id,2,'Du hast die alte Sache ehrlich repariert');
+      bzRel(x.id,10);add('gl',3);
+      return n+' vergibt dir. „Vergeben. Aber nicht vergessen.“'}],
+    ['Zuhören und es aushalten',()=>{bzRel(x.id,4);add('gl',-2);
+      const nm=bzRemember(x.id,'Du hast zugehört, statt dich zu verteidigen',1);if(nm)nm.done=1;
+      return 'Es tut weh, aber '+n+' fühlt sich endlich gehört.'}],
+    ['Abwimmeln',()=>{bzRel(x.id,-12);addRuf(-3);
+      const nm=bzRemember(x.id,'Du hast die alte Sache wieder abgewimmelt',-2);if(nm)nm.done=1;
+      if(followed)srHeadline('Klick-Kommentar von '+n+' sorgt für Gesprächsstoff',
+        'Ein alter Konflikt wird öffentlich. Die Stadt liest mit.','leute');
+      return n+' erzählt es weiter. Dein Ruf leidet.'}]])};
+/* ---------- Stadt: Viertelwerte, Talk, Folgen ---------- */
+function lsDistrict(i){lsEnsure();return p.cityR.dist[i]}
+function lsDistrictScore(i){const x=lsDistrict(i);
+  return Math.round((x.stolz+x.sicherheit+x.wohl)/3)}
+function lsDistrictTxt(i){const x=lsDistrict(i),s=lsDistrictScore(i);
+  if(x.sicherheit<=-22)return'unsicher';
+  if(s>=24)return'stolz auf dich';
+  if(s>=10)return'wohlgesinnt';
+  if(s<=-18)return'sauer';
+  if(x.wohl>=20)return'wächst mit dir';
+  return'beobachtet dich'}
+function lsTalk(dist,txt,kind){lsEnsure();const S=p.cityR;
+  if(S.talk.length&&S.talk[0].t===txt&&S.talk[0].a===p.age)return S.talk[0];
+  const x={a:p.age,dist:dist==null?null:dist,t:txt,k:kind||'stadt'};
+  S.talk.unshift(x);S.talk=S.talk.slice(0,LS_TALK_MAX);return x}
+function lsCityPulse(dist,delta,reason,opts){lsEnsure();opts=opts||{};
+  if(dist==null||!DIST[dist])dist=0;
+  const S=p.cityR,x=S.dist[dist];
+  if(x.pulseY!==p.age){x.pulseY=p.age;x.pulseN=0}
+  /* Cap pro Jahr und Viertel: Reaktion ist langsam, nicht farmbar. */
+  const room=Math.max(0,18-x.pulseN);if(room<=0)return x;
+  let used=0;
+  ['stolz','sicherheit','wohl'].forEach(k=>{if(!delta||!delta[k])return;
+    const want=clamp(Math.round(delta[k]),-14,14);
+    const take=Math.sign(want)*Math.min(Math.abs(want),room-used);
+    if(!take)return;x[k]=clamp(x[k]+take,-LS_DIST_CAP,LS_DIST_CAP);used+=Math.abs(take)});
+  x.pulseN+=used;
+  const talk=reason||(DIST[dist][0]+' redet über dich');
+  lsTalk(dist,talk,opts.kind);
+  try{S.mood[dist]=clamp((S.mood[dist]||0)+Math.round(((delta.stolz||0)+(delta.sicherheit||0))*.7),-100,100)}catch(e){errLog(e,'ls-mood-sync')}
+  if(opts.headline&&p.age>=14)srHeadline(opts.headline,opts.headlineText||talk,opts.kind==='polizei'?'polizei':'stadt');
+  if(opts.log!==false)log(talk+'.');
+  return x}
+function lsDistFor(id,arg){const map={klau:3,tasche:0,einbruch:1,bankraub:0,hack:2,race:4,
+    uw_terr:arg==null?4:+arg,turnier:5,nk_sp_cup:5,klpost:0,post:0,vm_proj:0,
+    vm_found_new:3,vm_found_top:3,cofound:2,firm:2,shopfound:3,home:5};
+  if(id==='buyprop'||id==='propuse'||id==='sanieren'){
+    const pr=(p.props||[]).slice(-1)[0];return pr&&DIST[pr.d]?pr.d:2}
+  return map[id]==null?0:map[id]}
+function lsOnce(key){lsEnsure();const B=p.bz;
+  if(B.lsSeen[key]===p.age)return false;B.lsSeen[key]=p.age;return true}
+/* Aktionen speisen Gedächtnis und Stadt — nur vorhandene Systeme */
+HOOK.on('acted',(id,arg)=>{if(!p||!p.alive)return;try{lsEnsure();
+  const partner=!!p.partner,friend=!!p.friend;
+  if(id==='party'&&friend)bzRemember('freund','Die Party-Nacht, über die ihr noch lacht',2);
+  if(id==='date'&&partner)bzRemember('partner','Der Anfang: ihr habt euch kennengelernt',2);
+  if((id==='turnier'||id==='nk_sp_cup')&&lsOnce('sport'+id)){
+    if(friend)bzRemember('freund','Du hast beim Wettkampf alles gegeben',2);
+    if(partner)bzRemember('partner','Du hast beim Wettkampf alles gegeben',1);
+    lsCityPulse(5,{stolz:8,wohl:2},'Vorstadt redet über deinen Wettkampf',{kind:'sport'})}
+  if((id==='apply'||id==='nk_hw_gruenden'||id==='cofound'||id==='firm'||id==='shopfound')&&lsOnce('karriere'+id)){
+    if(partner)bzRemember('partner','Ein neuer Schritt im Beruf — ihr habt es zusammen gefeiert',2);
+    else if(friend)bzRemember('freund','Ein neuer Schritt im Beruf, und du hast davon erzählt',2);
+    lsCityPulse(lsDistFor(id,arg),{wohl:7,stolz:4},DIST[lsDistFor(id,arg)][0]+' spürt deinen neuen Schritt',{kind:'arbeit'})}
+  if((id==='buyprop'||id==='home')&&lsOnce('wohnen'+id)){
+    if(partner)bzRemember('partner','Ein Zuhause, das ihr euch aufgebaut habt',2);
+    lsCityPulse(lsDistFor(id,arg),{wohl:8,stolz:3,sicherheit:2},
+      DIST[lsDistFor(id,arg)][0]+' bekommt neue Nachbarn: dich',{kind:'wohnen'})}
+  if(id==='klpost'&&p.sm&&(p.sm.fol||0)>=10000&&lsOnce('klpost')){
+    if(friend)bzRemember('freund','Dein großer Klick-Post hat die Runde gemacht',1);
+    lsCityPulse(0,{stolz:6,wohl:3},'Altstadt redet über deinen Klick-Post',
+      {kind:'klick',headline:(p.sm.fol||0)>=50000?'Großer Klick-Post: '+srName()+' bewegt die Stadt':null,
+       headlineText:'Likes, Kommentare und Gespräche in den Cafés der Altstadt.'})}
+  if(id==='post'&&arg==='paar'&&partner)bzRemember('partner','Euer Pärchen-Post auf Klick',1);
+  if(['klau','tasche','einbruch','bankraub','hack','race','uw_terr'].includes(id)){
+    const d=lsDistFor(id,arg);
+    lsCityPulse(d,{sicherheit:-10,stolz:-5},DIST[d][0]+' fühlt sich unsicherer',
+      {kind:'polizei',headline:['bankraub','einbruch'].includes(id)?'Unruhe in '+DIST[d][0]+': Polizei ermittelt':null,
+       headlineText:'Anwohner sprechen über Sicherheit, Schlösser und mehr Licht in den Straßen.'});
+    if(partner)bzRemember('partner','Die Kriminalität macht euer Leben unsicher',-2);
+    else if(!p.parentsGone)bzRemember('mama','Die Sorgen um dich und die Polizei',-1)}
+  if(id==='vm_found_new'||id==='vm_found_top')
+    lsCityPulse(3,{stolz:10,wohl:6,sicherheit:3},'Südstadt redet über deine Stiftung',{kind:'ehre'});
+  if(id==='vm_proj')
+    lsCityPulse(0,{stolz:9,wohl:7},'Altstadt schaut auf dein Großprojekt',{kind:'stadt'});
+  if(id==='bz_geschenk'&&arg)lsForgive(arg,1,null);
+  if(['meet','call','time','kidtime'].includes(id)){
+    const who=id==='meet'?'freund':id==='time'?'partner':id==='kidtime'?'kid'+arg:arg;
+    if(who&&bzFind(who))lsForgive(who,1,null)}
+  if(id==='spin'||id==='rl'||id==='bjstand'){
+    if(p.yr&&p.yr.casino>=5000&&partner&&lsOnce('casino'))
+      bzRemember('partner','Der große Casino-Abend — Gewinn und Sorgen zugleich',-1)}
+}catch(e){errLog(e,'leute-stadt-acted')}},67,'leute-stadt');
+/* Jahreswechsel: Abklingen, Fest/Rathaus, Folgen an vorhandene Systeme */
+function lsCityYear(){lsEnsure();const S=p.cityR;
+  if(!p.alive||S.lsYear===p.age)return null;S.lsYear=p.age;
+  DIST.forEach((d,i)=>{const x=S.dist[i];
+    const mood=typeof srMood==='function'?srMood(i):0;
+    const target={stolz:clamp(Math.round(mood*.28),-30,30),
+      sicherheit:clamp(Math.round(mood*.18)-((p.wanted||0)>=3&&i===4?12:0),-30,30),
+      wohl:clamp(Math.round(((p.cityS&&p.cityS.dw&&p.cityS.dw[i])||0)*18),-30,30)};
+    ['stolz','sicherheit','wohl'].forEach(k=>{
+      x[k]=clamp(Math.round(x[k]+(target[k]-x[k])*.16),-LS_DIST_CAP,LS_DIST_CAP)})});
+  if(p.fest&&p.fest.a===p.age)
+    lsCityPulse(0,{stolz:6,wohl:4},'Altstadt feiert — und du gehörst dazu',{kind:'fest',log:false});
+  if(typeof srIsMayor==='function'&&srIsMayor())
+    lsCityPulse(0,{stolz:5,sicherheit:3,wohl:3},'Altstadt schaut aufs Rathaus und auf dich',{kind:'rathaus',log:false});
+  if(p.age<16||p.prison||p.age-S.lsEventY<3)return null;
+  if((p.q||[]).some(q=>['ls_city','sr_fest','sr_protest','sr_invite','sr_control'].includes(q.id)))return null;
+  const ranked=DIST.map((d,i)=>({i,x:S.dist[i],score:lsDistrictScore(i)}))
+    .sort((a,b)=>b.score-a.score);
+  const best=ranked[0],worst=ranked[ranked.length-1];
+  if(best.score>=22&&bzChance(101,.55)){S.lsEventY=p.age;
+    p.q.push({id:'ls_city',d:{i:best.i,kind:'gut'}});return best}
+  if((worst.x.sicherheit<=-20||worst.score<=-18)&&bzChance(103,.55)){S.lsEventY=p.age;
+    p.q.push({id:'ls_city',d:{i:worst.i,kind:'sorge'}});return worst}
+  return null}
+QEV.ls_city=d=>{lsEnsure();const i=d&&DIST[d.i]?d.i:0,n=DIST[i][0],x=lsDistrict(i);
+  if(d&&d.kind==='sorge')return E('Sorgen in '+n,
+    'In '+n+' sprechen Leute über Sicherheit und deinen Namen. Schilder, Gespräche am Kiosk, mehr Licht in den Straßen — die Stadt reagiert.',
+    ()=>true,[
+    ['Mit Nachbarn und Rathaus reden',()=>{lsCityPulse(i,{sicherheit:9,stolz:5},n+' atmet auf: Du hast zugehört');
+      addRuf(3);add('gl',2);
+      srHeadline(srName()+' hört '+n+' zu','Ein offenes Gespräch statt Wegschauen. Die Anwohner bleiben vorsichtig, aber ruhiger.','stadt');
+      return 'Kein Wunder, aber ein Anfang. '+n+' fühlt sich ernster genommen.'}],
+    ['Für Licht und Sicherheit zahlen ('+eur(px$(4000))+')',()=>{const c=px$(4000);
+      if(p.money<c)return 'Dafür fehlen dir '+eur(c)+'.';
+      p.money-=c;lsCityPulse(i,{sicherheit:12,wohl:4},n+' bekommt mehr Licht und Ruhe');
+      addRuf(4);return 'Neue Lampen, bessere Schlösser, ruhigere Straßen. Sichtbar gut.'}],
+    ['Aussitzen',()=>{lsCityPulse(i,{sicherheit:-5,stolz:-6},n+' ist enttäuscht von deinem Schweigen');
+      addRuf(-4);add('gl',-3);return 'Die Schilder werden mehr. Schweigen ist auch eine Antwort.'}]]);
+  return E(n+' ist stolz auf dich',
+    'Wimpel, Gespräche am Kiosk und eine Einladung: '+n+' feiert, was du für die Stadt getan hast. Stolz '+x.stolz+', Wohlstand '+x.wohl+'.',
+    ()=>true,[
+    ['Einladung annehmen und mitfeiern',()=>{add('gl',8);addRuf(4);
+      const bonus=px$(R(1,4)*1000);p.money+=bonus;
+      lsCityPulse(i,{stolz:6,wohl:3},n+' feiert mit dir');
+      srHeadline('Fest in '+n+': '+srName()+' als Ehrengast','Musik, Wimpel und ein Toast auf den Menschen, dem das Viertel viel verdankt.','leute');
+      if(p.friend)bzRemember('freund','Das Viertel hat dich gefeiert — und ich war dabei',2);
+      return 'Ein warmer Abend, neue Kontakte und ein Auftrag über '+eur(bonus)+'.'}],
+    ['Dank an die Nachbarn weitergeben',()=>{addRuf(5);add('gl',5);
+      lsCityPulse(i,{stolz:8,sicherheit:3},n+' fühlt sich gesehen');
+      return 'Du sagst: „Das war nicht ich allein.“ Genau das merken sie sich.'}]])};
+HOOK.on('year',()=>{try{lsMemoryYear();lsCityYear()}catch(e){errLog(e,'leute-stadt-year')}},67,'leute-stadt');
+HOOK.on('prerender',()=>{try{if(p)lsEnsure()}catch(e){errLog(e,'leute-stadt-ensure')}},67,'leute-stadt');
+/* Stadt-Ansicht: Talk + Viertelwerte kompakt, Design trägt den Rest */
+function lsCityCard(){lsEnsure();const S=p.cityR;
+  const talk=S.talk[0];
+  let h='<section class="card ls-city"><h2 class="h">🏙️ Die Stadt reagiert</h2>';
+  if(talk)h+='<p class="ls-talk">„'+esc(talk.t)+'“</p>';
+  else h+='<p class="note">Noch redet kein Viertel über dich. Baue, hilf, gewinne, poste — oder fall auf. Die Stadt merkt es sich.</p>';
+  h+='<div class="ls-districts">'+DIST.map((d,i)=>{const x=S.dist[i];
+    return '<div class="ls-dist"><b>'+esc(d[0])+'</b><span>'+esc(lsDistrictTxt(i))+'</span>'+
+      '<small>Stolz '+x.stolz+' · Sicherheit '+x.sicherheit+' · Wohlstand '+x.wohl+'</small></div>'}).join('')+'</div>';
+  h+='<p class="note">Wimpel, Menschen, Schilder und Licht in der Stadt zeigen dieselbe Reaktion — ohne Extra-Menü.</p></section>';
+  return h}
+HOOK.on('view:app',(h,id)=>{if(id!=='stadt'||p.age<14||p.prison)return undefined;
+  try{return h+lsCityCard()}catch(e){errLog(e,'ls-city-view')}},67,'leute-stadt');
+{const _vaZeitung=viewApp;viewApp=function(id){const h=_vaZeitung.apply(this,arguments);
+  if(id!=='zeitung'||!p||p.age<14)return h;
+  try{lsEnsure();const talk=p.cityR.talk[0];if(!talk)return h;
+    return h+'<section class="card ls-city"><h2 class="h">🗣️ Auf der Straße gehört</h2><p class="ls-talk">„'+
+      esc(talk.t)+'“</p><p class="note">So reagiert '+(talk.dist!=null?esc(DIST[talk.dist][0]):'die Stadt')+' gerade auf dich.</p></section>'}
+  catch(e){errLog(e,'ls-paper-view');return h}}}
+/* Sichtbar in der Stadt selbst: instanzierte Wimpel/Menschen/Schilder/Licht.
+   Nur wenige Draw Calls, keine neuen Routen, niemand läuft ins Nichts. */
+function lsCityProps(){try{if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
+  lsEnsure();const A={box:[],sph:[],cyl:[]};
+  const put=(k,x,y,z,sx,sy,sz,c)=>A[k].push([x,y,z,sx,sy,sz,c]);
+  DIST.forEach((d,i)=>{const x=lsDistrict(i),score=lsDistrictScore(i);
+    const cells=G.L.cells.filter(c=>c.dist===i&&!c.place);
+    if(!cells.length)return;
+    const c=cells[lsHash('dist'+i+p.seed)%cells.length],X=c.cx,Z=c.cz;
+    if(score>=10||x.stolz>=18){ /* Fest-Stimmung: Wimpel + ruhige Menschen */
+      for(let k=0;k<8;k++)put('box',X-4+k*1.15,3.4+Math.sin(k)*.25,Z+4.4,.55,.75,.08,
+        [0xE4572E,0xF2C14E,0x3BB273,0x6E2FA0][k%4]);
+      for(let k=0;k<6;k++){const px=X-3+k*1.2,pz=Z+3.2+(k%2)*.7;
+        put('cyl',px,1.15,pz,.42,1.35,.42,[0x2B59C3,0xE4572E,0x3BB273,0xF2C14E][k%4]);
+        put('sph',px,2.05,pz,.48,.48,.48,0xF2C9A0)}}
+    if(x.sicherheit<=-14||score<=-14){ /* Sorgen: Schild + kühles Licht */
+      put('cyl',X+3.8,1.4,Z+3.8,.14,2.4,.14,0x3B3550);
+      put('box',X+3.8,2.8,Z+3.8,2.2,1.15,.12,0xFFF3C4);
+      put('sph',X+3.8,3.65,Z+3.8,.5,.5,.5,0xBFD9FF);
+      put('box',X-3.6,1.1,Z+4.1,1.5,1.5,.12,0xE8EEF6)}
+    if(x.wohl>=18){ /* Wohlstand: Marktstand + warmes Licht */
+      put('box',X-3.2,1.05,Z-3.8,2.6,1.25,1.4,0xF4EFE2);
+      put('box',X-3.2,2.05,Z-3.8,3,.18,1.8,0x3BB273);
+      for(let k=0;k<4;k++)put('sph',X-4.1+k*.6,1.85,Z-3.1,.34,.34,.34,0xFFD93D)}});
+  const GEO={box:new THREE.BoxGeometry(1,1,1),sph:new THREE.IcosahedronGeometry(.5,1),
+    cyl:new THREE.CylinderGeometry(.5,.5,1,8)};
+  const lam=keep(new THREE.MeshLambertMaterial({color:0xffffff})),
+    o=new THREE.Object3D(),col=new THREE.Color();
+  G.lsCount=0;
+  Object.keys(A).forEach(k=>{const L=A[k];if(!L.length)return;G.lsCount+=L.length;
+    const im=new THREE.InstancedMesh(keep(GEO[k]),lam,L.length);
+    L.forEach((a,j)=>{o.position.set(a[0],a[1],a[2]);o.rotation.set(0,0,0);
+      o.scale.set(a[3],a[4],a[5]);o.updateMatrix();im.setMatrixAt(j,o.matrix);
+      im.setColorAt(j,col.setHex(a[6]))});
+    if(im.instanceColor)im.instanceColor.needsUpdate=true;
+    im.frustumCulled=false;G.root.add(im)});
+}catch(e){errLog(e,'ls-city-props')}}
+{const _buildScene=buildScene;buildScene=function(){const r=_buildScene.apply(this,arguments);
+  try{lsCityProps()}catch(e){errLog(e,'ls-build')}return r}}
+try{if(typeof window!=='undefined')window.__leuteStadt={
+  district:i=>lsDistrict(i),score:i=>lsDistrictScore(i),talk:()=>p&&p.cityR?p.cityR.talk:null,
+  grudge:id=>lsGrudge(id),props:()=>G?G.lsCount||0:0}}catch(e){errLog(e)}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 50_leute_stadt.js. */
+/* Gesamt-Block geht in 51_start_tutorial_ausbildung.js weiter. */
+/* ================= Start ohne Sprung · Stadt-Mini-Tutorial · Ausbildung =================
+   Dennis' Zusatz: Nach jeder Auswahl am Start nicht zum Seitenanfang
+   springen, danach kurzes Mini-Tutorial mit kleiner Stadtansicht und den
+   Gebäuden, die man anfangs braucht. Auf dem Handy Ausbildung sichtbar:
+   aktuelle Qualifikation, Fortschritt, nächster Schritt, bessere Jobs.
+   Alles an vorhandene Systeme angebunden (24 Orte, Bildung/Jobs, Stadt-
+   Design diagonal/ruhig, erste Entscheidung v7.19). Zustand additiv in
+   p.start.tutCity, alte Spielstände bekommen kein Tutorial rückwärts. */
+let ls2TutStep=0,ls2TutActive=false;
+function ls2StartSteps(){return[
+  ['Start',!!(form&&form.weg)],['Wer',!!(form&&(form.fn||form.ln))],
+  ['Wann',form&&form.a!=null],['Ablauf',true],['Los',false]]}
+function ls2StartProgressHtml(){const steps=ls2StartSteps();
+  const done=steps.filter(s=>s[1]).length;
+  return '<div class="ls2-progress" role="status" aria-label="Fortschritt der Lebensauswahl">'+
+    steps.map((s,i)=>'<span class="'+(s[1]?'done':'')+'"><i>'+(s[1]?'✓':i+1)+'</i>'+s[0]+'</span>').join('')+
+    '<b>'+done+' von '+(steps.length-1)+' gewählt</b></div>'}
+/* Startauswahl: Scroll-Position erhalten, Auswahl markieren, Fortschritt zeigen.
+   Kein window.scrollTo(0,0) nach einer Auswahl; sanft nur zur nächsten Karte,
+   wenn die Auswahl ganz oben war (Startweg) — sonst bleibt man, wo man ist. */
+{const _renderStart=renderStart;renderStart=function(){
+  let y=0,anchor=null;
+  try{const sc=document.querySelector('.start');y=(sc&&sc.scrollTop)||window.scrollY||document.documentElement.scrollTop||0;
+    const app=document.getElementById('app');
+    if(app&&app.querySelector('.st-choice'))anchor='choice'}catch(e){}
+  const r=_renderStart.apply(this,arguments);
+  try{const app=document.getElementById('app');if(!app||!app.querySelector)return r;
+    const start=app.querySelector('.start');
+    if(start&&app.querySelector('#go')&&!start.querySelector('.ls2-progress')){
+      const d=document.createElement('div');d.innerHTML=ls2StartProgressHtml();
+      const choice=start.querySelector('.st-choice');
+      if(choice&&choice.parentNode)choice.parentNode.insertBefore(d.firstChild,choice);
+      else start.insertBefore(d.firstChild,start.firstChild)}
+    app.querySelectorAll('[aria-pressed="true"]').forEach(b=>b.classList.add('ls2-selected'));
+    app.querySelectorAll('[aria-pressed="false"]').forEach(b=>b.classList.remove('ls2-selected'));
+    const sc=start;if(y>0&&sc)sc.scrollTop=y;else if(y>0&&window.scrollTo)window.scrollTo(0,y);
+    if(anchor==='choice'&&y>0){
+      const next=app.querySelector('.card.sc:not(.st-choice)');
+      /* Nur sanft weiterführen, wenn man nicht schon unten bei der Auswahl ist. */
+      if(next&&next.getBoundingClientRect&&next.getBoundingClientRect().top>window.innerHeight)
+        setTimeout(()=>next.scrollIntoView({behavior:'smooth',block:'start'}),80)}
+  }catch(e){errLog(e,'ls2-start-scroll')}
+  return r}}
+/* ---------- Mini-Tutorial: kleine Stadtansicht, wichtige Gebäude ---------- */
+function ls2TutorialSteps(){const a=p?p.age:18;
+  const S=[{id:null,ico:'🏙️',t:'Deine Stadt auf einen Blick',
+    x:'Das ist deine Stadt, ruhig und schräg von oben. Tippe später auf ein Gebäude mit Namensschild — dort passiert dein Leben.'}];
+  const add=(id,x)=>{const pl=PL[id];if(pl)S.push({id,ico:'📍',t:pl.n,x})};
+  add('home','Hier wohnst du. Zuhause ist dein Rückzugsort — und später der Weg zur eigenen Wohnung.');
+  if(a<13)add('schule','Hier lernst du. Gute Noten öffnen später Ausbildung, Studium und bessere Jobs.');
+  else if(a<18){add('bschule','Berufsschule und Ausbildung: Hier wird aus Schulabschluss ein Beruf.');
+    add('jobcenter','Hier findest du Jobs und siehst, welche Qualifikation dir noch fehlt.')}
+  else{add('jobcenter','Hier findest du Jobs. Ausbildung und Abschluss entscheiden, welche Türen offen sind.');
+    add('buero','Büropark: Arbeiten, Leistung zeigen, befördert werden — dein Geld kommt von hier.');
+    add('bank','Hansebank: Konto, Sparen und Kredit. Pass auf Schulden und Bonität auf.')}
+  add('fitness','Fitnessstudio: Form und Gesundheit. Sport hält dich fit und öffnet Vereine und Turniere.');
+  add(a<18?'park':'mall',a<18?'Stadtpark: Treffen, Joggen, Stadtfest. Hier triffst du deine Leute.':
+    'Einkaufszentrum: Handy, Kleidung und Dinge, die neue Möglichkeiten freischalten.');
+  if(a>=18)add('kiosk','Kiosk: Kleinigkeiten und Lotto. Nett, aber kein Plan fürs Leben.');
+  return S.slice(0,7)}
+function ls2TutorialDone(){if(!p)return;stEnsure();
+  p.start.tutCity='done';p.start.tutPending=false;ls2TutActive=false;
+  const old=document.getElementById('ls2Tut');if(old&&old.remove)old.remove();
+  try{save()}catch(e){errLog(e)}
+  if(p.age===18&&typeof stFirstDecision==='function'&&stFirstDecision())return;
+  tab='home';sel=null;render()}
+function ls2TutorialShow(){if(!p||!p.alive)return false;
+  const steps=ls2TutorialSteps(),s=steps[ls2TutStep];
+  if(!s){ls2TutorialDone();return false}
+  tab='stadt';cityMode='3d';
+  if(s.id&&typeof selectPlace==='function')selectPlace(s.id);
+  else{sel=null;render();try{if(typeof sdCam==='function')sdCam('over')}catch(e){errLog(e)}}
+  setTimeout(()=>{try{
+    const old=document.getElementById('ls2Tut');if(old&&old.remove)old.remove();
+    const d=document.createElement('div');d.id='ls2Tut';d.className='ls2-tut';
+    d.innerHTML='<div class="ls2-tut-card" role="dialog" aria-label="Mini-Tutorial Stadt">'+
+      '<small>Mini-Tutorial · '+(ls2TutStep+1)+' von '+steps.length+'</small>'+
+      '<h2>'+s.ico+' '+esc(s.t)+'</h2><p>'+esc(s.x)+'</p>'+
+      '<div class="ls2-dots">'+steps.map((_,i)=>'<i class="'+(i===ls2TutStep?'on':'')+'"></i>').join('')+'</div>'+
+      '<div class="ls2-tut-btns"><button class="btn g" id="ls2Skip">Überspringen</button>'+
+      '<button class="btn o" id="ls2Next">'+(ls2TutStep===steps.length-1?'Los ins Leben':'Weiter')+'</button></div></div>';
+    document.body.appendChild(d);
+    document.getElementById('ls2Skip').onclick=()=>ls2TutorialDone();
+    document.getElementById('ls2Next').onclick=()=>{ls2TutStep++;
+      if(ls2TutStep>=steps.length)ls2TutorialDone();else ls2TutorialShow()};
+  }catch(e){errLog(e,'ls2-tut-show')}},350);
+  return true}
+function ls2StartTutorial(){if(!p||!p.alive||p.prison)return false;
+  if(typeof document==='undefined'||!document.querySelector||!document.querySelector('#app'))return false;
+  stEnsure();if(p.start.tutCity==='done'||ls2TutActive)return false;
+  if(!p.start.tutPending)return false;
+  ls2TutActive=true;ls2TutStep=0;
+  return ls2TutorialShow()}
+/* Neues Leben: Tutorial vormerken, altes Tutorial nicht als Wand davor.
+   18er-Start: erst Rückblende, dann Stadt-Tutorial, dann erste Entscheidung. */
+{const _newLife=newLife;newLife=function(){const r=_newLife.apply(this,arguments);
+  try{if(p){stEnsure();
+    if((p.gen||1)<=1&&(!form||form.tut!==false)){p.start.tutPending=true;p.start.tutCity=null;
+      if(p.age!==18)setTimeout(()=>ls2StartTutorial(),650)}
+    else{p.start.tutPending=false;p.start.tutCity='done'}
+    save()}}catch(e){errLog(e,'ls2-newlife')}
+  return r}}
+{const _showTut=showTut;showTut=function(i){
+  /* Das alte 8-Schritte-Tutorial bleibt in Einstellungen abrufbar, startet
+     aber nicht mehr als Wand vor dem neuen Leben. */
+  if(p&&p.start&&p.start.tutPending){if(p.age!==18)ls2StartTutorial();return}
+  return _showTut.apply(this,arguments)}}
+/* ---------- Ausbildung auf dem Handy ---------- */
+function ls2AusbildungInfo(){if(!p)return null;
+  let current='Noch keine Ausbildung',progress=0,next='Schule abschließen',place='schule';
+  if(p.age<6){current='Spielzeugkiste';next='Mit 6 geht es in die Schule';progress=Math.round(p.age/6*100)}
+  else if(p.school){current=p.school;place='schule';
+    const end=p.school==='Grundschule'?10:p.school==='Gymnasium'?18:15;
+    progress=clamp(Math.round((p.age-6)/Math.max(1,end-6)*100),5,95);
+    next=p.school==='Gymnasium'?'Abitur schaffen, dann Studium oder Ausbildung':
+      'Schulabschluss schaffen, dann Ausbildung starten'}
+  else if(p.study){current='Studium '+p.study.f;place='uni';
+    const total=(typeof STUDY!=='undefined'&&STUDY[p.study.f])||4;
+    progress=clamp(Math.round((total-p.study.left)/total*100),5,95);
+    next='Noch '+p.study.left+' Jahr(e) bis zum Abschluss '+p.study.f}
+  else if(p.azubi){current='Ausbildung läuft';place='bschule';
+    progress=clamp(Math.round((3-p.azubi.left)/3*100),5,95);
+    next='Noch '+p.azubi.left+' Jahr(e), dann Fachkraft-Jobs offen'}
+  else if(p.deg){current='Studium '+p.deg+' abgeschlossen';progress=100;place='buero';
+    next='Bessere Jobs in der Jobs-App ansehen'}
+  else if(p.aus){current='Ausbildung abgeschlossen';progress=100;place='jobcenter';
+    next='Fachkraft-Jobs in der Jobs-App ansehen'}
+  else if(p.edu&&p.edu!=='keine'){current=p.edu;progress=p.edu==='Abitur'?55:40;
+    place=p.edu==='Abitur'?'uni':'bschule';
+    next=p.edu==='Abitur'?'Studium wählen oder Ausbildung starten':'Ausbildung starten (3 Jahre, 12.000 €/Jahr)'}
+  else{current='Kein Abschluss';progress=10;place='bschule';
+    next='Schulabschluss nachholen bzw. Ausbildung prüfen'}
+  const jobs=(typeof JOBS!=='undefined'?JOBS:[]).filter(j=>{
+    if(p.job&&p.job.id===j.id)return false;
+    if(!p.aus&&j.aus)return true;
+    if(!p.deg&&j.deg&&(p.study?p.study.f===j.deg:p.edu==='Abitur'))return true;
+    if((RANK[p.edu]||0)<(j.edu||0))return true;
+    return false}).sort((a,b)=>b.pay-a.pay).slice(0,3)
+    .map(j=>({t:j.t,pay:j.pay,need:j.aus&&!p.aus?'braucht Ausbildung':
+      j.deg&&!p.deg?'braucht Studium '+j.deg:'braucht besseren Abschluss'}));
+  const open=(typeof JOBS!=='undefined'?JOBS:[]).filter(j=>typeof canJob==='function'&&!canJob(j))
+    .sort((a,b)=>b.pay-a.pay).slice(0,2).map(j=>j.t);
+  return{current,progress:clamp(Math.round(progress),0,100),next,place,jobs,open}}
+function ls2AusbildungCard(){if(!p||p.prison)return '';
+  const info=ls2AusbildungInfo();if(!info)return '';
+  const kid=typeof kidMode==='function'?kidMode():null;
+  const title=kid==='ranzen'?'🎒 Schule & Ausbildung':kid==='kiste'?'🧸 Später: Schule':'🎓 Ausbildung';
+  return '<section class="ls2-ausbildung" aria-label="Ausbildung">'+
+    '<div class="ls2-aus-head"><b>'+title+'</b><span>'+esc(info.current)+'</span></div>'+
+    '<div class="ls2-bar"><i style="width:'+info.progress+'%"></i></div>'+
+    '<p><b>Nächster Schritt:</b> '+esc(info.next)+'</p>'+
+    (info.open.length?'<p class="ls2-open">Jetzt offen: '+esc(info.open.join(' · '))+'</p>':'')+
+    (info.jobs.length?'<p class="ls2-jobs">Bessere Jobs dadurch: '+
+      info.jobs.map(j=>esc(j.t)+' ('+eur(j.pay)+', '+esc(j.need)+')').join(' · ')+'</p>':'')+
+    '<div class="btns">'+btn('goto','bildung','Ausbildung öffnen','o')+
+    (p.age>=6?btn('ls2_place',info.place,'In der Stadt zeigen','g'):'')+
+    (p.age>=13?btn('goto','jobs','Jobs ansehen','g'):'')+'</div></section>'}
+HOOK.on('act',(id,arg)=>{if(id!=='ls2_place')return undefined;
+  try{tab='stadt';cityMode='3d';if(typeof selectPlace==='function')selectPlace(arg);else render()}
+  catch(e){errLog(e,'ls2-place')}
+  return 1},43,'start-tutorial');
+/* Auf dem Handy/Ersatzobjekt sichtbar, ohne Design abzuflachen */
+{const _viewHome=viewHome;viewHome=function(){let h=_viewHome.apply(this,arguments);
+  try{if(!p||p.prison||h.includes('ls2-ausbildung'))return h;
+    const card=ls2AusbildungCard();if(!card)return h;
+    const markers=['<div class="widgets','<label class="appsearch','<div class="apps','<div class="kwgrid'];
+    for(const m of markers){const i=h.indexOf(m);
+      if(i>=0)return h.slice(0,i)+card+h.slice(i)}
+    return h.replace('</section>',card+'</section>')}
+  catch(e){errLog(e,'ls2-home')}
+  return h}}
+/* Bildung-App heißt jetzt klar Ausbildung und zeigt dieselbe Übersicht oben */
+try{if(APP.bildung)APP.bildung[1]='Ausbildung';
+  const a=APPS.find(x=>x[0]==='bildung');if(a)a[1]='Ausbildung';
+  if(typeof APPTIP!=='undefined')APPTIP.bildung='Schule, Ausbildung und Studium: aktueller Stand, Fortschritt, nächster Schritt und welche besseren Jobs dadurch offen werden.'}catch(e){errLog(e,'ls2-appname')}
+HOOK.on('view:app',(h,id)=>{if(id!=='bildung')return undefined;
+  try{const card=ls2AusbildungCard();if(!card||h.includes('ls2-ausbildung'))return undefined;
+    const i=h.indexOf('<section');return i>=0?h.slice(0,i)+card+h.slice(i):card+h}
+  catch(e){errLog(e,'ls2-bildung-view')}},43,'start-tutorial');
+try{if(typeof window!=='undefined')window.__startTutorial={
+  steps:ls2TutorialSteps,start:ls2StartTutorial,ausbildung:ls2AusbildungInfo,
+  progress:ls2StartProgressHtml}}catch(e){errLog(e)}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 51_start_tutorial_ausbildung.js. */
 }
 </script>
 <script>
