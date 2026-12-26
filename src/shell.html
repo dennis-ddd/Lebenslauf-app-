@@ -17,12 +17,21 @@
 <style>@@CSS@@</style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div id="boot" style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#2b1b3d,#16141C 60%);color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box">
+<div style="font-size:34px;font-weight:800">Lebenslauf</div>
+<div style="opacity:.85">Deine Stadt wird geladen …</div>
+<div id="bootspin" style="width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#ff8a5c;animation:bootspin 0.9s linear infinite"></div>
+<style>@keyframes bootspin{to{transform:rotate(360deg)}}</style>
+<div id="boothelp" style="display:none;max-width:320px;line-height:1.45">
+<p>Das Laden dauert ungewöhnlich lange. Prüfe kurz dein Netz — oder lade neu. Dein Spielstand bleibt erhalten.</p>
+<button onclick="location.reload()" style="font-size:17px;font-weight:700;padding:13px 26px;border:0;border-radius:999px;background:linear-gradient(90deg,#ff5c8a,#ff8a5c);color:#fff">Neu laden</button>
+</div></div></div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Dialog"><div class="dlg" id="dlg"></div></div>
 <div id="toast" role="status"></div>
 <script src="vendor/three.min.js"></script>
 <script>@@JS@@</script>
 <script>
+setTimeout(function(){var b=document.getElementById('boothelp');if(b&&document.getElementById('boot'))b.style.display='block'},8000);
 (function(){const inFrame=window.top!==window;let done=false;let opt={};try{opt=JSON.parse(localStorage.getItem('lebenslauf-opts')||'{}')}catch(e){}
   const fs=()=>{if(done||inFrame||opt.fs===false||document.fullscreenElement||!document.documentElement.requestFullscreen)return;
   if(matchMedia('(display-mode: fullscreen)').matches){done=true;return}done=true;document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})};

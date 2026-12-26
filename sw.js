@@ -2,7 +2,7 @@
 // Die Spielseite wird immer zuerst aus dem Netz geladen (so kommen Updates sofort an)
 // und nur offline aus dem Speicher. Three.js und Schriften liegen lokal in vendor/
 // und kommen aus dem Speicher (Cache zuerst), damit das Spiel auch offline startet.
-const VERSION = 'lebenslauf-v5';
+const VERSION = 'lebenslauf-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
   './vendor/three.min.js', './vendor/fonts/nunito-latin-ext.woff2'];
 
@@ -34,13 +34,20 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Eigene Seiten: erst Netz, dann Speicher
-  e.respondWith(
-    fetch(req, { cache: 'no-store' })
-      .then(res => {
-        if (res.ok) { const copy = res.clone(); caches.open(VERSION).then(c => c.put(req, copy)); }
-        return res;
-      })
-      .catch(() => caches.match(req).then(r => r || caches.match('./index.html')))
-  );
+  // Eigene Seiten: erst Netz (Updates sofort), aber mit Zeitlimit.
+  // Dauert das Netz zu lange, startet die gespeicherte Version und das
+  // Update landet beim naechsten Start — kein leerer Bildschirm bei
+  // langsamer Verbindung.
+  e.respondWith((async () => {
+    const cache = await caches.open(VERSION);
+    const netz = fetch(req, { cache: 'no-store' }).then(res => {
+      if (res.ok) cache.put(req, res.clone());
+      return res;
+    });
+    const gespeichert = await cache.match(req) || await cache.match('./index.html');
+    if (!gespeichert) return netz.catch(() => Response.error());
+    const timeout = new Promise(r => setTimeout(() => r(null), 2500));
+    const schnell = await Promise.race([netz.catch(() => null), timeout]);
+    return schnell || gespeichert;
+  })());
 });

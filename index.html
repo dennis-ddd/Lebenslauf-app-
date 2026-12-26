@@ -3194,7 +3194,15 @@ body.vf-stage-phone .appbar h2{color:#26303a!important}
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><div id="boot" style="min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(180deg,#2b1b3d,#16141C 60%);color:#fff;font-family:system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box">
+<div style="font-size:34px;font-weight:800">Lebenslauf</div>
+<div style="opacity:.85">Deine Stadt wird geladen …</div>
+<div id="bootspin" style="width:38px;height:38px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#ff8a5c;animation:bootspin 0.9s linear infinite"></div>
+<style>@keyframes bootspin{to{transform:rotate(360deg)}}</style>
+<div id="boothelp" style="display:none;max-width:320px;line-height:1.45">
+<p>Das Laden dauert ungewöhnlich lange. Prüfe kurz dein Netz — oder lade neu. Dein Spielstand bleibt erhalten.</p>
+<button onclick="location.reload()" style="font-size:17px;font-weight:700;padding:13px 26px;border:0;border-radius:999px;background:linear-gradient(90deg,#ff5c8a,#ff8a5c);color:#fff">Neu laden</button>
+</div></div></div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Dialog"><div class="dlg" id="dlg"></div></div>
 <div id="toast" role="status"></div>
 <script src="vendor/three.min.js"></script>
@@ -6719,6 +6727,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.27.1',t:'Start robuster: Ladebildschirm und schnellerer Start',neu:['Beim Öffnen siehst du jetzt sofort einen Ladebildschirm statt eines leeren dunklen Bildschirms, bis deine Stadt da ist','Dauert das Laden ungewöhnlich lange, erscheint ein Neu-laden-Knopf — dein Spielstand bleibt erhalten','Bei langsamer Verbindung startet das Spiel aus dem Speicher und aktualisiert im Hintergrund, statt auf das Netz zu warten. Alte Spielstände laden wie bisher']},
 {v:'7.27',t:'Apps öffnen mit Animation',neu:['Tippen auf ein App-Icon im Erwachsenen-Handy zoomt jetzt wie bei einem richtigen Handy in die App hinein — auch aus Dock, Ordnern, Favoriten und Schnell-Panel. Zurück geht sanft umgekehrt','Bei reduzierter Bewegung bleibt alles ruhig ohne Zoom. Alte Spielstände laden wie bisher']},
 {v:'7.26',t:'Apps im neuen Handy-Design · Panel-Gesten repariert',neu:['Alle App-Screens wie Ausbildung und Liebe sehen jetzt aus wie das neue Handy: helle Wellen-Farben, weiße Glas-Karten, runde Pink-Orange-Buttons und normale Schrift statt dunklem Retro-Stil. Spielzeugkiste, Schulranzen, Kinderhandy und Zukunft bleiben wie sie sind','Runterziehen am Handy öffnet jetzt zuverlässig das Schnell-Panel mit den Aktionen und führt nicht mehr in die Stadt. Im Panel kannst du normal runterscrollen, ohne dass es sich schließt oder die unteren Icons verdeckt','Die drei Punkte unten im Handy sind entfernt. Alte Spielstände laden wie bisher']},
 {v:'7.25',t:'Handy wie richtiges Interface',neu:['Neues Erwachsenen-Handy: Homescreen mit großer Uhrzeit, buntem Wellen-Verlauf, Suchleiste, App-Icons mit Badges und Dock','Von oben runterziehen öffnet das Schnell-Panel: Schnell-Aktionen als runde Kacheln, Heute wichtig, Glück, Gesundheit und Aktionen — hochziehen schließt es','Tutorial an das neue Handy angepasst: Homescreen, Panel und Dock werden gezeigt. Spielzeugkiste, Schulranzen, Kinderhandy und Zukunft bleiben wie sie sind, alte Spielstände laden wie bisher']},
@@ -18323,6 +18332,7 @@ try{if(typeof window!=='undefined')window.__handyInterface=Object.assign(window.
 }
 </script>
 <script>
+setTimeout(function(){var b=document.getElementById('boothelp');if(b&&document.getElementById('boot'))b.style.display='block'},8000);
 (function(){const inFrame=window.top!==window;let done=false;let opt={};try{opt=JSON.parse(localStorage.getItem('lebenslauf-opts')||'{}')}catch(e){}
   const fs=()=>{if(done||inFrame||opt.fs===false||document.fullscreenElement||!document.documentElement.requestFullscreen)return;
   if(matchMedia('(display-mode: fullscreen)').matches){done=true;return}done=true;document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})};
