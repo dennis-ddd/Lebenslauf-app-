@@ -48,3 +48,4 @@
 @media (max-height:700px){.st-card h2{font-size:23px}.st-ico{font-size:44px}.st-rbi span{font-size:28px}
   .st-card{padding:18px 16px 16px}.st-rb{gap:8px;margin-top:12px}}
 @media (prefers-reduced-motion:reduce){.st-ico,.st-rbi,.st-conf i{animation:none!important}.st-conf{display:none}}
+.st-hook{font-weight:800;font-size:16px;line-height:1.45;margin:2px 0 8px}.st-first{display:grid;gap:8px;margin-top:16px;text-align:left}.st-first div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 12px}.st-first b{display:block}.st-first small{opacity:.88;line-height:1.4}

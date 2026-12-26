@@ -19,12 +19,13 @@ ok('Build-Listen enthalten neues Modul',fs.readFileSync(path.join(root,'build.py
 
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'
- +'global.T={applyCfg,newLife,act,CHANGES,HOOK,stEnsure,stSeedPast,stCheck,stChoiceHtml,ST_MS,bzPeople,get p(){return p},set p(v){p=v},get form(){return form}};';eval(src);
-ok('Version 7.18 oben in CHANGES',T.CHANGES[0].v==='7.18');
+ +'global.T={applyCfg,newLife,act,CHANGES,HOOK,stEnsure,stSeedPast,stCheck,stChoiceHtml,stFirstDecision,ST_MS,bzPeople,get p(){return p},set p(v){p=v},get form(){return form}};';eval(src);
+ok('Version 7.19 oben in CHANGES',T.CHANGES[0].v==='7.19');
 ok('Standard-Start ist 18 (empfohlen)',T.form.a===18&&T.form.weg==='erwachsen');
 let h=T.stChoiceHtml();
 ok('Startauswahl: drei Wege + ehrlicher Hinweis',h.includes('Mit 18 starten')&&h.includes('Von Anfang an')
   &&h.includes('Überrasch mich')&&h.includes('16 bis 18')&&h.includes('Empfohlen'));
+ok('Hook in 60 Sekunden',h.includes('In 60 Sekunden'));
 ok('Startauswahl: Lebensstufen gezeigt',h.includes('Spielzeugkiste')&&h.includes('Schulranzen')&&h.includes('Kinderhandy'));
 ok('Sechs Meilensteine definiert',T.ST_MS.length===6
   &&['smartphone','job','achtzehn','wohnung','liebe','zeitung'].every(id=>T.ST_MS.some(m=>m.id===id)));
@@ -45,6 +46,7 @@ ok('18er-Start: Erinnerungen mit Vergangenheit',p.bz.people.mama.mem.some(m=>m.a
 ok('18er-Start: offene Geschichte (Versprechen) wartet',
   p.chain&&p.chain.open.some(e=>e.id==='versprechen'&&e.seedAge===8&&e.retAge>=20&&e.retAge<=22));
 ok('18er-Start: Chats von Freund + Mama',!!(p.chats.freund&&p.chats.freund.msgs.length&&p.chats.mama&&p.chats.mama.msgs.length));
+ok('Erste Entscheidung angeboten',T.stFirstDecision()===true);
 ok('18er-Start: Smartphone in der Tasche (kein Kinderhandy)',p.items.includes('handy'));
 ok('18er-Start: Beziehungen warm',p.rel.mama>=70&&p.rel.freund>=70);
 

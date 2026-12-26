@@ -2808,6 +2808,7 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
 @media (max-height:700px){.st-card h2{font-size:23px}.st-ico{font-size:44px}.st-rbi span{font-size:28px}
   .st-card{padding:18px 16px 16px}.st-rb{gap:8px;margin-top:12px}}
 @media (prefers-reduced-motion:reduce){.st-ico,.st-rbi,.st-conf i{animation:none!important}.st-conf{display:none}}
+.st-hook{font-weight:800;font-size:16px;line-height:1.45;margin:2px 0 8px}.st-first{display:grid;gap:8px;margin-top:16px;text-align:left}.st-first div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 12px}.st-first b{display:block}.st-first small{opacity:.88;line-height:1.4}
 /* Stadt-Design v7.18: Sonnenuntergang-Miniatur, ruhige Schilder, klare UI.
    Übersicht durch Gestaltung: Stadt groß, nur wichtige Schilder, keine
    doppelten Wetter-/Zeit-Chips, Kompass/Minikarte nur in der 2D-Übersicht. */
@@ -6102,6 +6103,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.19',big:true,t:'Erste Minuten: schneller rein, erste Entscheidung',neu:['Startbildschirm sagt jetzt klar: In 60 Sekunden bist du 18 — mit Leuten, Vergangenheit und einer ersten Entscheidung','Nach der Rückblende kommt direkt: Was machst du zuerst? Job suchen, bestem Freund antworten oder Stadt erkunden. Kein Tutorial-Wand, nur ein Anfang mit klarem nächsten Schritt','Kindheit bleibt optional, Mit 18 bleibt empfohlen, Meilensteine und alte Spielstände bleiben unverändert']},
 {v:'7.18',big:true,t:'Stadt-Design fertig: große Stadt, ruhige Übersicht',neu:['Die Stadt füllt jetzt die Fläche statt nur die obere Hälfte: schräge Standard-Ansicht mit Fluss vorn, Übersicht-Knopf für die ganze Stadt und 2D als steile Übersicht mit achsparallelen Straßen, Kompass und Minikarte. Doppelte Wetter- und Zeit-Chips sind raus, Filter stehen als eine Zeile unten','Wichtige Orte bleiben findbar: Zuhause, Casino Goldküste, Immobilienbüro, Hansebank, Börse, Klinikum, Stadtpark und Rathaus bekommen ihre Schilder in der Übersicht, ohne unter Stadtschild, Filtern oder Knöpfen zu verschwinden. Alle 24 Orte bleiben über Filter, Liste und Hineinzoomen erreichbar','Rathaus und Kauf-Grundstücke stehen jetzt auf echten freien Bauplätzen statt in fremden Häusern. Grundstücke zeigen Zaun, Baum und Schild, sind antipppbar und führen ins Immobilienbüro; deine eigenen Immobilien und Firmen belegen diese Plätze nicht','Ruhiger, aber lebendiger Stadtbetrieb: Autos wenden an Kreuzungen auf die richtige Spur, Boote bleiben zwischen den Brücken, Fußgänger sind auch in der Übersicht sichtbar und haben im Zoom Arme und Beine. Schatten gibt es jetzt auch in mittlerer Grafik, und bei Ruckeln stuft das Spiel weiter automatisch herunter. Alte Spielstände laden wie bisher']},
 {v:'7.17',big:true,t:'Stadt bei Sonnenuntergang: neues Stadt-Design',neu:['Die Stadt sieht jetzt aus wie eine warme Miniatur bei Sonnenuntergang: schräge Ansicht, lange Schatten, klare Straßenachsen, Fluss mit drei Brücken und bebautem Südufer, Park mit Teichen als grüner Anker und Viertel, die man an Farbe und Höhe erkennt','Übersicht durch Gestaltung statt Schild-Flut: In der Übersicht stehen nur die wichtigen Orte wie Zuhause, Casino Goldküste, Immobilienbüro, Hansebank, Börse und Klinikum. Alle Orte findest du über Filter, Liste und Hineinzoomen; 2D ist die steile Übersicht, dazu Minikarte, Kompass und Übersicht-Knopf','Mehr Detail und Leben, aber ruhiger Stadtbetrieb: Markisen und Schaufenster, Dachterrassen, Wassertanks, Antennen, Café-Tische, Ampeln, Bänke, Blumen, Segelboote, Fahrräder auf der Promenade, Rathaus als Landmarke, sichtbare Kauf-Grundstücke mit Zaun und Schild und ein Landschaftsrand mit Feldern, Wald, Bauernhof und Windrad statt Brettspiel-Kante','Autos, Tram, Boote und Fahrräder fahren zu Zielen und Wendepunkten statt ins Nichts zu verschwinden; Feste verteilen sich auf Park, Rathausplatz und Promenade. Alle 24 Orte, deine Immobilien, Firma, Stiftungshaus, Theater, Baustellen, Zeitung, Wetter, Ruf und Bürgermeister bleiben erhalten — alte Spielstände laden wie bisher']},
 {v:'7.16',big:true,t:'Erste Minuten: Mit 18 ins echte Leben',neu:['Neuer Start: „Mit 18 starten“ ist jetzt die empfohlene Wahl — direkt ins echte Leben, aber nicht bei null. Eltern, bester Freund, erste Liebe, Erinnerungen und eine offene Geschichte sind schon da, und eine Rückblende zeigt deine Jahre von der Spielzeugkiste bis zum Smartphone','Kindheit bleibt: „Von Anfang an“ erlebst du jedes Jahr von der Geburt an, „Überrasch mich“ lässt den Zufall entscheiden. Ehrlich gesagt wird es auch: Das echte Leben geht mit 16 bis 18 so richtig los','Meilensteine werden gefeiert, sobald sie passieren: erstes Smartphone mit 16, erster Job und Lohn, volljährig mit 18, erste eigene Wohnung, erste große Liebe und der erste Artikel in der Stadtzeitung — jeder mit einer kleinen Entscheidung, die deine Leute sich merken','Alte Spielstände laden wie bisher und bekommen keine Rückwärts-Feiern: Was du schon erlebt hast, gilt als erledigt, kommende Meilensteine warten auf dich']},
@@ -16523,8 +16525,16 @@ function stFlashback(){const freund=esc((p.friend||'Jonas').split(' ')[0]),liebe
    '<div class="st-rbi st-rbi-neu" style="animation-delay:.75s"><span>📲</span><div><b>18 Jahre · Dein Smartphone</b><small>Alle Apps, deine Stadt, dein Leben.</small></div></div></div>'+
    '<p class="st-people">👩‍👦 Mama &amp; Papa · 🧑‍🤝‍🧑 '+freund+' · 💛 '+liebe+' · 🔓 Ein Versprechen wartet noch</p>'+
    '<p class="st-now"><b>Jetzt beginnt dein Leben.</b></p>';
-  stQueue.unshift(()=>{if(!stOverlay(html,[{label:'📲 Handy entsperren',haupt:true,fn:()=>{try{sfx('big');vib([30,50,30])}catch(e){}}}]))stShowing=false});
+  stQueue.unshift(()=>{if(!stOverlay(html,[{label:'📲 Handy entsperren',haupt:true,fn:()=>{try{sfx('big');vib([30,50,30])}catch(e){} stFirstDecision()}}]))stShowing=false});
   setTimeout(stNext,60)}
+function stFirstDecision(){const S=stEnsure();if(!S||S.firstChoice||p.age!==18)return false;
+ const freund=esc((p.friend||'Jonas').split(' ')[0]);
+ const opts=[['job','💼 Job suchen','Erstes eigenes Geld. Tipp: Jobs-App öffnen und klein anfangen.'],
+ ['leute','🧑‍🤝‍🧑 '+freund+' antworten','Samstag Stadtfest. Beziehungen erinnern sich an dich.'],
+ ['stadt','🏙️ Stadt erkunden','Sieh dir an, wo dein Leben passiert: Zuhause, Casino, Immobilien, Rathaus.']];
+ const html='<div class="st-kick">Deine erste Entscheidung</div><h2>Was machst du zuerst?</h2><p>Kein Tutorial-Wand. Wähl einen Anfang — den Rest entdeckst du im Spiel.</p><div class="st-first">'+opts.map(o=>'<div><b>'+o[1]+'</b><small>'+o[2]+'</small></div>').join('')+'</div>';
+ stQueue.push(()=>{if(!stOverlay(html,opts.map((o,i)=>({label:o[1],haupt:i===0,fn:()=>{S.firstChoice=o[0];add('gl',3);log('Erster Schritt mit 18: '+o[1]+'. '+o[2]);try{save();render()}catch(e){errLog(e)}} }))))stShowing=false});
+ setTimeout(stNext,80);return true}
 function stMilestone(id){const m=ST_MS.find(x=>x.id===id);if(!m||stMsDone(id))return false;
   p.start.ms[id]=p.age;
   if(id==='zeitung'&&!(p.cityR&&p.cityR.head&&p.cityR.head.length)){
@@ -16547,7 +16557,7 @@ function stCheck(){if(!p||!p.alive||p.prison)return;stEnsure();
 /* ---------- Startauswahl auf dem Startbildschirm ---------- */
 function stChoiceHtml(){const erw=form.a>=18,kind=form.a===0;
   return '<section class="card sc st-choice"><div class="sh"><span class="sn">★</span><h2>Wie willst du starten?</h2></div>'+
-   '<p class="note st-hint">Das echte Leben — Jobs, Liebe, Geld, deine Stadt — geht mit <b>16 bis 18</b> so richtig los. Die Kindheit kannst du erleben, musst du aber nicht.</p>'+
+   '<p class="st-hook">In 60 Sekunden bist du 18 — mit Leuten, Vergangenheit und einer ersten Entscheidung.</p><p class="note st-hint">Das echte Leben — Jobs, Liebe, Geld, deine Stadt — geht mit <b>16 bis 18</b> so richtig los. Die Kindheit kannst du erleben, musst du aber nicht.</p>'+
    '<div class="st-stufen" aria-hidden="true"><span>🧸<small>Spielzeugkiste</small></span><i>→</i><span>🎒<small>Schulranzen</small></span><i>→</i><span>📱<small>Kinderhandy</small></span><i>→</i><span>🏙️<small>Deine Stadt</small></span></div>'+
    '<button class="st-weg haupt'+(erw?' an':'')+'" data-stweg="erwachsen" aria-pressed="'+erw+'"><b>🚀 Mit 18 starten</b><small>Direkt ins echte Leben — mit Vergangenheit, Leuten und offener Geschichte</small><em>Empfohlen</em></button>'+
    '<button class="st-weg'+(kind?' an':'')+'" data-stweg="kindheit" aria-pressed="'+kind+'"><b>🧸 Von Anfang an</b><small>Kindheit erleben, Jahr für Jahr — von der Spielzeugkiste an</small></button>'+
@@ -16582,7 +16592,7 @@ HOOK.on('life',()=>{try{if(!p)return;stEnsure();
 HOOK.on('prerender',()=>{try{if(p)stEnsure()}catch(e){errLog(e,'start-ensure')}},63,'start18');
 HOOK.on('year',()=>{try{stCheck()}catch(e){errLog(e,'start-year')}},70,'start18');
 HOOK.on('acted',()=>{try{stCheck()}catch(e){errLog(e,'start-acted')}},70,'start18');
-try{if(typeof window!=='undefined')window.__start18={ensure:stEnsure,seedPast:stSeedPast,check:stCheck,ms:ST_MS}}catch(e){errLog(e)}
+try{if(typeof window!=='undefined')window.__start18={ensure:stEnsure,seedPast:stSeedPast,check:stCheck,firstDecision:stFirstDecision,ms:ST_MS}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks steht am Ende von 49_stadt_design.js. */
 /* ================= Stadt-Design v7.18: Sonnenuntergang-Miniatur =================
    Übersicht durch Gestaltung: schräg Ansicht A, warme Palette, klare Achsen,

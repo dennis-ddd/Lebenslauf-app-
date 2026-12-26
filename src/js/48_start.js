@@ -125,8 +125,16 @@ function stFlashback(){const freund=esc((p.friend||'Jonas').split(' ')[0]),liebe
    '<div class="st-rbi st-rbi-neu" style="animation-delay:.75s"><span>📲</span><div><b>18 Jahre · Dein Smartphone</b><small>Alle Apps, deine Stadt, dein Leben.</small></div></div></div>'+
    '<p class="st-people">👩‍👦 Mama &amp; Papa · 🧑‍🤝‍🧑 '+freund+' · 💛 '+liebe+' · 🔓 Ein Versprechen wartet noch</p>'+
    '<p class="st-now"><b>Jetzt beginnt dein Leben.</b></p>';
-  stQueue.unshift(()=>{if(!stOverlay(html,[{label:'📲 Handy entsperren',haupt:true,fn:()=>{try{sfx('big');vib([30,50,30])}catch(e){}}}]))stShowing=false});
+  stQueue.unshift(()=>{if(!stOverlay(html,[{label:'📲 Handy entsperren',haupt:true,fn:()=>{try{sfx('big');vib([30,50,30])}catch(e){} stFirstDecision()}}]))stShowing=false});
   setTimeout(stNext,60)}
+function stFirstDecision(){const S=stEnsure();if(!S||S.firstChoice||p.age!==18)return false;
+ const freund=esc((p.friend||'Jonas').split(' ')[0]);
+ const opts=[['job','💼 Job suchen','Erstes eigenes Geld. Tipp: Jobs-App öffnen und klein anfangen.'],
+ ['leute','🧑‍🤝‍🧑 '+freund+' antworten','Samstag Stadtfest. Beziehungen erinnern sich an dich.'],
+ ['stadt','🏙️ Stadt erkunden','Sieh dir an, wo dein Leben passiert: Zuhause, Casino, Immobilien, Rathaus.']];
+ const html='<div class="st-kick">Deine erste Entscheidung</div><h2>Was machst du zuerst?</h2><p>Kein Tutorial-Wand. Wähl einen Anfang — den Rest entdeckst du im Spiel.</p><div class="st-first">'+opts.map(o=>'<div><b>'+o[1]+'</b><small>'+o[2]+'</small></div>').join('')+'</div>';
+ stQueue.push(()=>{if(!stOverlay(html,opts.map((o,i)=>({label:o[1],haupt:i===0,fn:()=>{S.firstChoice=o[0];add('gl',3);log('Erster Schritt mit 18: '+o[1]+'. '+o[2]);try{save();render()}catch(e){errLog(e)}} }))))stShowing=false});
+ setTimeout(stNext,80);return true}
 function stMilestone(id){const m=ST_MS.find(x=>x.id===id);if(!m||stMsDone(id))return false;
   p.start.ms[id]=p.age;
   if(id==='zeitung'&&!(p.cityR&&p.cityR.head&&p.cityR.head.length)){
@@ -149,7 +157,7 @@ function stCheck(){if(!p||!p.alive||p.prison)return;stEnsure();
 /* ---------- Startauswahl auf dem Startbildschirm ---------- */
 function stChoiceHtml(){const erw=form.a>=18,kind=form.a===0;
   return '<section class="card sc st-choice"><div class="sh"><span class="sn">★</span><h2>Wie willst du starten?</h2></div>'+
-   '<p class="note st-hint">Das echte Leben — Jobs, Liebe, Geld, deine Stadt — geht mit <b>16 bis 18</b> so richtig los. Die Kindheit kannst du erleben, musst du aber nicht.</p>'+
+   '<p class="st-hook">In 60 Sekunden bist du 18 — mit Leuten, Vergangenheit und einer ersten Entscheidung.</p><p class="note st-hint">Das echte Leben — Jobs, Liebe, Geld, deine Stadt — geht mit <b>16 bis 18</b> so richtig los. Die Kindheit kannst du erleben, musst du aber nicht.</p>'+
    '<div class="st-stufen" aria-hidden="true"><span>🧸<small>Spielzeugkiste</small></span><i>→</i><span>🎒<small>Schulranzen</small></span><i>→</i><span>📱<small>Kinderhandy</small></span><i>→</i><span>🏙️<small>Deine Stadt</small></span></div>'+
    '<button class="st-weg haupt'+(erw?' an':'')+'" data-stweg="erwachsen" aria-pressed="'+erw+'"><b>🚀 Mit 18 starten</b><small>Direkt ins echte Leben — mit Vergangenheit, Leuten und offener Geschichte</small><em>Empfohlen</em></button>'+
    '<button class="st-weg'+(kind?' an':'')+'" data-stweg="kindheit" aria-pressed="'+kind+'"><b>🧸 Von Anfang an</b><small>Kindheit erleben, Jahr für Jahr — von der Spielzeugkiste an</small></button>'+
@@ -184,5 +192,5 @@ HOOK.on('life',()=>{try{if(!p)return;stEnsure();
 HOOK.on('prerender',()=>{try{if(p)stEnsure()}catch(e){errLog(e,'start-ensure')}},63,'start18');
 HOOK.on('year',()=>{try{stCheck()}catch(e){errLog(e,'start-year')}},70,'start18');
 HOOK.on('acted',()=>{try{stCheck()}catch(e){errLog(e,'start-acted')}},70,'start18');
-try{if(typeof window!=='undefined')window.__start18={ensure:stEnsure,seedPast:stSeedPast,check:stCheck,ms:ST_MS}}catch(e){errLog(e)}
+try{if(typeof window!=='undefined')window.__start18={ensure:stEnsure,seedPast:stSeedPast,check:stCheck,firstDecision:stFirstDecision,ms:ST_MS}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks steht am Ende von 49_stadt_design.js. */
