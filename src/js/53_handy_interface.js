@@ -131,5 +131,68 @@ try{if(document.addEventListener){
 }}catch(e){errLog(e,'hi-gesture')}
 try{if(typeof window!=='undefined')window.__handyInterface={
   panel:()=>hiPanel,setPanel:v=>{hiPanel=!!v;render()}}}catch(e){errLog(e)}
+
+/* v7.27: App-Öffnungs-Animation wie richtiges Handy.
+   Klick wird in Capture-Phase vermessen (Icon-Position), nach dem
+   Render zoomt ein Icon-Klon zur Vollfläche, App darunter wächst
+   aus derselben Ecke. Nur transform/opacity, ca. 320ms. */
+let hiZoomFrom=null,hiZoomBusy=false;
+function hiZoomCapture(e){
+  try{
+    if(!p||!p.alive||lessMotion()||hiZoomBusy)return;
+    const b=e.target&&e.target.closest?e.target.closest('[data-a="goto"]'):null;
+    if(!b||b.disabled)return;
+    const id=b.dataset&&b.dataset.g;
+    if(!id||id==='home'||id==='stadt'||!APP[id])return;
+    if(tab!=='home'&&!hiPanel)return;
+    if(typeof vfStage==='function'&&vfStage()!=='phone')return;
+    const ic=b.querySelector?b.querySelector('.ic,.hi-bubble'):null;
+    const r=(ic||b).getBoundingClientRect();
+    if(!r||r.width<8)return;
+    hiZoomFrom={id,x:r.left,y:r.top,w:r.width,h:r.height,
+      html:ic?ic.outerHTML:'',bg:ic?getComputedStyle(ic).backgroundImage+'|'+getComputedStyle(ic).backgroundColor:''};
+  }catch(err){hiZoomFrom=null}
+}
+try{if(document.addEventListener)document.addEventListener('click',hiZoomCapture,true)}catch(e){errLog(e,'hi-zoom-cap')}
+function hiZoomPlay(from){
+  try{
+    if(!from||lessMotion()||!document.body||!document.createElement)return;
+    const view=document.getElementById('view');if(!view)return;
+    const vr=view.getBoundingClientRect();
+    const o=document.createElement('div');o.className='hi-app-zoom';o.setAttribute('aria-hidden','true');
+    o.innerHTML=from.html||'';
+    const bg=String(from.bg||'').split('|');
+    o.style.left=from.x+'px';o.style.top=from.y+'px';
+    o.style.width=from.w+'px';o.style.height=from.h+'px';
+    if(bg[0]&&bg[0]!=='none')o.style.backgroundImage=bg[0];
+    if(bg[1])o.style.backgroundColor=bg[1];
+    document.body.appendChild(o);hiZoomBusy=true;
+    document.body.style.setProperty('--hi-ox',(from.x+from.w/2-vr.left)+'px');
+    document.body.style.setProperty('--hi-oy',(from.y+from.h/2-vr.top)+'px');
+    document.body.classList.remove('hi-app-opening');void document.body.offsetWidth;
+    document.body.classList.add('hi-app-opening');
+    const dx=vr.left-from.x,dy=vr.top-from.y,sx=vr.width/from.w,sy=vr.height/from.h;
+    if(o.animate)o.animate([
+      {transform:'translate(0,0) scale(1,1)',borderRadius:'18px',opacity:1},
+      {transform:'translate('+dx*.72+'px,'+dy*.72+'px) scale('+(1+(sx-1)*.72)+','+(1+(sy-1)*.72)+')',borderRadius:'6px / 3px',opacity:.55,offset:.72},
+      {transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',borderRadius:'4px / 2px',opacity:0}
+    ],{duration:320,easing:'cubic-bezier(.2,.85,.25,1)',fill:'forwards'});
+    setTimeout(()=>{o.remove();hiZoomBusy=false;
+      if(document.body)document.body.classList.remove('hi-app-opening')},350);
+  }catch(err){hiZoomBusy=false;errLog(err,'hi-zoom')}
+}
+{const _hiZoomAct=act;act=function(id,arg){
+  const from=(id==='goto'&&hiZoomFrom&&hiZoomFrom.id===arg)?hiZoomFrom:null;
+  hiZoomFrom=null;
+  const r=_hiZoomAct.apply(this,arguments);
+  if(from&&tab===arg)hiZoomPlay(from);
+  if(id==='goto'&&arg==='home'&&!lessMotion()&&document.body){
+    document.body.classList.remove('hi-app-closing');void document.body.offsetWidth;
+    document.body.classList.add('hi-app-closing');
+    setTimeout(()=>document.body&&document.body.classList.remove('hi-app-closing'),320);
+  }
+  return r}}
+try{if(typeof window!=='undefined')window.__handyInterface=Object.assign(window.__handyInterface||{},{zoom:()=>hiZoomBusy})}catch(e){errLog(e)}
+
 /* Die schließende Klammer des Gesamt-Blocks steht am Ende von 53_handy_interface.js. */
 }

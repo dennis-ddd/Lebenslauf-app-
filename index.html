@@ -3043,6 +3043,21 @@ body.spot-citylock .tbar .tbb[data-g="stadt"]{opacity:1}
 }
 
 .phone.vf .hi-page{background:radial-gradient(420px 300px at 85% 58%,rgba(255,92,141,.55),transparent 65%),radial-gradient(380px 320px at 5% 78%,rgba(64,196,255,.65),transparent 65%),linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%)}
+
+/* v7.27 App-Öffnungs-Animation */
+.hi-app-zoom{position:fixed;z-index:9999;pointer-events:none;border-radius:18px;overflow:hidden;display:grid;place-items:center;transform-origin:0 0;will-change:transform,opacity;box-shadow:0 18px 50px rgba(60,20,50,.28)}
+.hi-app-zoom .ic,.hi-app-zoom .hi-bubble{width:100%;height:100%;margin:0;border-radius:inherit;display:grid;place-items:center}
+body.hi-app-opening #view{transform-origin:var(--hi-ox,50%) var(--hi-oy,50%);animation:hiAppIn .32s cubic-bezier(.2,.85,.25,1)}
+body.hi-app-closing #view>.phone{animation:hiAppOut .3s cubic-bezier(.2,.85,.25,1)}
+@keyframes hiAppIn{from{opacity:.35;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+@keyframes hiAppOut{from{opacity:.4;transform:scale(1.06)}to{opacity:1;transform:scale(1)}}
+.hi-app:active .ic,.app:active .ic,.hi-q:active .hi-bubble{transform:scale(.92)}
+.hi-app .ic,.app .ic,.hi-q .hi-bubble{transition:transform .12s ease}
+@media (prefers-reduced-motion: reduce){
+ .hi-app-zoom{display:none!important}
+ body.hi-app-opening #view,body.hi-app-closing #view>.phone{animation:none!important}
+ .hi-app .ic,.app .ic,.hi-q .hi-bubble{transition:none!important}
+}
 /* v7.26: Alle Erwachsenen-App-Screens im neuen Handy-Design.
    Nur Stufe Smartphone (body.vf-stage-phone): helle Wellen-Farben,
    weiße Glas-Karten, runde Pink/Orange-Buttons, Nunito statt Retro-
@@ -6704,6 +6719,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.27',t:'Apps öffnen mit Animation',neu:['Tippen auf ein App-Icon im Erwachsenen-Handy zoomt jetzt wie bei einem richtigen Handy in die App hinein — auch aus Dock, Ordnern, Favoriten und Schnell-Panel. Zurück geht sanft umgekehrt','Bei reduzierter Bewegung bleibt alles ruhig ohne Zoom. Alte Spielstände laden wie bisher']},
 {v:'7.26',t:'Apps im neuen Handy-Design · Panel-Gesten repariert',neu:['Alle App-Screens wie Ausbildung und Liebe sehen jetzt aus wie das neue Handy: helle Wellen-Farben, weiße Glas-Karten, runde Pink-Orange-Buttons und normale Schrift statt dunklem Retro-Stil. Spielzeugkiste, Schulranzen, Kinderhandy und Zukunft bleiben wie sie sind','Runterziehen am Handy öffnet jetzt zuverlässig das Schnell-Panel mit den Aktionen und führt nicht mehr in die Stadt. Im Panel kannst du normal runterscrollen, ohne dass es sich schließt oder die unteren Icons verdeckt','Die drei Punkte unten im Handy sind entfernt. Alte Spielstände laden wie bisher']},
 {v:'7.25',t:'Handy wie richtiges Interface',neu:['Neues Erwachsenen-Handy: Homescreen mit großer Uhrzeit, buntem Wellen-Verlauf, Suchleiste, App-Icons mit Badges und Dock','Von oben runterziehen öffnet das Schnell-Panel: Schnell-Aktionen als runde Kacheln, Heute wichtig, Glück, Gesundheit und Aktionen — hochziehen schließt es','Tutorial an das neue Handy angepasst: Homescreen, Panel und Dock werden gezeigt. Spielzeugkiste, Schulranzen, Kinderhandy und Zukunft bleiben wie sie sind, alte Spielstände laden wie bisher']},
 {v:'7.24',t:'Balance mit Risiko · Spotlight-Tutorial',neu:['Influencer-Risiko: Shitstorms kosten Follower, Deals und Sponsoren, die Zeitung berichtet, und große Reichweite wächst langsamer — stark bleibt möglich, risikofrei nicht mehr','Start mit 18 ausgeglichen: verkürzte Ausbildung als Angebot, zwei Startkontakte und ein kleiner Vergangenheits-Bonus, kein Geldgeschenk','Neues Spotlight-Tutorial: 19 Schritte durch Einstellungen, untere Leiste, wichtigste Apps und Stadtfunktionen — immer leuchtet nur ein Punkt, unten steht die kurze Erklärung. Im Stadt-Teil ist nur die Stadt offen. Alte Spielstände laden wie bisher']},
@@ -18240,6 +18256,69 @@ try{if(document.addEventListener){
 }}catch(e){errLog(e,'hi-gesture')}
 try{if(typeof window!=='undefined')window.__handyInterface={
   panel:()=>hiPanel,setPanel:v=>{hiPanel=!!v;render()}}}catch(e){errLog(e)}
+
+/* v7.27: App-Öffnungs-Animation wie richtiges Handy.
+   Klick wird in Capture-Phase vermessen (Icon-Position), nach dem
+   Render zoomt ein Icon-Klon zur Vollfläche, App darunter wächst
+   aus derselben Ecke. Nur transform/opacity, ca. 320ms. */
+let hiZoomFrom=null,hiZoomBusy=false;
+function hiZoomCapture(e){
+  try{
+    if(!p||!p.alive||lessMotion()||hiZoomBusy)return;
+    const b=e.target&&e.target.closest?e.target.closest('[data-a="goto"]'):null;
+    if(!b||b.disabled)return;
+    const id=b.dataset&&b.dataset.g;
+    if(!id||id==='home'||id==='stadt'||!APP[id])return;
+    if(tab!=='home'&&!hiPanel)return;
+    if(typeof vfStage==='function'&&vfStage()!=='phone')return;
+    const ic=b.querySelector?b.querySelector('.ic,.hi-bubble'):null;
+    const r=(ic||b).getBoundingClientRect();
+    if(!r||r.width<8)return;
+    hiZoomFrom={id,x:r.left,y:r.top,w:r.width,h:r.height,
+      html:ic?ic.outerHTML:'',bg:ic?getComputedStyle(ic).backgroundImage+'|'+getComputedStyle(ic).backgroundColor:''};
+  }catch(err){hiZoomFrom=null}
+}
+try{if(document.addEventListener)document.addEventListener('click',hiZoomCapture,true)}catch(e){errLog(e,'hi-zoom-cap')}
+function hiZoomPlay(from){
+  try{
+    if(!from||lessMotion()||!document.body||!document.createElement)return;
+    const view=document.getElementById('view');if(!view)return;
+    const vr=view.getBoundingClientRect();
+    const o=document.createElement('div');o.className='hi-app-zoom';o.setAttribute('aria-hidden','true');
+    o.innerHTML=from.html||'';
+    const bg=String(from.bg||'').split('|');
+    o.style.left=from.x+'px';o.style.top=from.y+'px';
+    o.style.width=from.w+'px';o.style.height=from.h+'px';
+    if(bg[0]&&bg[0]!=='none')o.style.backgroundImage=bg[0];
+    if(bg[1])o.style.backgroundColor=bg[1];
+    document.body.appendChild(o);hiZoomBusy=true;
+    document.body.style.setProperty('--hi-ox',(from.x+from.w/2-vr.left)+'px');
+    document.body.style.setProperty('--hi-oy',(from.y+from.h/2-vr.top)+'px');
+    document.body.classList.remove('hi-app-opening');void document.body.offsetWidth;
+    document.body.classList.add('hi-app-opening');
+    const dx=vr.left-from.x,dy=vr.top-from.y,sx=vr.width/from.w,sy=vr.height/from.h;
+    if(o.animate)o.animate([
+      {transform:'translate(0,0) scale(1,1)',borderRadius:'18px',opacity:1},
+      {transform:'translate('+dx*.72+'px,'+dy*.72+'px) scale('+(1+(sx-1)*.72)+','+(1+(sy-1)*.72)+')',borderRadius:'6px / 3px',opacity:.55,offset:.72},
+      {transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')',borderRadius:'4px / 2px',opacity:0}
+    ],{duration:320,easing:'cubic-bezier(.2,.85,.25,1)',fill:'forwards'});
+    setTimeout(()=>{o.remove();hiZoomBusy=false;
+      if(document.body)document.body.classList.remove('hi-app-opening')},350);
+  }catch(err){hiZoomBusy=false;errLog(err,'hi-zoom')}
+}
+{const _hiZoomAct=act;act=function(id,arg){
+  const from=(id==='goto'&&hiZoomFrom&&hiZoomFrom.id===arg)?hiZoomFrom:null;
+  hiZoomFrom=null;
+  const r=_hiZoomAct.apply(this,arguments);
+  if(from&&tab===arg)hiZoomPlay(from);
+  if(id==='goto'&&arg==='home'&&!lessMotion()&&document.body){
+    document.body.classList.remove('hi-app-closing');void document.body.offsetWidth;
+    document.body.classList.add('hi-app-closing');
+    setTimeout(()=>document.body&&document.body.classList.remove('hi-app-closing'),320);
+  }
+  return r}}
+try{if(typeof window!=='undefined')window.__handyInterface=Object.assign(window.__handyInterface||{},{zoom:()=>hiZoomBusy})}catch(e){errLog(e)}
+
 /* Die schließende Klammer des Gesamt-Blocks steht am Ende von 53_handy_interface.js. */
 }
 </script>

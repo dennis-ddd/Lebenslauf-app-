@@ -31,7 +31,7 @@ rule('Startansicht scrollt innen',/\.start\{flex:1 1 auto;min-height:0;overflow-
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'+
  'global.T={applyCfg,newLife,ageUp,act,viewHome,handyInPhone,CHANGES,O,get p(){return p},set p(v){p=v}};';eval(src);
-ok('Version 7.26 oben in CHANGES',T.CHANGES[0].v==='7.26');
+ok('Version 7.27 oben in CHANGES',T.CHANGES[0].v==='7.27');
 const life=(age)=>{T.newLife('Kim','Berger','w',age,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});return T.p};
 const inPhone=(h,marker)=>{const ph=h.indexOf('<section class="phone'),m=h.indexOf(marker);
   return ph>=0&&m>ph&&h.includes('vf-pages')};
@@ -51,5 +51,6 @@ ok('Kiste: Zeitraffer-Karte in der Kiste',inPhone(h,'fastgo'));
 // handyInPhone-Fallbacks
 ok('handyInPhone ohne Ringe: in den Rahmen',T.handyInPhone('<section class="phone x">A</section>','<b>K</b>').includes('class="phone x"><b>K</b>A'));
 ok('handyInPhone ohne Handy: davor',T.handyInPhone('<section class="card">A</section>','<b>K</b>').startsWith('<b>K</b><section'));
+ok('App-Animation im Code',html.includes('hi-app-zoom')&&html.includes('prefers-reduced-motion'));
 console.log(errs?errs+' Fehler':'handy ok');
 process.exit(errs?1:0);
