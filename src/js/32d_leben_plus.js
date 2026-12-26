@@ -93,7 +93,7 @@ function notify(t,goApp,sub){let n=document.getElementById('ntf');if(!n||!n.clas
   n.dataset.g=goApp||'';n.dataset.s=sub||'';n.classList.add('show');fb('msg');clearTimeout(notify.t);notify.t=setTimeout(()=>n.classList.remove('show'),5200)}
 function reminders(){const L=[],a=p.age;
   if(a>=16&&p.st.ge<60&&(p.lastArzt==null||a-p.lastArzt>=2))L.push(['arzt','Du warst lange nicht beim Arzt. Ein Check-up tut dir gut.','freizeit','gesund']);
-  if(a>=16&&(p.lastSport==null||a-p.lastSport>=2))L.push(['sport','Zeit für Sport! Dein Körper wird es dir danken.','freizeit','sport']);
+  if(a>=16&&(p.lastSport==null||a-p.lastSport>=2))L.push(['sport','Zeit für Sport! Dein Körper wird es dir danken.','sport']);
   const ob=people().filter(([id])=>p.grat[id]!==a);if(a>=12&&ob.length)L.push(['bd','Geburtstag: '+ob[0][1]+'. Nicht vergessen zu gratulieren!','kalender']);
   const t=(p.terms||[]).find(x=>!x.done);if(a>=10&&t&&TERM[t.k])L.push(['term','Termin im Kalender: '+TERM[t.k][0]+'.','kalender']);
   if(a>=16&&p.money<0)L.push(['geld','Dein Konto ist im Minus. Schau mal in die Bank-App.','bank']);

@@ -58,23 +58,13 @@ function lifeYear(){const out={ls:0,treat:0,risk:0},a=p.age;
   return out;
 }
 function viewFreizeit(){ensureEcon();const lock=!!p.prison;
-  let h='<div class="seg full ft">'+[['aktiv','Aktiv'],['hobby','Hobbys'],['sport','Sport'],['gesund','Gesundheit'],['shop','Shoppen']].map(([k,l])=>'<button data-a="ftab" data-g="'+k+'" aria-pressed="'+(fTab===k)+'">'+l+'</button>').join('')+'</div>';
+  let h='<div class="seg full ft">'+[['aktiv','Aktiv'],['hobby','Hobbys'],['gesund','Gesundheit'],['shop','Shoppen']].map(([k,l])=>'<button data-a="ftab" data-g="'+k+'" aria-pressed="'+(fTab===k)+'">'+l+'</button>').join('')+'</div>';
   if(fTab==='hobby')return h+viewHobby(lock);
-  if(lock&&fTab!=='sport')return h+card('','<p class="note">Im Gefängnis kannst du nur trainieren und lesen.</p>')+card('',actRows(['sport','lesen']));
+  if(lock)return h+card('','<p class="note">Im Gefängnis kannst du nur trainieren und lesen.</p>')+card('',actRows(['sport','lesen']));
   if(fTab==='aktiv'){const S=season();
     h+='<section class="card event"><div class="lbl">HEUTE IN DER STADT</div><h2 class="h">'+S.n+'</h2><p class="note">'+S.d+'</p>'+S.a.map(([k,n,c,d])=>row(n,(c?eur(px$(c))+' · ':'')+d,btn('event',k,once('ev_'+k)?'Erledigt':'Los','o',once('ev_'+k)||p.money<px$(c)))).join('')+'</section>';
     if(p.age<18)h+=card('Aktivitäten',actRows(KIDACT.filter(a=>ACTS[a]&&ACTS[a].ok())));else h+=card('Aktivitäten',actRows(['party','urlaub','medi','lesen','lotto'])+row('Weltreise','Ein halbes Jahr um die Welt · '+eur(px$(perk('pilot')?12500:25000)),btn('welt',null,p.welt?'Gemacht':'Los','o',p.age<18||p.money<px$(25000)||p.act<=0)));
     h+=card('Kurse','<p class="note" style="margin-bottom:4px">Jeder Kurs kostet 1 Aktion und verbessert eine Fähigkeit.</p>'+Object.keys(KURSE).filter(k=>p.age>=18||p.age>=KURSE[k][3]).map(k=>{const K=KURSE[k];return row(K[0],eur(px$(K[1]))+' · '+SKN[K[2]][0]+' '+Math.round(p.sk[K[2]]),btn('kurs',k,'Los','',p.age<K[3]||p.act<=0||p.money<px$(K[1])||p.sk[K[2]]>=100))}).join(''));
-  }
-  if(fTab==='sport'){
-    h+='<div class="bizsum"><div><b>'+Math.round(p.sk.form)+'</b><small>Form von 100</small></div><div><b>'+Math.round(p.sk.kampf)+'</b><small>Kampf von 100</small></div></div>';
-    h+=card('Fitnessstudio',Object.keys(GYM).map(k=>{const G=GYM[k];return row(G.n,eur(px$(G.c)/12)+' im Monat · '+G.d+' Monatlich kündbar.',p.gym===k?btn('gym','none','Kündigen','g'):btn('gym',k,'Abschließen','',p.age<14||lock))}).join('')+
-      (p.gym?row('Trainieren',(p.gymU||0)+' von '+GYM[p.gym].u+' Einheiten übrig · kostet keine Aktion',btn('train',null,'Los','o',!p.gymU)):'')+
-      '<div class="mt" style="margin-top:10px">Trainingsschwerpunkt</div><div class="amts">'+Object.keys(FOCUS).map(k=>'<button class="amt" data-a="focus" data-g="'+k+'" aria-pressed="'+(p.focus===k)+'">'+FOCUS[k][0]+'</button>').join('')+'</div><p class="note" style="margin-top:6px">'+FOCUS[p.focus][1]+'</p>');
-    h+=card('Verein',Object.keys(CLUBS).map(k=>{const C=CLUBS[k],in_=p.clubs.includes(k);return row(C[0],eur(px$(C[1]))+' im Jahr · '+C[2],btn('club',k,in_?'Austreten':'Eintreten',in_?'g':'',lock||p.age<8))}).join(''));
-    h+=card('Turniere','<p class="note" style="margin-bottom:4px">Einmal pro Jahr. Startgeld, kein Einsatz. Deine Chance hängt von Form oder Kampf ab.</p>'+Object.keys(TURN).map(k=>{const T=TURN[k],chc=Math.round(clamp((p.sk[T[3]]-T[4])/40+.3,.05,.9)*100);
-      return row(T[0],'Startgeld '+eur(px$(T[1]))+' · Sieg '+eur(px$(T[2]))+' · Chance '+chc+' %',btn('turnier',k,once('t_'+k)?'Erledigt':'Antreten','o',once('t_'+k)||p.age<14||lock||p.money<px$(T[1])))}).join(''));
-    h+=card('Training',actRows(['sport','jog']));
   }
   if(fTab==='gesund'){const ill=Object.keys(p.ill);
     h+=card('Dein Befinden',ill.length?ill.map(k=>{const I=ILLS[k],T=TREAT[I.cure];return row(I.n,p.ill[k].y<0?'früh erkannt':'seit '+p.ill[k].y+' Jahr(en)',p.age<16?btn('kiddoc','kinderarzt',once('kd_kinderarzt')?'Schon beim Arzt':'Mit '+parentN()+' zum Kinderarzt','o',once('kd_kinderarzt')):btn('treat',I.cure,T[0]+' · '+eur(px$(T[1])),'o',p.money<px$(T[1])||once('tr_'+I.cure)))}).join(''):'<p class="note">Dir fehlt gerade nichts. Gesundheit '+p.st.ge+' %.</p>');
@@ -92,6 +82,32 @@ function viewFreizeit(){ensureEcon();const lock=!!p.prison;
     h+=card('Accessoires',ACCS.map(x=>{const own=p.ward.includes(x[0]),worn=p.look.acc.includes(x[0]);return row(x[1],'Stil +'+x[2]+(own?'':' · '+eur(px$(x[3]))),own?btn('wear',x[0],worn?'Ablegen':'Tragen',worn?'g':'o'):btn('outfit',x[0],'Kaufen','',p.money<px$(x[3])||p.age<10))}).join(''));
   }
   return h;
+}
+function sportKarriereCard(){
+  const s=p.spo;
+  if(!s){
+    if(p.age<6||p.age>25)return '';
+    return card('Sport-Karriere','<p class="note">Noch keine Sport-Karriere. Im Jugendverein fängt alles an — Fußball, Basketball, Tennis oder Schwimmen.</p><div class="btns">'+btn('goto','wege','Zur Karriere-App','o')+'</div>');
+  }
+  const pro=p.job&&p.job.id==='sport',trainer=p.job&&p.job.id==='trainer';
+  let titel='';
+  try{const S=typeof nkSp==='function'?nkSp():null;if(S&&S.titel)titel=' · '+S.titel+' Titel'}catch(e){}
+  return card('Sport-Karriere',
+    row(SPORTS[s.s]+' · '+(trainer?'Trainer/in':s.ex?'Ex-Profi':SLV[s.lvl]),esc(s.club||'')+(pro?' · '+eur(p.job.pay)+' im Jahr':trainer?' · '+eur(p.job.pay)+' im Jahr':'')+' · '+kfmt(s.fans)+' Fans'+titel+(s.inj?' · verletzt, noch '+s.inj+' Jahr(e)':''))+
+    '<div class="stat"><div class="r"><span>Können</span><span>'+Math.round(s.sk)+'</span></div><div class="bar"><i style="width:'+clamp(s.sk,0,100)+'%;background:#2FA88F"></i></div></div>'+
+    '<div class="btns">'+btn('goto','wege','Karriere öffnen','o')+'</div>');
+}
+function viewSport(){ensureEcon();const lock=!!p.prison;
+  let h=sportKarriereCard();
+    h+='<div class="bizsum"><div><b>'+Math.round(p.sk.form)+'</b><small>Form von 100</small></div><div><b>'+Math.round(p.sk.kampf)+'</b><small>Kampf von 100</small></div></div>';
+    h+=card('Fitnessstudio',Object.keys(GYM).map(k=>{const G=GYM[k];return row(G.n,eur(px$(G.c)/12)+' im Monat · '+G.d+' Monatlich kündbar.',p.gym===k?btn('gym','none','Kündigen','g'):btn('gym',k,'Abschließen','',p.age<14||lock))}).join('')+
+      (p.gym?row('Trainieren',(p.gymU||0)+' von '+GYM[p.gym].u+' Einheiten übrig · kostet keine Aktion',btn('train',null,'Los','o',!p.gymU)):'')+
+      '<div class="mt" style="margin-top:10px">Trainingsschwerpunkt</div><div class="amts">'+Object.keys(FOCUS).map(k=>'<button class="amt" data-a="focus" data-g="'+k+'" aria-pressed="'+(p.focus===k)+'">'+FOCUS[k][0]+'</button>').join('')+'</div><p class="note" style="margin-top:6px">'+FOCUS[p.focus][1]+'</p>');
+    h+=card('Verein',Object.keys(CLUBS).map(k=>{const C=CLUBS[k],in_=p.clubs.includes(k);return row(C[0],eur(px$(C[1]))+' im Jahr · '+C[2],btn('club',k,in_?'Austreten':'Eintreten',in_?'g':'',lock||p.age<8))}).join(''));
+    h+=card('Turniere','<p class="note" style="margin-bottom:4px">Einmal pro Jahr. Startgeld, kein Einsatz. Deine Chance hängt von Form oder Kampf ab.</p>'+Object.keys(TURN).map(k=>{const T=TURN[k],chc=Math.round(clamp((p.sk[T[3]]-T[4])/40+.3,.05,.9)*100);
+      return row(T[0],'Startgeld '+eur(px$(T[1]))+' · Sieg '+eur(px$(T[2]))+' · Chance '+chc+' %',btn('turnier',k,once('t_'+k)?'Erledigt':'Antreten','o',once('t_'+k)||p.age<14||lock||p.money<px$(T[1])))}).join(''));
+    h+=card('Training',actRows(['sport','jog']));
+    return h;
 }
 function act2(id,arg){
   switch(id){

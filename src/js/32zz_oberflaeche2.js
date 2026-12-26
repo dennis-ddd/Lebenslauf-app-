@@ -1,6 +1,6 @@
 /* ================= Aufgeräumte Oberfläche: Heute, Ordner, Leiste, Mitteilungen, Stadt-Blatt, Story-Rückblick, schwebende Zahlen ================= */
 const FOLD=[['leben','Leben','#E5407A',['leben','familie','liebe','tagebuch','erfolge','kalender']],['geld','Geld','#D5A35E',['bank','boerse','post','wohnen','geschaefte','casino']],
-  ['karriere','Karriere','#3E7CB1',['jobs','wege','bildung']],['freizeit','Freizeit','#3BB273',['freizeit','shop','garage','strasse']],['social','Social','#8E63D6',['chats','klick','news']],['system','System','#7F8C9A',['store','einst','jva']]];
+  ['karriere','Karriere','#3E7CB1',['jobs','wege','bildung']],['freizeit','Freizeit','#3BB273',['freizeit','sport','shop','garage','strasse']],['social','Social','#8E63D6',['chats','klick','news']],['system','System','#7F8C9A',['store','einst','jva']]];
 let homeF=null;
 const uiNew=()=>O.theme==='aurora'&&!O.homeClassic;
 const IC={bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/>',phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',map:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>'};

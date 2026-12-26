@@ -14,6 +14,7 @@ const APPS=[
 ['liebe','Liebe',0xE5527A,'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>'],
 ['familie','Familie',0x2FA88F,'<circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6M14 20c0-2.5 1.3-5 3-5s4 1.5 4 5"/>'],
 ['freizeit','Freizeit',0x3BB273,'<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>'],
+['sport','Sport',0x2FA84F,'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3.5 9h17M3.5 15h17"/>','linear-gradient(135deg,#3BB273,#14503A)'],
 ['strasse','Straße',0xD9483B,'<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-8z"/>'],
 ['bank','Bank',0x1E9E6A,'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'],
 ['boerse','Börse',0x158A7A,'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],
@@ -153,7 +154,7 @@ function viewApp(id){
     else h=row('Single',p.age<14?'ab 14 Jahren kannst du daten':'Mach dich auf die Suche')+actRows(['date']);
     return card('Beziehung',h)},
   familie:viewFamilie,
-  freizeit:viewFreizeit,
+  freizeit:viewFreizeit,sport:viewSport,
   strasse:()=>card('Kriminalität','<p class="note" style="margin-bottom:6px">Wer erwischt wird, landet vor Gericht.</p>'+actRows(['klau','tasche','einbruch','hack','bankraub','race']))+card('Polizei & Gericht',special('record')),
   bank:viewBank,
   boerse:viewBoerse,
