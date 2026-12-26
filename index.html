@@ -3058,6 +3058,24 @@ body.hi-app-closing #view>.phone{animation:hiAppOut .3s cubic-bezier(.2,.85,.25,
  body.hi-app-opening #view,body.hi-app-closing #view>.phone{animation:none!important}
  .hi-app .ic,.app .ic,.hi-q .hi-bubble{transition:none!important}
 }
+
+/* v7.27.2 Kontrast: helles Design, dunkler Text — keine Hell-auf-Hell/Dunkel-auf-Dunkel */
+.dchip{background:#F1E9F7;color:#241d33}
+.dchip.pos{background:#D9F2E4;color:#14532d}.dchip.pos b{color:#14713c}
+.dchip.neg{background:#FBE0E4;color:#6b1220}.dchip.neg b{color:#c81e3a}
+.seg.full{background:#F1E9F7}
+.seg.full button{color:#3a3350}
+.seg.full button[aria-pressed=true]{background:linear-gradient(90deg,#ff5c8a,#ff8a5c);color:#fff}
+#cseg{background:rgba(255,255,255,.94)}
+#cseg button{color:#3a3350}
+#cseg button[aria-pressed=true]{background:linear-gradient(90deg,#ff5c8a,#ff8a5c);color:#fff}
+#savRange{width:100%;accent-color:#ff5c8a;height:36px}
+body.vf-stage-phone #city .card,body.vf-stage-phone .sheet{color:#26303a}
+body.vf-stage-phone #city .card h2,body.vf-stage-phone #city .card .h,body.vf-stage-phone .sheet h2{color:#26303a}
+body.vf-stage-phone .seg.full{background:#F1E9F7!important}
+body.vf-stage-phone .seg.full button{color:#3a3350!important}
+body.vf-stage-phone .seg.full button[aria-pressed=true]{background:linear-gradient(90deg,#ff5c8a,#ff8a5c)!important;color:#fff!important}
+body.vf-stage-phone .note{color:#5a6472}
 /* v7.26: Alle Erwachsenen-App-Screens im neuen Handy-Design.
    Nur Stufe Smartphone (body.vf-stage-phone): helle Wellen-Farben,
    weiße Glas-Karten, runde Pink/Orange-Buttons, Nunito statt Retro-
@@ -3951,7 +3969,7 @@ function viewCasino(){
   return h+'<p class="note" style="text-align:center">Im echten Leben gewinnt auf Dauer immer das Casino.</p>';
 }
 /* ================= Wirtschaft & Bank ================= */
-let bankUI={fgT:3,fgA:10000,krT:3,krA:10000,yr:null,fk:false},wTab='home',roomView=false,lTab='ich',fTab='aktiv';
+let bankUI={fgT:3,fgA:10000,krT:3,krA:10000,yr:null,fk:false,savA:1000},wTab='home',roomView=false,lTab='ich',fTab='aktiv';
 function ensureEcon(){
   if(!p.econ){p.econ={idx:1,infl:[],lz:[]};let r=2;for(let i=0;i<12;i++){r=clamp(r+(2.2-r)*.3+(Math.random()*2-1)*.8,.3,6);p.econ.infl.push(+r.toFixed(1));p.econ.lz.push(+clamp(r+.5+(Math.random()-.5),0,6).toFixed(1))}}
   if(!p.fg)p.fg=[];if(!p.loans){p.loans=[];if(p.loan>0){p.loans.push(mkLoan(p.loan,8,5));p.loan=0}}if(p.bon==null)p.bon=70;if(!p.fin)p.fin=[];
@@ -4017,7 +4035,11 @@ function viewBank(){ensureEcon();const R2=rates(),b=bonitaet(),nw=netWorth(),min
     '<p class="note">Mieten, Lebensstil, Personal und Behandlungen werden jedes Jahr um die Inflation teurer. Gehälter steigen mit. Geld auf dem Konto bringt keine Zinsen und verliert so jedes Jahr an Wert.</p></section>';
   if(minor)return h+card('','<p class="note">Sparkonto, Festgeld und Kredite gibt es ab 18 Jahren.</p>');
   // Sparkonto
-  h+='<section class="card"><div class="listseg"><h2 class="h" style="margin:0">Sparkonto</h2><b class="up">'+pc1(R2.konto)+' Zinsen</b></div><div class="bigv"><b>'+eur(p.sav)+'</b><span class="note">täglich verfügbar</span></div><div class="btns">'+btn('dep',1,'1.000 € einzahlen')+btn('dep','all','Alles einzahlen','g')+btn('wd',1,'1.000 € abheben')+btn('wd','all','Alles abheben','g')+'</div></section>';
+  const savMax=Math.max(1000,Math.ceil(Math.max(p.money,p.sav)/100)*100),savA=Math.min(Math.max(0,bankUI.savA||1000),savMax);
+  h+='<section class="card"><div class="listseg"><h2 class="h" style="margin:0">Sparkonto</h2><b class="up">'+pc1(R2.konto)+' Zinsen</b></div><div class="bigv"><b>'+eur(p.sav)+'</b><span class="note">täglich verfügbar · Konto '+eur(Math.max(0,p.money))+'</span></div>'+
+    '<div class="lbl" style="margin:12px 0 6px">BETRAG</div><div class="amtrow"><input id="savAmt" type="number" inputmode="numeric" min="0" step="100" value="'+savA+'" aria-label="Betrag in Euro"><span class="amtsym">€</span></div>'+
+    '<input id="savRange" type="range" min="0" max="'+savMax+'" step="100" value="'+savA+'" aria-label="Betrag-Regler">'+
+    '<div class="btns">'+btn('dep','amt','Einzahlen')+btn('dep','all','Alles einzahlen','g')+btn('wd','amt','Abheben')+btn('wd','all','Alles abheben','g')+'</div></section>';
   // Festgeld
   const fa=bankUI.fgA==='all'?Math.max(0,Math.floor(p.money)):bankUI.fgA,fr=R2[bankUI.fgT],fe=Math.round(fa*Math.pow(1+fr/100,bankUI.fgT));
   h+='<section class="card"><h2 class="h">Festgeld</h2><p class="note">Mehr Zinsen als auf dem Sparkonto. Dafür kommst du erst nach der Laufzeit ohne Verlust an dein Geld. Wer früher kündigt, zahlt 3 % Gebühr und verliert die Zinsen.</p>'+
@@ -5210,8 +5232,8 @@ function act(id,arg){
   case 'buy':{const s=SHOP.find(x=>x.id===arg);if(p.items.includes(arg)||p.age<s.min||p.prison)return;if(p.money<s.pr){toast(s.n+' kostet '+eur(s.pr)+'.');return}
     p.money-=s.pr;p.items.push(arg);if(arg.startsWith('handy'))p.phoneY=p.age;Object.keys(s.e).forEach(k=>add(k,s.e[k]));done('Gekauft: '+s.n+'.','buy');break}
   case 'adopt':{const P=PETS[arg];if(p.age<8||p.prison)return;if(p.money<P.pr){toast('Das kostet '+eur(P.pr)+'.');return}adoptPet(arg);done('Ein '+P.n+' namens '+p.pets[p.pets.length-1].n+' zieht bei dir ein.','buy');break}
-  case 'dep':{const v=arg==='all'?Math.max(0,p.money):Math.min(1000,p.money);if(v<=0)return;p.money-=v;p.sav+=v;done(eur(v)+' aufs Sparkonto gelegt.');break}
-  case 'wd':{const v=arg==='all'?p.sav:Math.min(1000,p.sav);if(v<=0)return;p.sav-=v;p.money+=v;done(eur(v)+' vom Sparkonto abgehoben.');break}
+  case 'dep':{const v=arg==='all'?Math.max(0,p.money):Math.min(Math.max(0,(typeof bankUI!=='undefined'&&bankUI.savA)||1000),p.money);if(v<=0)return;p.money-=v;p.sav+=v;done(eur(v)+' aufs Sparkonto gelegt.');break}
+  case 'wd':{const v=arg==='all'?p.sav:Math.min(Math.max(0,(typeof bankUI!=='undefined'&&bankUI.savA)||1000),p.sav);if(v<=0)return;p.sav-=v;p.money+=v;done(eur(v)+' vom Sparkonto abgehoben.');break}
   case 'loan':if(p.age<18||p.loan>=50000)return;p.loan+=10000;p.money+=10000;done('Kredit über 10.000 € aufgenommen (8 % Zinsen pro Jahr).');break;
   case 'repay':{const v=Math.min(p.loan,1000,Math.max(0,p.money));if(v<=0)return;p.loan-=v;p.money-=v;done(eur(v)+' Kredit getilgt.');break}
   case 'buyamt':buyAmt=arg==='all'?'all':+arg;render();break;
@@ -5836,6 +5858,10 @@ if(typeof document!=='undefined'&&document.addEventListener){
         (t.id==='buyAmt'&&v>p.money?' — mehr als dein Kontostand ('+eur(p.money)+')':'')+
         (t.id==='sellAmt'&&v>+(t.dataset.max||0)?' — mehr als dein Bestand ('+eur(+t.dataset.max)+')':'');
       return}
+    if(t.id==='savAmt'||t.id==='savRange'){
+      const v=Math.max(0,Math.round(parseFloat(String(t.value).replace(',','.'))||0));if(typeof bankUI!=='undefined')bankUI.savA=v;
+      const num=document.getElementById('savAmt'),rg=document.getElementById('savRange');
+      if(num&&t!==num)num.value=v;if(rg&&t!==rg)rg.value=Math.min(v,+rg.max||v);return}
     if(t.id==='spAmt'||t.id==='spRange'){
       const v=clamp(Math.round(parseFloat(String(t.value).replace(',','.'))||0),0,100000);spDraft().amt=v;
       const num=document.getElementById('spAmt'),rg=document.getElementById('spRange');
@@ -6727,6 +6753,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.27.2',t:'Alles lesbar · Bank mit Regler',neu:['Unleserliche Texte im neuen Design repariert: Geburtstags-Werte, Stadt-Karte, 2D/Liste und Festgeld-Laufzeiten haben jetzt starken Kontrast','Sparkonto mit Regler: Betrag frei wählen statt nur 1.000 oder Alles — einzahlen und abheben in deinem Betrag. Alte Spielstände laden wie bisher']},
 {v:'7.27.1',t:'Start robuster: Ladebildschirm und schnellerer Start',neu:['Beim Öffnen siehst du jetzt sofort einen Ladebildschirm statt eines leeren dunklen Bildschirms, bis deine Stadt da ist','Dauert das Laden ungewöhnlich lange, erscheint ein Neu-laden-Knopf — dein Spielstand bleibt erhalten','Bei langsamer Verbindung startet das Spiel aus dem Speicher und aktualisiert im Hintergrund, statt auf das Netz zu warten. Alte Spielstände laden wie bisher']},
 {v:'7.27',t:'Apps öffnen mit Animation',neu:['Tippen auf ein App-Icon im Erwachsenen-Handy zoomt jetzt wie bei einem richtigen Handy in die App hinein — auch aus Dock, Ordnern, Favoriten und Schnell-Panel. Zurück geht sanft umgekehrt','Bei reduzierter Bewegung bleibt alles ruhig ohne Zoom. Alte Spielstände laden wie bisher']},
 {v:'7.26',t:'Apps im neuen Handy-Design · Panel-Gesten repariert',neu:['Alle App-Screens wie Ausbildung und Liebe sehen jetzt aus wie das neue Handy: helle Wellen-Farben, weiße Glas-Karten, runde Pink-Orange-Buttons und normale Schrift statt dunklem Retro-Stil. Spielzeugkiste, Schulranzen, Kinderhandy und Zukunft bleiben wie sie sind','Runterziehen am Handy öffnet jetzt zuverlässig das Schnell-Panel mit den Aktionen und führt nicht mehr in die Stadt. Im Panel kannst du normal runterscrollen, ohne dass es sich schließt oder die unteren Icons verdeckt','Die drei Punkte unten im Handy sind entfernt. Alte Spielstände laden wie bisher']},

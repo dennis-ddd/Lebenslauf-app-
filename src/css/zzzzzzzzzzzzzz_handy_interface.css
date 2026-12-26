@@ -79,3 +79,21 @@ body.hi-app-closing #view>.phone{animation:hiAppOut .3s cubic-bezier(.2,.85,.25,
  body.hi-app-opening #view,body.hi-app-closing #view>.phone{animation:none!important}
  .hi-app .ic,.app .ic,.hi-q .hi-bubble{transition:none!important}
 }
+
+/* v7.27.2 Kontrast: helles Design, dunkler Text — keine Hell-auf-Hell/Dunkel-auf-Dunkel */
+.dchip{background:#F1E9F7;color:#241d33}
+.dchip.pos{background:#D9F2E4;color:#14532d}.dchip.pos b{color:#14713c}
+.dchip.neg{background:#FBE0E4;color:#6b1220}.dchip.neg b{color:#c81e3a}
+.seg.full{background:#F1E9F7}
+.seg.full button{color:#3a3350}
+.seg.full button[aria-pressed=true]{background:linear-gradient(90deg,#ff5c8a,#ff8a5c);color:#fff}
+#cseg{background:rgba(255,255,255,.94)}
+#cseg button{color:#3a3350}
+#cseg button[aria-pressed=true]{background:linear-gradient(90deg,#ff5c8a,#ff8a5c);color:#fff}
+#savRange{width:100%;accent-color:#ff5c8a;height:36px}
+body.vf-stage-phone #city .card,body.vf-stage-phone .sheet{color:#26303a}
+body.vf-stage-phone #city .card h2,body.vf-stage-phone #city .card .h,body.vf-stage-phone .sheet h2{color:#26303a}
+body.vf-stage-phone .seg.full{background:#F1E9F7!important}
+body.vf-stage-phone .seg.full button{color:#3a3350!important}
+body.vf-stage-phone .seg.full button[aria-pressed=true]{background:linear-gradient(90deg,#ff5c8a,#ff8a5c)!important;color:#fff!important}
+body.vf-stage-phone .note{color:#5a6472}

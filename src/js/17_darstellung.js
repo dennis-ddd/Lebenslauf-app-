@@ -81,6 +81,10 @@ if(typeof document!=='undefined'&&document.addEventListener){
         (t.id==='buyAmt'&&v>p.money?' — mehr als dein Kontostand ('+eur(p.money)+')':'')+
         (t.id==='sellAmt'&&v>+(t.dataset.max||0)?' — mehr als dein Bestand ('+eur(+t.dataset.max)+')':'');
       return}
+    if(t.id==='savAmt'||t.id==='savRange'){
+      const v=Math.max(0,Math.round(parseFloat(String(t.value).replace(',','.'))||0));if(typeof bankUI!=='undefined')bankUI.savA=v;
+      const num=document.getElementById('savAmt'),rg=document.getElementById('savRange');
+      if(num&&t!==num)num.value=v;if(rg&&t!==rg)rg.value=Math.min(v,+rg.max||v);return}
     if(t.id==='spAmt'||t.id==='spRange'){
       const v=clamp(Math.round(parseFloat(String(t.value).replace(',','.'))||0),0,100000);spDraft().amt=v;
       const num=document.getElementById('spAmt'),rg=document.getElementById('spRange');

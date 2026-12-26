@@ -81,8 +81,8 @@ function act(id,arg){
   case 'buy':{const s=SHOP.find(x=>x.id===arg);if(p.items.includes(arg)||p.age<s.min||p.prison)return;if(p.money<s.pr){toast(s.n+' kostet '+eur(s.pr)+'.');return}
     p.money-=s.pr;p.items.push(arg);if(arg.startsWith('handy'))p.phoneY=p.age;Object.keys(s.e).forEach(k=>add(k,s.e[k]));done('Gekauft: '+s.n+'.','buy');break}
   case 'adopt':{const P=PETS[arg];if(p.age<8||p.prison)return;if(p.money<P.pr){toast('Das kostet '+eur(P.pr)+'.');return}adoptPet(arg);done('Ein '+P.n+' namens '+p.pets[p.pets.length-1].n+' zieht bei dir ein.','buy');break}
-  case 'dep':{const v=arg==='all'?Math.max(0,p.money):Math.min(1000,p.money);if(v<=0)return;p.money-=v;p.sav+=v;done(eur(v)+' aufs Sparkonto gelegt.');break}
-  case 'wd':{const v=arg==='all'?p.sav:Math.min(1000,p.sav);if(v<=0)return;p.sav-=v;p.money+=v;done(eur(v)+' vom Sparkonto abgehoben.');break}
+  case 'dep':{const v=arg==='all'?Math.max(0,p.money):Math.min(Math.max(0,(typeof bankUI!=='undefined'&&bankUI.savA)||1000),p.money);if(v<=0)return;p.money-=v;p.sav+=v;done(eur(v)+' aufs Sparkonto gelegt.');break}
+  case 'wd':{const v=arg==='all'?p.sav:Math.min(Math.max(0,(typeof bankUI!=='undefined'&&bankUI.savA)||1000),p.sav);if(v<=0)return;p.sav-=v;p.money+=v;done(eur(v)+' vom Sparkonto abgehoben.');break}
   case 'loan':if(p.age<18||p.loan>=50000)return;p.loan+=10000;p.money+=10000;done('Kredit über 10.000 € aufgenommen (8 % Zinsen pro Jahr).');break;
   case 'repay':{const v=Math.min(p.loan,1000,Math.max(0,p.money));if(v<=0)return;p.loan-=v;p.money-=v;done(eur(v)+' Kredit getilgt.');break}
   case 'buyamt':buyAmt=arg==='all'?'all':+arg;render();break;

@@ -1,5 +1,5 @@
 /* ================= Wirtschaft & Bank ================= */
-let bankUI={fgT:3,fgA:10000,krT:3,krA:10000,yr:null,fk:false},wTab='home',roomView=false,lTab='ich',fTab='aktiv';
+let bankUI={fgT:3,fgA:10000,krT:3,krA:10000,yr:null,fk:false,savA:1000},wTab='home',roomView=false,lTab='ich',fTab='aktiv';
 function ensureEcon(){
   if(!p.econ){p.econ={idx:1,infl:[],lz:[]};let r=2;for(let i=0;i<12;i++){r=clamp(r+(2.2-r)*.3+(Math.random()*2-1)*.8,.3,6);p.econ.infl.push(+r.toFixed(1));p.econ.lz.push(+clamp(r+.5+(Math.random()-.5),0,6).toFixed(1))}}
   if(!p.fg)p.fg=[];if(!p.loans){p.loans=[];if(p.loan>0){p.loans.push(mkLoan(p.loan,8,5));p.loan=0}}if(p.bon==null)p.bon=70;if(!p.fin)p.fin=[];
@@ -65,7 +65,11 @@ function viewBank(){ensureEcon();const R2=rates(),b=bonitaet(),nw=netWorth(),min
     '<p class="note">Mieten, Lebensstil, Personal und Behandlungen werden jedes Jahr um die Inflation teurer. Gehälter steigen mit. Geld auf dem Konto bringt keine Zinsen und verliert so jedes Jahr an Wert.</p></section>';
   if(minor)return h+card('','<p class="note">Sparkonto, Festgeld und Kredite gibt es ab 18 Jahren.</p>');
   // Sparkonto
-  h+='<section class="card"><div class="listseg"><h2 class="h" style="margin:0">Sparkonto</h2><b class="up">'+pc1(R2.konto)+' Zinsen</b></div><div class="bigv"><b>'+eur(p.sav)+'</b><span class="note">täglich verfügbar</span></div><div class="btns">'+btn('dep',1,'1.000 € einzahlen')+btn('dep','all','Alles einzahlen','g')+btn('wd',1,'1.000 € abheben')+btn('wd','all','Alles abheben','g')+'</div></section>';
+  const savMax=Math.max(1000,Math.ceil(Math.max(p.money,p.sav)/100)*100),savA=Math.min(Math.max(0,bankUI.savA||1000),savMax);
+  h+='<section class="card"><div class="listseg"><h2 class="h" style="margin:0">Sparkonto</h2><b class="up">'+pc1(R2.konto)+' Zinsen</b></div><div class="bigv"><b>'+eur(p.sav)+'</b><span class="note">täglich verfügbar · Konto '+eur(Math.max(0,p.money))+'</span></div>'+
+    '<div class="lbl" style="margin:12px 0 6px">BETRAG</div><div class="amtrow"><input id="savAmt" type="number" inputmode="numeric" min="0" step="100" value="'+savA+'" aria-label="Betrag in Euro"><span class="amtsym">€</span></div>'+
+    '<input id="savRange" type="range" min="0" max="'+savMax+'" step="100" value="'+savA+'" aria-label="Betrag-Regler">'+
+    '<div class="btns">'+btn('dep','amt','Einzahlen')+btn('dep','all','Alles einzahlen','g')+btn('wd','amt','Abheben')+btn('wd','all','Alles abheben','g')+'</div></section>';
   // Festgeld
   const fa=bankUI.fgA==='all'?Math.max(0,Math.floor(p.money)):bankUI.fgA,fr=R2[bankUI.fgT],fe=Math.round(fa*Math.pow(1+fr/100,bankUI.fgT));
   h+='<section class="card"><h2 class="h">Festgeld</h2><p class="note">Mehr Zinsen als auf dem Sparkonto. Dafür kommst du erst nach der Laufzeit ohne Verlust an dein Geld. Wer früher kündigt, zahlt 3 % Gebühr und verliert die Zinsen.</p>'+
