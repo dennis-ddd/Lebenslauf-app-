@@ -1,0 +1,134 @@
+/* ================= v7.25: Handy wie richtiges Interface =================
+   Nur Erwachsenen-Smartphone (Stufe phone): Homescreen mit großer
+   Uhrzeit, Wellen-Verlauf, Suchleiste, App-Icons mit Badges und Dock.
+   Pop-Panel zum Runterziehen mit Schnell-Aktionen, Heute wichtig,
+   Glück/Gesundheit/Aktionen und Weiter wie letztes Jahr/+1 Jahr.
+   Spielzeugkiste, Schulranzen, Kinderhandy und Zukunft bleiben
+   unverändert. Alle Apps/Ordner/Funktionen bleiben erreichbar
+   (Seite 2: Favoriten, Ordner, alle Apps, Suche, Widgets, Anordnen,
+   Hintergrund; Seite 3: Ziele/Lebenslinie). Kein Save-Eingriff. */
+let hiPanel=false;
+function hiAppBtn(id,extra){
+  if(!APP[id]||!visA(id))return '';
+  const lock=p.prison&&!PRISON_APPS.includes(id),b=badgeOf(id);
+  return '<button class="app hi-app hi-app-'+id+(extra?' '+extra:'')+'" data-a="goto" data-g="'+id+'"'+
+    (lock?' disabled':'')+' aria-label="'+esc(APP[id][1])+'">'+
+    uiIc(id).replace('</span>',(b&&!lock?badgeTxt(id,b):'')+'</span>')+
+    '<span class="hi-appname">'+esc(APP[id][1])+'</span></button>'}
+function hiDateTxt(){
+  const seasons=['Frühling','Sommer','Herbst','Winter'];
+  const s=typeof seasonIdx==='function'?seasons[seasonIdx()]||'':'';
+  return (s?s+' · ':'')+esc(cityName(p.seed))+' · '+vfYear()}
+function hiQuickTiles(){
+  const Q=uxQuick();
+  let h=Q.map(([ico,lbl],i)=>'<button class="hi-q" data-a="ux_quick" data-g="'+i+'">'+
+    '<span class="hi-bubble" aria-hidden="true">'+ico+'</span>'+lbl+'</button>').join('');
+  const extra=[['🎓','Ausbildung','bildung'],['📸','Klick','klick'],['🏙️','Stadt','stadt']];
+  h+=extra.filter(x=>x[2]==='stadt'||visA(x[2])).map(([ico,lbl,id])=>
+    '<button class="hi-q" data-a="goto" data-g="'+id+'"><span class="hi-bubble" aria-hidden="true">'+
+    ico+'</span>'+lbl+'</button>').join('');
+  h+='<button class="hi-q" data-a="ux_undo"'+(typeof UX_UNDO!=='undefined'&&UX_UNDO?'':' disabled')+
+    '><span class="hi-bubble" aria-hidden="true">↩︎</span>Rückgängig</button>';
+  return h}
+function hiPanelHtml(){
+  if(!hiPanel)return '';
+  const F=typeof feed==='function'?feed():[];
+  const U=uxEnsure(),open=uxOpen();
+  const actTxt=unl()&&p.act>0?'∞':p.act;
+  const unreadN=typeof unread==='function'?unread():0;
+  return '<section class="hi-panel" aria-label="Schnell-Panel">'+
+    '<div class="hi-pstatus"><span>Lebenslauf · '+esc(cityName(p.seed))+'</span><span>5G · '+vfBattery()+'</span></div>'+
+    '<div class="hi-ptime"><b>'+vfClock()+'</b><span>'+hiDateTxt()+'</span>'+
+    '<button class="hi-pgear" data-a="goto" data-g="einst" aria-label="Einstellungen">⚙️</button></div>'+
+    '<div class="hi-tiles">'+
+    '<button class="hi-tile on" data-a="goto" data-g="leben"><span class="hi-bubble">⚡</span><span><b>'+actTxt+' Aktionen</b><small>heute übrig</small></span></button>'+
+    '<button class="hi-tile" data-a="goto" data-g="leben"><span class="hi-bubble">😊</span><span><b>Glück '+p.st.gl+'</b><small>'+(p.st.gl>=70?'gut':p.st.gl>=40?'stabil':'niedrig')+'</small></span></button>'+
+    '<button class="hi-tile" data-a="goto" data-g="leben"><span class="hi-bubble">❤️</span><span><b>Gesundheit '+p.st.ge+'</b><small>'+(p.st.ge>=70?'gut':p.st.ge>=40?'stabil':'niedrig')+'</small></span></button>'+
+    '<button class="hi-tile'+(unreadN?' on':'')+'" data-a="goto" data-g="chats"><span class="hi-bubble">💬</span><span><b>'+unreadN+' Nachrichten</b><small>ungelesen</small></span></button>'+
+    '</div>'+
+    '<div class="hi-quick"><h3>Schnell-Aktionen</h3><div class="hi-qgrid">'+hiQuickTiles()+'</div></div>'+
+    '<div class="hi-sliders">'+
+    '<div class="hi-slider"><i style="width:'+clamp(p.st.gl,0,100)+'%"></i><span><b>😊 Glück</b><b>'+p.st.gl+'</b></span></div>'+
+    '<div class="hi-slider"><i style="width:'+clamp(p.st.ge,0,100)+'%"></i><span><b>❤️ Gesundheit</b><b>'+p.st.ge+'</b></span></div></div>'+
+    '<div class="hi-news"><h3>Heute wichtig</h3>'+
+    (F.length?F.slice(0,2).map(x=>'<button class="hi-newsi" data-a="goto" data-g="'+x.app+'">'+
+      uiIc(x.app==='inbox'?'inbox':x.app,'sm')+'<span>'+esc(x.t)+'</span></button>').join('')
+      :'<p>Alles erledigt.</p>')+
+    (open.length?'<p class="hi-open">⚠️ Offen: '+open.slice(0,2).map(o=>esc(o.t)).join(' · ')+'</p>':'')+
+    '</div>'+
+    '<div class="hi-media"><button data-a="ux_routine"'+(U.last.length&&p.act>0?'':' disabled')+
+    '>▶ Weiter wie letztes Jahr</button><button data-a="hi_age">＋1 Jahr</button></div>'+
+    '<button class="hi-handle" data-a="hi_panel" data-g="zu" aria-label="Panel hochziehen und schließen"></button>'+
+    '</section>'}
+function hiHome(){
+  const fav=favApps();
+  let main=['inbox','bildung','jobs','chats','klick','familie','bank','einst'].filter(id=>visA(id));
+  ['leben','freizeit','sport','kalender','news','post'].forEach(id=>{if(main.length<8&&visA(id)&&!main.includes(id))main.push(id)});
+  const dock=['familie','chats','stadt','post'];
+  const h=clockOn()?Math.floor((p.clock||420)/60)%24:9;
+  const greet=h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend';
+  const page1='<div class="hi-waves" aria-hidden="true"></div>'+
+    '<button class="hi-pull" data-a="hi_panel" data-g="auf" aria-label="Schnell-Panel runterziehen">⌄ Runterziehen: Schnell-Aktionen</button>'+
+    '<section class="hi-clock"><div class="hi-time">'+vfClock()+'</div>'+
+    '<div class="hi-date">'+hiDateTxt()+'</div>'+
+    '<div class="hi-greet">'+greet+', '+esc(p.first)+' · '+p.age+' Jahre · '+eur(p.money)+
+    (p.prison?' · Gefängnis':'')+'</div></section>'+
+    '<button class="hi-search" data-a="srch"><span>Apps, Orte, Leute suchen</span><span aria-hidden="true">⌕</span></button>'+
+    '<div class="apps hi-grid">'+main.map(id=>hiAppBtn(id)).join('')+'</div>'+
+    '<div class="hi-dock" aria-label="Dock">'+dock.map(id=>hiAppBtn(id,'hi-dockapp')).join('')+'</div>';
+  const page2=(typeof ls2AusbildungCard==='function'?ls2AusbildungCard():'')+
+    (fav.length?'<div class="hsec">Favoriten</div><div class="apps fav">'+fav.map(uiAppBtn).join('')+'</div>':'')+
+    '<div class="hsec">Ordner</div><div class="folds">'+vfFolderBtns()+'</div>'+
+    '<div class="hsec hsx">Alle Apps<span class="hsxb">'+
+    '<button class="lnk srbtn" data-a="srch" aria-label="Suchen">'+
+    '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>'+
+    '<button class="lnk" data-a="goto" data-g="einst">Einstellungen</button></span></div>'+
+    appSearchHtml(true)+recentHtml()+homeWidgets()+vfAllApps('phone')+
+    '<div class="phb">'+btn('appedit',null,'Apps anordnen','g')+vfWallBtn('phone')+'</div>';
+  const page3=vfExtras()||'<div class="today vftoday"><div class="tdi none"><span>Hier landen Ziele, Lebenslinie und Erinnerungen.</span></div></div>';
+  return '<section class="phone vf vf-phone hi-phone ph'+phoneTier()+(phoneOld()?' old':'')+(curFrame()?' frm':'')+
+    '" style="background:linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%);--wall:'+vfWall('phone')+(curFrame()?';--frame:'+(curFrame()[0]==='#'?'linear-gradient('+curFrame()+','+curFrame()+')':curFrame()):'')+'">'+
+    vfStatus('phone')+dayBar()+
+    '<div class="vf-pages" aria-label="Homescreen-Seiten">'+
+    '<div class="vf-page hi-page" data-vfpage="0">'+page1+'</div>'+
+    '<div class="vf-page" data-vfpage="1">'+page2+'</div>'+
+    '<div class="vf-page" data-vfpage="2">'+page3+'</div></div>'+
+    '<div class="vf-dots" role="tablist" aria-label="Seite wählen">'+
+    [0,1,2].map(i=>'<button data-a="vf_page" data-g="'+i+'" aria-label="Seite '+(i+1)+'" aria-selected="'+(i===0)+'"></button>').join('')+'</div>'+
+    vfFolderSheet()+hiPanelHtml()+'</section>'}
+{const _hiHome=viewHome;viewHome=function(){
+  if(!p||!p.alive||O.homeClassic)return _hiHome.apply(this,arguments);
+  try{if(vfStage()==='phone')return hiHome()}catch(e){errLog(e,'hi-home')}
+  return _hiHome.apply(this,arguments)}}
+{const _hiAct=act;act=function(id,arg){
+  if(id==='hi_panel'){hiPanel=arg!=='zu';render();return}
+  if(id==='hi_age'){hiPanel=false;render();
+    const up=document.getElementById&&document.getElementById('up');
+    if(up&&up.click)up.click();else if(typeof ageUp==='function')ageUp();
+    return}
+  if(id==='goto'||id==='ux_quick'||id==='ux_routine')hiPanel=false;
+  return _hiAct.apply(this,arguments)}}
+/* Runterziehen öffnet, Hochziehen schließt (nur Erwachsenen-Handy). */
+try{if(document.addEventListener){
+  let hiY=null,hiFromPanel=false;
+  document.addEventListener('touchstart',e=>{
+    const t=e.touches&&e.touches[0];if(!t||!p||tab!=='home'){hiY=null;return}
+    const phone=e.target&&e.target.closest?e.target.closest('.hi-phone'):null;
+    if(!phone){hiY=null;return}
+    hiFromPanel=!!(e.target.closest&&e.target.closest('.hi-panel'));
+    hiY=(!hiPanel&&t.clientY<150)||hiFromPanel?t.clientY:null;
+  },{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(hiY==null)return;
+    const t=e.changedTouches&&e.changedTouches[0],y0=hiY,fromPanel=hiFromPanel;
+    hiY=null;hiFromPanel=false;
+    if(!t)return;
+    const dy=t.clientY-y0;
+    if(!fromPanel&&!hiPanel&&dy>55)act('hi_panel','auf');
+    else if(fromPanel&&hiPanel&&dy<-55)act('hi_panel','zu');
+  },{passive:true});
+}}catch(e){errLog(e,'hi-gesture')}
+try{if(typeof window!=='undefined')window.__handyInterface={
+  panel:()=>hiPanel,setPanel:v=>{hiPanel=!!v;render()}}}catch(e){errLog(e)}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 53_handy_interface.js. */
+}

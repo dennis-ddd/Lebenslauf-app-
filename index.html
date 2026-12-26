@@ -2977,6 +2977,72 @@ body.cityfull #city{position:fixed!important;inset:0!important;height:auto!impor
 .spot-lock{opacity:.32!important;filter:grayscale(1);pointer-events:none!important}
 body.spot-citylock .tbar .tbb[data-g="stadt"]{opacity:1}
 .spot-card .ls2-tut-btns{display:flex;gap:7px}.spot-card .ls2-tut-btns .btn{flex:1;padding:11px 4px;font-size:13px;white-space:nowrap}
+/* v7.25 Handy-Interface: nur Erwachsenen-Smartphone (.hi-phone) */
+.hi-phone{position:relative;overflow:hidden;color:#26303a;background:linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%)!important}
+.hi-page{position:relative;display:flex;flex-direction:column;padding:8px 20px 10px;overflow:hidden}
+.hi-waves{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(420px 300px at 85% 58%,rgba(255,92,141,.85),transparent 65%),
+ radial-gradient(380px 320px at 5% 78%,rgba(64,196,255,.9),transparent 65%),
+ radial-gradient(300px 220px at 55% 92%,rgba(255,154,92,.95),transparent 65%),
+ linear-gradient(180deg,#fffaf5 0 42%,#ffd7e6 58%,#bdeaff 100%)}
+.hi-waves:after{content:"";position:absolute;left:-80px;right:-80px;top:43%;height:260px;background:radial-gradient(ellipse at 30% 0,#ff7aa8 0 42%,transparent 43%),radial-gradient(ellipse at 78% 10%,#ff9a5c 0 38%,transparent 39%);opacity:.85}
+.hi-page>*{position:relative;z-index:2}
+.hi-pull{align-self:center;border:0;background:rgba(38,48,58,.75);color:#fff;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer}
+.hi-clock{margin-top:34px;text-align:center}
+.hi-time{font-size:76px;line-height:.95;font-weight:800;letter-spacing:-3px;color:#2f3a44}
+.hi-date{font-size:19px;color:#5b6670;margin-top:7px}
+.hi-greet{text-align:center;margin-top:12px;font-size:15.5px;color:#6a4a58;font-weight:650}
+.hi-search{margin:24px 4px 18px;border:0;background:linear-gradient(90deg,#e94f7a,#ff7a59);color:#fff;border-radius:999px;padding:14px 20px;display:flex;justify-content:space-between;font-size:16.5px;box-shadow:0 10px 24px rgba(233,79,122,.35);cursor:pointer;text-align:left}
+.hi-grid{grid-template-columns:repeat(4,1fr);gap:16px 12px}
+.hi-grid .app,.hi-dock .app{background:none;border:0;box-shadow:none;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.35);font-size:13px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:0}
+.hi-grid .app .ic,.hi-dock .app .ic{position:relative;width:64px;height:64px;border-radius:19px;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.hi-grid .app .ic svg,.hi-dock .app .ic svg{width:32px;height:32px}
+.hi-dock{margin-top:auto;background:rgba(255,255,255,.28);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.45);border-radius:28px;padding:13px 14px 9px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hi-panel{position:absolute;inset:0;z-index:40;background:rgba(24,22,28,.78);backdrop-filter:blur(18px);color:#fff;padding:16px 20px 12px;display:flex;flex-direction:column;overflow-y:auto;animation:hiDown .28s ease}
+@keyframes hiDown{from{transform:translateY(-100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.hi-panel{animation:none}}
+.hi-pstatus{display:flex;justify-content:space-between;font-size:14px;color:#e8e2ea}
+.hi-ptime{display:flex;align-items:baseline;gap:12px;margin:18px 2px 16px}
+.hi-ptime b{font-size:40px}.hi-ptime span{font-size:16px;color:#ddd}
+.hi-pgear{margin-left:auto;background:none;border:0;font-size:22px;cursor:pointer}
+.hi-tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.hi-tile{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.13);color:#fff;border-radius:999px;padding:11px 15px;display:flex;align-items:center;gap:12px;font-weight:750;text-align:left;cursor:pointer}
+.hi-tile small{display:block;color:#d8d0dc;font-weight:550;margin-top:2px}
+.hi-tile.on{background:rgba(255,255,255,.92);color:#2c2730}.hi-tile.on small{color:#6d6470}
+.hi-bubble{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.hi-tile.on .hi-bubble{background:#ffe1ec}
+.hi-quick{margin-top:13px;background:rgba(255,255,255,.10);border-radius:30px;padding:15px}
+.hi-quick h3{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#ffd7e6;margin:0 0 12px}
+.hi-qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.hi-q{background:none;border:0;color:#fff;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;padding:0}
+.hi-q .hi-bubble{width:52px;height:52px;background:rgba(255,255,255,.18)}
+.hi-q:disabled{opacity:.45}
+.hi-sliders{margin-top:13px;display:grid;gap:11px}
+.hi-slider{background:rgba(255,255,255,.16);border-radius:999px;padding:12px 16px;position:relative;overflow:hidden;font-weight:750}
+.hi-slider i{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.38)}
+.hi-slider span{position:relative;z-index:1;display:flex;justify-content:space-between}
+.hi-news{margin-top:13px;background:rgba(255,255,255,.12);border-radius:26px;padding:14px 16px}
+.hi-news h3{font-size:15px;margin:0 0 8px}
+.hi-newsi{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.12);color:#f2edf4;font-size:14.5px;line-height:1.35;padding:8px 0;text-align:left;cursor:pointer}
+.hi-news p{font-size:14.5px;color:#f2edf4;margin:6px 0}
+.hi-media{margin-top:auto;background:rgba(255,255,255,.13);border-radius:999px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hi-media button{background:none;border:0;color:#fff;font-weight:750;font-size:15px;padding:8px 10px;cursor:pointer}
+.hi-media button:disabled{opacity:.45}
+.hi-handle{width:54px;height:22px;border:0;background:none;cursor:pointer;margin:6px auto 0;position:relative}
+.hi-handle:after{content:"";position:absolute;left:0;right:0;top:8px;height:5px;border-radius:99px;background:rgba(255,255,255,.55)}
+@media(max-height:820px){
+ .hi-sliders{display:none}
+ .hi-clock{margin-top:22px}.hi-time{font-size:60px}.hi-greet{font-size:14.5px}
+ .hi-search{margin:15px 4px 12px;padding:11px 18px}
+ .hi-grid{gap:11px}.hi-grid .app .ic,.hi-dock .app .ic{width:55px;height:55px}
+ .hi-ptime{margin:9px 2px 11px}.hi-ptime b{font-size:34px}
+ .hi-tile{padding:8px 12px}.hi-bubble{width:40px;height:40px}
+ .hi-quick{margin-top:10px;padding:11px}.hi-q .hi-bubble{width:44px;height:44px}
+ .hi-sliders{margin-top:10px;gap:8px}.hi-slider{padding:9px 15px}
+ .hi-news{margin-top:10px;padding:11px 15px}.hi-newsi{padding:6px 0;font-size:13.5px}
+}
+
+.phone.vf .hi-page{background:radial-gradient(420px 300px at 85% 58%,rgba(255,92,141,.55),transparent 65%),radial-gradient(380px 320px at 5% 78%,rgba(64,196,255,.65),transparent 65%),linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%)}
 </style>
 </head>
 <body>
@@ -6505,6 +6571,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.25',t:'Handy wie richtiges Interface',neu:['Neues Erwachsenen-Handy: Homescreen mit großer Uhrzeit, buntem Wellen-Verlauf, Suchleiste, App-Icons mit Badges und Dock','Von oben runterziehen öffnet das Schnell-Panel: Schnell-Aktionen als runde Kacheln, Heute wichtig, Glück, Gesundheit und Aktionen — hochziehen schließt es','Tutorial an das neue Handy angepasst: Homescreen, Panel und Dock werden gezeigt. Spielzeugkiste, Schulranzen, Kinderhandy und Zukunft bleiben wie sie sind, alte Spielstände laden wie bisher']},
 {v:'7.24',t:'Balance mit Risiko · Spotlight-Tutorial',neu:['Influencer-Risiko: Shitstorms kosten Follower, Deals und Sponsoren, die Zeitung berichtet, und große Reichweite wächst langsamer — stark bleibt möglich, risikofrei nicht mehr','Start mit 18 ausgeglichen: verkürzte Ausbildung als Angebot, zwei Startkontakte und ein kleiner Vergangenheits-Bonus, kein Geldgeschenk','Neues Spotlight-Tutorial: 19 Schritte durch Einstellungen, untere Leiste, wichtigste Apps und Stadtfunktionen — immer leuchtet nur ein Punkt, unten steht die kurze Erklärung. Im Stadt-Teil ist nur die Stadt offen. Alte Spielstände laden wie bisher']},
 {v:'7.23',t:'Weniger Wiederholungen',neu:['Chatnachrichten, Klick-Captions, Zeitung und Aktions-Texte wiederholen sich seltener: mehr Varianten, Abklingzeiten und kein gleicher Eintrag zweimal direkt hintereinander','Keine Balance-Änderung, alte Spielstände laden wie bisher']},
 {v:'7.22',t:'Leute vergessen nichts · Stadt reagiert',neu:['Menschen merken sich jetzt sichtbarer, was zählt: Auf jeder Personen-Karte stehen die wichtigsten Erinnerungen als Chips, der Grund für Vertrauen oder Groll und eine ehrliche Folge-Andeutung. Gute Taten kommen später als Tipp, Einführung oder Hilfe zurück; Groll kann als kalte Schulter, Familien-Gespräch oder kritischer Klick-Post wieder auftauchen — jede Erinnerung höchstens einmal','Vergeben heißt nicht vergessen: Ehrlich reparieren, Geschenke und Zeit senken den Groll, aber die Erinnerung bleibt auf der Karte. Jahre später kann ein starker Moment als Jahrestag zurückkommen, und dein Kind hört die Geschichte','Die Stadt reagiert jetzt in ihren Vierteln: Altstadt, Seeviertel, Neubaugebiet, Südstadt, Hafen und Vorstadt haben Stolz, Sicherheit und Wohlstand. Immobilien, Business, Stiftung, Sport, großer Klick-Post, Rathaus und Stadtfest heben sie langsam; Kriminalität drückt Sicherheit. Alles mit Caps und Abklingen, keine Geld-Flut','Sichtbar in der Stadt selbst: Wimpel und ruhige Menschen bei Stolz, Schilder und kühles Licht bei Sorgen, Marktstand und warmes Licht bei Wohlstand — plus Schlagzeile in der Zeitung, lokaler Klick-Bezug und Rückmeldung wie „Südstadt redet über deine Stiftung“. Alte Spielstände laden wie bisher und leiten Erinnerungen und Viertelwerte aus vorhandenen Daten ab','Start ohne Sprung: Nach jeder Auswahl bleibst du an derselben Stelle, die Auswahl ist grün markiert und oben siehst du den Fortschritt. Danach kurzes Mini-Tutorial mit kleiner Stadtansicht: Zuhause, Jobcenter/Berufsschule, Büropark, Bank, Fitnessstudio und Einkaufen werden nacheinander gezeigt, überspringbar, nur einmal pro neuem Leben. Auf dem Handy steht jetzt Ausbildung direkt sichtbar mit aktuellem Stand, Fortschritt, nächstem Schritt und besseren Jobs']},
@@ -17802,7 +17869,7 @@ try{if(typeof window!=='undefined')window.__startTutorial={
   progress:ls2StartProgressHtml}}catch(e){errLog(e)}
 /* Gesamt-Block wird am Ende von 52_spotlight_tutorial.js geschlossen. */
 /* ================= Spotlight-Tutorial v7.24 =================
-   Dennis' Freigabe: 19 Schritte, pro Schritt leuchtet nur EIN Punkt,
+   Dennis' Freigabe: 23 Schritte, pro Schritt leuchtet nur EIN Punkt,
    kleine Beschreibung unten, Weiter/Zurück/Überspringen, Fortschritt.
    Einstellungen -> untere Leiste -> wichtigste Apps -> Stadtfunktionen.
    Im Stadt-Teil ist nur die Stadt offen: Handy/Ich/Mitteilungen/+1 Jahr
@@ -17813,12 +17880,16 @@ const SPOT_STEPS=[
  {phase:'Einstellungen',t:'🕐 Tagesuhr',x:'Jede Aktion kostet Zeit. Um 3 Uhr nachts ist Schluss — dann geht es am nächsten Tag weiter.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>document.querySelector('[data-a="cfgclock"]')},
  {phase:'Einstellungen',t:'🎲 Ereignisse',x:'Wie viel Zufall dein Leben bekommt: oft, normal, selten oder aus.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Zufallsereignisse')},
  {phase:'Einstellungen',t:'🏠 Herkunft',x:'Arm, normal oder reich — Startgeld und Chancen ändern sich. Herkunft gilt für ein neues Leben, alles andere hier kannst du später jederzeit ändern.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotByText('.note','Herkunft')},
+ {phase:'Neues Handy',t:'📱 Homescreen',x:'Dein Handy wie ein echtes: große Uhrzeit, Suchleiste, Apps mit Badges und Dock unten. Wischen bringt dich zu allen Apps und Ordnern.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-clock')||document.querySelector('.phone')},
+ {phase:'Neues Handy',t:'⌄ Panel runterziehen',x:'Zieh von oben runter — oder tippe auf „Runterziehen“. Dahinter liegen Schnell-Aktionen und Heute wichtig.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-pull')},
+ {phase:'Neues Handy',t:'⚡ Schnell-Aktionen im Panel',x:'Hier stehen Job suchen, Training, Liebe und Suchen als runde Kacheln. Hochziehen schließt das Panel wieder.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=true;tab='home';render()},find:()=>document.querySelector('.hi-quick')},
+ {phase:'Neues Handy',t:'📌 Dock',x:'Unten im Dock: Kontakte, Chats, Stadt und Post — immer griffbereit.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-dock')},
  {phase:'Untere Leiste',t:'📱 Handy',x:'Deine Apps: Ausbildung, Jobs, Klick, Chats und Geld. Als Kind ist das noch Schulranzen oder Kinderhandy.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('home')},
  {phase:'Untere Leiste',t:'🏙️ Stadt',x:'Hier passiert dein Leben: Gebäude antippen und los.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('stadt')},
  {phase:'Untere Leiste',t:'+1 Jahr',x:'Der wichtigste Knopf: Ein Jahr vergeht. Schule, Gehalt und Beförderung laufen dabei weitgehend automatisch.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>document.getElementById('up')},
  {phase:'Untere Leiste',t:'🙂 Ich',x:'Du selbst: Fähigkeiten, Gesundheit, Glück und deine Geschichte.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('leben')},
  {phase:'Untere Leiste',t:'🔔 Mitteilungen',x:'Nachrichten, Rechnungen und alles, was deine Aufmerksamkeit braucht.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('inbox')},
- {phase:'Wichtigste Apps',t:'🎓 Ausbildung',x:'Dein Weg zu gutem Geld: Ausbildung oder Studium für bessere Jobs.',go:()=>{homeF=null;tab='home';render()},find:()=>document.querySelector('.ls2-ausbildung')||spotApp('bildung')},
+ {phase:'Wichtigste Apps',t:'🎓 Ausbildung',x:'Dein Weg zu gutem Geld: Ausbildung oder Studium für bessere Jobs.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-app-bildung')||spotApp('bildung')||spotApp('bildung')},
  {phase:'Wichtigste Apps',t:'💼 Jobs',x:'Arbeit finden, Gehalt und Karriere. Gehalt kommt jedes Jahr automatisch.',go:()=>spotFolder('karriere'),find:()=>spotApp('jobs')},
  {phase:'Wichtigste Apps',t:'📸 Klick',x:'Dein Social-Media: posten, Follower sammeln, als Influencer Geld verdienen — mit Risiko.',go:()=>spotFolder('social'),find:()=>spotApp('klick')},
  {phase:'Wichtigste Apps',t:'💬 Chats',x:'Nachrichten von deinen Leuten — antworte, sonst merken sie sich das.',go:()=>spotFolder('social'),find:()=>spotApp('chats')},
@@ -17833,7 +17904,7 @@ function spotAfterLabel(txt){const els=[...document.querySelectorAll('.sl')];
 function spotByText(sel,txt){return [...document.querySelectorAll(sel)].find(e=>e.textContent.includes(txt))||null}
 function spotNav(g){return document.querySelector('.tbar .tbb[data-g="'+g+'"]')}
 function spotApp(id){return document.querySelector('.app[data-a="goto"][data-g="'+id+'"]')}
-function spotFolder(f){homeF=f;tab='home';render()}
+function spotFolder(f){homeF=f;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()}
 function spotCity(id){homeF=null;tab='stadt';cityMode='3d';
   if(typeof selectPlace==='function')selectPlace(id);else{sel=id;render()}}
 function spotPin(id){return document.querySelector('.pinm[data-g="'+id+'"]')||
@@ -17864,7 +17935,7 @@ try{document.addEventListener('click',e=>{
 },true)}catch(e){errLog(e,'spot-lock')}
 ls2TutorialDone=function(){if(!p)return;stEnsure();
   p.start.tutCity='done';p.start.tutPending=false;ls2TutActive=false;
-  spotCleanup();homeF=null;
+  spotCleanup();homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;
   try{save()}catch(e){errLog(e)}
   if(p.age===18&&typeof stFirstDecision==='function'&&stFirstDecision())return;
   tab='home';sel=null;render()};
@@ -17901,7 +17972,140 @@ ls2TutorialShow=function(){if(!p||!p.alive)return false;
   return true};
 try{if(typeof window!=='undefined')window.__spotTutorial={steps:SPOT_STEPS,
   show:i=>{ls2TutActive=true;ls2TutStep=i||0;return ls2TutorialShow()}}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 52_spotlight_tutorial.js. */
+/* Gesamt-Block wird am Ende von 53_handy_interface.js geschlossen. */
+/* ================= v7.25: Handy wie richtiges Interface =================
+   Nur Erwachsenen-Smartphone (Stufe phone): Homescreen mit großer
+   Uhrzeit, Wellen-Verlauf, Suchleiste, App-Icons mit Badges und Dock.
+   Pop-Panel zum Runterziehen mit Schnell-Aktionen, Heute wichtig,
+   Glück/Gesundheit/Aktionen und Weiter wie letztes Jahr/+1 Jahr.
+   Spielzeugkiste, Schulranzen, Kinderhandy und Zukunft bleiben
+   unverändert. Alle Apps/Ordner/Funktionen bleiben erreichbar
+   (Seite 2: Favoriten, Ordner, alle Apps, Suche, Widgets, Anordnen,
+   Hintergrund; Seite 3: Ziele/Lebenslinie). Kein Save-Eingriff. */
+let hiPanel=false;
+function hiAppBtn(id,extra){
+  if(!APP[id]||!visA(id))return '';
+  const lock=p.prison&&!PRISON_APPS.includes(id),b=badgeOf(id);
+  return '<button class="app hi-app hi-app-'+id+(extra?' '+extra:'')+'" data-a="goto" data-g="'+id+'"'+
+    (lock?' disabled':'')+' aria-label="'+esc(APP[id][1])+'">'+
+    uiIc(id).replace('</span>',(b&&!lock?badgeTxt(id,b):'')+'</span>')+
+    '<span class="hi-appname">'+esc(APP[id][1])+'</span></button>'}
+function hiDateTxt(){
+  const seasons=['Frühling','Sommer','Herbst','Winter'];
+  const s=typeof seasonIdx==='function'?seasons[seasonIdx()]||'':'';
+  return (s?s+' · ':'')+esc(cityName(p.seed))+' · '+vfYear()}
+function hiQuickTiles(){
+  const Q=uxQuick();
+  let h=Q.map(([ico,lbl],i)=>'<button class="hi-q" data-a="ux_quick" data-g="'+i+'">'+
+    '<span class="hi-bubble" aria-hidden="true">'+ico+'</span>'+lbl+'</button>').join('');
+  const extra=[['🎓','Ausbildung','bildung'],['📸','Klick','klick'],['🏙️','Stadt','stadt']];
+  h+=extra.filter(x=>x[2]==='stadt'||visA(x[2])).map(([ico,lbl,id])=>
+    '<button class="hi-q" data-a="goto" data-g="'+id+'"><span class="hi-bubble" aria-hidden="true">'+
+    ico+'</span>'+lbl+'</button>').join('');
+  h+='<button class="hi-q" data-a="ux_undo"'+(typeof UX_UNDO!=='undefined'&&UX_UNDO?'':' disabled')+
+    '><span class="hi-bubble" aria-hidden="true">↩︎</span>Rückgängig</button>';
+  return h}
+function hiPanelHtml(){
+  if(!hiPanel)return '';
+  const F=typeof feed==='function'?feed():[];
+  const U=uxEnsure(),open=uxOpen();
+  const actTxt=unl()&&p.act>0?'∞':p.act;
+  const unreadN=typeof unread==='function'?unread():0;
+  return '<section class="hi-panel" aria-label="Schnell-Panel">'+
+    '<div class="hi-pstatus"><span>Lebenslauf · '+esc(cityName(p.seed))+'</span><span>5G · '+vfBattery()+'</span></div>'+
+    '<div class="hi-ptime"><b>'+vfClock()+'</b><span>'+hiDateTxt()+'</span>'+
+    '<button class="hi-pgear" data-a="goto" data-g="einst" aria-label="Einstellungen">⚙️</button></div>'+
+    '<div class="hi-tiles">'+
+    '<button class="hi-tile on" data-a="goto" data-g="leben"><span class="hi-bubble">⚡</span><span><b>'+actTxt+' Aktionen</b><small>heute übrig</small></span></button>'+
+    '<button class="hi-tile" data-a="goto" data-g="leben"><span class="hi-bubble">😊</span><span><b>Glück '+p.st.gl+'</b><small>'+(p.st.gl>=70?'gut':p.st.gl>=40?'stabil':'niedrig')+'</small></span></button>'+
+    '<button class="hi-tile" data-a="goto" data-g="leben"><span class="hi-bubble">❤️</span><span><b>Gesundheit '+p.st.ge+'</b><small>'+(p.st.ge>=70?'gut':p.st.ge>=40?'stabil':'niedrig')+'</small></span></button>'+
+    '<button class="hi-tile'+(unreadN?' on':'')+'" data-a="goto" data-g="chats"><span class="hi-bubble">💬</span><span><b>'+unreadN+' Nachrichten</b><small>ungelesen</small></span></button>'+
+    '</div>'+
+    '<div class="hi-quick"><h3>Schnell-Aktionen</h3><div class="hi-qgrid">'+hiQuickTiles()+'</div></div>'+
+    '<div class="hi-sliders">'+
+    '<div class="hi-slider"><i style="width:'+clamp(p.st.gl,0,100)+'%"></i><span><b>😊 Glück</b><b>'+p.st.gl+'</b></span></div>'+
+    '<div class="hi-slider"><i style="width:'+clamp(p.st.ge,0,100)+'%"></i><span><b>❤️ Gesundheit</b><b>'+p.st.ge+'</b></span></div></div>'+
+    '<div class="hi-news"><h3>Heute wichtig</h3>'+
+    (F.length?F.slice(0,2).map(x=>'<button class="hi-newsi" data-a="goto" data-g="'+x.app+'">'+
+      uiIc(x.app==='inbox'?'inbox':x.app,'sm')+'<span>'+esc(x.t)+'</span></button>').join('')
+      :'<p>Alles erledigt.</p>')+
+    (open.length?'<p class="hi-open">⚠️ Offen: '+open.slice(0,2).map(o=>esc(o.t)).join(' · ')+'</p>':'')+
+    '</div>'+
+    '<div class="hi-media"><button data-a="ux_routine"'+(U.last.length&&p.act>0?'':' disabled')+
+    '>▶ Weiter wie letztes Jahr</button><button data-a="hi_age">＋1 Jahr</button></div>'+
+    '<button class="hi-handle" data-a="hi_panel" data-g="zu" aria-label="Panel hochziehen und schließen"></button>'+
+    '</section>'}
+function hiHome(){
+  const fav=favApps();
+  let main=['inbox','bildung','jobs','chats','klick','familie','bank','einst'].filter(id=>visA(id));
+  ['leben','freizeit','sport','kalender','news','post'].forEach(id=>{if(main.length<8&&visA(id)&&!main.includes(id))main.push(id)});
+  const dock=['familie','chats','stadt','post'];
+  const h=clockOn()?Math.floor((p.clock||420)/60)%24:9;
+  const greet=h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend';
+  const page1='<div class="hi-waves" aria-hidden="true"></div>'+
+    '<button class="hi-pull" data-a="hi_panel" data-g="auf" aria-label="Schnell-Panel runterziehen">⌄ Runterziehen: Schnell-Aktionen</button>'+
+    '<section class="hi-clock"><div class="hi-time">'+vfClock()+'</div>'+
+    '<div class="hi-date">'+hiDateTxt()+'</div>'+
+    '<div class="hi-greet">'+greet+', '+esc(p.first)+' · '+p.age+' Jahre · '+eur(p.money)+
+    (p.prison?' · Gefängnis':'')+'</div></section>'+
+    '<button class="hi-search" data-a="srch"><span>Apps, Orte, Leute suchen</span><span aria-hidden="true">⌕</span></button>'+
+    '<div class="apps hi-grid">'+main.map(id=>hiAppBtn(id)).join('')+'</div>'+
+    '<div class="hi-dock" aria-label="Dock">'+dock.map(id=>hiAppBtn(id,'hi-dockapp')).join('')+'</div>';
+  const page2=(typeof ls2AusbildungCard==='function'?ls2AusbildungCard():'')+
+    (fav.length?'<div class="hsec">Favoriten</div><div class="apps fav">'+fav.map(uiAppBtn).join('')+'</div>':'')+
+    '<div class="hsec">Ordner</div><div class="folds">'+vfFolderBtns()+'</div>'+
+    '<div class="hsec hsx">Alle Apps<span class="hsxb">'+
+    '<button class="lnk srbtn" data-a="srch" aria-label="Suchen">'+
+    '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>'+
+    '<button class="lnk" data-a="goto" data-g="einst">Einstellungen</button></span></div>'+
+    appSearchHtml(true)+recentHtml()+homeWidgets()+vfAllApps('phone')+
+    '<div class="phb">'+btn('appedit',null,'Apps anordnen','g')+vfWallBtn('phone')+'</div>';
+  const page3=vfExtras()||'<div class="today vftoday"><div class="tdi none"><span>Hier landen Ziele, Lebenslinie und Erinnerungen.</span></div></div>';
+  return '<section class="phone vf vf-phone hi-phone ph'+phoneTier()+(phoneOld()?' old':'')+(curFrame()?' frm':'')+
+    '" style="background:linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%);--wall:'+vfWall('phone')+(curFrame()?';--frame:'+(curFrame()[0]==='#'?'linear-gradient('+curFrame()+','+curFrame()+')':curFrame()):'')+'">'+
+    vfStatus('phone')+dayBar()+
+    '<div class="vf-pages" aria-label="Homescreen-Seiten">'+
+    '<div class="vf-page hi-page" data-vfpage="0">'+page1+'</div>'+
+    '<div class="vf-page" data-vfpage="1">'+page2+'</div>'+
+    '<div class="vf-page" data-vfpage="2">'+page3+'</div></div>'+
+    '<div class="vf-dots" role="tablist" aria-label="Seite wählen">'+
+    [0,1,2].map(i=>'<button data-a="vf_page" data-g="'+i+'" aria-label="Seite '+(i+1)+'" aria-selected="'+(i===0)+'"></button>').join('')+'</div>'+
+    vfFolderSheet()+hiPanelHtml()+'</section>'}
+{const _hiHome=viewHome;viewHome=function(){
+  if(!p||!p.alive||O.homeClassic)return _hiHome.apply(this,arguments);
+  try{if(vfStage()==='phone')return hiHome()}catch(e){errLog(e,'hi-home')}
+  return _hiHome.apply(this,arguments)}}
+{const _hiAct=act;act=function(id,arg){
+  if(id==='hi_panel'){hiPanel=arg!=='zu';render();return}
+  if(id==='hi_age'){hiPanel=false;render();
+    const up=document.getElementById&&document.getElementById('up');
+    if(up&&up.click)up.click();else if(typeof ageUp==='function')ageUp();
+    return}
+  if(id==='goto'||id==='ux_quick'||id==='ux_routine')hiPanel=false;
+  return _hiAct.apply(this,arguments)}}
+/* Runterziehen öffnet, Hochziehen schließt (nur Erwachsenen-Handy). */
+try{if(document.addEventListener){
+  let hiY=null,hiFromPanel=false;
+  document.addEventListener('touchstart',e=>{
+    const t=e.touches&&e.touches[0];if(!t||!p||tab!=='home'){hiY=null;return}
+    const phone=e.target&&e.target.closest?e.target.closest('.hi-phone'):null;
+    if(!phone){hiY=null;return}
+    hiFromPanel=!!(e.target.closest&&e.target.closest('.hi-panel'));
+    hiY=(!hiPanel&&t.clientY<150)||hiFromPanel?t.clientY:null;
+  },{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(hiY==null)return;
+    const t=e.changedTouches&&e.changedTouches[0],y0=hiY,fromPanel=hiFromPanel;
+    hiY=null;hiFromPanel=false;
+    if(!t)return;
+    const dy=t.clientY-y0;
+    if(!fromPanel&&!hiPanel&&dy>55)act('hi_panel','auf');
+    else if(fromPanel&&hiPanel&&dy<-55)act('hi_panel','zu');
+  },{passive:true});
+}}catch(e){errLog(e,'hi-gesture')}
+try{if(typeof window!=='undefined')window.__handyInterface={
+  panel:()=>hiPanel,setPanel:v=>{hiPanel=!!v;render()}}}catch(e){errLog(e)}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 53_handy_interface.js. */
 }
 </script>
 <script>

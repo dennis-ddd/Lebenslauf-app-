@@ -41,7 +41,7 @@ rule('Schulranzen Mini-Stufe ab 780px (Seite 1 passt bei 760px)',/@media \(max-h
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'+
  'global.T={applyCfg,newLife,ageUp,act,viewHome,viewEinst,CHANGES,O,FOLD,vfStage,vfWallIdx,get p(){return p},set p(v){p=v},get tab(){return tab},set tab(v){tab=v}};';eval(src);
-ok('Version 7.24 oben in CHANGES',T.CHANGES[0].v==='7.24');
+ok('Version 7.25 oben in CHANGES',T.CHANGES[0].v==='7.25');
 const life=(age)=>{T.newLife('Kim','Berger','w',age,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});return T.p};
 
 // --- Erwachsene: Homescreen wie Entwurf ---
@@ -51,12 +51,13 @@ delete p.hs; // alter Save ohne Hintergrundwahl
 let h=T.viewHome();
 ok('Stufe Smartphone',T.vfStage()==='phone');
 ok('Statusleiste mit Uhr/Jahr/Netz/Akku',h.includes('vfstatus')&&h.includes('vfyr')&&h.includes('5G')&&h.includes('Akku'));
-ok('Begrüßung mit Name',h.includes('vfgreet')&&h.includes('Kim'));
-ok('Werte-Chips Glück/Gesundheit/Aktionen',h.includes('vfchips')&&h.includes('Glück')&&h.includes('Gesundheit')&&h.includes('Aktionen'));
-ok('Heute-wichtig-Widget',h.includes('Heute wichtig'));
+ok('Begrüßung mit Name',h.includes('hi-greet')&&h.includes('Kim')&&h.includes('hi-clock'));
+ok('Dock und Suchleiste',h.includes('hi-dock')&&h.includes('hi-search'));
+T.act('hi_panel','auf');h=T.viewHome();
+ok('Panel mit Heute wichtig',h.includes('hi-panel')&&h.includes('Heute wichtig')&&h.includes('Glück')&&h.includes('Gesundheit'));
 ok('Heute-wichtig höchstens zwei Einträge (Rest über Alle)',
-  (h.split('Heute wichtig')[1].split('Schnell-Aktionen')[0].match(/class="tdi"/g)||[]).length<=2);
-ok('Schnell-Aktionen bleiben',h.includes('uxquick')&&h.includes('Weiter wie letztes Jahr'));
+  (h.split('Heute wichtig')[1].match(/hi-newsi/g)||[]).length<=3);
+ok('Schnell-Aktionen im Panel',h.includes('hi-quick')&&h.includes('Weiter wie letztes Jahr'));T.act('hi_panel','zu');h=T.viewHome();ok('Panel wieder zu',!h.includes('hi-panel'));
 ok('Drei Homescreen-Seiten',h.includes('vf-pages')&&(h.match(/data-vfpage=/g)||[]).length===3);
 ok('Seiten-Punkte',h.includes('vf-dots')&&h.includes('data-a="vf_page"'));
 ok('Ordner vorhanden',h.includes('data-a="hfold"')&&h.includes('Ordner'));

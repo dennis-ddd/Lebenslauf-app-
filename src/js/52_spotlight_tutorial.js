@@ -1,5 +1,5 @@
 /* ================= Spotlight-Tutorial v7.24 =================
-   Dennis' Freigabe: 19 Schritte, pro Schritt leuchtet nur EIN Punkt,
+   Dennis' Freigabe: 23 Schritte, pro Schritt leuchtet nur EIN Punkt,
    kleine Beschreibung unten, Weiter/Zurück/Überspringen, Fortschritt.
    Einstellungen -> untere Leiste -> wichtigste Apps -> Stadtfunktionen.
    Im Stadt-Teil ist nur die Stadt offen: Handy/Ich/Mitteilungen/+1 Jahr
@@ -10,12 +10,16 @@ const SPOT_STEPS=[
  {phase:'Einstellungen',t:'🕐 Tagesuhr',x:'Jede Aktion kostet Zeit. Um 3 Uhr nachts ist Schluss — dann geht es am nächsten Tag weiter.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>document.querySelector('[data-a="cfgclock"]')},
  {phase:'Einstellungen',t:'🎲 Ereignisse',x:'Wie viel Zufall dein Leben bekommt: oft, normal, selten oder aus.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Zufallsereignisse')},
  {phase:'Einstellungen',t:'🏠 Herkunft',x:'Arm, normal oder reich — Startgeld und Chancen ändern sich. Herkunft gilt für ein neues Leben, alles andere hier kannst du später jederzeit ändern.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotByText('.note','Herkunft')},
+ {phase:'Neues Handy',t:'📱 Homescreen',x:'Dein Handy wie ein echtes: große Uhrzeit, Suchleiste, Apps mit Badges und Dock unten. Wischen bringt dich zu allen Apps und Ordnern.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-clock')||document.querySelector('.phone')},
+ {phase:'Neues Handy',t:'⌄ Panel runterziehen',x:'Zieh von oben runter — oder tippe auf „Runterziehen“. Dahinter liegen Schnell-Aktionen und Heute wichtig.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-pull')},
+ {phase:'Neues Handy',t:'⚡ Schnell-Aktionen im Panel',x:'Hier stehen Job suchen, Training, Liebe und Suchen als runde Kacheln. Hochziehen schließt das Panel wieder.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=true;tab='home';render()},find:()=>document.querySelector('.hi-quick')},
+ {phase:'Neues Handy',t:'📌 Dock',x:'Unten im Dock: Kontakte, Chats, Stadt und Post — immer griffbereit.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-dock')},
  {phase:'Untere Leiste',t:'📱 Handy',x:'Deine Apps: Ausbildung, Jobs, Klick, Chats und Geld. Als Kind ist das noch Schulranzen oder Kinderhandy.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('home')},
  {phase:'Untere Leiste',t:'🏙️ Stadt',x:'Hier passiert dein Leben: Gebäude antippen und los.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('stadt')},
  {phase:'Untere Leiste',t:'+1 Jahr',x:'Der wichtigste Knopf: Ein Jahr vergeht. Schule, Gehalt und Beförderung laufen dabei weitgehend automatisch.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>document.getElementById('up')},
  {phase:'Untere Leiste',t:'🙂 Ich',x:'Du selbst: Fähigkeiten, Gesundheit, Glück und deine Geschichte.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('leben')},
  {phase:'Untere Leiste',t:'🔔 Mitteilungen',x:'Nachrichten, Rechnungen und alles, was deine Aufmerksamkeit braucht.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('inbox')},
- {phase:'Wichtigste Apps',t:'🎓 Ausbildung',x:'Dein Weg zu gutem Geld: Ausbildung oder Studium für bessere Jobs.',go:()=>{homeF=null;tab='home';render()},find:()=>document.querySelector('.ls2-ausbildung')||spotApp('bildung')},
+ {phase:'Wichtigste Apps',t:'🎓 Ausbildung',x:'Dein Weg zu gutem Geld: Ausbildung oder Studium für bessere Jobs.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-app-bildung')||spotApp('bildung')||spotApp('bildung')},
  {phase:'Wichtigste Apps',t:'💼 Jobs',x:'Arbeit finden, Gehalt und Karriere. Gehalt kommt jedes Jahr automatisch.',go:()=>spotFolder('karriere'),find:()=>spotApp('jobs')},
  {phase:'Wichtigste Apps',t:'📸 Klick',x:'Dein Social-Media: posten, Follower sammeln, als Influencer Geld verdienen — mit Risiko.',go:()=>spotFolder('social'),find:()=>spotApp('klick')},
  {phase:'Wichtigste Apps',t:'💬 Chats',x:'Nachrichten von deinen Leuten — antworte, sonst merken sie sich das.',go:()=>spotFolder('social'),find:()=>spotApp('chats')},
@@ -30,7 +34,7 @@ function spotAfterLabel(txt){const els=[...document.querySelectorAll('.sl')];
 function spotByText(sel,txt){return [...document.querySelectorAll(sel)].find(e=>e.textContent.includes(txt))||null}
 function spotNav(g){return document.querySelector('.tbar .tbb[data-g="'+g+'"]')}
 function spotApp(id){return document.querySelector('.app[data-a="goto"][data-g="'+id+'"]')}
-function spotFolder(f){homeF=f;tab='home';render()}
+function spotFolder(f){homeF=f;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()}
 function spotCity(id){homeF=null;tab='stadt';cityMode='3d';
   if(typeof selectPlace==='function')selectPlace(id);else{sel=id;render()}}
 function spotPin(id){return document.querySelector('.pinm[data-g="'+id+'"]')||
@@ -61,7 +65,7 @@ try{document.addEventListener('click',e=>{
 },true)}catch(e){errLog(e,'spot-lock')}
 ls2TutorialDone=function(){if(!p)return;stEnsure();
   p.start.tutCity='done';p.start.tutPending=false;ls2TutActive=false;
-  spotCleanup();homeF=null;
+  spotCleanup();homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;
   try{save()}catch(e){errLog(e)}
   if(p.age===18&&typeof stFirstDecision==='function'&&stFirstDecision())return;
   tab='home';sel=null;render()};
@@ -98,5 +102,4 @@ ls2TutorialShow=function(){if(!p||!p.alive)return false;
   return true};
 try{if(typeof window!=='undefined')window.__spotTutorial={steps:SPOT_STEPS,
   show:i=>{ls2TutActive=true;ls2TutStep=i||0;return ls2TutorialShow()}}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 52_spotlight_tutorial.js. */
-}
+/* Gesamt-Block wird am Ende von 53_handy_interface.js geschlossen. */

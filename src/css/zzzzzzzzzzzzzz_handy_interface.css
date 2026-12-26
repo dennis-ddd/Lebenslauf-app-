@@ -1,0 +1,66 @@
+/* v7.25 Handy-Interface: nur Erwachsenen-Smartphone (.hi-phone) */
+.hi-phone{position:relative;overflow:hidden;color:#26303a;background:linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%)!important}
+.hi-page{position:relative;display:flex;flex-direction:column;padding:8px 20px 10px;overflow:hidden}
+.hi-waves{position:absolute;inset:0;pointer-events:none;background:
+ radial-gradient(420px 300px at 85% 58%,rgba(255,92,141,.85),transparent 65%),
+ radial-gradient(380px 320px at 5% 78%,rgba(64,196,255,.9),transparent 65%),
+ radial-gradient(300px 220px at 55% 92%,rgba(255,154,92,.95),transparent 65%),
+ linear-gradient(180deg,#fffaf5 0 42%,#ffd7e6 58%,#bdeaff 100%)}
+.hi-waves:after{content:"";position:absolute;left:-80px;right:-80px;top:43%;height:260px;background:radial-gradient(ellipse at 30% 0,#ff7aa8 0 42%,transparent 43%),radial-gradient(ellipse at 78% 10%,#ff9a5c 0 38%,transparent 39%);opacity:.85}
+.hi-page>*{position:relative;z-index:2}
+.hi-pull{align-self:center;border:0;background:rgba(38,48,58,.75);color:#fff;padding:6px 13px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer}
+.hi-clock{margin-top:34px;text-align:center}
+.hi-time{font-size:76px;line-height:.95;font-weight:800;letter-spacing:-3px;color:#2f3a44}
+.hi-date{font-size:19px;color:#5b6670;margin-top:7px}
+.hi-greet{text-align:center;margin-top:12px;font-size:15.5px;color:#6a4a58;font-weight:650}
+.hi-search{margin:24px 4px 18px;border:0;background:linear-gradient(90deg,#e94f7a,#ff7a59);color:#fff;border-radius:999px;padding:14px 20px;display:flex;justify-content:space-between;font-size:16.5px;box-shadow:0 10px 24px rgba(233,79,122,.35);cursor:pointer;text-align:left}
+.hi-grid{grid-template-columns:repeat(4,1fr);gap:16px 12px}
+.hi-grid .app,.hi-dock .app{background:none;border:0;box-shadow:none;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.35);font-size:13px;font-weight:650;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;padding:0}
+.hi-grid .app .ic,.hi-dock .app .ic{position:relative;width:64px;height:64px;border-radius:19px;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.hi-grid .app .ic svg,.hi-dock .app .ic svg{width:32px;height:32px}
+.hi-dock{margin-top:auto;background:rgba(255,255,255,.28);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.45);border-radius:28px;padding:13px 14px 9px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.hi-panel{position:absolute;inset:0;z-index:40;background:rgba(24,22,28,.78);backdrop-filter:blur(18px);color:#fff;padding:16px 20px 12px;display:flex;flex-direction:column;overflow-y:auto;animation:hiDown .28s ease}
+@keyframes hiDown{from{transform:translateY(-100%)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.hi-panel{animation:none}}
+.hi-pstatus{display:flex;justify-content:space-between;font-size:14px;color:#e8e2ea}
+.hi-ptime{display:flex;align-items:baseline;gap:12px;margin:18px 2px 16px}
+.hi-ptime b{font-size:40px}.hi-ptime span{font-size:16px;color:#ddd}
+.hi-pgear{margin-left:auto;background:none;border:0;font-size:22px;cursor:pointer}
+.hi-tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.hi-tile{border:1px solid rgba(255,255,255,.08);background:rgba(255,255,255,.13);color:#fff;border-radius:999px;padding:11px 15px;display:flex;align-items:center;gap:12px;font-weight:750;text-align:left;cursor:pointer}
+.hi-tile small{display:block;color:#d8d0dc;font-weight:550;margin-top:2px}
+.hi-tile.on{background:rgba(255,255,255,.92);color:#2c2730}.hi-tile.on small{color:#6d6470}
+.hi-bubble{width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:22px;flex:0 0 auto}
+.hi-tile.on .hi-bubble{background:#ffe1ec}
+.hi-quick{margin-top:13px;background:rgba(255,255,255,.10);border-radius:30px;padding:15px}
+.hi-quick h3{font-size:14px;letter-spacing:.04em;text-transform:uppercase;color:#ffd7e6;margin:0 0 12px}
+.hi-qgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center}
+.hi-q{background:none;border:0;color:#fff;font-size:12.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;padding:0}
+.hi-q .hi-bubble{width:52px;height:52px;background:rgba(255,255,255,.18)}
+.hi-q:disabled{opacity:.45}
+.hi-sliders{margin-top:13px;display:grid;gap:11px}
+.hi-slider{background:rgba(255,255,255,.16);border-radius:999px;padding:12px 16px;position:relative;overflow:hidden;font-weight:750}
+.hi-slider i{position:absolute;inset:0 auto 0 0;background:rgba(255,255,255,.38)}
+.hi-slider span{position:relative;z-index:1;display:flex;justify-content:space-between}
+.hi-news{margin-top:13px;background:rgba(255,255,255,.12);border-radius:26px;padding:14px 16px}
+.hi-news h3{font-size:15px;margin:0 0 8px}
+.hi-newsi{display:flex;gap:10px;align-items:center;width:100%;background:none;border:0;border-top:1px solid rgba(255,255,255,.12);color:#f2edf4;font-size:14.5px;line-height:1.35;padding:8px 0;text-align:left;cursor:pointer}
+.hi-news p{font-size:14.5px;color:#f2edf4;margin:6px 0}
+.hi-media{margin-top:auto;background:rgba(255,255,255,.13);border-radius:999px;padding:8px 10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hi-media button{background:none;border:0;color:#fff;font-weight:750;font-size:15px;padding:8px 10px;cursor:pointer}
+.hi-media button:disabled{opacity:.45}
+.hi-handle{width:54px;height:22px;border:0;background:none;cursor:pointer;margin:6px auto 0;position:relative}
+.hi-handle:after{content:"";position:absolute;left:0;right:0;top:8px;height:5px;border-radius:99px;background:rgba(255,255,255,.55)}
+@media(max-height:820px){
+ .hi-sliders{display:none}
+ .hi-clock{margin-top:22px}.hi-time{font-size:60px}.hi-greet{font-size:14.5px}
+ .hi-search{margin:15px 4px 12px;padding:11px 18px}
+ .hi-grid{gap:11px}.hi-grid .app .ic,.hi-dock .app .ic{width:55px;height:55px}
+ .hi-ptime{margin:9px 2px 11px}.hi-ptime b{font-size:34px}
+ .hi-tile{padding:8px 12px}.hi-bubble{width:40px;height:40px}
+ .hi-quick{margin-top:10px;padding:11px}.hi-q .hi-bubble{width:44px;height:44px}
+ .hi-sliders{margin-top:10px;gap:8px}.hi-slider{padding:9px 15px}
+ .hi-news{margin-top:10px;padding:11px 15px}.hi-newsi{padding:6px 0;font-size:13.5px}
+}
+
+.phone.vf .hi-page{background:radial-gradient(420px 300px at 85% 58%,rgba(255,92,141,.55),transparent 65%),radial-gradient(380px 320px at 5% 78%,rgba(64,196,255,.65),transparent 65%),linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%)}
