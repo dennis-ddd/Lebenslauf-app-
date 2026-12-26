@@ -41,7 +41,7 @@ rule('Schulranzen Mini-Stufe ab 780px (Seite 1 passt bei 760px)',/@media \(max-h
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'+
  'global.T={applyCfg,newLife,ageUp,act,viewHome,viewEinst,CHANGES,O,FOLD,vfStage,vfWallIdx,get p(){return p},set p(v){p=v},get tab(){return tab},set tab(v){tab=v}};';eval(src);
-ok('Version 7.22 oben in CHANGES',T.CHANGES[0].v==='7.22');
+ok('Version 7.23 oben in CHANGES',T.CHANGES[0].v==='7.23');
 const life=(age)=>{T.newLife('Kim','Berger','w',age,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});return T.p};
 
 // --- Erwachsene: Homescreen wie Entwurf ---

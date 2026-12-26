@@ -32,7 +32,7 @@ function fkYear(){if(!p||p.age<6||p.prison)return;const L=fkList();
   p.fk=L.filter(f=>!f.gone);
   if(EV.length){p.q.push(EV.splice(R(0,EV.length-1),1)[0]);if(EV.length&&ch(.3))p.q.push(pick(EV))}
   const close=L.filter(f=>f.cl>=40).length+((p.rel&&p.rel.freund>=40)?1:0);
-  if(p.age>=16&&!close){add('gl',-3);if(ch(.3))log('Du fühlst dich in letzter Zeit ziemlich einsam.')}
+  if(p.age>=16&&!close){add('gl',-3);if(ch(.3))log(pick(['Du fühlst dich in letzter Zeit ziemlich einsam.','Abends ist es still geworden. Dir fehlt Gesellschaft.','Du vermisst jemanden zum Reden.','Die Wohnung fühlt sich leer an in letzter Zeit.']))}
   else if(close>=3)add('gl',1)}
 const FKE=(id,f)=>{const x=fkById(id);return x?f(x):null};
 const FE=(t,x,o)=>{const e=E(t,x,()=>true,o);e.cat='Freunde';return e};

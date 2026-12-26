@@ -25,7 +25,7 @@ sport:{n:'Training',d:'Gesundheit und Aussehen +',ok:()=>p.age>=6,f:()=>{add('ge
 jog:{n:'Joggen',d:'Gesundheit und Glück +',ok:()=>p.age>=8,f:()=>{add('ge',R(2,5));add('gl',R(1,3));return 'Eine Runde durch den Park.'}},
 date:{n:'Jemanden kennenlernen',d:'ab 14 Jahren, als Single',ok:()=>p.age>=14&&!p.partner,f:()=>{if(ch(.35+p.st.au/200+p.sk.charme/400)){newPartner(50);add('gl',8);return 'Du bist jetzt mit '+p.partner.name+' zusammen!'}add('gl',-3);return 'Kein Glück diesmal.'}},
 party:{n:'Feiern',d:'Glück +, Gesundheit −',ok:()=>p.age>=16,f:()=>{p.partyY=p.age;add('gl',R(5,10));add('ge',-R(0,4));return 'Die Nacht war lang.'}},
-arzt:{n:'Check-up beim Arzt',d:'Gesundheit +',ok:()=>true,f:()=>{add('ge',R(4,12));return 'Check-up erledigt.'}},
+arzt:{n:'Check-up beim Arzt',d:'Gesundheit +',ok:()=>true,f:()=>{add('ge',R(4,12));return pick(['Check-up erledigt.','Beim Arzt gewesen: alles im grünen Bereich.','Check-up fertig, Werte sehen gut aus.','Arzttermin erledigt. Weiter so, sagt die Ärztin.'])}},
 op:{n:'Schönheits-OP (6.000 €)',d:'Aussehen ++, mit Risiko',ok:()=>p.age>=18,f:()=>{if(p.money<6000)return null;p.money-=6000;if(ch(.12)){add('ge',-20);return 'Komplikationen bei der OP!'}add('au',R(10,20));return 'Das Ergebnis kann sich sehen lassen.'}},
 urlaub:{n:'Urlaub buchen (1.500 €)',d:'Glück ++',ok:()=>p.age>=18,f:()=>{if(p.money<1500)return null;p.money-=1500;p.travelY=p.age;add('gl',R(10,18));return 'Erholt aus dem Urlaub zurück.'}},
 lotto:{n:'Lotto spielen (20 €)',d:'winzige Chance auf 1 Mio.',ok:()=>p.age>=18,f:()=>{p.money-=20;if(ch(.0005)){p.money+=1000000;add('gl',30);ach('jackpot');return 'JACKPOT! 1.000.000 €!'}if(ch(.05)){p.money+=200;return '200 € gewonnen.'}return 'Kein Gewinn.'}},

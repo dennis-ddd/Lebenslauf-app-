@@ -26,7 +26,7 @@ ok('Kein neues Save-Feld im Design-Modul',!/\bp\.[a-zA-Z]+\s*=/.test(js));
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'
  +'global.T={newLife,applyCfg,CHANGES,PLACES,layout,sdPlots,sdRathaus,sdYawA,sdYawD,get p(){return p}};';eval(src);
-ok('Version 7.22 oben in CHANGES',T.CHANGES[0].v==='7.22');
+ok('Version 7.23 oben in CHANGES',T.CHANGES[0].v==='7.23');
 ok('Alle 24 Orte erhalten',T.PLACES.length===24&&['home','casino','makler','bank','boerse','klinik','park'].every(id=>T.PLACES.some(x=>x.id===id)));
 for(const seed of [1,42,123456789,987654321,7,99,20261225]){
   T.newLife('Max','Berger','m',34,false);T.p.seed=seed;

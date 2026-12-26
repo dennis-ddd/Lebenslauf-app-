@@ -1,8 +1,8 @@
 /* ================= Klick 2.0: Profil, Feed, Kanal, Business ================= */
 Object.assign(POSTT,{
-outfit:{n:'Outfit des Tages',st:'au',tag:'#ootd',ic:'<path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/>',cap:['Heute so unterwegs','Neues Teil, neues Glück','Was sagt ihr zum Look?']},
-luxus:{n:'Luxus zeigen',st:'au',tag:'#luxury',ic:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',cap:['Kleine Belohnung für mich','Hart gearbeitet, gut gelebt','Man gönnt sich ja sonst nichts'],warn:1},
-party:{n:'Partyfoto',st:'gl',tag:'#nightlife',ic:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',need:()=>p.partyY===p.age,nn:'Erst feiern gehen',cap:['Was für eine Nacht','Die Leute sind komplett','Bis der DJ nach Hause geht']}});
+outfit:{n:'Outfit des Tages',st:'au',tag:'#ootd',ic:'<path d="M8 3l4 2 4-2 5 4-3 3-2-1v12H8V9l-2 1-3-3z"/>',cap:['Heute so unterwegs','Neues Teil, neues Glück','Was sagt ihr zum Look?','Outfit-Check bestanden?','Frisch gestylt in den Tag','Das Teil musste einfach mit','Heute mal mutig kombiniert','Lieblingslook der Woche']},
+luxus:{n:'Luxus zeigen',st:'au',tag:'#luxury',ic:'<path d="M12 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>',cap:['Kleine Belohnung für mich','Hart gearbeitet, gut gelebt','Man gönnt sich ja sonst nichts','Das habe ich mir verdient','Ein bisschen Glanz muss sein','Träume werden wahr, Schritt für Schritt'],warn:1},
+party:{n:'Partyfoto',st:'gl',tag:'#nightlife',ic:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',need:()=>p.partyY===p.age,nn:'Erst feiern gehen',cap:['Was für eine Nacht','Die Leute sind komplett','Bis der DJ nach Hause geht','Tanzen bis zum Morgengrauen','Beste Nacht seit langem','Die Stadt schläft, wir nicht']}});
 ['selfie','outfit','luxus','party','workout','food','reise','meme','haustier','paar'].forEach(k=>{if(POSTT[k]&&!POSTT[k].ord)POSTT[k].ord=1});
 const PORDER=['selfie','outfit','luxus','party','workout','food','reise','meme','haustier','paar'];
 const PCOL={selfie:'#E5407A',outfit:'#8E63D6',luxus:'#C9A227',party:'#7A2E5A',workout:'#2FA88F',food:'#F08A24',reise:'#2B9ED8',meme:'#3A3F4B',haustier:'#6FBF73',paar:'#E5527A'};
@@ -37,7 +37,7 @@ function doPost(type){const T=POSTT[type],sm=p.sm;if(!sm||p.prison||(T.need&&!T.
   if(m==='echt')sm.trust=Math.min(100,sm.trust+2);if(m==='edel')sm.trust=Math.max(10,sm.trust-1);
   if((m==='wild'&&ch(.08))||(T.warn&&ch(.05))){nf=-Math.round(sm.fol*.06);sm.trust=Math.max(10,sm.trust-8);note='Shitstorm in den Kommentaren!';add('gl',-4)}
   smGain(nf);sm.likes+=Math.max(0,likes);sm.active=true;add('gl',R(1,3));
-  const post={ty:type,cap:fillT(pick(T.cap))+' '+T.tag,likes:Math.max(0,likes),nf,a:p.age,viral,com:(()=>{const c=shuffle(COMS.slice());return shuffle(FANS.slice()).slice(0,2).map((f,i)=>[f,c[i]])})(),id:R(1,1e9)};
+  const post={ty:type,cap:(()=>{const last=p.sm.posts[0];const pool=T.cap.filter(c=>!last||last.ty!==type||!last.cap.startsWith(fillT(c)));return fillT(pick(pool.length?pool:T.cap))})()+' '+T.tag,likes:Math.max(0,likes),nf,a:p.age,viral,com:(()=>{const c=shuffle(COMS.slice());return shuffle(FANS.slice()).slice(0,2).map((f,i)=>[f,c[i]])})(),id:R(1,1e9)};
   const priv=klPrivateReaction(type,note);if(priv)post.com.unshift(priv.com);
   sm.posts.unshift(post);sm.posts=sm.posts.slice(0,15);
   if(viral){ach('viral');msg('freund','Alter, dein Post ist überall!! '+kfmt(likes)+' Likes!')}

@@ -171,7 +171,7 @@ HOOK.on('act',(id,arg)=>{
   const c=uwEnsure();if(!c)return 1;const lock=!!p.prison;
   switch(id){
   case 'uw_tab':uwTab=arg;render();return 1;
-  case 'uw_enter':if(p.age<14||lock)return 1;uwEnter();if(p.age>=16&&!p.gang&&c.rep>=25&&!(p.pol&&p.pol.lvl>=2)){/* Angebot des Anführers in der App */}
+  case 'uw_enter':if(p.age<14||lock)return 1;const wasIn=c.in&&!c.clean;uwEnter();if(wasIn){render();return 1}if(p.age>=16&&!p.gang&&c.rep>=25&&!(p.pol&&p.pol.lvl>=2)){/* Angebot des Anführers in der App */}
     done('Die Unterwelt-App ist jetzt auf deinem Handy.');return 1;
   case 'uw_boss':{if(p.gang||p.age<16||lock||(p.pol&&p.pol.lvl>=2))return 1;
     if(p.pol){p.pol=null;log('Deine Partei hat dich ausgeschlossen.')}

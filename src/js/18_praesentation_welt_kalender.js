@@ -69,7 +69,7 @@ const LOCAL=['Neues Stadion für {c} geplant','{c}: Busfahrer streiken drei Tage
   'Bürgerentscheid in {c}: Park statt Parkhaus','Bäckerei in {c} backt größte Brezel der Welt','Schneechaos legt {c} lahm','Neues Kino in {c} eröffnet','Hafen von {c} wird modernisiert','Ein Fuchs spaziert durchs Rathaus von {c}','Marathon in {c}: Streckenrekord!'];
 const KULTUR=['Sommerhit des Jahres: „Wolkenlos“ von Juna Ray','Serie „Hafenkinder“ bricht alle Streaming-Rekorde','Raumfahrt: erste Touristin landet auf der Mondstation','Studie: Hunde machen glücklicher als Katzen. Katzen widersprechen.',
   'Neues Handy faltet sich jetzt dreimal','Fußball: Außenseiter gewinnt den Pokal','Forscher entdecken neue Froschart im Regenwald','Robotertaxis fahren jetzt in fünf Großstädten','Promi-Hochzeit des Jahres in Venedig','Videospiel „Sternenstaub“ verkauft 20 Millionen Mal'];
-function news(t,cat,txt){if(!p.news)p.news=[];p.news.unshift({a:p.age,t,cat:cat||'welt',x:txt||''});p.news=p.news.slice(0,40);p.newsUn=(p.newsUn||0)+1}
+function news(t,cat,txt){if(!p.news)p.news=[];if(p.news.slice(0,12).some(n=>n.t===t))return;p.news.unshift({a:p.age,t,cat:cat||'welt',x:txt||''});p.news=p.news.slice(0,40);p.newsUn=(p.newsUn||0)+1}
 function worldYear(R0){const w=p.world;w.y++;let ch2=false;
   if(w.ph==='normal'){const r=Math.random();const nx=r<.08?'boom':r<.14?'rezession':r<.16?'pandemie':r<.2?'krise':null;if(nx){w.ph=nx;w.y=0;w.dur=nx==='pandemie'?2:nx==='boom'?R(2,4):R(1,3);ch2=true}}
   else if(w.y>=w.dur){w.ph='normal';w.y=0;ch2=true;news('Experten: Die Lage hat sich normalisiert','welt','Nach der '+WORLD[p.world.ph][0]+' kehrt Ruhe ein.')}

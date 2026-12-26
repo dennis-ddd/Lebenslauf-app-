@@ -76,7 +76,7 @@ let p=null,tab='home',form={g:'w',a:13,sb:false},cityMode='3d',sel=null,shell=fa
 let globalAch={};try{globalAch=JSON.parse(localStorage.getItem(AKEY)||'{}')}catch(e){errLog(e)}
 
 function add(k,n){p.st[k]=clamp(p.st[k]+n,0,100)}
-function log(t){p.log.push({a:p.age,t});if(p.log.length>300)p.log.shift()}
+function log(t){const L=p.log[p.log.length-1];if(L&&L.a===p.age&&L.t===t)return;p.log.push({a:p.age,t});if(p.log.length>300)p.log.shift()}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(p))}catch(e){errLog(e)}}
 function load(){try{return JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){return null}}
 function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>e.style.display='none',2600)}
