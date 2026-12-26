@@ -1,12 +1,27 @@
-/* ================= Stadt-Design v7.17: Sonnenuntergang-Miniatur =================
+/* ================= Stadt-Design v7.18: Sonnenuntergang-Miniatur =================
    Übersicht durch Gestaltung: schräg Ansicht A, warme Palette, klare Achsen,
    Fluss mit Brücken, Park als Anker, Viertel unterscheidbar, Landschaftsrand.
    Alle Zusatzdetails sind instanziert (wenige Draw Calls), Detailstufe folgt
    der Grafikqualität. Orte/Seed/Save kommen aus den echten Spieldaten. */
 const SD_WICHTIG=['home','casino','makler','bank','boerse','klinik','park'];
+function sdRathaus(cells){return cells.filter(c=>!c.place&&!c.sd&&c.zone==='C')
+  .sort((a,b)=>Math.hypot(a.cx,a.cz)-Math.hypot(b.cx,b.cz))[0]||null}
 function sdPlots(cells,seed){const R=rng(seed*101+17),want=['R','V','C','B','W','H'],out=[];
-  want.forEach(z=>{const C=cells.filter(c=>!c.place&&c.zone===z&&!out.includes(c));if(C.length)out.push(C[Math.floor(R()*C.length)])});
+  const frei=c=>!c.place&&!c.lm&&!(c.own&&c.own.length)&&(!c.sd||c.sd==='plot')&&!out.includes(c);
+  want.forEach(z=>{const C=cells.filter(c=>frei(c)&&c.zone===z);if(C.length)out.push(C[Math.floor(R()*C.length)])});
   return out}
+/* Kamera A: diagonal von Südost (Fluss vorn). Kamera D: steil von Süden,
+   Straßen achsparallel. Beides relativ zur Seed-Drehung/Spiegelung. */
+function sdYawA(L){const q=L.W(1,1);return Math.atan2(q[0],q[1])}
+function sdYawD(L){const q=L.W(0,1);return Math.atan2(q[0],q[1])}
+function sdFitDist(){const cv=document.getElementById('cv'),w=cv?cv.clientWidth:412,h=cv?cv.clientHeight:560;
+  const asp=Math.max(.45,w/Math.max(1,h)),ext=G&&G.L?G.L.ext:116;
+  return clamp((ext*.52)/(Math.tan(.3927)*asp),150,205)}
+function sdCam(art){if(!G||!G.L)return;sel=null;G.goal=new THREE.Vector3(0,0,0);
+  if(art==='2d'){G.yawGoal=sdYawD(G.L);G.elGoal=1.02;G.distGoal=sdFitDist()}
+  else if(art==='over'){G.yawGoal=sdYawA(G.L);G.elGoal=.62;G.distGoal=sdFitDist()}
+  else{G.yawGoal=sdYawA(G.L);G.elGoal=.62;G.distGoal=142}
+  highlight()}
 function sdDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
   const q=G.q,det=q.det,half=G.L.ext/2,R=rng(p.seed*71+5);
   const A={box:[],cyl:[],cone:[],sph:[]};
@@ -40,19 +55,19 @@ function sdDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
       put('sph',x-2.4,3.05,z,.42,.42,.42,0xFFF2CF);put('sph',x+2.4,3.05,z,.42,.42,.42,0xFFF2CF)}
     if(bi===1){put('cyl',x-3,5,half+14,.35,10,.35,0xE8E2D0);put('cyl',x+3,5,half+14,.35,10,.35,0xE8E2D0);
       put('cyl',x-3,5,half+30,.35,10,.35,0xE8E2D0);put('cyl',x+3,5,half+30,.35,10,.35,0xE8E2D0)}});
-  box(0,.15,half+46,G.L.ext+24,.3,10,0xCDB894);
+  box(0,.12,half+56,G.L.ext+34,.35,26,0x9DBE7E);box(0,.3,half+46,G.L.ext+24,.3,10,0xCDB894);
   for(let i=0;i<(det?16:8);i++){const x=-half+6+i*(G.L.ext-12)/15,z=half+54+(i%2)*9;
-    if(Math.abs(x)<7)continue;box(x,0,z,6,3+R()*5,5,[0xF2E3C8,0xE8CDB0,0xDCE6D6,0xE6D3D3][i%4]);
+    if(Math.abs(x)<7)continue;box(x,.3,z,6,3+R()*5,5,[0xF2E3C8,0xE8CDB0,0xDCE6D6,0xE6D3D3][i%4]);
     put('cone',x,3.8+R()*5,z,7,2,6,0xA85A44,Math.PI/4);tree(x+4.4,z+2,.7)}
   /* Rathaus als Landmarke auf einer freien Innenstadt-Zelle */
-  const rc=G.L.cells.filter(c=>!c.place&&c.zone==='C').sort((a,b)=>Math.hypot(a.cx,a.cz)-Math.hypot(b.cx,b.cz))[0];
+  const rc=G.L.cells.find(c=>c.sd==='rathaus')||sdRathaus(G.L.cells);
   if(rc){rc.lm='Rathaus';const X=rc.cx-2.6,Z=rc.cz-2.6;
     box(X,.44,Z,4.6,7,4.2,0xE8DCC2);put('cone',X,8.6,Z,5.4,2.6,5,0x8A4A3A,Math.PI/4);
     box(X+2.8,.44,Z,1.7,12,1.7,0xEFE3C8);put('cone',X+2.8,13.8,Z,2.2,3,2.2,0x3E6E8E,Math.PI/4);
     put('sph',X+2.8,10.6,Z+.9,.9,.9,.18,0xFFF7E0);box(X+2.8,15.4,Z,.12,2,.12,0x6B5A44);
     box(X+3.5,16.1,Z,1.4,.8,.06,0xE4572E)}
   /* Kaufbare Grundstücke: grüne Bauplätze mit Zaun, Baum, Schild */
-  sdPlots(G.L.cells,p.seed).forEach(c=>{const X=c.cx,Z=c.cz;
+  G.L.cells.filter(c=>c.sd==='plot').forEach(c=>{const X=c.cx,Z=c.cz;
     box(X,.46,Z,BS-1.2,.07,BS-1.2,0x86B96E);
     [[0,-4.2,BS-1,.18],[0,4.2,BS-1,.18],[-4.2,0,.18,BS-1],[4.2,0,.18,BS-1]].forEach(([a,b,w,d])=>box(X+a,.5,Z+b,w,.75,d,0xF4EFE2));
     tree(X-2.8,Z-2.6,.85);box(X+2.7,.5,Z+3.4,.14,1.7,.14,0x6B5A44);box(X+2.7,1.9,Z+3.4,2.1,1.05,.12,0xFFF3C4);
@@ -105,8 +120,10 @@ function sdDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
   G.sdBikeB=new THREE.InstancedMesh(keep(new THREE.BoxGeometry(1.15,.12,.3)),lam,nb);
   G.sdBikeR=new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(.34,.34,.09,10)),lam,nb*2);
   for(let i=0;i<nb;i++){G.sdBikes.push({x:(R()-.5)*G.L.ext*.8,dir:i%2?1:-1,sp:2.6+R()*1.4});
-    G.sdBikeB.setColorAt(i,col.setHex([0xE4572E,0x2B59C3,0xF2C14E,0x3BB273,0x6E2FA0][i%5]))}
+    G.sdBikeB.setColorAt(i,col.setHex([0xE4572E,0x2B59C3,0xF2C14E,0x3BB273,0x6E2FA0][i%5]));
+    G.sdBikeR.setColorAt(i*2,col.setHex(0x222831));G.sdBikeR.setColorAt(i*2+1,col.setHex(0x222831))}
   if(G.sdBikeB.instanceColor)G.sdBikeB.instanceColor.needsUpdate=true;
+  if(G.sdBikeR.instanceColor)G.sdBikeR.instanceColor.needsUpdate=true;
   [G.sdBikeB,G.sdBikeR].forEach(m=>{m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false;G.root.add(m)});
   pinsBuild();sdOverlay()}
 function sdOverlay(){const cw=document.getElementById('city');if(!cw||document.getElementById('sdov'))return;
@@ -117,34 +134,50 @@ function sdOverlay(){const cw=document.getElementById('city');if(!cw||document.g
    '<button class="sd-over" data-a="sd_over">Übersicht</button>';
   cw.appendChild(d);sdOverlaySync()}
 function sdOverlaySync(){const c=document.getElementById('sd-city');if(!c||!p)return;
+  const opt=typeof cityOpts==='function'?cityOpts():{};let w='';
+  try{const cw=typeof cwState==='function'?cwState():null;if(cw)w=({fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst',winter:'Winter'}[cw.season]||cw.season)+' · '+({sonnig:'Sonnig',bewoelkt:'Bewölkt',regen:'Regen',schnee:'Schnee'}[cw.weather]||cw.weather)}catch(e){}
+  const sub=[w,opt.fest?'Stadtfest':'',typeof clockTxt==='function'&&clockOn()?clockTxt():''].filter(Boolean).join(' · ');
+  const key=[p.seed,sub,cityMode,sel||''].join('|');
+  document.body.classList.toggle('sd-2d',cityMode==='2d');
+  if(sdOverlaySync._k===key)return;sdOverlaySync._k=key;
   c.textContent=cityName(p.seed);
-  const sub=document.getElementById('sd-sub'),opt=typeof cityOpts==='function'?cityOpts():{};
-  let w='';try{const cw=typeof cwState==='function'?cwState():null;if(cw)w=({fruehling:'Frühling',sommer:'Sommer',herbst:'Herbst',winter:'Winter'}[cw.season]||cw.season)+' · '+({sonnig:'Sonnig',bewoelkt:'Bewölkt',regen:'Regen',schnee:'Schnee'}[cw.weather]||cw.weather)}catch(e){}
-  sub.textContent=[w,opt.fest?'Stadtfest':'',typeof clockTxt==='function'&&clockOn()?clockTxt():''].filter(Boolean).join(' · ');
-  const cv=document.getElementById('sd-map');if(cv&&G&&G.L){const x=cv.getContext('2d');x.clearRect(0,0,112,112);
-    x.fillStyle='#EFE3C8';x.fillRect(0,0,112,112);
+  const se=document.getElementById('sd-sub');if(se)se.textContent=sub;
+  const cv=document.getElementById('sd-map');
+  if(cv&&G&&G.L&&cityMode==='2d'){const x=cv.getContext('2d'),ext=G.L.ext,half=ext/2,span=ext+72;
+    const px=(wx,wz)=>[56+wx/span*112,50+wz/span*112];
+    x.clearRect(0,0,112,112);x.fillStyle='#DCE8C8';x.fillRect(0,0,112,112);
     const ZC={R:'#E8D8B8',V:'#CBD8B8',G:'#7FAE62',C:'#D8BFA0',B:'#E8C9A0',I:'#B8AA98',H:'#9AB8C8',W:'#E3C99B',T:'#C9C2B8'};
-    G.L.cells.forEach(cell=>{x.fillStyle=cell.place==='home'?'#2B59C3':ZC[cell.zone]||'#DDD';
-      x.fillRect(8+cell.i*12,8+cell.j*11,10,9)});
-    x.fillStyle='#3E7FA6';x.fillRect(0,98,112,14);x.fillStyle='#FFF3C4';
-    [.21,.5,.79].forEach(f=>x.fillRect(f*112-2,92,4,18));
+    /* Fluss als Band in Weltkoordinaten (Seed-Drehung/Spiegelung korrekt) */
+    x.strokeStyle='#3E7FA6';x.lineWidth=13;x.beginPath();
+    [[-half-24,half+22],[half+24,half+22]].forEach(([lx,lz],i)=>{const q=G.L.W(lx,lz),pt=px(q[0],q[1]);i?x.lineTo(pt[0],pt[1]):x.moveTo(pt[0],pt[1])});x.stroke();
+    G.L.cells.forEach(cell=>{const pt=px(cell.x,cell.z);
+      x.fillStyle=cell.place==='home'?'#2B59C3':cell.sd==='plot'?'#3BB273':cell.sd==='rathaus'?'#E4572E':ZC[cell.zone]||'#DDD';
+      x.fillRect(pt[0]-4,pt[1]-4,8,8)});
+    const tp=px(G.tgt.x,G.tgt.z);x.strokeStyle='#14263B';x.lineWidth=1.6;
+    x.beginPath();x.arc(tp[0],tp[1],5,0,7);x.stroke();
     x.fillStyle='#14263B';x.font='700 9px Nunito,sans-serif';x.fillText('Karte · '+cityName(p.seed),6,11)}}
 {const _bs=buildScene;buildScene=function(){const r=_bs.apply(this,arguments);
   try{sdDraw()}catch(e){errLog(e,'stadt-design')}return r}}
 {const _r=render;render=function(){_r();try{sdOverlay();sdOverlaySync()}catch(e){errLog(e,'sd-ov')}}}
-{const _act=act;act=function(id,arg){if(id==='sd_over'){if(G){G.goal=new THREE.Vector3(0,0,0);G.dist=128;G.yaw=.78;sel=null;highlight();render()}return}
-  return _act(id,arg)}}
-/* Fahrräder + Windrad animieren, solange die Stadt läuft */
-(function sdAnim(t){if(typeof requestAnimationFrame==='function')requestAnimationFrame(sdAnim);if(!G||!G.run||!G.sdBikes)return;
-  const dt=Math.min(.05,(t-(G.sdT||t))/1000);G.sdT=t;const half=G.L.ext/2,o=_m4.o||(_m4.o=new THREE.Object3D()),col=new THREE.Color();
+{const _act=act;act=function(id,arg){
+  if(id==='sd_over'){sdCam('over');render();return}
+  const r=_act(id,arg);
+  if(id==='mode'&&(arg==='2d'||arg==='3d')){sdCam(arg);render();sdOverlaySync._k=null;sdOverlaySync()}
+  return r}}
+/* Fahrräder + Windrad + Kompass: läuft in der Haupt-Schleife (loop),
+   keine zweite rAF-Schleife und keine Arbeit außerhalb der Stadt. */
+function sdTick(t,dt){if(!G||!G.run||!G.sdBikes)return;
+  const half=G.L.ext/2,o=_m4.o||(_m4.o=new THREE.Object3D());
+  const nd=document.querySelector('.sd-compass i');
+  if(nd&&G.L){const q=G.L.W(0,-1),north=Math.atan2(q[0],q[1]),deg=(north-G.yaw-Math.PI)*180/Math.PI;
+    if(Math.abs((sdTick._d||0)-deg)>.5){sdTick._d=deg;nd.style.transform='rotate('+deg.toFixed(1)+'deg)'}}
   if(G.sdWind)G.sdWind.rotation.z+=dt*.7;
   G.sdBikes.forEach((b,i)=>{b.x+=b.dir*b.sp*dt;if(b.x>half*.82){b.x=half*.82;b.dir=-1}if(b.x<-half*.82){b.x=-half*.82;b.dir=1}
     o.rotation.set(0,b.dir>0?0:Math.PI,0);o.scale.set(1,1,1);o.position.set(b.x,.95,half+3.2);o.updateMatrix();
     G.sdBikeB.setMatrixAt(i,o.matrix);
     [-.45,.45].forEach((dx,k)=>{o.position.set(b.x+dx*b.dir,.62,half+3.2);o.rotation.set(Math.PI/2,0,0);o.updateMatrix();
-      G.sdBikeR.setMatrixAt(i*2+k,o.matrix);G.sdBikeR.setColorAt(i*2+k,col.setHex(0x222831))})});
-  G.sdBikeB.instanceMatrix.needsUpdate=true;G.sdBikeR.instanceMatrix.needsUpdate=true;
-  if(G.sdBikeR.instanceColor)G.sdBikeR.instanceColor.needsUpdate=true})(0);
-try{if(typeof window!=='undefined')window.__stadtDesign={info:()=>G&&G.r?{calls:G.r.info.render.calls,triangles:G.r.info.render.triangles,dist:G.dist,el:G.el,sd:G.sdCount||0,cars:G.cars.length,peds:(G.peds||[]).length}:null,plots:()=>G?sdPlots(G.L.cells,p.seed).length:0}}catch(e){errLog(e)}
+      G.sdBikeR.setMatrixAt(i*2+k,o.matrix)})});
+  G.sdBikeB.instanceMatrix.needsUpdate=true;G.sdBikeR.instanceMatrix.needsUpdate=true}
+try{if(typeof window!=='undefined')window.__stadtDesign={info:()=>G&&G.r?{calls:G.r.info.render.calls,triangles:G.r.info.render.triangles,dist:G.dist,el:G.el,sd:G.sdCount||0,cars:G.cars.length,peds:(G.peds||[]).length}:null,plots:()=>G?G.L.cells.filter(c=>c.sd==='plot').length:0,yaw:()=>G?G.yaw:null,mode:()=>cityMode}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks steht am Ende von 49_stadt_design.js. */
 }

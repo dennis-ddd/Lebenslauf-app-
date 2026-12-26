@@ -1,28 +1,47 @@
-/* Stadt-Design v7.17: Sonnenuntergang-Miniatur, ruhige Schilder, klare UI */
+/* Stadt-Design v7.18: Sonnenuntergang-Miniatur, ruhige Schilder, klare UI.
+   Übersicht durch Gestaltung: Stadt groß, nur wichtige Schilder, keine
+   doppelten Wetter-/Zeit-Chips, Kompass/Minikarte nur in der 2D-Übersicht. */
 #city{background:linear-gradient(180deg,#7FA8C9,#F6C98F)}
-#city::after{background:linear-gradient(180deg,rgba(246,201,143,.20),transparent 18%,transparent 82%,rgba(74,58,126,.16));}
+#city::after{background:linear-gradient(180deg,rgba(246,201,143,.20),transparent 18%,transparent 82%,rgba(74,58,126,.16));pointer-events:none}
+/* Doppelte Infos raus: Wetter/Zeit stehen im Stadtschild */
+#city .cname,#cwetter,#ctime{display:none!important}
+.pinm{z-index:2}
+.pinm.dl{z-index:0;pointer-events:none}
 .pinm .plb{font-family:Fredoka,Nunito,system-ui,sans-serif;font-weight:700;background:rgba(255,251,242,.96);color:#2A2118;border:1px solid rgba(120,84,40,.18);box-shadow:0 4px 14px rgba(74,44,18,.22);border-radius:999px;padding:3px 9px}
-.pinm[data-g="casino"] .plb{background:#3B145E;color:#FFD93D;border-color:#FFD93D}
+.pinm[data-g="casino"]:not(.plot) .plb{background:#3B145E;color:#FFD93D;border-color:#FFD93D}
 .pinm.home .plb{background:#FFF3C4;color:#6B4A12}
 .pinm.own .plb{background:#FFD166;color:#4A3205}
-.pinm.dl .plb{background:rgba(42,33,24,.55);color:#FFF3C4;border-color:transparent;box-shadow:none}
-.cflt{left:auto;right:10px;top:112px;flex-direction:column;overflow:visible}
-.cflt button{background:rgba(255,251,242,.92);color:#2A2118;border-color:rgba(120,84,40,.18)}
-.cflt button[aria-pressed="true"]{background:#F2A541;color:#2A1602;border-color:#F2A541}
-#sdov{position:absolute;inset:0;pointer-events:none;z-index:5}
-.sd-sign{position:absolute;left:10px;top:10px;background:rgba(255,251,242,.94);border-radius:16px;padding:8px 13px;box-shadow:0 6px 20px rgba(74,44,18,.22);color:#2A2118;max-width:56%}
-.sd-sign b{display:block;font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:19px;line-height:1.05}
-.sd-sign small{display:block;font-size:11.5px;font-weight:700;color:#7A5C42;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.sd-compass{position:absolute;right:14px;top:58px;width:42px;height:42px;border-radius:50%;background:rgba(255,251,242,.94);box-shadow:0 6px 20px rgba(74,44,18,.22);color:#2A2118;text-align:center;font-size:11px;font-weight:900}
-.sd-compass i{display:block;width:0;height:0;margin:6px auto 0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #E4572E}
-.sd-compass span{display:block;line-height:1}
-#sd-map{position:absolute;left:10px;bottom:52px;width:84px;height:84px;border-radius:14px;border:2px solid rgba(255,251,242,.9);box-shadow:0 6px 20px rgba(74,44,18,.28);opacity:.96}
-.sd-over{position:absolute;right:10px;bottom:52px;pointer-events:auto;border:0;border-radius:999px;padding:9px 15px;background:rgba(42,33,24,.82);color:#FFF3C4;font:inherit;font-size:13px;font-weight:900;box-shadow:0 6px 20px rgba(74,44,18,.3)}
-body.placeopen #sd-map,body.placeopen .sd-over{display:none}
-@media (max-height:760px){#sd-map{width:68px;height:68px;bottom:46px}.sd-over{bottom:46px}.cflt{top:88px}}
-body.tb #city{height:calc(100dvh - 178px)!important;min-height:430px!important;max-height:none!important}
-body.tb.placeopen #city{height:calc(100dvh - 230px)!important;min-height:340px!important}
-.pinm.nolbl .pinsv{opacity:.38;transform:scale(.72)}
+.pinm.plot .plb{background:#DFF3D8;color:#245C2E;border-color:#8FCB7A}
+.pinm.plot .pinsv{fill:#3BB273}
+.pinm.lm .plb{background:rgba(255,243,196,.95);color:#6B4A12}
+.pinm.dl .plb{background:rgba(42,33,24,.42);color:#FFF3C4;border-color:transparent;box-shadow:none;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
+.pinm.nolbl .pinsv{opacity:.30;transform:scale(.58)}
 .pinm .pinsv{filter:drop-shadow(0 3px 5px rgba(74,44,18,.35))}
-.cflt button{padding:7px 12px!important;font-size:13px!important;min-height:0!important}
-.cevm{width:34px;height:34px;margin:-17px 0 0 -17px;border-width:2px}.cevm .i{width:17px;height:17px}
+.cevm{width:32px;height:32px;margin:-16px 0 0 -16px;border-width:2px;z-index:3}
+.cevm .i{width:16px;height:16px}
+/* Filter als eine ruhige Zeile unten links statt Säule rechts */
+.cflt{left:10px;right:auto;top:auto;bottom:10px;flex-direction:row;overflow-x:auto;max-width:calc(100% - 132px);scrollbar-width:none;z-index:6}
+.cflt::-webkit-scrollbar{display:none}
+.cflt button{flex:none;background:rgba(255,251,242,.92);color:#2A2118;border-color:rgba(120,84,40,.18);padding:7px 12px!important;font-size:13px!important;min-height:38px!important}
+.cflt button[aria-pressed="true"]{background:#F2A541;color:#2A1602;border-color:#F2A541}
+#sdov{position:absolute;inset:0;pointer-events:none;z-index:3}
+#city .ctl{z-index:6;justify-content:flex-end}
+.sd-sign{position:absolute;left:10px;top:10px;background:rgba(255,251,242,.94);border-radius:16px;padding:8px 13px;box-shadow:0 6px 20px rgba(74,44,18,.22);color:#2A2118;max-width:52%}
+.sd-sign b{display:block;font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:19px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sd-sign small{display:block;font-size:11.5px;font-weight:700;color:#7A5C42;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Kompass + Minikarte nur in 2D (Übersicht D), nicht im ruhigen 3D-Bild */
+.sd-compass,#sd-map{display:none}
+body.sd-2d .sd-compass{display:block;position:absolute;right:14px;top:58px;width:42px;height:42px;border-radius:50%;background:rgba(255,251,242,.94);box-shadow:0 6px 20px rgba(74,44,18,.22);color:#2A2118;text-align:center;font-size:11px;font-weight:900}
+.sd-compass i{display:block;width:0;height:0;margin:6px auto 0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #E4572E;transform-origin:50% 160%}
+.sd-compass span{display:block;line-height:1}
+body.sd-2d #sd-map{display:block;position:absolute;left:10px;bottom:56px;width:84px;height:84px;border-radius:14px;border:2px solid rgba(255,251,242,.9);box-shadow:0 6px 20px rgba(74,44,18,.28);opacity:.96}
+.sd-over{position:absolute;right:10px;bottom:62px;pointer-events:auto;border:0;border-radius:999px;padding:9px 15px;background:rgba(42,33,24,.82);color:#FFF3C4;font:inherit;font-size:13px;font-weight:900;box-shadow:0 6px 20px rgba(74,44,18,.3);min-height:40px}
+body.placeopen #sd-map,body.placeopen .sd-over,body.placeopen .cflt{display:none!important}
+/* Stadt füllt die Fläche: Ereignisse als Streifen darunter, Vollbild bleibt echt */
+body.tb:not(.cityfull) #city{flex:none!important;height:calc(100dvh - 238px)!important;min-height:420px!important;max-height:none!important}
+body.tb:not(.cityfull).placeopen #city{height:calc(100dvh - 122px)!important;min-height:360px!important}
+body.cityfull #city{position:fixed!important;inset:0!important;height:auto!important;min-height:0!important;max-height:none!important;z-index:60}
+@media (max-height:760px){
+  body.tb:not(.cityfull) #city{flex:none!important;height:calc(100dvh - 218px)!important;min-height:380px!important}
+  body.sd-2d #sd-map{width:68px;height:68px;bottom:52px}
+}

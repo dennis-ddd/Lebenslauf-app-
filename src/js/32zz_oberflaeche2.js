@@ -71,9 +71,17 @@ HOOK.on('pins',()=>{const el=document.getElementById('pins');if(!el||!G||!G.L)re
     Object.keys(D).forEach(k=>{const C=D[k],x=C.reduce((s,c)=>s+c.x,0)/C.length,z=C.reduce((s,c)=>s+c.z,0)/C.length;const s=document.createElement('span');s.className='pinm dl';s.dataset.x=x;s.dataset.z=z;s.innerHTML='<span class="plb">'+k+'</span>';el.appendChild(s)})}
   el.querySelectorAll('.pinm').forEach(b=>{if(b.classList.contains('dl'))return;const g=b.dataset.g,own=b.classList.contains('own');let ok=true;
     if(cityFl==='arbeit')ok=CATP.arbeit.includes(g);else if(cityFl==='freizeit')ok=CATP.freizeit.includes(g);else if(cityFl==='meine')ok=own||g==='home';else ok=true;b.classList.toggle('fh',!ok)})},50,'pins-viertel-filter');
-{const _pp=pinsProject;pinsProject=function(){_pp();const el=document.getElementById('pins');if(!el||!G)return;const far=G.dist>150,w=el.clientWidth,hh=el.clientHeight,v=(_pv.v2=_pv.v2||new THREE.Vector3());
+{const _pp=pinsProject;pinsProject=function(){_pp();const el=document.getElementById('pins');if(!el||!G)return;const far=G.dist>158,w=el.clientWidth,hh=el.clientHeight,v=(_pv.v2=_pv.v2||new THREE.Vector3());
   el.querySelectorAll('.pinm').forEach(b=>{if(b.classList.contains('fh'))b.style.display='none'});
-  el.querySelectorAll('.dl').forEach(b=>{if(!far){b.style.display='none';return}v.set(+b.dataset.x,4,+b.dataset.z).project(G.cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*hh;b.style.display=v.z<1?'':'none';b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)'})}}
+  const cr=el.getBoundingClientRect();
+  const taken=[...el.querySelectorAll('.pinm:not(.dl):not(.nolbl) .plb')].filter(e=>e.offsetParent!==null)
+    .map(e=>{const b=e.getBoundingClientRect();return{left:b.left-cr.left,right:b.right-cr.left,top:b.top-cr.top,bottom:b.bottom-cr.top}});
+  el.querySelectorAll('.dl').forEach(b=>{if(!far){b.style.display='none';return}v.set(+b.dataset.x,4,+b.dataset.z).project(G.cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*hh;
+    const lb=b.querySelector('.plb'),lw=lb?lb.offsetWidth||80:80,r={left:x-lw/2,right:x+lw/2,top:y-64,bottom:y-34};
+    const ui=[{left:0,right:Math.min(205,w*.56),top:0,bottom:66},{left:w-158,right:w,top:0,bottom:56},{left:w-62,right:w,top:54,bottom:112},{left:0,right:104,top:hh-150,bottom:hh-54}];
+    const hit=v.z>=1||r.left<8||r.right>w-8||r.top<70||r.bottom>hh-58||taken.concat(ui).some(q=>r.left<q.right+3&&r.right>q.left-3&&r.top<q.bottom+2&&r.bottom>q.top-2);
+    b.style.display=hit?'none':'';b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
+    if(!hit)taken.push({left:r.left,right:r.right,top:r.top,bottom:r.bottom})})}}
 /* Jahresrückblick als Story-Karten */
 const STORYK=[[/Beförder|Job|Stelle|Chef|Ausbildung|Studium|Abschluss|Abitur|Zeugnis|Schule/,'#3E7CB1','<path d="M3 7h18v13H3z"/><path d="M8 7V4h8v3"/>'],[/Liebe|zusammen|Hochzeit|verheiratet|Date|Partner|verlobt/,'#E5407A','<path d="M12 20s-7-4.6-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.4-7 10-7 10z"/>'],
   [/Baby|Geburt|Kind|Tochter|Sohn/,'#F2994A','<circle cx="12" cy="8" r="4"/><path d="M6 21c0-3.3 2.7-6 6-6s6 2.7 6 6"/>'],[/gestorben|Tod|Beerdigung|verstorben/,'#7F8C9A','<path d="M12 3v6M9 6h6"/><path d="M7 21V12h10v9"/>'],

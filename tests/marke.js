@@ -39,7 +39,7 @@ ok('Casino-Cheat erhalten',fs.readFileSync(path.join(jsDir,'06_casino.js'),'utf8
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'
  +'global.T={applyCfg,newLife,act,viewApp,CHANGES,APP,cityName,rng,CITYA,CITYB,PROCLUBS,AGN,GR,UW_STAGES,markeBrandHtml,markeSkyline,markeCity,HOOK,get p(){return p},set p(v){p=v}};';eval(src);
-ok('Version 7.17 oben in CHANGES',T.CHANGES[0].v==='7.17');
+ok('Version 7.18 oben in CHANGES',T.CHANGES[0].v==='7.18');
 
 // --- Stadtgenerator: nur Nordhafen -> Westhafen, alles andere gleich ---
 let west=0,nord=0,anders=0;

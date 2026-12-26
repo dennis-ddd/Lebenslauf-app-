@@ -20,7 +20,7 @@ Das Handy eines Erwachsenen enthält alle Hauptfunktionen – aber als Kind hast
 
 ## Features
 
-- **Lebendige 3D-Stadt bei Sonnenuntergang (v7.17)** als warme Miniatur in schräger Ansicht: klare Straßenachsen, Fluss mit drei Brücken und Promenade, Park mit Teichen, erkennbare Viertel, Rathaus, Kauf-Grundstücke, Landschaftsrand mit Feldern/Wald/Windrad, Minikarte und nur wichtige Schilder in der Übersicht — dazu Tag/Nacht, Jahreszeiten, Wetter, Fußgänger, Autos, Tram, Boote, Fahrräder und Saisonfeste
+- **Lebendige 3D-Stadt bei Sonnenuntergang (v7.18)** als warme Miniatur in schräger Ansicht: klare Straßenachsen, Fluss mit drei Brücken und Promenade, Park mit Teichen, erkennbare Viertel, Rathaus, Kauf-Grundstücke, Landschaftsrand mit Feldern/Wald/Windrad, Minikarte und nur wichtige Schilder in der Übersicht — dazu Tag/Nacht, Jahreszeiten, Wetter, Fußgänger, Autos, Tram, Boote, Fahrräder und Saisonfeste
 - **Ganzes Leben**: Kindheit, Schule, Ausbildung, Studium, 23 Berufe mit Minispielen, Karriere, Liebe, Heirat, Kinder, Haustiere, Rente – und danach als Kind weiterspielen
 - **Geld wie im echten Leben**: Job, Bank, Kredite, Aktien mit Sparplan und Charts, Immobilien kaufen, vermieten und finanzieren, eigene Geschäfte
 - **Casino** mit Roulette-Rad, Spielautomat und Blackjack

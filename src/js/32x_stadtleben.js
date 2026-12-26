@@ -42,17 +42,38 @@ pinsBuild=function(){const el=document.getElementById('pins');if(!el||!G||!G.L)r
       h+='<button class="pinm'+(home?' home':'')+(sel===c.place?' on':'')+'" data-a="sel" data-g="'+c.place+'" data-ci="'+i+'" aria-label="'+esc(P.n)+'">'+
         (pp.length?'<span class="ppl">'+pp.map(x=>'<i title="'+esc(x.n)+'">'+npcAv(x.n,x.g,x.a,26)+'</i>').join('')+'</span>':'')+'<span class="plb">'+(home?'Zuhause':esc(P.n))+'</span>'+PINSVG+'</button>'}
     (c.own||[]).forEach(o=>{h+='<button class="pinm own" data-a="goto" data-g="'+o.app+'" data-ci="'+i+'" data-li="'+o.li+'" aria-label="'+esc(o.n)+'"><span class="plb">'+esc(o.n)+'</span>'+OWNSVG+'</button>'});
-    if(c.lm)h+='<span class="pinm lm" data-ci="'+i+'"><span class="plb">'+c.lm+'</span></span>'});
+    if(c.lm)h+='<span class="pinm lm" data-ci="'+i+'"><span class="plb">'+c.lm+'</span></span>';
+    if(c.sd==='plot')h+='<button class="pinm plot" data-a="sel" data-g="makler" data-ci="'+i+'" aria-label="Kauf-Grundstück '+esc(DIST[c.dist][0])+'"><span class="plb">Grundstück · '+esc(DIST[c.dist][0])+'</span>'+OWNSVG+'</button>'});
   if(el.dataset.h!==h){el.innerHTML=h;el.dataset.h=h;el._w=null;G.ck=null}};
 pinsProject=function(){const el=document.getElementById('pins');if(!el||!G||!G.L||!el.children.length)return;const w=el.clientWidth,hh=el.clientHeight;
   const v=(_pv.v=_pv.v||new THREE.Vector3()),L=[],LW=G.L.W;
-  for(const b of el.children){const c=G.L.cells[+b.dataset.ci];if(!c)continue;let x0=c.x,z0=c.z,top=c.top||Math.max(2,...c.lots.map(l=>l.h));
+  for(const b of el.children){if(b.classList.contains('dl')||b.classList.contains('fh')){if(b.classList.contains('fh'))b.style.display='none';continue}
+    const c=G.L.cells[+b.dataset.ci];if(!c)continue;let x0=c.x,z0=c.z,top=c.top||Math.max(2,...c.lots.map(l=>l.h));
     if(b.dataset.li!=null){const l=c.lots[+b.dataset.li];if(l){const q=LW(l.x,l.z);x0=q[0];z0=q[1];top=.44+l.h+2.6}}
-    v.set(x0,top+.6,z0).project(G.cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*hh,vis=v.z<1&&x>-40&&x<w+40&&y>-10&&y<hh+60;b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';b.style.display=vis?'':'none';
-    if(vis)L.push({b,x,y,pr:(b.classList.contains('on')?6:0)+(b.classList.contains('home')?5:0)+(b.classList.contains('own')?4:0)+(['casino','makler','bank','boerse','klinik','park'].includes(b.dataset.g)?3:0)+(b.querySelector('.ppl')?1:0)-(b.classList.contains('lm')?1:0)})}
-  L.sort((a,b)=>b.pr-a.pr||a.y-b.y);const R=[];const far=G.dist>78;
-  L.forEach(o=>{const lb=o.b.querySelector('.plb');if(!lb)return;if(far&&o.pr<1){o.b.classList.add('nolbl');return}const lw=(lb._w=lb._w||lb.offsetWidth||80),r=[o.x-lw/2,o.y-58,o.x+lw/2,o.y-38];
-    const hit=R.some(q=>r[0]<q[2]+4&&r[2]>q[0]-4&&r[1]<q[3]+2&&r[3]>q[1]-2);o.b.classList.toggle('nolbl',hit);if(!hit)R.push(r)});
+    if(b.classList.contains('plot'))top=3.2;
+    v.set(x0,top+.6,z0).project(G.cam);const x=(v.x+1)/2*w,y=(1-v.y)/2*hh,vis=v.z<1&&x>-40&&x<w+40&&y>-10&&y<hh+60;
+    b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';b.style.display=vis?'':'none';
+    if(vis)L.push({b,x,y,pr:(b.classList.contains('on')?6:0)+(b.classList.contains('home')?5:0)+(b.classList.contains('own')?4:0)+(['casino','makler','bank','boerse','klinik','park'].includes(b.dataset.g)&&!b.classList.contains('plot')?3:0)+(b.classList.contains('lm')?2:0)+(b.querySelector('.ppl')?1:0)-(b.classList.contains('plot')?2:0)})}
+  L.sort((a,b)=>b.pr-a.pr||a.y-b.y);
+  /* UI-Zonen reservieren: Stadtschild, Modus, Filter, Übersicht/Drehen, Vollbild */
+  const R=[[0,0,Math.min(205,w*.56),66],[w-158,0,w,56],[0,hh-54,Math.min(285,w-118),hh],[w-122,hh-116,w,hh],[w-60,54,w,112]];
+  if(cityMode==='2d')R.push([0,hh-150,104,hh-54],[w-62,54,w,112]);
+  L.forEach(o=>{if(o.pr>=2)R.push([o.x-15,o.y-37,o.x+15,o.y+2])});
+  const cityR=el.getBoundingClientRect();
+  document.querySelectorAll('#cev .cevm,.pinm .ppl').forEach(e=>{if(e.offsetParent===null)return;const b=e.getBoundingClientRect();
+    R.push([b.left-cityR.left,b.top-cityR.top,b.right-cityR.left,b.bottom-cityR.top])});
+  const hit=r=>R.some(q=>r[0]<q[2]+3&&r[2]>q[0]-3&&r[1]<q[3]+2&&r[3]>q[1]-2);
+  L.forEach(o=>{const lb=o.b.querySelector('.plb');if(!lb)return;
+    const wichtig=o.pr>=2,zeige=wichtig||G.dist<105||(o.b.classList.contains('lm')&&G.dist<190);
+    if(!zeige){o.b.classList.add('nolbl');lb.style.transform='';return}
+    const lw=Math.max(lb.offsetWidth||0,lb.textContent.length*7.4+20);
+    const cand=[];for(let dy=-120;dy<=120;dy+=24)for(let dx=-130;dx<=130;dx+=26)cand.push([dx,dy]);
+    cand.sort((a,b)=>(a[0]*a[0]+a[1]*a[1]*2.2)-(b[0]*b[0]+b[1]*b[1]*2.2));
+    let done=false;
+    for(const [dx,dy] of cand){const r=[o.x+dx-lw/2,o.y-64+dy,o.x+dx+lw/2,o.y-34+dy];
+      if(r[0]<2||r[2]>w-2||r[1]<2)continue;
+      if(!hit(r)){lb.style.transform='translate(calc(-50% + '+dx+'px),'+dy+'px)';R.push(r);done=true;break}}
+    o.b.classList.toggle('nolbl',!done);if(!done)lb.style.transform=''});
   const ct=document.getElementById('ctime');if(ct){const h=cityHour(),n=G.nk>.5;const s=(n?'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>':'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg>')+
     '<span>'+(h==null?(n?'Nacht':'Tag'):phaseOf(h)+' · <b>'+clockTxt()+'</b>')+'</span>';if(ct._s!==s){ct.innerHTML=s;ct._s=s}}};
 {const _cm=cevMarkers;cevMarkers=function(){_cm();if(G)G.ck=null}}

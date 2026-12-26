@@ -181,8 +181,8 @@ function buildShell(){
     '<div class="rot"><button aria-label="Drehen" id="rotL"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.7"/><path d="M4 4v4h4"/></svg></button><button aria-label="Zum Zuhause" id="ctr"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button></div></div>'+
     '<main id="view2"></main><div class="age"><button class="btn o big hold" id="up" aria-label="1 Jahr älter werden, gedrückt halten"><span class="fill" aria-hidden="true"></span><span class="lbl2">+ 1 Jahr älter werden<small>gedrückt halten</small></span></button></div>';
   holdButton(document.getElementById('up'),ageUp);
-  document.getElementById('rotL').onclick=()=>{if(G)G.yaw+=Math.PI/4};
-  document.getElementById('ctr').onclick=()=>{if(G&&G.L){const c=G.L.cells.find(x=>x.place==='home');G.goal=new THREE.Vector3(c.x,0,c.z);G.dist=80}};
+  document.getElementById('rotL').onclick=()=>{if(G){G.yawGoal=(G.yawGoal==null?G.yaw:G.yawGoal)+Math.PI/4}};
+  document.getElementById('ctr').onclick=()=>{if(G&&G.L){const c=G.L.cells.find(x=>x.place==='home');G.goal=new THREE.Vector3(c.x,0,c.z);G.distGoal=80;G.elGoal=.68}};
   shell=true;
 }
 function render(){/* Zustand wird nicht mehr hier repariert, sondern über HOOK 'prerender' (Brücke) */
