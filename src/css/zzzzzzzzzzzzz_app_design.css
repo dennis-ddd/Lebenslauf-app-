@@ -1,0 +1,133 @@
+/* v7.26: Alle Erwachsenen-App-Screens im neuen Handy-Design.
+   Nur Stufe Smartphone (body.vf-stage-phone): helle Wellen-Farben,
+   weiße Glas-Karten, runde Pink/Orange-Buttons, Nunito statt Retro-
+   Monospace. Spielzeugkiste, Schulranzen, Kinderhandy und Zukunft
+   bleiben unverändert. Funktionen bleiben erhalten. */
+body.vf-stage-phone{
+  --bg:#fff5f7;--card:rgba(255,255,255,.92);--ink:#26303a;
+  --muted:#68737d;--line:rgba(233,79,122,.16);--soft:#ffe7f0;
+  --blue:#e94f7a;--blueText:#d6336c;--orange:#ff7a59;
+  --good:#1e7a3c;--bad:#b42318;
+  font-family:'Nunito',system-ui,sans-serif!important;
+  background:linear-gradient(180deg,#fffaf5 0,#ffe3ee 52%,#d8f1ff 100%)!important;
+  color:#26303a}
+:root[data-theme=aurora][data-era=retro] body.vf-stage-phone,
+:root[data-theme=aurora][data-era=glass] body.vf-stage-phone{
+  background:linear-gradient(180deg,#fffaf5 0,#ffe3ee 52%,#d8f1ff 100%)!important;
+  color:#26303a;font-family:'Nunito',system-ui,sans-serif!important}
+body.vf-stage-phone h1,body.vf-stage-phone h2,body.vf-stage-phone .h,
+body.vf-stage-phone b,body.vf-stage-phone button,body.vf-stage-phone input,
+body.vf-stage-phone select,body.vf-stage-phone textarea{
+  font-family:'Nunito',system-ui,sans-serif!important;letter-spacing:0}
+body.vf-stage-phone.vf-app #view{
+  background:radial-gradient(420px 300px at 92% 18%,rgba(255,92,141,.34),transparent 65%),
+  radial-gradient(380px 320px at 0% 72%,rgba(64,196,255,.38),transparent 65%),
+  linear-gradient(180deg,#fffaf5 0,#ffd7e6 58%,#bdeaff 100%)!important;
+  color:#26303a}
+body.vf-stage-phone .vf-appstatus{
+  background:linear-gradient(90deg,#ff7aa8,#ff9a5c 58%,#64c4ff)!important;
+  border-radius:0 0 24px 24px}
+body.vf-stage-phone .vfstatus{color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+body.vf-stage-phone.vf-app .appbar{
+  background:rgba(255,250,245,.82)!important;border:1px solid rgba(255,255,255,.65);
+  border-radius:999px;padding:8px 12px;margin-top:10px;
+  box-shadow:0 10px 26px rgba(233,79,122,.16)}
+body.vf-stage-phone .appbar h2{color:#26303a;text-transform:none!important;
+  font-size:20px;font-weight:900;letter-spacing:.01em}
+body.vf-stage-phone .appbar .ic{border-radius:14px;box-shadow:0 6px 14px rgba(0,0,0,.16)}
+body.vf-stage-phone .back,body.vf-stage-phone .ibtn{
+  background:rgba(255,255,255,.92)!important;color:#26303a!important;
+  border:1px solid rgba(233,79,122,.18)!important;box-shadow:0 6px 16px rgba(0,0,0,.10)}
+body.vf-stage-phone .card:not(.dirty):not(.slot):not(.rl):not(.bjt),
+body.vf-stage-phone .cont,body.vf-stage-phone .homecard,body.vf-stage-phone .dlg{
+  background:rgba(255,255,255,.90)!important;color:#26303a!important;
+  border:1px solid rgba(255,255,255,.75)!important;border-radius:26px!important;
+  box-shadow:0 14px 34px rgba(180,70,110,.16)!important;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+body.vf-stage-phone .card .h,body.vf-stage-phone .card h2,
+body.vf-stage-phone .card h3{color:#26303a;text-transform:none!important}
+body.vf-stage-phone .note,body.vf-stage-phone .lbl,
+body.vf-stage-phone .row .t small,body.vf-stage-phone small{color:#68737d}
+body.vf-stage-phone .row{border-top-color:rgba(233,79,122,.14)}
+body.vf-stage-phone .btn,body.vf-stage-phone .btn.o,body.vf-stage-phone .big{
+  background:linear-gradient(90deg,#e94f7a,#ff7a59)!important;color:#fff!important;
+  border:0!important;border-radius:999px!important;
+  box-shadow:0 10px 22px rgba(233,79,122,.30)!important;text-shadow:none}
+body.vf-stage-phone .btn.g,body.vf-stage-phone .row .btn.g,
+body.vf-stage-phone .row .btn.o{
+  background:rgba(255,255,255,.94)!important;color:#26303a!important;
+  border:1px solid rgba(233,79,122,.22)!important;
+  box-shadow:0 6px 16px rgba(180,70,110,.12)!important}
+body.vf-stage-phone .btn:disabled{opacity:.45;box-shadow:none!important}
+body.vf-stage-phone .chip{background:#ffe7f0!important;color:#c2255c!important;
+  border:0!important;border-radius:999px!important}
+body.vf-stage-phone .bar{background:#f3dbe6}
+body.vf-stage-phone .bar i{background:linear-gradient(90deg,#64c4ff,#ff7aa8)}
+body.vf-stage-phone .seg{background:rgba(255,255,255,.88)!important;border-radius:999px}
+body.vf-stage-phone .seg button{color:#26303a;border-radius:999px}
+body.vf-stage-phone .seg button[aria-pressed=true]{
+  background:linear-gradient(90deg,#e94f7a,#ff7a59)!important;color:#fff!important}
+body.vf-stage-phone input[type=text],body.vf-stage-phone input[type=number],
+body.vf-stage-phone select,body.vf-stage-phone textarea{
+  background:rgba(255,255,255,.95)!important;color:#26303a!important;
+  border:1px solid rgba(233,79,122,.22)!important;border-radius:16px!important}
+body.vf-stage-phone .ls2-ausbildung{
+  background:rgba(255,255,255,.92)!important;color:#26303a!important;
+  border:1px solid rgba(255,255,255,.75)!important;border-radius:26px!important;
+  box-shadow:0 14px 34px rgba(180,70,110,.16)!important}
+body.vf-stage-phone .today{background:rgba(255,255,255,.88)!important;color:#26303a;
+  border:1px solid rgba(255,255,255,.7);border-radius:24px}
+body.vf-stage-phone .tdh b,body.vf-stage-phone .tdi{color:#26303a}
+body.vf-stage-phone .hsec{color:#8a4a63;text-shadow:none}
+body.vf-stage-phone .fold{background:rgba(255,255,255,.78)!important;
+  border:1px solid rgba(255,255,255,.7);color:#26303a;border-radius:24px}
+body.vf-stage-phone .app{color:#26303a;text-shadow:none}
+body.vf-stage-phone .news{background:rgba(255,255,255,.90)!important;color:#26303a!important;
+  border-radius:22px;box-shadow:0 10px 24px rgba(180,70,110,.14)}
+body.vf-stage-phone .news small{color:#68737d}
+body.vf-stage-phone .badge{background:#e94f7a!important;color:#fff!important;border-radius:999px!important}
+/* Untere Leiste im selben hellen Glas-Stil */
+body.vf-stage-phone .age.tbar{
+  background:rgba(255,250,245,.86)!important;border-top:1px solid rgba(255,255,255,.7)!important;
+  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%)}
+body.vf-stage-phone .tbb{color:#68737d;font-family:'Nunito',system-ui,sans-serif!important}
+body.vf-stage-phone .tbb[aria-current="page"]{color:#d6336c}
+body.vf-stage-phone .tbup #up{
+  background:linear-gradient(135deg,#e94f7a,#ff7a59)!important;color:#fff!important;
+  border-radius:22px!important;box-shadow:0 12px 26px rgba(233,79,122,.38)!important}
+/* Panel: innen scrollen, untere Icons bleiben erreichbar */
+.hi-panel{overscroll-behavior:contain;touch-action:pan-y;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.hi-phone .vf-pages{touch-action:pan-x pan-y}
+.hi-phone .vf-dots{display:none!important}
+.hi-media{position:sticky;bottom:0;background:rgba(38,34,44,.88);backdrop-filter:blur(14px);z-index:2}
+.hi-panel{padding-bottom:14px}
+:root[data-theme=aurora][data-era=retro] body.vf-stage-phone .age.tbar,
+:root[data-theme=aurora][data-era=glass] body.vf-stage-phone .age.tbar,
+body.vf-stage-phone.tb .age.tbar{
+  background:rgba(255,250,245,.90)!important;border-top:1px solid rgba(255,255,255,.7)!important}
+:root[data-theme=aurora][data-era=retro] body.vf-stage-phone .tbb{color:#68737d}
+:root[data-theme=aurora][data-era=retro] body.vf-stage-phone .tbb[aria-current="page"]{color:#d6336c}
+:root[data-theme=aurora][data-era=retro] body.vf-stage-phone .tbup #up{
+  background:linear-gradient(135deg,#e94f7a,#ff7a59)!important;color:#fff!important;
+  border-radius:22px!important;box-shadow:0 12px 26px rgba(233,79,122,.38)!important}
+:root[data-theme=aurora][data-era=retro] body.vf-stage-phone .badge{
+  background:#e94f7a!important;color:#fff!important;border-radius:999px!important}
+body.vf-stage-phone .dlg{background:rgba(255,255,255,.96)!important;color:#26303a!important;
+  border-radius:28px!important;box-shadow:0 24px 60px rgba(180,70,110,.28)!important}
+body.vf-stage-phone .dlg h2{color:#26303a;text-transform:none!important}
+body.vf-stage-phone .dlg .btn:not(:first-child){
+  background:rgba(255,255,255,.94)!important;color:#26303a!important;
+  border:1px solid rgba(233,79,122,.22)!important}
+body.vf-stage-phone .appbar h2{color:#26303a!important}
+:root[data-theme=aurora][data-era=retro] body.vf-stage-phone .btn,
+:root[data-theme=aurora][data-era=retro] body.vf-stage-phone .ls2-ausbildung button{
+  background:linear-gradient(90deg,#e94f7a,#ff7a59)!important;color:#fff!important;
+  border:0!important;border-radius:999px!important;box-shadow:0 10px 22px rgba(233,79,122,.28)!important}
+:root[data-theme=aurora][data-era=retro] body.vf-stage-phone .btn.g,
+:root[data-theme=aurora][data-era=retro] body.vf-stage-phone .row .btn{
+  background:rgba(255,255,255,.96)!important;color:#26303a!important;
+  border:1px solid rgba(233,79,122,.24)!important;border-radius:999px!important;
+  box-shadow:0 6px 16px rgba(180,70,110,.12)!important}
+.hi-phone .vfstatus{background:linear-gradient(90deg,#26303a,#3a2b3a);margin:0;padding-bottom:6px}
+.hi-phone .dayb{background:#26303a;margin:0;padding:2px 16px 8px;color:#fff}

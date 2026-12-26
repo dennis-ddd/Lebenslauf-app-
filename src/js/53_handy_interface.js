@@ -93,8 +93,6 @@ function hiHome(){
     '<div class="vf-page hi-page" data-vfpage="0">'+page1+'</div>'+
     '<div class="vf-page" data-vfpage="1">'+page2+'</div>'+
     '<div class="vf-page" data-vfpage="2">'+page3+'</div></div>'+
-    '<div class="vf-dots" role="tablist" aria-label="Seite wählen">'+
-    [0,1,2].map(i=>'<button data-a="vf_page" data-g="'+i+'" aria-label="Seite '+(i+1)+'" aria-selected="'+(i===0)+'"></button>').join('')+'</div>'+
     vfFolderSheet()+hiPanelHtml()+'</section>'}
 {const _hiHome=viewHome;viewHome=function(){
   if(!p||!p.alive||O.homeClassic)return _hiHome.apply(this,arguments);
@@ -110,22 +108,25 @@ function hiHome(){
   return _hiAct.apply(this,arguments)}}
 /* Runterziehen öffnet, Hochziehen schließt (nur Erwachsenen-Handy). */
 try{if(document.addEventListener){
-  let hiY=null,hiFromPanel=false;
+  let hiY=null,hiFromPanel=false,hiPanelTop=0;
   document.addEventListener('touchstart',e=>{
     const t=e.touches&&e.touches[0];if(!t||!p||tab!=='home'){hiY=null;return}
     const phone=e.target&&e.target.closest?e.target.closest('.hi-phone'):null;
     if(!phone){hiY=null;return}
-    hiFromPanel=!!(e.target.closest&&e.target.closest('.hi-panel'));
-    hiY=(!hiPanel&&t.clientY<150)||hiFromPanel?t.clientY:null;
+    const panel=e.target.closest?e.target.closest('.hi-panel'):null;
+    hiFromPanel=!!panel;hiPanelTop=panel?panel.scrollTop:0;
+    const page=e.target.closest?e.target.closest('.vf-page'):null;
+    const pageScrolled=page&&page.scrollTop>2;
+    hiY=(!hiPanel&&t.clientY<150&&!pageScrolled)||hiFromPanel?t.clientY:null;
   },{passive:true});
   document.addEventListener('touchend',e=>{
     if(hiY==null)return;
-    const t=e.changedTouches&&e.changedTouches[0],y0=hiY,fromPanel=hiFromPanel;
+    const t=e.changedTouches&&e.changedTouches[0],y0=hiY,fromPanel=hiFromPanel,panelTop=hiPanelTop;
     hiY=null;hiFromPanel=false;
     if(!t)return;
     const dy=t.clientY-y0;
     if(!fromPanel&&!hiPanel&&dy>55)act('hi_panel','auf');
-    else if(fromPanel&&hiPanel&&dy<-55)act('hi_panel','zu');
+    else if(fromPanel&&hiPanel&&panelTop<=2&&dy<-55)act('hi_panel','zu');
   },{passive:true});
 }}catch(e){errLog(e,'hi-gesture')}
 try{if(typeof window!=='undefined')window.__handyInterface={

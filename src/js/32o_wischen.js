@@ -1,9 +1,9 @@
-/* ================= Handy runterwischen: zur Stadt. In der Stadt hochwischen: zurück zum Handy ================= */
+/* ================= Runterwischen zur Stadt nur an alten Stufen; am neuen Handy öffnet Runterziehen das Aktionen-Panel. In der Stadt hochwischen: zurück zum Handy ================= */
 const SW={on:false};
 function swGo(to,el,dir){const done=()=>{if(!p||!p.alive)return;tab=to;if(to==='stadt')sel=null;render();window.scrollTo(0,0);if(to==='stadt'&&!lessMotion()){const c=document.getElementById('city');if(c&&c.animate)c.animate([{opacity:0,transform:'translateY(-30px)'},{opacity:1,transform:'none'}],{duration:320,easing:'ease-out'})}};
   if(el&&el.animate&&!lessMotion()){el.animate([{transform:el.style.transform||'none'},{transform:'translateY('+(dir*innerHeight)+'px)',opacity:.2}],{duration:260,easing:'ease-in'}).onfinish=done}else done()}
 function swStart(x,y,t){if(!p||!p.alive||(typeof APD!=='undefined'&&APD&&APD.on))return;const m=document.getElementById('modal');if(m&&m.classList.contains('on'))return;
-  let el=null,dir=0;if(tab==='home'&&t.closest&&t.closest('.phone, .pgrab')&&!t.closest('#up')){el=document.querySelector('.phone');dir=1}
+  let el=null,dir=0;if(tab==='home'&&t.closest&&t.closest('.phone, .pgrab')&&!t.closest('#up')&&!t.closest('.hi-phone')&&!t.closest('.hi-panel')){el=document.querySelector('.phone');dir=1}
   else if(tab==='stadt'&&t.closest&&t.closest('.cgrab')){el=document.getElementById('city');dir=-1}
   if(!el)return;const top=dir>0&&(t.closest('.pgrab')||(y-el.getBoundingClientRect().top<110&&el.scrollTop<=2));Object.assign(SW,{on:true,x,y,el,dir,dy:0,t0:Date.now(),act:false,top})}
 function swMove(x,y,ev){if(!SW.on)return;if(typeof APD!=='undefined'&&APD&&APD.on){swCancel();return}const dx=x-SW.x,dy=y-SW.y;
@@ -22,7 +22,7 @@ if(document.addEventListener){
   document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&SW.on)swMove(e.clientX,e.clientY,null)});
   document.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')swEnd()})}
 // Griffe als Hinweis
-function swHandles(){const ph=document.querySelector('#view .phone');if(tab==='home'&&ph&&!document.querySelector('.pgrab')&&appVisible('stadt')){const g=document.createElement('button');g.className='pgrab';g.type='button';g.setAttribute('aria-label','Zur Stadt');
+function swHandles(){const ph=document.querySelector('#view .phone');if(tab==='home'&&ph&&!ph.classList.contains('hi-phone')&&!document.querySelector('.pgrab')&&appVisible('stadt')){const g=document.createElement('button');g.className='pgrab';g.type='button';g.setAttribute('aria-label','Zur Stadt');
     g.innerHTML='<i></i><span>Oben am Handy runterwischen: Stadt</span>';g.onclick=()=>swGo('stadt',ph,1);ph.before(g)}
   let c=document.querySelector('.cgrab');if(tab==='stadt'){if(!c){c=document.createElement('button');c.className='cgrab';c.type='button';c.setAttribute('aria-label','Zurück zum Handy');
     c.innerHTML='<svg class="si" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg><span>Handy</span>';c.onclick=()=>swGo('home',document.getElementById('city'),-1);document.body.appendChild(c)}}

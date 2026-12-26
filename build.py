@@ -43,7 +43,7 @@ CSS_REIHENFOLGE = [
     'zzzz_ux.css', 'zzzz_vermaechtnis.css', 'zzzzz_handy.css',
     'zzzzz_vollbild.css', 'zzzzzz_klick2.css', 'zzzzzzz_karrieren.css',
     'zzzzzzzz_spielstaende.css', 'zzzzzzzzz_alter.css', 'zzzzzzzzz_stadt_lebendig.css',
-    'zzzzzzzzzz_marke.css', 'zzzzzzzzzzz_start.css', 'zzzzzzzzzzzz_stadt_design.css', 'zzzzzzzzzzzzz_leute_stadt.css', 'zzzzzzzzzzzzzz_start_tutorial.css', 'zzzzzzzzzzzzzzz_spotlight_tutorial.css', 'zzzzzzzzzzzzzz_handy_interface.css',
+    'zzzzzzzzzz_marke.css', 'zzzzzzzzzzz_start.css', 'zzzzzzzzzzzz_stadt_design.css', 'zzzzzzzzzzzzz_leute_stadt.css', 'zzzzzzzzzzzzzz_start_tutorial.css', 'zzzzzzzzzzzzzzz_spotlight_tutorial.css', 'zzzzzzzzzzzzzz_handy_interface.css', 'zzzzzzzzzzzzz_app_design.css',
 ]
 
 # Feste Lade-Reihenfolge der Spielmodule. Spätere Module dürfen frühere
