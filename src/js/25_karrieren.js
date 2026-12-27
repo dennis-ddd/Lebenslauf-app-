@@ -4,8 +4,8 @@ const SLV=['Jugendverein','Amateurliga','Profi 2. Liga','Profi 1. Liga','Nationa
 const PARTIES=[['Bürgerbündnis','#2B59C3','Ordnung, Wirtschaft, Sicherheit'],['Zukunftsliste','#2FA88F','Klima, Bildung, Digitales'],['Soziale Mitte','#E5527A','Gerechtigkeit, Wohnen, Rente']];
 const POLO=[['Parteimitglied',0,16],['Stadtrat',8000,21],['Bürgermeister/in',95000,25],['Landtag',115000,28],['Bundestag',130000,30],['Minister/in',190000,35]];
 const GANGS=['Hafenwölfe','Nachtfalken','Die Schatten','Rote Kobras'],GR=['Mitläufer/in','Kurier/in','Vollstrecker/in','Rechte Hand','Anführer/in'],GREP=[0,20,50,100,180];
-const GJ={liefer:['Lieferung','Ein Päckchen ohne Fragen von A nach B.',0,.75,[800,3000],0,'fahren'],schutz:['Schutzgeld eintreiben','Ladenbesitzer „überzeugen“.',1,.6,[2000,6000],1,'kampf'],
- revier:['Revierkampf','Die andere Bande muss aus dem Viertel.',2,.5,[4000,12000],2,'kampf'],coup:['Große krumme Tour','Ein Lagerhaus voller Ware.',3,.4,[30000,120000],4,'schloss']};
+const GJ={liefer:['Lieferung','Ein Päckchen ohne Fragen von A nach B.',0,.82,[800,3000],0,'fahren'],schutz:['Schutzgeld eintreiben','Ladenbesitzer „überzeugen“.',1,.7,[2000,6000],1,'kampf'],
+ revier:['Revierkampf','Die andere Bande muss aus dem Viertel.',2,.62,[4000,12000],1,'kampf'],coup:['Große krumme Tour','Ein Lagerhaus voller Ware.',3,.55,[30000,120000],2,'schloss']};
 const BM=[['handy2','Smartphone Pro',.4],['laptop','Laptop',.4],['uhr','Luxusuhr',.35],['kamera','Kamera',.45]];
 const SONGW=['Mitternacht','Hafenlicht','Kein Zurück','Sommerregen','Neonherz','Leise','Sturm','Für immer jung','Kopfkino','Goldstaub','Zuhause','Funken'];
 let karTab='sport';
@@ -31,7 +31,7 @@ function gangYear(R0){const g=p.gang;if(!g)return;g.dn=0;
   if(g.rank>=3){const v=R(10,40)*1000*g.rank/3|0;p.dirty=(p.dirty||0)+v;log('Deine Leute bringen dir '+eur(v)+' Schwarzgeld.')}
   // Razzia nur noch bei hoher Fahndung und mit Vorwarnung über die Unterwelt (uw_warn/uw_raid);
   // hier bleibt ein seltener, kürzerer Zugriff als Restrisiko.
-  if(g.rank>=2&&!p.prison&&(p.wanted||0)>=4&&ch(.05+(p.wanted||0)*.02)){const y=R(1,2);p.prison=y;p.job=null;g.rank=Math.max(0,g.rank-1);p.wanted=2;add('gl',-15);ach('knast');news('Razzia bei den '+g.n,'gross');log('Razzia! Die Polizei hat dich erwischt: '+y+' Jahr(e) Haft.')}}
+  if(g.rank>=2&&!p.prison&&(p.wanted||0)>=4&&ch(.02+(p.wanted||0)*.01)){const y=R(1,2);p.prison=y;p.job=null;g.rank=Math.max(0,g.rank-1);p.wanted=2;add('gl',-15);ach('knast');news('Razzia bei den '+g.n,'gross');log('Razzia! Die Polizei hat dich erwischt: '+y+' Jahr(e) Haft.')}}
 function viewWege(){if(!['sport','musik','politik','gang'].includes(karTab))karTab='sport';const lock=!!p.prison;
   let h='<div class="seg full">'+[['sport','Sport'],['musik','Musik'],['politik','Politik'],['gang','Untergrund']].map(([k,l])=>'<button data-a="kartab" data-g="'+k+'" aria-pressed="'+(karTab===k)+'">'+l+'</button>').join('')+'</div>';
   if(karTab==='sport'){const s=p.spo;

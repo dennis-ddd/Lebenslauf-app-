@@ -155,7 +155,7 @@ function viewApp(id){
     return card('Beziehung',h)},
   familie:viewFamilie,
   freizeit:viewFreizeit,sport:viewSport,
-  strasse:()=>card('Kriminalität','<p class="note" style="margin-bottom:6px">Wer erwischt wird, landet vor Gericht.</p>'+actRows(['klau','tasche','einbruch','hack','bankraub','race']))+card('Polizei & Gericht',special('record')),
+  strasse:()=>card('Kriminalität','<p class="note" style="margin-bottom:6px">Wer erwischt wird, landet vor Gericht. Fahndung: '+(p.wanted||0)+' von 5'+((p.wanted||0)>=3?' — ⚠ Die Polizei sucht dich. Ruhig bleiben senkt die Fahndung, jede weitere Tat ist jetzt deutlich riskanter.':'')+'</p>'+actRows(['klau','tasche','einbruch','hack','bankraub','race']))+card('Polizei & Gericht',special('record')),
   bank:viewBank,
   boerse:viewBoerse,
   wohnen:viewWohnen,

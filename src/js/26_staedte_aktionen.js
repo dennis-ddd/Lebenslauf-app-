@@ -70,9 +70,11 @@ function act5(id,arg){const lock=!!p.prison;
   case 'ga_buy':{const B=BM.find(x=>x[0]===arg),S=SHOP.find(x=>x.id===arg);if(!B||!S||p.items.includes(arg)||lock)return 1;const c=Math.round(S.pr*B[2]);if(p.money<c)return 1;p.money-=c;addRuf(-3);
     if(ch(.15)){p.money-=1000;p.wanted=Math.min(5,(p.wanted||0)+1);done('Hehlerei aufgeflogen! Ware weg, 1.000 € Strafe.');return 1}p.items.push(arg);if(arg.startsWith('handy'))p.phoneY=p.age;Object.keys(S.e).forEach(k=>add(k,S.e[k]));done(B[1]+' für '+eur(c)+'. Frag nicht, woher.');return 1}
   case 'ga_wash':{if(!p.dirty||lock)return 1;const v=Math.round(p.dirty*.55);p.money+=v;p.dirty=0;done('Der Hehler gibt dir '+eur(v)+' sauberes Geld.');return 1}
-  case 'ga_leave':{if(!p.gang)return 1;const n=p.gang.n;p.gang=null;addRuf(5);
-    if(typeof uwEnsure==='function'){const c=uwEnsure();c.in=false;c.clean=true;c.past=true;c.crew=0;c.terr=[]}
-    if(ch(.3)){add('ge',-15);done('Die '+n+' lassen dich nicht einfach gehen. Du landest im Krankenhaus, aber du bist raus.')}else done('Du bist raus bei den '+n+'.');return 1}
+  case 'ga_leave':{if(!p.gang)return 1;const n=p.gang.n,rk=p.gang.rank;p.gang=null;addRuf(5);
+    if(typeof uwEnsure==='function'){const c=uwEnsure();c.in=false;c.clean=true;c.past=true;c.crew=0;c.terr=[];c.exitY=p.age}
+    p.wanted=Math.max(0,(p.wanted||0)-2);
+    // Fairer: Ausstieg früh (niedriger Rang) fast sicher, erst oben gefährlich (10 % + 5 %/Rang, max. 30 %).
+    if(ch(.1+rk*.05)){add('ge',-10);done('Die '+n+' lassen dich nicht einfach gehen. Du landest im Krankenhaus, aber du bist raus.')}else done('Du bist raus bei den '+n+'.');return 1}
   case 'desel':sel=null;render();return 1;
   case 'movepick':if(!lock)movePick();return 1;
   }return 0}

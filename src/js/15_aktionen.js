@@ -4,14 +4,25 @@ function adoptPet(t,free){const P=PETS[t];if(!free)p.money-=P.pr;p.pets.push({t,
 function crime(succ,gain,jail,txt){
   p.crimes++;addRuf(-4);
   const c=(typeof uwEnsure==='function')?uwEnsure():null; // Unterwelt: Ruf und Fahndung laufen über p.crime/p.wanted
-  succ=clamp(succ-(p.wanted||0)*.04+(c?Math.min(6,c.crew)*.01:0),.08,.95);
-  if(ch(.65))p.wanted=Math.min(5,(p.wanted||0)+1);
+  // Fairer: Fahndung steigt tatabhängig statt pauschal 65 % (klein 18 %, mittel 30 %,
+  // schwer 40 %, extrem 50 %) und drückt die Chance pro Stern nur noch um 3 statt 4 Punkte.
+  succ=clamp(succ-(p.wanted||0)*.03+(c?Math.min(6,c.crew)*.01:0),.08,.95);
+  if(ch(jail>=3?.5:jail===2?.4:jail===1?.3:.18))p.wanted=Math.min(5,(p.wanted||0)+1);
   if(ch(succ)){add('gl',R(-2,4));if(c&&c.in){c.rep+=gain>=10000?6:gain>=1000?4:2;uwSync()}
     if(gain>=1000){p.dirty=(p.dirty||0)+gain;return txt+': +'+eur(gain)+' Schwarzgeld. Waschen kannst du es über die App Geschäfte.'}p.money+=gain;return txt+': +'+eur(gain)+'.'}
   if(p.age<14){add('gl',-6);return 'Erwischt! Deine Eltern holen dich bei der Polizei ab.'}
-  if(ch(.35)){add('gl',-4);return 'Erwischt fast! Du entkommst, aber die Polizei kennt jetzt dein Gesicht.'}
+  // Fairer: Flucht nach Fehlschlag ~65 % statt 35 % (bei Fahndung 5 noch 53 %).
+  if(ch(clamp(.68-(p.wanted||0)*.03,.45,.7))){add('gl',-4);return 'Erwischt fast! Du entkommst, aber die Polizei kennt jetzt dein Gesicht.'}
   if(!jail){p.money-=500;add('gl',-6);return 'Erwischt! Geldstrafe: 500 €.'}
-  jail=Math.min(jail,4); // Gefängnis kürzer als früher: Konsequenzen laufen über Fahndung, Schulden und Ruf
+  // Fairer: Anwalt wirkt auch bei Straßen-/Banden-Taten (Chance auf Geldstrafe statt Haft),
+  // Haft höchstens 3 Jahre, Jugendliche höchstens 1, Erstverurteilung oft 1 Jahr weniger (Bewährung).
+  if(c&&c.lawyer>=1&&ch(.12+c.lawyer*.08)){p.money-=px$(3000);p.wanted=Math.max(0,(p.wanted||0)-1);return 'Dein Anwalt handelt eine Geldstrafe aus: '+eur(px$(3000))+'. Keine Haft — diesmal.'}
+  if(jail===1&&(p.wanted||0)<=1&&ch(.6)){p.money-=px$(1000);add('gl',-6);return 'Erwischt! Weil deine Fahndung niedrig ist, bleibt es bei einer Geldstrafe: '+eur(px$(1000))+'. Beim nächsten Mal droht Haft.'}
+  jail=Math.min(jail,3);
+  if(p.age<18)jail=1;
+  else if(c&&!c.caught&&jail>1&&ch(.5))jail--;
+  if(c)c.caught++;
+  p.wanted=Math.max(0,(p.wanted||0)-2); // abgesessene Haft senkt die Fahndung (kein Neustart-Spiral)
   if(c&&c.lawyer>=2&&ch(.5))jail=Math.max(1,jail-1);
   p.prison=jail;p.job=null;add('gl',-15);ach('knast');sel='jva';return 'Erwischt! Das Gericht verurteilt dich zu '+jail+' Jahr(en) Gefängnis.';
 }
@@ -32,11 +43,11 @@ lotto:{n:'Lotto spielen (20 €)',d:'winzige Chance auf 1 Mio.',ok:()=>p.age>=18
 race:{n:'Straßenrennen (Einsatz 1.000 €)',d:'braucht ein Auto, illegal',crime:1,ok:()=>p.age>=18&&p.cars.length>0,f:()=>{if(p.money<1000)return null;p.crimes++;
   if(ch(.12)){p.money-=3000;add('gl',-8);return 'Polizeikontrolle! Einsatz weg und 2.000 € Strafe.'}
   const sp=Math.max(...p.cars.map(c=>CARS[c].sp))+(p.biz&&p.biz.fronts.includes('werkstatt')?.1:0)+p.sk.fahren/250;p.sk.fahren=Math.min(100,p.sk.fahren+2);if(ch(.45+sp)){p.money+=1000;p.wins++;add('gl',6);if(p.wins>=3)ach('renner');return 'Gewonnen! +1.000 €. Siege: '+p.wins+'.'}p.money-=1000;return 'Verloren. Der Einsatz ist weg.'}},
-klau:{n:'Ladendiebstahl',d:'Kriminalität',crime:1,ok:()=>p.age>=10,f:()=>crime(.7,R(20,150),0,'Du hast etwas mitgehen lassen')},
-tasche:{n:'Taschendiebstahl',d:'Kriminalität',crime:1,ok:()=>p.age>=12,f:()=>crime(.6,R(50,400),1,'Du hast eine Geldbörse geklaut')},
-einbruch:{n:'Einbruch in eine Villa',d:'Kriminalität, hohes Risiko',crime:1,ok:()=>p.age>=16,f:()=>crime(.45+p.sk.schloss/250,R(2000,12000),R(1,3),'Der Einbruch hat geklappt')},
-bankraub:{n:'Banküberfall',d:'Kriminalität, extremes Risiko',crime:1,ok:()=>p.age>=18,f:()=>crime(.25,R(50000,250000),R(3,5),'Der Banküberfall ist geglückt')},
-hack:{n:'Hacken',d:'braucht Intelligenz 75 %, Informatik oder Hacken 50',crime:1,ok:()=>p.age>=16&&(p.st.in>=75||p.deg==='Informatik'||p.sk.hack>=50),f:()=>crime(.5+p.sk.hack/200,R(20000,80000),R(2,5),'Du hast ein Firmenkonto gehackt')}};
+klau:{n:'Ladendiebstahl',d:'Kriminalität',crime:1,ok:()=>p.age>=10,f:()=>crime(.8,R(20,150),0,'Du hast etwas mitgehen lassen')},
+tasche:{n:'Taschendiebstahl',d:'Kriminalität',crime:1,ok:()=>p.age>=12,f:()=>crime(.72,R(50,400),1,'Du hast eine Geldbörse geklaut')},
+einbruch:{n:'Einbruch in eine Villa',d:'Kriminalität, hohes Risiko',crime:1,ok:()=>p.age>=16,f:()=>crime(.6+p.sk.schloss/250,R(2000,12000),1,'Der Einbruch hat geklappt')},
+bankraub:{n:'Banküberfall',d:'Kriminalität, extremes Risiko',crime:1,ok:()=>p.age>=18,f:()=>crime(.4,R(50000,250000),2,'Der Banküberfall ist geglückt')},
+hack:{n:'Hacken',d:'braucht Intelligenz 75 %, Informatik oder Hacken 50',crime:1,ok:()=>p.age>=16&&(p.st.in>=75||p.deg==='Informatik'||p.sk.hack>=50),f:()=>crime(.62+p.sk.hack/200,R(20000,80000),R(1,2),'Du hast ein Firmenkonto gehackt')}};
 const PRISON_OK=['sport','lesen'];
 function can(id){const A=ACTS[id];return A.ok()&&!(p.world&&p.world.ph==='pandemie'&&(id==='party'||id==='urlaub'))&&(!p.prison||PRISON_OK.includes(id))&&p.act>0}
 function done(t,k){log(t);checkAch();sfx(k||'tap');save();render();toast(t)}

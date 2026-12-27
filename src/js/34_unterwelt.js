@@ -77,7 +77,7 @@ function uwCaught(cp,txt){const c=uwEnsure();c.caught++;c.rep=Math.max(0,c.rep-4
   opts.push([cp.jail>0?'Strafe absitzen':'Geldstrafe zahlen',()=>cp.jail>0?uwJail(jail,'Das Gericht verurteilt dich.'):((p.money-=px$(500)),add('gl',-6),'Erwischt! Geldstrafe: '+eur(px$(500))+'.')]);
   dialog('Erwischt!',txt+' Die Polizei hat dich. Wie kommst du da raus?',opts);
   return 'Erwischt bei: '+cp.n}
-function uwJail(y,why){const c=uwEnsure();y=Math.max(1,y);p.prison=y;p.job=null;add('gl',-12);addRuf(-8);
+function uwJail(y,why){const c=uwEnsure();y=Math.min(3,Math.max(1,y));p.prison=y;p.wanted=Math.max(0,(p.wanted||0)-2);p.job=null;add('gl',-12);addRuf(-8);
   try{ach('knast')}catch(e){errLog(e)}sel='jva';
   if(p.gang&&c.debt>0)c.debt=Math.round(c.debt*1.2);
   news(p.first+' '+p.last+' muss ins Gefängnis','lokal');
@@ -113,7 +113,7 @@ function uwYear(){if(!p||!p.alive)return;const c=uwEnsure();if(!c)return;
     if((p.wanted||0)>=3&&c.warnY!==p.age){c.warnY=p.age;
       p.q.push({id:'uw_warn'});}
     // Zugriff bei hoher Fahndung — aber mit Vorwarnung und Ausweg, kein Zufalls-Knast
-    if((p.wanted||0)>=5&&!p.prison&&ch(.35))p.q.push({id:'uw_raid'});
+    if((p.wanted||0)>=5&&!p.prison&&ch(.25))p.q.push({id:'uw_raid'});
     // Lohn für die Leute und Gebiets-Einnahmen
     if(c.crew>0){const wage=c.crew*px$(3500);let pay=wage;
       const fromDirty=Math.min(p.dirty||0,pay);p.dirty-=fromDirty;pay-=fromDirty;p.money-=pay;
@@ -136,7 +136,7 @@ function uwYear(){if(!p||!p.alive)return;const c=uwEnsure();if(!c)return;
       else{k.rel=Math.max(0,(k.rel||50)-8);log(k.n+' hat von deinen Geschäften gehört und geht auf Abstand.')}}});
   }
   // Vergangenheit nach dem Ausstieg
-  if(c.clean&&c.past&&!p.prison&&ch(.14))p.q.push({id:'uw_past'});
+  if(c.clean&&c.past&&!p.prison&&(c.exitY<0||p.age-c.exitY<=10)&&ch(.08))p.q.push({id:'uw_past'}); // Fairer: Vergangenheit nur 10 Jahre, 8 % statt 14 %
   uwSync()}
 /* Ereignisse */
 QEV.uw_warn=()=>E('Polizei im Viertel','Ein Bekannter warnt dich: „Die Polizei fragt in deinem Viertel herum. Nach dir.“ Deine Fahndung steht bei '+(p.wanted||0)+' von 5.',
@@ -206,10 +206,10 @@ HOOK.on('act',(id,arg)=>{
     p.money+=v;p.dirty=0;done('Gewaschen: '+eur(v)+' sauberes Geld'+(c.stage>=5?' (dein Ring wäscht günstiger).':'.'));return 1}
   case 'uw_exit':{if(!c.in||lock)return 1;
     if(c.debt>0){dialog('Ausstieg','Die Bande lässt dich nicht gehen, solange du '+eur(c.debt)+' schuldest. Erst tilgen, dann reden.',[['Verstanden',null]]);return 1}
-    const danger=.25+c.stage*.08+(c.terr.length*.05);
+    const danger=.06+c.stage*.04+(c.terr.length*.03); // Fairer: Stufe 1-2 fast sicher, Ring max. ~32 %
     c.in=false;c.clean=true;c.past=true;c.exitY=p.age;c.crew=0;c.terr=[];c.prep=0;
     const gn=p.gang?p.gang.n:null;p.gang=null;p.wanted=Math.max(0,(p.wanted||0)-2);addRuf(10);
-    if(ch(danger)){add('ge',-18);add('gl',-6);done('Der Ausstieg kostet dich fast das Leben: Krankenhaus, Narben, aber du bist raus. Die Unterwelt-App verschwindet von deinem Handy.')}
+    if(ch(danger)){add('ge',-12);add('gl',-6);done('Der Ausstieg kostet dich fast das Leben: Krankenhaus, Narben, aber du bist raus. Die Unterwelt-App verschwindet von deinem Handy.')}
     else{add('gl',10);mile('Sauber geworden','star');done('Du bist raus'+(gn?' bei den '+gn:'')+'. Neuer Alltag, alte Vergangenheit — die App ist weg.')}
     if(tab==='unterwelt')tab='home';save();render();return 1}
   }
