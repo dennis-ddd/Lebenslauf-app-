@@ -207,7 +207,7 @@ function render(){/* Zustand wird nicht mehr hier repariert, sondern über HOOK 
 }
 function renderStart(){
   const app=document.getElementById('app'),old=load();
-  if(form.act==null)form.act=6;if(form.clock==null)form.clock=true;if(!form.wealth)form.wealth='normal';if(!form.ev)form.ev='normal';if(form.big==null)form.big=true;if(form.riv==null)form.riv=O.rival;if(!form.mini)form.mini=O.mini;if(form.tut==null)form.tut=!O.tutDone;
+  if(form.act==null)form.act=6;if(form.clock==null)form.clock=true;if(!form.wealth)form.wealth='normal';if(!form.ev)form.ev='normal';if(form.big==null)form.big=true;if(form.riv==null)form.riv=O.rival;if(!form.mini)form.mini=O.mini;if(form.tut==null)form.tut=O.spotTut!==false;
   if(form.fn==null){form.fn=pick(form.g==='m'?MN:FN);form.ln=pick(LN)}
   const ages=[[0,'Baby','ab Geburt',1],[6,'Kind','ab 6 Jahren',8],[13,'Teenager','ab 13 Jahren',15],[18,'Erwachsen','ab 18 Jahren',25]];
   const chips=(key,list)=>'<div class="schips">'+list.map(([v,l,s])=>'<button class="sch" data-sk="'+key+'" data-sv="'+v+'" aria-pressed="'+(String(form[key])===String(v))+'"><b>'+l+'</b>'+(s?'<small>'+s+'</small>':'')+'</button>').join('')+'</div>';
@@ -249,7 +249,7 @@ function renderStart(){
   app.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const v=b.dataset.sv;form[b.dataset.sk]=isNaN(+v)?v:+v;re()});
   app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{form[b.dataset.st]=!form[b.dataset.st];re()});
   document.getElementById('dice').onclick=()=>{form.fn=pick(form.g==='m'?MN:form.g==='w'?FN:FN.concat(MN));form.ln=pick(LN);form.skin=R(0,4);form.hair=R(0,5);renderStart()};
-  const start=(fn,ln,g,a)=>{form.neu=false;O.tut=!!form.tut;O.rival=!!form.riv;O.mini=form.mini;saveO();newLife(fn,ln,g,a,!!form.sb);applyCfg(form);if((form.cn||'').trim()){p.cityN=form.cn.trim().slice(0,22);p.cityNS=p.seed;save()}if(form.tut)setTimeout(()=>showTut(0),350);if(p.skin!=null&&form.skin!=null){p.skin=form.skin;p.hair=form.hair;save();render()}};
+  const start=(fn,ln,g,a)=>{form.neu=false;O.tut=!!form.tut;O.spotTut=!!form.tut;O.rival=!!form.riv;O.mini=form.mini;saveO();newLife(fn,ln,g,a,!!form.sb);applyCfg(form);if((form.cn||'').trim()){p.cityN=form.cn.trim().slice(0,22);p.cityNS=p.seed;save()}if(form.tut)setTimeout(()=>showTut(0),350);if(p.skin!=null&&form.skin!=null){p.skin=form.skin;p.hair=form.hair;save();render()}};
   document.getElementById('go').onclick=()=>{keep();start((form.fn||'').trim()||'Lena',(form.ln||'').trim()||'Krüger',form.g,form.a)};
   document.getElementById('rnd').onclick=()=>{const g=pick(['w','m']);form.skin=null;start(pick(g==='m'?MN:FN),pick(LN),g,pick([0,6,13,18]))};
   const c=document.getElementById('cont');if(c)c.onclick=()=>{p=old;tab='home';sel='home';render()};

@@ -6766,6 +6766,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.29',t:'Tutorial an- und abstellbar',neu:['Das Spotlight-Tutorial ist jetzt in den Einstellungen unter Hilfe an- und abstellbar. Anschalten startet es sofort, auch in einem schon gestarteten Spiel','Bei einem neuen Spiel ist das Tutorial standardmäßig an. „Tutorial ansehen“ zeigt jetzt die Spotlight-Einführung statt des alten Tutorials. Alte Spielstände laden wie bisher','Einstellungen nach Spielstart ändern nichts mehr am Spiel: Skillpunkte, Aktionen, Herkunft und Ereignisse gelten fest wie gewählt, änderbar sind nur Ton, Tasten, Anzeige und Tutorial. Tutorial-Schritte erklären Apps, Stadtfunktionen und Gebäude jetzt klarer']},
 {v:'7.28',t:'Kriminalität fairer',neu:['Gefängnis ist nicht mehr das halbe Leben: Haft höchstens 3 Jahre, Jugendliche höchstens 1, Erstverurteilung oft milder, kleine Taten bei niedriger Fahndung oft nur Geldstrafe','Fahndung steigt jetzt tatabhängig statt pauschal, Flucht gelingt öfter, Tat-Chancen sind fairer — Banküberfall 40 statt 25 Prozent. Risiko bleibt: Wer lebenslang Taten macht, sitzt immer noch Jahre','Ausstieg aus Bande und Unterwelt ist früher und sicherer, die Vergangenheit verfolgt dich 10 Jahre statt für immer. Die Straße-App zeigt deine Fahndung mit Warnung ab 3 Sternen. Alte Spielstände laden wie bisher']},
 {v:'7.27.2',t:'Alles lesbar · Bank mit Regler',neu:['Unleserliche Texte im neuen Design repariert: Geburtstags-Werte, Stadt-Karte, 2D/Liste und Festgeld-Laufzeiten haben jetzt starken Kontrast','Sparkonto mit Regler: Betrag frei wählen statt nur 1.000 oder Alles — einzahlen und abheben in deinem Betrag. Alte Spielstände laden wie bisher']},
 {v:'7.27.1',t:'Start robuster: Ladebildschirm und schnellerer Start',neu:['Beim Öffnen siehst du jetzt sofort einen Ladebildschirm statt eines leeren dunklen Bildschirms, bis deine Stadt da ist','Dauert das Laden ungewöhnlich lange, erscheint ein Neu-laden-Knopf — dein Spielstand bleibt erhalten','Bei langsamer Verbindung startet das Spiel aus dem Speicher und aktualisiert im Hintergrund, statt auf das Netz zu warten. Alte Spielstände laden wie bisher']},
@@ -6935,14 +6936,15 @@ function cfgCard(){const c=cfg(),ch2=(a,list,cur)=>'<div class="schips">'+list.m
   return '<section class="card sc"><h2 class="h">Spielablauf</h2><div class="sl">Aktionen pro Jahr</div>'+ch2('cfgact',[[3,'3'],[4,'4'],[6,'6'],[9,'9'],[12,'12'],[18,'18'],[0,'∞']],c.act)+
     '<div class="tgs">'+tog2('cfgclock',c.clock,'Tagesuhr','Jede Aktion kostet Zeit, um 3 Uhr ist Schluss')+'</div><div class="sl">Zufallsereignisse</div>'+ch2('cfgev',[['oft','Oft'],['normal','Normal'],['selten','Selten'],['aus','Aus']],c.ev)+
     '<div class="tgs">'+tog2('cfgbig',c.big!==false,'Großereignisse','Seltene Eilmeldungen')+tog2('mgzeit',O.mgZeit!==false,'Zeitbonus im Minispiel','Schnelle richtige Antworten geben in der Schicht einen kleinen, gedeckelten Bonus')+'</div><p class="note">Mehr Aktionen gelten sofort, weniger ab dem nächsten Jahr.</p></section>'+
-    '<section class="card sc"><h2 class="h">Hilfe</h2><div class="tgs">'+tog2('tuttog',O.tut!==false,'Tipps zu den Apps','Beim ersten Öffnen einer App erscheint ein kurzer Hinweis')+'</div><div class="btns">'+btn('tutshow',null,'Tutorial ansehen','o')+btn('tipreset',null,'Alle Tipps erneut zeigen')+'</div></section>'}
+    '<section class="card sc"><h2 class="h">Hilfe</h2><div class="tgs">'+tog2('spottut',O.spotTut!==false,'Tutorial','Spotlight-Einführung durch Einstellungen, Handy, Apps und Stadt — bei neuem Spiel standardmäßig an')+tog2('tuttog',O.tut!==false,'Tipps zu den Apps','Beim ersten Öffnen einer App erscheint ein kurzer Hinweis')+'</div><div class="btns">'+btn('tutshow',null,'Tutorial ansehen','o')+btn('tipreset',null,'Alle Tipps erneut zeigen')+'</div></section>'}
 const tog2=(a,on,l,s)=>'<button class="tg" data-a="'+a+'" aria-pressed="'+!!on+'"><span><b>'+l+'</b><small>'+s+'</small></span><i></i></button>';
-function act7(id,arg){switch(id){
+function act7(id,arg){if(['cfgact','cfgclock','cfgev','cfgbig','mgzeit'].includes(id)){try{toast('Anfangseinstellungen gelten für dieses Leben fest — ändern geht nur bei einem neuen Leben.')}catch(e){}return 1}switch(id){
   case 'tipok':O.seenTips=O.seenTips||{};O.seenTips[arg]=1;delete tipForce[arg];saveO();render();return 1;
   case 'tipshow':tipForce[arg]=1;render();return 1;
   case 'tipoff':O.tut=false;saveO();toast('Tipps ausgeschaltet. Du kannst sie in den Einstellungen wieder anschalten.');render();return 1;
   case 'tuttog':O.tut=O.tut===false;saveO();render();return 1;
-  case 'tutshow':showTut(0);return 1;
+  case 'spottut':O.spotTut=O.spotTut===false;saveO();if(O.spotTut&&typeof ls2ReplayTutorial==='function')ls2ReplayTutorial();else render();return 1;
+  case 'tutshow':O.spotTut=true;saveO();if(typeof ls2ReplayTutorial==='function')ls2ReplayTutorial();else showTut(0);return 1;
   case 'tipreset':O.seenTips={};O.tut=true;saveO();toast('Alle Tipps werden wieder angezeigt.');render();return 1;
   case 'cfgact':{const c=cfg(),n=+arg,old=actBase();c.act=n;p.cfg=c;const nb=actBase();if(nb>old&&(!clockOn()||p.clock<DAYEND-10))p.act=n?Math.min(nb,p.act+(nb-old)):999;else if(!n)p.act=999;save();render();return 1}
   case 'cfgclock':{const c=cfg();c.clock=!c.clock;p.cfg=c;if(c.clock&&p.clock==null)p.clock=DAYSTART;if(!c.clock&&p.act<=0&&unl())p.act=999;save();render();return 1}
@@ -9298,14 +9300,11 @@ QEV.k_clpreis=()=>E('Abschlusszeitung','In der Abschlusszeitung wirst du zum „
 {const _dv=doVideo;doVideo=function(g){if(g==='comedy'&&(p.clown>=40||hasPr('clown'))){KB.vid*=1.25;try{return _dv(g)}finally{KB.vid=1}}return _dv(g)}}
 /* ---------- Einstellungen: in Tabs, alles wie beim Start änderbar ---------- */
 let einTab='spiel';
-const ETITLE={'Dein Handy':'look','Hintergrund':'look','Design':'look','Darstellung':'look','Grafik der Stadt':'look','Startseite':'look','Hilfe':'help','Spielablauf':'x','Minispiele bei der Arbeit':'x','Kindheit':'spiel','Inhalte':'spiel','Deine Stadt':'spiel'};
-function startCard(){const c=cfg(),ch2=(a,list,cur)=>'<div class="schips">'+list.map(([v,l])=>'<button class="sch" data-a="'+a+'" data-g="'+v+'" aria-pressed="'+(String(cur)===String(v))+'"><b>'+l+'</b></button>').join('')+'</div>';
-  return '<section class="card sc"><h2 class="h">Wie beim Start</h2><p class="note" style="margin-top:-2px">Alles, was du beim Start gewählt hast, kannst du hier jederzeit ändern.</p><div class="sl">Aktionen pro Jahr</div>'+ch2('cfgact',[[3,'3'],[4,'4'],[6,'6'],[9,'9'],[12,'12'],[18,'18'],[0,'∞']],c.act)+
-    '<div class="tgs">'+tog2('cfgclock',c.clock,'Tagesuhr','Jede Aktion kostet Zeit, um 3 Uhr ist Schluss')+'</div><div class="sl">Zufallsereignisse</div>'+ch2('cfgev',[['oft','Oft'],['normal','Normal'],['selten','Selten'],['aus','Aus']],c.ev)+
-    '<div class="tgs">'+tog2('cfgbig',c.big!==false,'Großereignisse','Seltene Eilmeldungen: Lottogewinn, Quizshow, Hochwasser …')+tog('rival',O.rival,'Rivale','Eine Person aus der Schulzeit fordert dich ein Leben lang heraus')+tog2('tuttog',O.tut!==false,'Tipps zu den Apps','Kurzer Hinweis beim ersten Öffnen einer App')+'</div>'+
-    '<div class="sl">Minispiele</div>'+ch2('mini',[['ask','Fragen'],['play','Immer spielen'],['skip','Überspringen']],O.mini||'ask')+
-    '<div class="tgs">'+tog2('mgzeit',O.mgZeit!==false,'Zeitbonus im Minispiel','Schnelle richtige Antworten geben in der Schicht einen kleinen, gedeckelten Bonus')+'</div>'+
-    '<p class="note">Mehr Aktionen gelten sofort, weniger ab dem nächsten Jahr. Herkunft und Sandbox gelten nur für ein neues Leben.</p></section>'}
+const ETITLE={'Dein Handy':'look','Hintergrund':'look','Design':'look','Darstellung':'look','Grafik der Stadt':'look','Startseite':'look','Hilfe':'help','Spielablauf':'x','Minispiele bei der Arbeit':'x','Kindheit':'spiel','Inhalte':'x','Deine Stadt':'spiel'};
+function startCard(){const c=cfg();
+  return '<section class="card sc"><h2 class="h">Deine Anfangseinstellungen</h2><p class="note" style="margin-top:-2px">Das hast du vor Spielstart gewählt. Im laufenden Leben lässt sich davon nichts umstellen — Skillpunkte, Aktionen und Herkunft gelten fest. Ändern geht nur bei einem neuen Leben.</p>'+
+  '<div class="sl">Aktionen pro Jahr</div><p class="note"><b>'+(c.act===0?'∞':c.act)+' Aktionen</b> · Tagesuhr '+(c.clock?'an':'aus')+' · Zufallsereignisse: '+esc(c.ev||'normal')+'</p>'+
+  '<div class="sl">Minispiele</div><div class="schips">'+[['ask','Fragen'],['play','Immer spielen'],['skip','Überspringen']].map(([v,l])=>'<button class="sch" data-a="mini" data-g="'+v+'" aria-pressed="'+((O.mini||'ask')===v)+'"><b>'+l+'</b></button>').join('')+'</div></section>'}
 function persCard(){if(!p)return '';const c=px$(250);
   return '<section class="card"><h2 class="h">Name</h2>'+(p.age>=18?'<p class="note">Beim Standesamt kannst du deinen Namen ändern. Gebühr: '+eur(c)+'.</p><div class="frow"><input id="nfn" maxlength="18" value="'+esc(p.first)+'" aria-label="Vorname"><input id="nln" maxlength="22" value="'+esc(p.last)+'" aria-label="Nachname"></div>'+btn('namechg',null,'Namen ändern','o',p.money<c):'<p class="note">Deinen Namen kannst du ab 18 beim Standesamt ändern.</p>')+'</section>'}
 {const _ve=viewEinst;viewEinst=function(){const all=_ve(),S={spiel:[],look:[],bed:[],help:[]};
@@ -12115,7 +12114,7 @@ function render(){/* Zustand wird nicht mehr hier repariert, sondern über HOOK 
 }
 function renderStart(){
   const app=document.getElementById('app'),old=load();
-  if(form.act==null)form.act=6;if(form.clock==null)form.clock=true;if(!form.wealth)form.wealth='normal';if(!form.ev)form.ev='normal';if(form.big==null)form.big=true;if(form.riv==null)form.riv=O.rival;if(!form.mini)form.mini=O.mini;if(form.tut==null)form.tut=!O.tutDone;
+  if(form.act==null)form.act=6;if(form.clock==null)form.clock=true;if(!form.wealth)form.wealth='normal';if(!form.ev)form.ev='normal';if(form.big==null)form.big=true;if(form.riv==null)form.riv=O.rival;if(!form.mini)form.mini=O.mini;if(form.tut==null)form.tut=O.spotTut!==false;
   if(form.fn==null){form.fn=pick(form.g==='m'?MN:FN);form.ln=pick(LN)}
   const ages=[[0,'Baby','ab Geburt',1],[6,'Kind','ab 6 Jahren',8],[13,'Teenager','ab 13 Jahren',15],[18,'Erwachsen','ab 18 Jahren',25]];
   const chips=(key,list)=>'<div class="schips">'+list.map(([v,l,s])=>'<button class="sch" data-sk="'+key+'" data-sv="'+v+'" aria-pressed="'+(String(form[key])===String(v))+'"><b>'+l+'</b>'+(s?'<small>'+s+'</small>':'')+'</button>').join('')+'</div>';
@@ -12157,7 +12156,7 @@ function renderStart(){
   app.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const v=b.dataset.sv;form[b.dataset.sk]=isNaN(+v)?v:+v;re()});
   app.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{form[b.dataset.st]=!form[b.dataset.st];re()});
   document.getElementById('dice').onclick=()=>{form.fn=pick(form.g==='m'?MN:form.g==='w'?FN:FN.concat(MN));form.ln=pick(LN);form.skin=R(0,4);form.hair=R(0,5);renderStart()};
-  const start=(fn,ln,g,a)=>{form.neu=false;O.tut=!!form.tut;O.rival=!!form.riv;O.mini=form.mini;saveO();newLife(fn,ln,g,a,!!form.sb);applyCfg(form);if((form.cn||'').trim()){p.cityN=form.cn.trim().slice(0,22);p.cityNS=p.seed;save()}if(form.tut)setTimeout(()=>showTut(0),350);if(p.skin!=null&&form.skin!=null){p.skin=form.skin;p.hair=form.hair;save();render()}};
+  const start=(fn,ln,g,a)=>{form.neu=false;O.tut=!!form.tut;O.spotTut=!!form.tut;O.rival=!!form.riv;O.mini=form.mini;saveO();newLife(fn,ln,g,a,!!form.sb);applyCfg(form);if((form.cn||'').trim()){p.cityN=form.cn.trim().slice(0,22);p.cityNS=p.seed;save()}if(form.tut)setTimeout(()=>showTut(0),350);if(p.skin!=null&&form.skin!=null){p.skin=form.skin;p.hair=form.hair;save();render()}};
   document.getElementById('go').onclick=()=>{keep();start((form.fn||'').trim()||'Lena',(form.ln||'').trim()||'Krüger',form.g,form.a)};
   document.getElementById('rnd').onclick=()=>{const g=pick(['w','m']);form.skin=null;start(pick(g==='m'?MN:FN),pick(LN),g,pick([0,6,13,18]))};
   const c=document.getElementById('cont');if(c)c.onclick=()=>{p=old;tab='home';sel='home';render()};
@@ -17982,7 +17981,7 @@ function ls2StartTutorial(){if(!p||!p.alive||p.prison)return false;
    18er-Start: erst Rückblende, dann Stadt-Tutorial, dann erste Entscheidung. */
 {const _newLife=newLife;newLife=function(){const r=_newLife.apply(this,arguments);
   try{if(p){stEnsure();
-    if((p.gen||1)<=1&&(!form||form.tut!==false)){p.start.tutPending=true;p.start.tutCity=null;
+    if((!form||form.tut!==false)&&!(typeof O!=='undefined'&&O.spotTut===false)){p.start.tutPending=true;p.start.tutCity=null;
       if(p.age!==18)setTimeout(()=>ls2StartTutorial(),650)}
     else{p.start.tutPending=false;p.start.tutCity='done'}
     save()}}catch(e){errLog(e,'ls2-newlife')}
@@ -18076,29 +18075,29 @@ try{if(typeof window!=='undefined')window.__startTutorial={
    sind funktional gesperrt (Klicks und goto-Aktionen werden geblockt),
    nicht nur optisch abgedunkelt. Ehrliche Aktionen-Erklärung. */
 const SPOT_STEPS=[
- {phase:'Einstellungen',t:'⚡ Aktionen pro Jahr',x:'Jede wichtige Sache kostet 1 Aktion. Mehr Aktionen = mehr Leben pro Jahr — Leute, Liebe, Gesundheit, Klick. Ehrlich: Reich wirst du durch Ausbildung und Job, nicht durch Aktionen.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Aktionen pro Jahr')},
- {phase:'Einstellungen',t:'🕐 Tagesuhr',x:'Jede Aktion kostet Zeit. Um 3 Uhr nachts ist Schluss — dann geht es am nächsten Tag weiter.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>document.querySelector('[data-a="cfgclock"]')},
- {phase:'Einstellungen',t:'🎲 Ereignisse',x:'Wie viel Zufall dein Leben bekommt: oft, normal, selten oder aus.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Zufallsereignisse')},
- {phase:'Einstellungen',t:'🏠 Herkunft',x:'Arm, normal oder reich — Startgeld und Chancen ändern sich. Herkunft gilt für ein neues Leben, alles andere hier kannst du später jederzeit ändern.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotByText('.note','Herkunft')},
- {phase:'Neues Handy',t:'📱 Homescreen',x:'Dein Handy wie ein echtes: große Uhrzeit, Suchleiste, Apps mit Badges und Dock unten. Wischen bringt dich zu allen Apps und Ordnern.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-clock')||document.querySelector('.phone')},
- {phase:'Neues Handy',t:'⌄ Panel runterziehen',x:'Zieh von oben runter — oder tippe auf „Runterziehen“. Dahinter liegen Schnell-Aktionen und Heute wichtig.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-pull')},
- {phase:'Neues Handy',t:'⚡ Schnell-Aktionen im Panel',x:'Hier stehen Job suchen, Training, Liebe und Suchen als runde Kacheln. Hochziehen schließt das Panel wieder.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=true;tab='home';render()},find:()=>document.querySelector('.hi-quick')},
- {phase:'Neues Handy',t:'📌 Dock',x:'Unten im Dock: Kontakte, Chats, Stadt und Post — immer griffbereit.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-dock')},
- {phase:'Untere Leiste',t:'📱 Handy',x:'Deine Apps: Ausbildung, Jobs, Klick, Chats und Geld. Als Kind ist das noch Schulranzen oder Kinderhandy.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('home')},
- {phase:'Untere Leiste',t:'🏙️ Stadt',x:'Hier passiert dein Leben: Gebäude antippen und los.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('stadt')},
- {phase:'Untere Leiste',t:'+1 Jahr',x:'Der wichtigste Knopf: Ein Jahr vergeht. Schule, Gehalt und Beförderung laufen dabei weitgehend automatisch.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>document.getElementById('up')},
- {phase:'Untere Leiste',t:'🙂 Ich',x:'Du selbst: Fähigkeiten, Gesundheit, Glück und deine Geschichte.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('leben')},
- {phase:'Untere Leiste',t:'🔔 Mitteilungen',x:'Nachrichten, Rechnungen und alles, was deine Aufmerksamkeit braucht.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('inbox')},
- {phase:'Wichtigste Apps',t:'🎓 Ausbildung',x:'Dein Weg zu gutem Geld: Ausbildung oder Studium für bessere Jobs.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-app-bildung')||spotApp('bildung')||spotApp('bildung')},
- {phase:'Wichtigste Apps',t:'💼 Jobs',x:'Arbeit finden, Gehalt und Karriere. Gehalt kommt jedes Jahr automatisch.',go:()=>spotFolder('karriere'),find:()=>spotApp('jobs')},
- {phase:'Wichtigste Apps',t:'📸 Klick',x:'Dein Social-Media: posten, Follower sammeln, als Influencer Geld verdienen — mit Risiko.',go:()=>spotFolder('social'),find:()=>spotApp('klick')},
- {phase:'Wichtigste Apps',t:'💬 Chats',x:'Nachrichten von deinen Leuten — antworte, sonst merken sie sich das.',go:()=>spotFolder('social'),find:()=>spotApp('chats')},
- {phase:'Wichtigste Apps',t:'👥 Kontakte & Familie',x:'Freunde und Familie pflegen. Sie vergessen nichts — Gutes wie Schlechtes.',go:()=>spotFolder('leben'),find:()=>spotApp('familie')},
- {phase:'Wichtigste Apps',t:'🏦 Geld',x:'Konto, Sparen und Schulden auf einen Blick.',go:()=>spotFolder('geld'),find:()=>spotApp('bank')},
- {phase:'Stadtfunktionen',city:1,t:'🏠 Zuhause',x:'Wohnen und Rückzug. Hier startest du jeden Tag. In diesem Teil ist nur die Stadt offen — Handy, Ich, Mitteilungen und +1 Jahr sind gesperrt.',go:()=>spotCity('home'),find:()=>spotPin('home')},
- {phase:'Stadtfunktionen',city:1,t:'💼 Jobcenter',x:'Jobs und Ausbildung findest du hier — der Anfang deiner Karriere.',go:()=>spotCity('jobcenter'),find:()=>spotPin('jobcenter')},
- {phase:'Stadtfunktionen',city:1,t:'🏦 Hansebank',x:'Konto, Sparen und Kredit.',go:()=>spotCity('bank'),find:()=>spotPin('bank')},
- {phase:'Stadtfunktionen',city:1,t:'🏋️ Fitness',x:'Form und Gesundheit trainieren.',go:()=>spotCity('fitness'),find:()=>spotPin('fitness')}];
+ {phase:'Anfangseinstellungen',t:'⚡ Aktionen pro Jahr',x:'Das hast du vor Spielstart gewählt, hier siehst du es nur noch. Jede wichtige Sache kostet 1 Aktion, zum Beispiel Training, Date oder Schicht. Mehr Aktionen heißt mehr Leben pro Jahr. Ehrlich: Reich wirst du durch Ausbildung und Job, nicht durch Aktionen. Umstellen geht nur bei einem neuen Leben.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Aktionen pro Jahr')},
+ {phase:'Anfangseinstellungen',t:'🕐 Tagesuhr',x:'Auch das gilt fest für dieses Leben: Jede Aktion kostet Stunden, zum Beispiel Training 2 Stunden. Um 3 Uhr nachts ist Schluss, dann startet der nächste Tag um 7 Uhr.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Aktionen pro Jahr')},
+ {phase:'Anfangseinstellungen',t:'🎲 Ereignisse',x:'So viel Zufall hast du gewählt: Krankheiten, Glücksfälle, Streit oder Überraschungen kommen oft, normal, selten oder gar nicht. Im laufenden Leben bleibt das so.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Aktionen pro Jahr')},
+ {phase:'Anfangseinstellungen',t:'🏠 Herkunft',x:'Arm, normal oder reich entscheidet Startgeld und erste Chancen. Das gilt für dieses ganze Leben. In den Einstellungen änderst du später nur Ton, Tasten, Anzeige und Tutorial — nichts am Spiel selbst.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotByText('.note','Anfangseinstellungen')||spotAfterLabel('Aktionen pro Jahr')},
+ {phase:'Neues Handy',t:'📱 Homescreen',x:'Das ist dein Startbildschirm wie bei einem echten Handy: Uhrzeit, Suchleiste, Apps und Dock. Die Zahl am Icon heißt: Da wartet etwas, zum Beispiel neue Nachrichten. Wischen zeigt alle Apps und Ordner.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-clock')||document.querySelector('.phone')},
+ {phase:'Neues Handy',t:'⌄ Panel runterziehen',x:'Zieh mit dem Finger von oben nach unten oder tippe auf „Runterziehen“. Dann klappt ein Panel auf mit Schnell-Aktionen und den wichtigsten Sachen von heute.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-pull')},
+ {phase:'Neues Handy',t:'⚡ Schnell-Aktionen im Panel',x:'Das sind deine Schnell-Aktionen: Job suchen, Training, Liebe und Suchen. Ein Tipp reicht, du musst nicht erst die passende App suchen. Hochziehen schließt das Panel.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=true;tab='home';render()},find:()=>document.querySelector('.hi-quick')},
+ {phase:'Neues Handy',t:'📌 Dock',x:'Im Dock unten sind deine wichtigsten Apps immer griffbereit: Kontakte für deine Leute, Chats für Nachrichten, Stadt für Gebäude und Post für Briefe und Rechnungen.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-dock')},
+ {phase:'Untere Leiste',t:'📱 Handy',x:'Hier unten geht es zu deinem Handy mit allen Apps. Als Kind ist das noch Spielzeugkiste, Schulranzen oder Kinderhandy — die Funktionen wachsen mit deinem Alter.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('home')},
+ {phase:'Untere Leiste',t:'🏙️ Stadt',x:'Hier siehst du deine Stadt. Tippe auf ein Gebäude mit Namensschild, zum Beispiel Jobcenter oder Hansebank, dann siehst du, was du dort machen kannst.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('stadt')},
+ {phase:'Untere Leiste',t:'+1 Jahr',x:'Das ist der wichtigste Knopf im Spiel: Ein ganzes Jahr vergeht. Schule, Gehalt und Beförderung laufen dabei weitgehend automatisch, deine Aktionen füllen das Jahr mit Leben.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>document.getElementById('up')},
+ {phase:'Untere Leiste',t:'🙂 Ich',x:'Hier bist du selbst: Fähigkeiten wie Intelligenz und Charme, Gesundheit, Glück, Alter und deine Geschichte. Wenn ein Wert sinkt, siehst du hier warum.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('leben')},
+ {phase:'Untere Leiste',t:'🔔 Mitteilungen',x:'Hier landen Mitteilungen: Nachrichten, Rechnungen, Einladungen und Warnungen. Die Zahl zeigt, wie viel ungelesen wartet. Rechnungen nicht liegen lassen, sonst wird es teuer.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('inbox')},
+ {phase:'Wichtigste Apps',t:'🎓 Ausbildung',x:'Diese App zeigt deinen Bildungsweg: Schulabschluss, Ausbildung oder Studium, Fortschritt und nächster Schritt. Beispiel: Mit Abitur kannst du Medizin studieren und später Ärztin oder Arzt werden.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-app-bildung')||spotApp('bildung')||spotApp('bildung')},
+ {phase:'Wichtigste Apps',t:'💼 Jobs',x:'Hier findest du Jobs und siehst Gehalt und Voraussetzungen. Beispiel: Ohne Ausbildung gibt es kleine Jobs, mit Ausbildung oder Studium deutlich bessere. Gehalt kommt jedes Jahr automatisch aufs Konto.',go:()=>spotFolder('karriere'),find:()=>spotApp('jobs')},
+ {phase:'Wichtigste Apps',t:'📸 Klick',x:'Klick ist dein Social-Media wie Instagram und TikTok: Posts ansehen, selbst posten, Follower sammeln und als Influencer Geld verdienen. Aber Vorsicht: Shitstorms kosten Follower und Deals.',go:()=>spotFolder('social'),find:()=>spotApp('klick')},
+ {phase:'Wichtigste Apps',t:'💬 Chats',x:'Hier schreibst du mit Familie und Freunden. Antworten stärkt Beziehungen, Ignorieren merken sie sich. Geburtstage und wichtige Momente kommen hier auch an.',go:()=>spotFolder('social'),find:()=>spotApp('chats')},
+ {phase:'Wichtigste Apps',t:'👥 Kontakte & Familie',x:'Hier stehen deine Menschen: Familie, Freunde und Partner. Du siehst Beziehung, Erinnerungen und was sie sich merken. Zeit und Hilfe zahlen sich später aus, Groll auch.',go:()=>spotFolder('leben'),find:()=>spotApp('familie')},
+ {phase:'Wichtigste Apps',t:'🏦 Geld',x:'Hier siehst du Konto, Sparkonto und Schulden. Beispiel: Geld aufs Sparkonto legen bringt Zinsen, Schulden kosten Zinsen und können deine Bonität drücken.',go:()=>spotFolder('geld'),find:()=>spotApp('bank')},
+ {phase:'Stadtfunktionen',city:1,t:'🏠 Zuhause',x:'Zuhause ist dein Rückzugsort: schlafen, entspannen, später eigene Wohnung oder Haus. In diesem Tutorial-Teil ist nur die Stadt offen, Handy und +1 Jahr sind gesperrt, damit du dich hier in Ruhe umsehen kannst.',go:()=>spotCity('home'),find:()=>spotPin('home')},
+ {phase:'Stadtfunktionen',city:1,t:'💼 Jobcenter',x:'Im Jobcenter findest du Arbeit und siehst, welche Qualifikation dir fehlt. Beispiel: Für einen Fachkraft-Job brauchst du erst eine Ausbildung, das steht hier klar dran.',go:()=>spotCity('jobcenter'),find:()=>spotPin('jobcenter')},
+ {phase:'Stadtfunktionen',city:1,t:'🏦 Hansebank',x:'Bei der Hansebank verwaltest du Konto, Sparen und Kredit. Beispiel: Für ein Haus nimmst du hier einen Kredit und zahlst ihn über Jahre ab.',go:()=>spotCity('bank'),find:()=>spotPin('bank')},
+ {phase:'Stadtfunktionen',city:1,t:'🏋️ Fitness',x:'Im Fitnessstudio trainierst du Form und Gesundheit. Beispiel: Regelmäßiges Training hält dich fit, öffnet Vereine und hilft später bei Sport-Karrieren.',go:()=>spotCity('fitness'),find:()=>spotPin('fitness')}];
 function spotAfterLabel(txt){const els=[...document.querySelectorAll('.sl')];
   const l=els.find(e=>e.textContent.trim()===txt);return l?l.nextElementSibling||l:null}
 function spotByText(sel,txt){return [...document.querySelectorAll(sel)].find(e=>e.textContent.includes(txt))||null}
@@ -18170,7 +18169,10 @@ ls2TutorialShow=function(){if(!p||!p.alive)return false;
       if(ls2TutStep>=SPOT_STEPS.length)ls2TutorialDone();else ls2TutorialShow()};
   }catch(e){errLog(e,'spot-show')}},380);
   return true};
-try{if(typeof window!=='undefined')window.__spotTutorial={steps:SPOT_STEPS,
+function ls2ReplayTutorial(){if(!p||!p.alive)return false;stEnsure();
+  p.start.tutPending=true;p.start.tutCity=null;ls2TutActive=true;ls2TutStep=0;
+  try{save()}catch(e){errLog(e)}return ls2TutorialShow()}
+try{if(typeof window!=='undefined')window.__spotTutorial={steps:SPOT_STEPS,replay:ls2ReplayTutorial,
   show:i=>{ls2TutActive=true;ls2TutStep=i||0;return ls2TutorialShow()}}}catch(e){errLog(e)}
 /* Gesamt-Block wird am Ende von 53_handy_interface.js geschlossen. */
 /* ================= v7.25: Handy wie richtiges Interface =================

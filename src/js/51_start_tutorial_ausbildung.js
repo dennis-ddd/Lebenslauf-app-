@@ -95,7 +95,7 @@ function ls2StartTutorial(){if(!p||!p.alive||p.prison)return false;
    18er-Start: erst Rückblende, dann Stadt-Tutorial, dann erste Entscheidung. */
 {const _newLife=newLife;newLife=function(){const r=_newLife.apply(this,arguments);
   try{if(p){stEnsure();
-    if((p.gen||1)<=1&&(!form||form.tut!==false)){p.start.tutPending=true;p.start.tutCity=null;
+    if((!form||form.tut!==false)&&!(typeof O!=='undefined'&&O.spotTut===false)){p.start.tutPending=true;p.start.tutCity=null;
       if(p.age!==18)setTimeout(()=>ls2StartTutorial(),650)}
     else{p.start.tutPending=false;p.start.tutCity='done'}
     save()}}catch(e){errLog(e,'ls2-newlife')}

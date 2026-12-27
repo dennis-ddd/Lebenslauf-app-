@@ -108,14 +108,11 @@ QEV.k_clpreis=()=>E('Abschlusszeitung','In der Abschlusszeitung wirst du zum „
 {const _dv=doVideo;doVideo=function(g){if(g==='comedy'&&(p.clown>=40||hasPr('clown'))){KB.vid*=1.25;try{return _dv(g)}finally{KB.vid=1}}return _dv(g)}}
 /* ---------- Einstellungen: in Tabs, alles wie beim Start änderbar ---------- */
 let einTab='spiel';
-const ETITLE={'Dein Handy':'look','Hintergrund':'look','Design':'look','Darstellung':'look','Grafik der Stadt':'look','Startseite':'look','Hilfe':'help','Spielablauf':'x','Minispiele bei der Arbeit':'x','Kindheit':'spiel','Inhalte':'spiel','Deine Stadt':'spiel'};
-function startCard(){const c=cfg(),ch2=(a,list,cur)=>'<div class="schips">'+list.map(([v,l])=>'<button class="sch" data-a="'+a+'" data-g="'+v+'" aria-pressed="'+(String(cur)===String(v))+'"><b>'+l+'</b></button>').join('')+'</div>';
-  return '<section class="card sc"><h2 class="h">Wie beim Start</h2><p class="note" style="margin-top:-2px">Alles, was du beim Start gewählt hast, kannst du hier jederzeit ändern.</p><div class="sl">Aktionen pro Jahr</div>'+ch2('cfgact',[[3,'3'],[4,'4'],[6,'6'],[9,'9'],[12,'12'],[18,'18'],[0,'∞']],c.act)+
-    '<div class="tgs">'+tog2('cfgclock',c.clock,'Tagesuhr','Jede Aktion kostet Zeit, um 3 Uhr ist Schluss')+'</div><div class="sl">Zufallsereignisse</div>'+ch2('cfgev',[['oft','Oft'],['normal','Normal'],['selten','Selten'],['aus','Aus']],c.ev)+
-    '<div class="tgs">'+tog2('cfgbig',c.big!==false,'Großereignisse','Seltene Eilmeldungen: Lottogewinn, Quizshow, Hochwasser …')+tog('rival',O.rival,'Rivale','Eine Person aus der Schulzeit fordert dich ein Leben lang heraus')+tog2('tuttog',O.tut!==false,'Tipps zu den Apps','Kurzer Hinweis beim ersten Öffnen einer App')+'</div>'+
-    '<div class="sl">Minispiele</div>'+ch2('mini',[['ask','Fragen'],['play','Immer spielen'],['skip','Überspringen']],O.mini||'ask')+
-    '<div class="tgs">'+tog2('mgzeit',O.mgZeit!==false,'Zeitbonus im Minispiel','Schnelle richtige Antworten geben in der Schicht einen kleinen, gedeckelten Bonus')+'</div>'+
-    '<p class="note">Mehr Aktionen gelten sofort, weniger ab dem nächsten Jahr. Herkunft und Sandbox gelten nur für ein neues Leben.</p></section>'}
+const ETITLE={'Dein Handy':'look','Hintergrund':'look','Design':'look','Darstellung':'look','Grafik der Stadt':'look','Startseite':'look','Hilfe':'help','Spielablauf':'x','Minispiele bei der Arbeit':'x','Kindheit':'spiel','Inhalte':'x','Deine Stadt':'spiel'};
+function startCard(){const c=cfg();
+  return '<section class="card sc"><h2 class="h">Deine Anfangseinstellungen</h2><p class="note" style="margin-top:-2px">Das hast du vor Spielstart gewählt. Im laufenden Leben lässt sich davon nichts umstellen — Skillpunkte, Aktionen und Herkunft gelten fest. Ändern geht nur bei einem neuen Leben.</p>'+
+  '<div class="sl">Aktionen pro Jahr</div><p class="note"><b>'+(c.act===0?'∞':c.act)+' Aktionen</b> · Tagesuhr '+(c.clock?'an':'aus')+' · Zufallsereignisse: '+esc(c.ev||'normal')+'</p>'+
+  '<div class="sl">Minispiele</div><div class="schips">'+[['ask','Fragen'],['play','Immer spielen'],['skip','Überspringen']].map(([v,l])=>'<button class="sch" data-a="mini" data-g="'+v+'" aria-pressed="'+((O.mini||'ask')===v)+'"><b>'+l+'</b></button>').join('')+'</div></section>'}
 function persCard(){if(!p)return '';const c=px$(250);
   return '<section class="card"><h2 class="h">Name</h2>'+(p.age>=18?'<p class="note">Beim Standesamt kannst du deinen Namen ändern. Gebühr: '+eur(c)+'.</p><div class="frow"><input id="nfn" maxlength="18" value="'+esc(p.first)+'" aria-label="Vorname"><input id="nln" maxlength="22" value="'+esc(p.last)+'" aria-label="Nachname"></div>'+btn('namechg',null,'Namen ändern','o',p.money<c):'<p class="note">Deinen Namen kannst du ab 18 beim Standesamt ändern.</p>')+'</section>'}
 {const _ve=viewEinst;viewEinst=function(){const all=_ve(),S={spiel:[],look:[],bed:[],help:[]};
