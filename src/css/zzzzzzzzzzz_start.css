@@ -49,3 +49,112 @@
   .st-card{padding:18px 16px 16px}.st-rb{gap:8px;margin-top:12px}}
 @media (prefers-reduced-motion:reduce){.st-ico,.st-rbi,.st-conf i{animation:none!important}.st-conf{display:none}}
 .st-hook{font-weight:800;font-size:16px;line-height:1.45;margin:2px 0 8px}.st-first{display:grid;gap:8px;margin-top:16px;text-align:left}.st-first div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 12px}.st-first b{display:block}.st-first small{opacity:.88;line-height:1.4}
+
+/* ===== Optimierung Runde 2 (A1–A4): Start auf einem Bildschirm =====
+   412×800/915 ohne Scrollen, alle Trefferflächen ≥44px. Bei
+   geöffneter Tastatur scrollt .start in sich, .st1-bottom klebt. */
+.start.st1{gap:8px;padding:max(12px,env(safe-area-inset-top)) 16px 10px;
+  background:linear-gradient(180deg,light-dark(#FFF6EE,#241633),light-dark(#FFD9E8,#3A1B4D) 58%,light-dark(#C4E9FF,#17112B))}
+.start.st1>*{flex:none}
+.st1-top{display:flex;align-items:center;gap:12px}
+.st1-ava{width:50px;height:50px;border-radius:50%;overflow:hidden;flex:none;
+  background:linear-gradient(145deg,#FFD27A,#F08A4B);box-shadow:0 6px 16px rgba(90,40,60,.22)}
+.st1-ava svg{width:50px;height:50px;display:block}
+.st1-title{flex:1;min-width:0}
+.st1-title h1{margin:0;font-size:25px;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.st1-title p{margin:2px 0 0;font-size:13.5px;line-height:1.35;color:var(--muted);font-weight:600}
+.st1-ready{margin-left:auto;flex:none;text-align:center;line-height:1.25;font-size:12px;font-weight:900;
+  background:light-dark(#E7F7EE,#123B28);color:light-dark(#116B3A,#8EF0B3);
+  border:1.5px solid light-dark(#9FD8B6,#2F9E5F);border-radius:99px;padding:6px 10px}
+.st1-ready small{display:block;font-size:11px;font-weight:800}
+.st1-sec{margin:2px 0 0;font-size:15px;line-height:1.3;color:var(--ink)}
+.st1-wegs{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.st1-weg{text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);
+  border-radius:18px;padding:10px 12px;min-height:92px;box-shadow:0 6px 16px rgba(60,30,60,.10)}
+.st1-weg b{display:block;font-size:16.5px;line-height:1.25;margin:3px 0 4px}
+.st1-weg small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;font-weight:600}
+.st1-weg.an{border-color:#E94F7A;outline:3px solid rgba(233,79,122,.25)}
+.st1-chip{display:inline-block;background:#FFE1EC;color:#8A1440;border-radius:99px;
+  padding:2px 9px;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+.st1-surprise{width:100%;min-height:46px;background:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.08));
+  border:1.5px dashed light-dark(#B7A8CC,#5B4B7A);border-radius:14px;font-weight:800;color:var(--ink);padding:6px 10px}
+.st1-surprise small{font-weight:600;color:var(--muted)}
+.st1-ages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st1-age{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;
+  min-height:52px;padding:6px 4px}
+.st1-age b{display:block;font-size:15px;line-height:1.25}
+.st1-age small{color:var(--muted);font-size:11.5px;font-weight:600}
+.st1-age.an{border-color:#E94F7A;outline:3px solid rgba(233,79,122,.25)}
+.st1-card{background:var(--card);border-radius:18px;padding:10px 13px 12px;box-shadow:0 6px 16px rgba(60,30,60,.10)}
+.st1-card h2{margin:0 0 6px;font-size:15px;line-height:1.3}
+.st1-names{display:grid;grid-template-columns:1fr 1fr 44px;gap:9px;align-items:end}
+.st1-f{font-size:11.5px;font-weight:800;color:var(--muted);display:block}
+.st1-f input{width:100%;margin-top:3px;border:1.5px solid var(--line);border-radius:12px;
+  padding:10px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);min-height:44px}
+.st1-dice{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--line);
+  background:light-dark(#FFF8F2,#262331);display:grid;place-items:center;color:var(--ink)}
+.st1-seg{display:grid;grid-template-columns:repeat(3,1fr);background:light-dark(#F1EAF8,#262331);
+  border-radius:13px;padding:4px;margin-top:8px}
+.st1-seg button{border:0;background:transparent;border-radius:10px;min-height:44px;
+  font-weight:800;color:var(--muted)}
+.st1-seg button.an{background:var(--card);color:light-dark(#8A1440,#FF9DB8);box-shadow:0 3px 9px rgba(60,30,60,.14)}
+.st1-city{margin-top:8px;display:grid;grid-template-columns:118px 1fr;align-items:center;gap:9px}
+.st1-city span small{display:block;font-weight:600}
+.st1-city input{margin-top:0}
+.st1-ablauf{width:100%;text-align:left;background:var(--card);color:var(--ink);
+  border:2px solid var(--line);border-radius:18px;padding:10px 13px;box-shadow:0 6px 16px rgba(60,30,60,.10)}
+.st1-ablauf b{font-size:15px}
+.st1-chev{float:right;font-size:20px;color:var(--muted);line-height:1}
+.st1-sum{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--muted);font-weight:700}
+.st1-fest{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:light-dark(#8A1440,#FF9DB8);font-weight:800}
+.st1-spacer{flex:1 1 auto!important;min-height:2px}
+.st1-bottom{position:sticky;bottom:0;padding-bottom:max(2px,env(safe-area-inset-bottom))}
+.st1-go{background:linear-gradient(90deg,#D81B60,#E65100);color:#fff;border:0;width:100%;
+  min-height:56px;border-radius:17px;font-size:18px;font-weight:900;box-shadow:0 10px 24px rgba(200,40,80,.35)}
+.st1-under{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-top:2px;font-size:12.5px;color:var(--muted);font-weight:600}
+.st1-under button{background:none;border:0;font-weight:800;color:light-dark(#8A1440,#FF9DB8);
+  min-height:44px;padding:0 4px;text-align:left}
+.st1-under button:last-child{text-align:right}
+/* Spielablauf-Bottom-Sheet (A3): scrollt innen, „Fertig“ klebt */
+.st1-sheetwrap{position:fixed;inset:0;z-index:65;display:flex;flex-direction:column}
+.st1-dim{flex:1;border:0;background:rgba(20,14,34,.55);cursor:pointer}
+.st1-sheet{background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;
+  padding:8px 16px max(14px,env(safe-area-inset-bottom));max-height:86dvh;
+  display:flex;flex-direction:column;width:min(520px,100%);margin:0 auto}
+.st1-grab{width:54px;height:6px;border-radius:99px;background:var(--line);margin:6px auto 8px;flex:none}
+.st1-sheet h2{margin:0;font-size:19px}
+.st1-sub{margin:3px 0 4px;font-size:13px;line-height:1.45;color:var(--muted)}
+.st1-scroll{overflow-y:auto;padding-right:2px;min-height:0;-webkit-overflow-scrolling:touch}
+.st1-grp{margin:13px 0 6px;font-size:13px;font-weight:900}
+.st1-grp small{display:block;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.4}
+.st1-chips{display:flex;flex-wrap:wrap;gap:7px}
+.st1-chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:99px;min-height:46px;padding:4px 16px;font-weight:800}
+.st1-chips button small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.st1-chips button.an{background:#E94F7A;border-color:#E94F7A;color:#fff}
+.st1-tog{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:light-dark(#FAF7FD,#211E2C);border:1.5px solid var(--line);border-radius:14px;
+  padding:10px 12px;min-height:56px;margin-top:7px;color:var(--ink)}
+.st1-tog b{font-size:14.5px}
+.st1-tog small{display:block;color:var(--muted);line-height:1.35}
+.st1-tog i{margin-left:auto;flex:none;width:52px;height:30px;border-radius:99px;
+  background:light-dark(#CFC4DE,#3A3648);position:relative}
+.st1-tog i:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+.st1-tog.on i{background:#12A150}.st1-tog.on i:after{left:25px}
+.st1-fertig{flex:none;margin-top:12px}
+@media (min-height:880px){.start.st1{gap:13px}.st1-weg{min-height:112px}
+  .st1-card{padding:14px}.st1-ablauf{padding:14px 13px}}
+.st1-surprise-note{font-size:12px;font-weight:800;color:light-dark(#8A1440,#FF9DB8)}
+/* Kindheit-Ansicht (mit Alterszeile) kompakter, damit sie bei
+   412×800 ebenfalls ohne Scrollen passt */
+.start.st1:has(.st1-ages){gap:6px}
+.start.st1:has(.st1-ages) .st1-weg{min-height:76px;padding:8px 12px}
+.start.st1:has(.st1-ages) .st1-card{padding:8px 13px 10px}
+.start.st1:has(.st1-ages) .st1-seg{margin-top:6px}
+.start.st1:has(.st1-ages) .st1-city{margin-top:6px}
+.start.st1:has(.st1-ages) .st1-ablauf{padding:8px 13px}
+.start.st1:has(.st1-ages) .st1-sum{margin-top:2px}
+.start.st1:has(.st1-ages) .st1-fest{margin-top:2px}
+@media (max-height:850px){.st1-weg{min-height:84px}.st1-age{min-height:48px}
+  .start.st1:has(.st1-ages) .st1-weg{min-height:72px}}

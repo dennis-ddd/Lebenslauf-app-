@@ -159,38 +159,156 @@ function stMilestone(id){const m=ST_MS.find(x=>x.id===id);if(!m||stMsDone(id))re
   setTimeout(stNext,450);return true}
 function stCheck(){if(!p||!p.alive||p.prison)return;stEnsure();
   for(const m of ST_MS){if(!stMsDone(m.id)&&stCond(m.id))stMilestone(m.id)}}
-/* ---------- Startauswahl auf dem Startbildschirm ---------- */
-function stChoiceHtml(){const erw=form.a>=18,kind=form.a===0;
-  return '<section class="card sc st-choice"><div class="sh"><span class="sn">★</span><h2>Wie willst du starten?</h2></div>'+
-   '<p class="st-hook">In 60 Sekunden bist du 18 — mit Leuten, Vergangenheit und einer ersten Entscheidung.</p><p class="note st-hint">Das echte Leben — Jobs, Liebe, Geld, deine Stadt — geht mit <b>16 bis 18</b> so richtig los. Die Kindheit kannst du erleben, musst du aber nicht.</p>'+
-   '<div class="st-stufen" aria-hidden="true"><span>🧸<small>Spielzeugkiste</small></span><i>→</i><span>🎒<small>Schulranzen</small></span><i>→</i><span>📱<small>Kinderhandy</small></span><i>→</i><span>🏙️<small>Deine Stadt</small></span></div>'+
-   '<button class="st-weg haupt'+(erw?' an':'')+'" data-stweg="erwachsen" aria-pressed="'+erw+'"><b>🚀 Mit 18 starten</b><small>Direkt ins echte Leben — mit Vergangenheit, Leuten und offener Geschichte</small><em>Empfohlen</em></button>'+
-   '<button class="st-weg'+(kind?' an':'')+'" data-stweg="kindheit" aria-pressed="'+kind+'"><b>🧸 Von Anfang an</b><small>Kindheit erleben, Jahr für Jahr — von der Spielzeugkiste an</small></button>'+
-   '<button class="st-weg ruhig" data-stweg="zufall"><b>🎲 Überrasch mich</b><small>Der Zufall entscheidet, wo dein Leben beginnt</small></button>'+
-   (form.surprise?'<p class="note st-surprise">'+esc(form.surprise)+'</p>':'')+'</section>'}
+/* ---------- Start: ein Bildschirm (Optimierung Runde 2, A1–A4) ----------
+   Weg nebeneinander, Alterszeile nur unter „Von Anfang an“ (Baby/Kind/
+   Teenager — kein widersprüchliches „Erwachsen“ darunter), Wer kompakt,
+   Spielablauf als Wertzeile + Bottom-Sheet mit allen Optionen
+   unverändert, „✓ Bereit“ statt Fortschrittsleiste, „Leben starten“
+   klebt unten. Alle Defaults unverändert: form wird wie bisher in
+   renderStart (33) initialisiert, hier nur Darstellung + Verdrahtung.
+   Der Spielstand-Startbildschirm (Weiterspielen/Neues Leben) bleibt,
+   wie er ist — stMountForm greift nur beim Formular für ein neues
+   Leben (#go). Gibt es noch gar kein Leben, wird aus der Import-Karte
+   (44) ein Link in der Zeile unter „Leben starten“. */
+function stSyncWeg(){/* form.weg/form.a bleiben immer synchron */
+  if(form.weg==='kindheit'){if(![0,6,13].includes(form.a))form.a=[0,6,13].includes(form.aKind)?form.aKind:0}
+  else{form.weg='erwachsen';form.a=18}}
+function stChoiceHtml(){stSyncWeg();const erw=form.weg==='erwachsen';
+  return '<h2 class="st1-sec">Wie willst du starten?</h2><div class="st1-wegs">'+
+   '<button class="st1-weg haupt'+(erw?' an':'')+'" data-stweg="erwachsen" aria-pressed="'+erw+'"><span class="st1-chip">Empfohlen</span><b>🚀 Mit 18 starten</b><small>Mit Vergangenheit, Leuten und erster Entscheidung.</small></button>'+
+   '<button class="st1-weg'+(!erw?' an':'')+'" data-stweg="kindheit" aria-pressed="'+(!erw)+'"><b>🧸 Von Anfang an</b><small>Kindheit Jahr für Jahr erleben.</small></button></div>'+
+   /* Überrasch-Zeile nur bei „Mit 18“ (Mockup): Bei Kindheit steht
+      das Würfel-Ergebnis als Satz in der „Ab wann?“-Zeile, damit
+      auch diese Ansicht auf einen Bildschirm passt. */
+   (erw?'<button class="st1-surprise" data-stweg="zufall">'+(form.surprise?esc(form.surprise):'🎲 Überrasch mich <small>– der Zufall entscheidet</small>')+'</button>'
+     :'<h2 class="st1-sec">Ab wann?'+(form.surprise?' <small class="st1-surprise-note">'+esc(form.surprise)+'</small>':'')+'</h2><div class="st1-ages">'+
+     [[0,'🧸 Baby','ab Geburt'],[6,'🎒 Kind','ab 6 Jahren'],[13,'📱 Teenager','ab 13 Jahren']]
+     .map(([a,n,s])=>'<button class="st1-age'+(form.a===a?' an':'')+'" data-as="'+a+'" aria-pressed="'+(form.a===a)+'"><b>'+n+'</b><small>'+s+'</small></button>').join('')+'</div>')}
+function stAblaufSummary(){const ev={oft:'oft',normal:'normal',selten:'selten',aus:'aus'}[form.ev]||form.ev;
+  const wh={arm:'arm',normal:'normal',reich:'reich'}[form.wealth]||form.wealth;
+  return (+form.act===0?'∞':form.act)+' Aktionen · Tagesuhr '+(form.clock?'an':'aus')+
+   ' · Ereignisse '+ev+' · Herkunft '+wh+' · '+(form.tut?'Tutorial kurz':'Tutorial aus')}
+function stFormHtml(opts){stSyncWeg();
+  const P={g:form.g==='m'?'m':'w',st:{gl:88},skin:form.skin==null?(form.skin=R(0,4)):form.skin,
+    hair:form.hair==null?(form.hair=R(0,5)):form.hair,beard:false,bald:false,glasses:false};
+  const ag=form.a===0?1:form.a===6?8:form.a===13?15:25;
+  const dice='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg>';
+  return '<div class="st1-top"><div class="st1-ava">'+avatarSvg(ag,50,P)+'</div>'+
+   '<div class="st1-title"><h1>Lebenslauf</h1><p>'+(form.weg==='kindheit'?'Jede Entscheidung zählt.':'Ein ganzes Leben. Jede Entscheidung zählt.')+'</p></div>'+
+   '<div class="st1-ready" role="status">✓ Bereit<small>alles vorbelegt</small></div></div>'+
+   stChoiceHtml()+
+   '<section class="st1-card"><h2>Wer bist du?</h2><div class="st1-names">'+
+   '<label class="st1-f">Vorname<input type="text" id="fn" maxlength="20" value="'+esc(form.fn||'')+'"></label>'+
+   '<label class="st1-f">Nachname<input type="text" id="ln" maxlength="20" value="'+esc(form.ln||'')+'"></label>'+
+   '<button class="st1-dice" id="dice" aria-label="Zufälliger Name">'+dice+'</button></div>'+
+   '<div class="st1-seg" role="group" aria-label="Geschlecht">'+
+   [['w','Weiblich'],['m','Männlich'],['d','Divers']].map(([k,n])=>
+     '<button data-gs="'+k+'" aria-pressed="'+(form.g===k)+'" class="'+(form.g===k?'an':'')+'">'+n+'</button>').join('')+'</div>'+
+   '<label class="st1-f st1-city"><span>Deine Stadt<small>leer = Zufallsname</small></span>'+
+   '<input type="text" id="cn" maxlength="22" placeholder="z. B. Sonnenhafen" value="'+esc(form.cn||'')+'"></label></section>'+
+   '<button class="st1-ablauf" id="stAblauf" aria-haspopup="dialog"><span class="st1-chev" aria-hidden="true">⌄</span><b>⚙️ Spielablauf</b>'+
+   '<span class="st1-sum">'+esc(stAblaufSummary())+'</span>'+
+   '<span class="st1-fest">Tippen zum Ändern – gilt danach fest für dieses Leben</span></button>'+
+   '<div class="st1-spacer"></div>'+
+   '<div class="st1-bottom"><button class="st1-go" id="go">Leben starten →</button>'+
+   '<div class="st1-under"><button id="rnd">🎲 Zufälliges Leben</button>'+
+   (opts&&opts.import?'<button data-a="sl_import">Spielstand importieren</button>'
+     :opts&&opts.back?'<button id="back">‹ Zum Spielstand</button>'
+     :'<span>Spielstand bleibt auf diesem Gerät</span>')+'</div></div>'}
+/* Bottom-Sheet: alle heutigen Spielablauf-Optionen unverändert.
+   Ereignisse/Herkunft werden hier beim Wählen in je einem Satz
+   erklärt (statt hinterher im Tutorial). Rivale/Minispiele zeigen
+   die tatsächlich gespeicherten Werte (form.riv/form.mini aus O). */
+function stSheetHtml(){
+  const chips=(key,list)=>'<div class="st1-chips">'+list.map(([v,l,s])=>
+    '<button data-sk="'+key+'" data-sv="'+v+'" aria-pressed="'+(String(form[key])===String(v))+'" class="'+(String(form[key])===String(v)?'an':'')+'"><b>'+l+'</b>'+(s?'<small>'+s+'</small>':'')+'</button>').join('')+'</div>';
+  const tg=(key,l,s)=>'<button class="st1-tog'+(form[key]?' on':'')+'" data-st="'+key+'" aria-pressed="'+!!form[key]+'"><span><b>'+l+'</b><small>'+s+'</small></span><i aria-hidden="true"></i></button>';
+  const grp=(t,s)=>'<div class="st1-grp">'+t+(s?'<small>'+s+'</small>':'')+'</div>';
+  const actHint=+form.act===0?'Unbegrenzt: Nur die Tagesuhr begrenzt dich.':+form.act<=4?'Herausfordernd: Jede Entscheidung zählt.':+form.act>=12?'Entspannt: Du kannst viel ausprobieren.':'Ausgewogen, wie im Original.';
+  return '<div class="st1-sheetwrap" id="stSheetWrap"><button class="st1-dim" id="stSheetDim" aria-label="Spielablauf schließen"></button>'+
+   '<section class="st1-sheet" role="dialog" aria-modal="true" aria-label="Spielablauf"><div class="st1-grab" aria-hidden="true"></div>'+
+   '<h2>⚙️ Spielablauf</h2><p class="st1-sub">Standard ist schon gut. Was du hier wählst, gilt <b>fest für dieses Leben</b> – außer Rivale und Minispiele, die gehen später noch.</p>'+
+   '<div class="st1-scroll" id="stSheetScroll">'+
+   grp('Aktionen pro Jahr','Mehr Aktionen = mehr Leben pro Jahr. Reich wirst du durch Ausbildung und Job. '+actHint)+
+   chips('act',[[3,'3'],[4,'4'],[6,'6'],[9,'9'],[12,'12'],[18,'18'],[0,'∞']])+
+   tg('clock','Tagesuhr','Jede Aktion kostet Zeit. Um 3 Uhr nachts ist der Tag vorbei.')+
+   grp('Zufallsereignisse','Krankheiten, Glücksfälle, Streit oder Überraschungen – so viel Zufall kommt ins Leben.')+
+   chips('ev',[['oft','Oft'],['normal','Normal'],['selten','Selten'],['aus','Aus']])+
+   tg('big','Großereignisse','Seltene Eilmeldungen: Lottogewinn, Quizshow, Hochwasser …')+
+   tg('riv','Rivale','Eine Person aus der Schulzeit fordert dich heraus')+
+   grp('Herkunft','Startgeld und erste Chancen.')+
+   chips('wealth',[['arm','Arm','kein Taschengeld'],['normal','Normal','Durchschnitt'],['reich','Reich','40.000 € mit 18']])+
+   grp('Minispiele','Schichten und Co. als Minispiel – später in den Einstellungen änderbar.')+
+   chips('mini',[['ask','Fragen'],['play','Immer spielen'],['skip','Überspringen']])+
+   tg('sb','Sandbox','1 Million € Startgeld und du stirbst nicht')+
+   tg('tut','Tutorial kurz + App-Tipps',(form.weg==='kindheit'?'6':'8')+' Schritte, Rest als Tipp beim ersten Öffnen.')+
+   '</div><button class="st1-go st1-fertig" id="stSheetDone">Fertig – zurück zum Start</button></section></div>'}
+function stKeepNames(){const fn=document.getElementById('fn'),ln=document.getElementById('ln'),cn=document.getElementById('cn');
+  if(fn)form.fn=fn.value;if(ln)form.ln=ln.value;if(cn)form.cn=cn.value}
+function stOpenSheet(){stKeepNames();
+  const old=document.getElementById('stSheetWrap');if(old&&old.remove)old.remove();
+  const d=document.createElement('div');d.innerHTML=stSheetHtml();document.body.appendChild(d.firstChild);
+  const onKey=e=>{if(e.key==='Escape')close()};
+  const close=()=>{document.removeEventListener('keydown',onKey);
+    const w=document.getElementById('stSheetWrap');if(w&&w.remove)w.remove();
+    renderStart();const b=document.getElementById('stAblauf');if(b&&b.focus)b.focus()};
+  const wire=()=>{const wrap=document.getElementById('stSheetWrap');if(!wrap)return;
+    const refresh=()=>{const sc=document.getElementById('stSheetScroll'),y=sc?sc.scrollTop:0;
+      const nd=document.createElement('div');nd.innerHTML=stSheetHtml();
+      wrap.replaceWith(nd.firstChild);wire();
+      const nsc=document.getElementById('stSheetScroll');if(nsc)nsc.scrollTop=y};
+    wrap.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const v=b.dataset.sv;
+      form[b.dataset.sk]=isNaN(+v)?v:+v;refresh()});
+    wrap.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{
+      form[b.dataset.st]=!form[b.dataset.st];refresh()});
+    const done=document.getElementById('stSheetDone'),dim=document.getElementById('stSheetDim');
+    if(done)done.onclick=close;if(dim)dim.onclick=close};
+  document.addEventListener('keydown',onKey);wire();
+  const done=document.getElementById('stSheetDone');if(done&&done.focus)done.focus()}
+function stMountForm(){const app=document.getElementById('app');
+  if(!app||!app.querySelector)return false;
+  const start=app.querySelector('.start');
+  if(!start||!app.querySelector('#go'))return false;
+  if(start.querySelector('.st1-top'))return true;
+  const opts={back:!!document.getElementById('back'),
+    import:!document.getElementById('back')&&!!start.querySelector('[data-a="sl_import"]')};
+  start.classList.add('st1');start.classList.remove('marke-start');
+  start.innerHTML=stFormHtml(opts);
+  const re=()=>{stKeepNames();renderStart()};
+  start.querySelectorAll('[data-stweg]').forEach(b=>b.onclick=()=>{stKeepNames();
+    const weg=b.dataset.stweg;
+    if(weg==='zufall'){const erw=Math.random()<.5;
+      form.weg=erw?'erwachsen':'kindheit';form.a=erw?18:0;if(!erw)form.aKind=0;
+      form.surprise=erw?'🎲 Überraschung: Du startest mit 18 — direkt ins echte Leben!':'🎲 Überraschung: Du startest von Anfang an — Kindheit erleben!'}
+    else{form.weg=weg;form.surprise=null;stSyncWeg()}
+    renderStart()});
+  start.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{
+    form.a=+b.dataset.as;form.aKind=form.a;re()});
+  start.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>{form.g=b.dataset.gs;re()});
+  const dice=document.getElementById('dice');
+  if(dice)dice.onclick=()=>{stKeepNames();
+    form.fn=pick(form.g==='m'?MN:form.g==='w'?FN:FN.concat(MN));form.ln=pick(LN);
+    form.skin=R(0,4);form.hair=R(0,5);renderStart()};
+  const back=document.getElementById('back');
+  if(back)back.onclick=()=>{form.neu=false;
+    try{if(typeof slWantNew!=='undefined')slWantNew=0}catch(e){}
+    renderStart();window.scrollTo(0,0)};
+  const ab=document.getElementById('stAblauf');
+  if(ab)ab.onclick=()=>stOpenSheet();
+  /* Start-Logik unverändert aus renderStart (33) übernommen */
+  const startLife=(fn,ln,g,a)=>{form.neu=false;O.tut=!!form.tut;O.spotTut=!!form.tut;
+    O.rival=!!form.riv;O.mini=form.mini;saveO();newLife(fn,ln,g,a,!!form.sb);applyCfg(form);
+    if((form.cn||'').trim()){p.cityN=form.cn.trim().slice(0,22);p.cityNS=p.seed;save()}
+    if(form.tut)setTimeout(()=>showTut(0),350);
+    if(p.skin!=null&&form.skin!=null){p.skin=form.skin;p.hair=form.hair;save();render()}};
+  const go=document.getElementById('go');
+  if(go)go.onclick=()=>{stKeepNames();stSyncWeg();
+    startLife((form.fn||'').trim()||'Lena',(form.ln||'').trim()||'Krüger',form.g,form.a)};
+  const rnd=document.getElementById('rnd');
+  if(rnd)rnd.onclick=()=>{const g=pick(['w','m']);form.skin=null;
+    startLife(pick(g==='m'?MN:FN),pick(LN),g,pick([0,6,13,18]))};
+  return true}
 if(typeof form!=='undefined'&&form.weg==null){form.weg='erwachsen';form.a=18}
-{const _rs=renderStart;renderStart=function(){const r=_rs.apply(this,arguments);
-  try{const app=document.getElementById('app');if(!app||!app.querySelector)return r;
-    if(!app.querySelector('#go')||app.querySelector('.st-choice'))return r;
-    const d=document.createElement('div');d.innerHTML=stChoiceHtml();
-    const card=d.firstChild,first=app.querySelector('.card.sc');
-    if(first&&first.parentNode)first.parentNode.insertBefore(card,first);
-    else{const s=app.querySelector('.start');if(s)s.appendChild(card)}
-    card.querySelectorAll('[data-stweg]').forEach(b=>b.onclick=()=>{
-      const fn=document.getElementById('fn'),ln=document.getElementById('ln'),cn=document.getElementById('cn');
-      if(fn)form.fn=fn.value;if(ln)form.ln=ln.value;if(cn)form.cn=cn.value;
-      const weg=b.dataset.stweg;
-      if(weg==='zufall'){const erw=Math.random()<.5;form.weg=erw?'erwachsen':'kindheit';form.a=erw?18:0;
-        form.surprise=erw?'🎲 Überraschung: Du startest mit 18 — direkt ins echte Leben!':'🎲 Überraschung: Du startest von Anfang an — Kindheit erleben!'}
-      else{form.weg=weg;form.a=weg==='erwachsen'?18:0;form.surprise=null}
-      renderStart();
-      /* Kein Sprung zum Seitenanfang und nicht ans Ende: Scroll-Position
-         bleibt (51), nur sanft zur nächsten Auswahlkarte führen. */
-      const next=document.querySelector('.card.sc:not(.st-choice)');
-      if(next&&next.scrollIntoView)setTimeout(()=>next.scrollIntoView({behavior:'smooth',block:'start'}),60);
-    })}
-  catch(e){errLog(e,'start-choice')}
-  return r}}
 /* ---------- Hooks ---------- */
 HOOK.on('life',()=>{try{if(!p)return;stEnsure();
   if(p.age===18&&(p.gen||1)<=1){stSeedPast();stFlashback()}

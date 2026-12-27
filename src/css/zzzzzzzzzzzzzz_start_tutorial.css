@@ -1,9 +1,4 @@
-/* Start ohne Sprung, Stadt-Mini-Tutorial, Ausbildung auf dem Handy */
-.ls2-progress{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 11px;margin:10px 0;border-radius:16px;background:rgba(20,16,32,.88);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
-.ls2-progress span{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;opacity:.72}
-.ls2-progress span i{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.16);font-style:normal}
-.ls2-progress span.done{opacity:1;color:#8ef0b3}.ls2-progress span.done i{background:#2f9e5f;color:#fff}
-.ls2-progress b{margin-left:auto;font-size:11px}
+/* Tutorial-Karte + Ausbildung auf dem Handy (Start-Form: Start-CSS) */
 .ls2-selected{outline:3px solid #35c48d!important;outline-offset:2px;box-shadow:0 0 0 5px rgba(53,196,141,.18)}
 .ls2-tut{position:fixed;left:12px;right:12px;bottom:92px;z-index:80;display:flex;justify-content:center;pointer-events:none}
 .ls2-tut-card{pointer-events:auto;width:min(430px,100%);padding:16px;border-radius:22px;background:rgba(24,18,38,.94);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 50px rgba(0,0,0,.38)}

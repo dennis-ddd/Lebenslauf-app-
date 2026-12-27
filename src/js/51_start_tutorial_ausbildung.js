@@ -1,63 +1,37 @@
-/* ================= Start ohne Sprung · Stadt-Mini-Tutorial · Ausbildung =================
-   Dennis' Zusatz: Nach jeder Auswahl am Start nicht zum Seitenanfang
-   springen, danach kurzes Mini-Tutorial mit kleiner Stadtansicht und den
-   Gebäuden, die man anfangs braucht. Auf dem Handy Ausbildung sichtbar:
+/* ================= Start auf 1 Bildschirm · Tutorial-Einstieg · Ausbildung =================
+   Optimierung Runde 2: Start-Formular ohne Scrollen (48), danach das
+   kurze Spotlight-Tutorial (52: Erwachsene 8, Kindheit 6 Schritte).
+   Auf dem Handy Ausbildung sichtbar:
    aktuelle Qualifikation, Fortschritt, nächster Schritt, bessere Jobs.
    Alles an vorhandene Systeme angebunden (24 Orte, Bildung/Jobs, Stadt-
    Design diagonal/ruhig, erste Entscheidung v7.19). Zustand additiv in
    p.start.tutCity, alte Spielstände bekommen kein Tutorial rückwärts. */
 let ls2TutStep=0,ls2TutActive=false;
-function ls2StartSteps(){return[
-  ['Start',!!(form&&form.weg)],['Wer',!!(form&&(form.fn||form.ln))],
-  ['Wann',form&&form.a!=null],['Ablauf',true],['Los',false]]}
-function ls2StartProgressHtml(){const steps=ls2StartSteps();
-  const done=steps.filter(s=>s[1]).length;
-  return '<div class="ls2-progress" role="status" aria-label="Fortschritt der Lebensauswahl">'+
-    steps.map((s,i)=>'<span class="'+(s[1]?'done':'')+'"><i>'+(s[1]?'✓':i+1)+'</i>'+s[0]+'</span>').join('')+
-    '<b>'+done+' von '+(steps.length-1)+' gewählt</b></div>'}
-/* Startauswahl: Scroll-Position erhalten, Auswahl markieren, Fortschritt zeigen.
-   Kein window.scrollTo(0,0) nach einer Auswahl; sanft nur zur nächsten Karte,
-   wenn die Auswahl ganz oben war (Startweg) — sonst bleibt man, wo man ist. */
+/* A4: Keine Fortschrittsleiste mehr („4 von 4 gewählt“ vor jeder
+   Eingabe war unehrlich, Defaults zählen) — ehrlich: alles vorbelegt.
+   Die Pill sitzt im Kopf der kompakten Start-Form (48); diese
+   Funktion bleibt als Auskunft für Tests/Alt-Code erhalten. */
+function ls2StartProgressHtml(){
+  return '<div class="st1-ready" role="status">✓ Bereit<small>alles vorbelegt</small></div>'}
+/* Start-Formular auf einen Bildschirm bringen (48: stMountForm).
+   Der Spielstand-Startbildschirm bleibt unverändert; nur das
+   Formular für ein neues Leben wird kompakt ersetzt. Kein Sprung
+   zum Seitenanfang nach einer Auswahl: Die Form passt ohne
+   Scrollen, bei geöffneter Tastatur scrollt sie in sich und
+   „Leben starten“ klebt unten (CSS .st1-bottom). */
 {const _renderStart=renderStart;renderStart=function(){
-  let y=0,anchor=null;
-  try{const sc=document.querySelector('.start');y=(sc&&sc.scrollTop)||window.scrollY||document.documentElement.scrollTop||0;
-    const app=document.getElementById('app');
-    if(app&&app.querySelector('.st-choice'))anchor='choice'}catch(e){}
   const r=_renderStart.apply(this,arguments);
-  try{const app=document.getElementById('app');if(!app||!app.querySelector)return r;
-    const start=app.querySelector('.start');
-    if(start&&app.querySelector('#go')&&!start.querySelector('.ls2-progress')){
-      const d=document.createElement('div');d.innerHTML=ls2StartProgressHtml();
-      const choice=start.querySelector('.st-choice');
-      if(choice&&choice.parentNode)choice.parentNode.insertBefore(d.firstChild,choice);
-      else start.insertBefore(d.firstChild,start.firstChild)}
-    app.querySelectorAll('[aria-pressed="true"]').forEach(b=>b.classList.add('ls2-selected'));
-    app.querySelectorAll('[aria-pressed="false"]').forEach(b=>b.classList.remove('ls2-selected'));
-    const sc=start;if(y>0&&sc)sc.scrollTop=y;else if(y>0&&window.scrollTo)window.scrollTo(0,y);
-    if(anchor==='choice'&&y>0){
-      const next=app.querySelector('.card.sc:not(.st-choice)');
-      /* Nur sanft weiterführen, wenn man nicht schon unten bei der Auswahl ist. */
-      if(next&&next.getBoundingClientRect&&next.getBoundingClientRect().top>window.innerHeight)
-        setTimeout(()=>next.scrollIntoView({behavior:'smooth',block:'start'}),80)}
-  }catch(e){errLog(e,'ls2-start-scroll')}
+  try{if(typeof stMountForm==='function')stMountForm()}
+  catch(e){errLog(e,'ls2-start-form')}
   return r}}
-/* ---------- Mini-Tutorial: kleine Stadtansicht, wichtige Gebäude ---------- */
-function ls2TutorialSteps(){const a=p?p.age:18;
-  const S=[{id:null,ico:'🏙️',t:'Deine Stadt auf einen Blick',
-    x:'Das ist deine Stadt, ruhig und schräg von oben. Tippe später auf ein Gebäude mit Namensschild — dort passiert dein Leben.'}];
-  const add=(id,x)=>{const pl=PL[id];if(pl)S.push({id,ico:'📍',t:pl.n,x})};
-  add('home','Hier wohnst du. Zuhause ist dein Rückzugsort — und später der Weg zur eigenen Wohnung.');
-  if(a<13)add('schule','Hier lernst du. Gute Noten öffnen später Ausbildung, Studium und bessere Jobs.');
-  else if(a<18){add('bschule','Berufsschule und Ausbildung: Hier wird aus Schulabschluss ein Beruf.');
-    add('jobcenter','Hier findest du Jobs und siehst, welche Qualifikation dir noch fehlt.')}
-  else{add('jobcenter','Hier findest du Jobs. Ausbildung und Abschluss entscheiden, welche Türen offen sind.');
-    add('buero','Büropark: Arbeiten, Leistung zeigen, befördert werden — dein Geld kommt von hier.');
-    add('bank','Hansebank: Konto, Sparen und Kredit. Pass auf Schulden und Bonität auf.')}
-  add('fitness','Fitnessstudio: Form und Gesundheit. Sport hält dich fit und öffnet Vereine und Turniere.');
-  add(a<18?'park':'mall',a<18?'Stadtpark: Treffen, Joggen, Stadtfest. Hier triffst du deine Leute.':
-    'Einkaufszentrum: Handy, Kleidung und Dinge, die neue Möglichkeiten freischalten.');
-  if(a>=18)add('kiosk','Kiosk: Kleinigkeiten und Lotto. Nett, aber kein Plan fürs Leben.');
-  return S.slice(0,7)}
+/* Erst-Render kann vor dieser Hülle laufen: Formular nachträglich mounten. */
+try{setTimeout(()=>{try{if(typeof stMountForm==='function')stMountForm()}catch(e){errLog(e,'ls2-start-mount')}},0)}catch(e){}
+/* ---------- Tutorial-Einstieg (Schritte in 52) ---------- */
+/* Die Schritte selbst stehen in 52 (Erwachsene 8, Kindheit 6
+   objektneutral). Diese Auskunft bleibt für Tests/Alt-Code. */
+function ls2TutorialSteps(){
+  if(typeof spotSteps==='function')return spotSteps().map(s=>({id:null,ico:'',t:s.t,x:s.x}));
+  return []}
 function ls2TutorialDone(){if(!p)return;stEnsure();
   p.start.tutCity='done';p.start.tutPending=false;ls2TutActive=false;
   const old=document.getElementById('ls2Tut');if(old&&old.remove)old.remove();
@@ -101,9 +75,12 @@ function ls2StartTutorial(){if(!p||!p.alive||p.prison)return false;
     save()}}catch(e){errLog(e,'ls2-newlife')}
   return r}}
 {const _showTut=showTut;showTut=function(i){
-  /* Das alte 8-Schritte-Tutorial bleibt in Einstellungen abrufbar, startet
-     aber nicht mehr als Wand vor dem neuen Leben. */
+  /* B5: Das alte Dialog-Tutorial (TUT, „in den Einstellungen
+     anpassen“) wird nirgends mehr gebraucht — showTut zeigt immer
+     das Spotlight-Tutorial (52) mit denselben Texten wie die Hilfe.
+     Beim 18er-Start erst die Rückblende, dann das Tutorial. */
   if(p&&p.start&&p.start.tutPending){if(p.age!==18)ls2StartTutorial();return}
+  if(p&&p.alive&&typeof ls2ReplayTutorial==='function')return ls2ReplayTutorial();
   return _showTut.apply(this,arguments)}}
 /* ---------- Ausbildung auf dem Handy ---------- */
 function ls2AusbildungInfo(){if(!p)return null;

@@ -41,7 +41,7 @@ rule('Schulranzen Mini-Stufe ab 780px (Seite 1 passt bei 760px)',/@media \(max-h
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'+
  'global.T={applyCfg,newLife,ageUp,act,viewHome,viewEinst,CHANGES,O,FOLD,vfStage,vfWallIdx,get p(){return p},set p(v){p=v},get tab(){return tab},set tab(v){tab=v}};';eval(src);
-ok('Version 7.32 oben in CHANGES',T.CHANGES[0].v==='7.32');
+ok('Version 7.33 oben in CHANGES',T.CHANGES[0].v==='7.33');
 const life=(age)=>{T.newLife('Kim','Berger','w',age,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});return T.p};
 
 // --- Erwachsene: Homescreen wie Entwurf ---
@@ -52,7 +52,7 @@ let h=T.viewHome();
 ok('Stufe Smartphone',T.vfStage()==='phone');
 ok('Statusleiste mit Uhr/Jahr/Netz/Akku',h.includes('vfstatus')&&h.includes('vfyr')&&h.includes('5G')&&h.includes('Akku'));
 ok('Begrüßung mit Name',h.includes('hi-greet')&&h.includes('Kim')&&h.includes('hi-clock'));
-ok('Dock und Suchleiste',h.includes('hi-dock')&&h.includes('hi-search'));
+ok('Drei App-Reihen statt Dock + Suchleiste (v7.33)',!h.includes('hi-dock')&&h.includes('hi-grid')&&h.includes('hi-search'));
 T.act('hi_panel','auf');h=T.viewHome();
 ok('Panel mit Heute wichtig',h.includes('hi-panel')&&h.includes('Heute wichtig')&&h.includes('Glück')&&h.includes('Gesundheit'));
 ok('Heute-wichtig höchstens zwei Einträge (Rest über Alle)',

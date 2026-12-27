@@ -5,8 +5,10 @@
    Glück/Gesundheit/Aktionen und Weiter wie letztes Jahr/+1 Jahr.
    Spielzeugkiste, Schulranzen, Kinderhandy und Zukunft bleiben
    unverändert. Alle Apps/Ordner/Funktionen bleiben erreichbar
-   (Seite 2: Favoriten, Ordner, alle Apps, Suche, Widgets, Anordnen,
-   Hintergrund; Seite 3: Ziele/Lebenslinie). Kein Save-Eingriff. */
+   (Seite 2: Neu & installiert, Favoriten, Ordner, alle Apps, Suche,
+   Widgets, Anordnen, Hintergrund; Seite 3: Ziele/Lebenslinie).
+   v7.33: feste Plätze + Neu-Slot statt Dock, benannte Seiten-Punkte,
+   Richtungs-Wache bei der Panel-Geste. Save nur additiv (p.homeApp). */
 let hiPanel=false;
 function hiAppBtn(id,extra){
   if(!APP[id]||!visA(id))return '';
@@ -62,19 +64,27 @@ function hiPanelHtml(){
     '</section>'}
 function hiHome(){
   const fav=favApps();
-  let main=['inbox','bildung','jobs','liebe','klick','sport','bank','einst'].filter(id=>visA(id));
-  ['leben','freizeit','sport','kalender','news','post'].forEach(id=>{if(main.length<8&&visA(id)&&!main.includes(id))main.push(id)});
-  const dock=['familie','chats','stadt','post'];
-  /* v7.32: Neu installierte Apps stehen vorne auf dem Homescreen,
-     alle weiteren installierten Laden-Apps auf Wisch-Seiten danach,
-     statt nur unter Alle Apps versteckt zu sein. */
   const isNew=id=>p.appSeen&&p.appSeen[id]===0;
-  const extraApps=Object.keys(APP).filter(id=>visA(id)&&!main.includes(id)&&!dock.includes(id)&&
-    (isNew(id)||(typeof OPT!=='undefined'&&OPT[id]&&appInst(id))));
-  const ordered=[...extraApps.filter(isNew),...main,...extraApps.filter(id=>!isNew(id))];
-  const chunks=[ordered.slice(0,8)];
-  for(let i=8;i<ordered.length;i+=12)chunks.push(ordered.slice(i,i+12));
-  main=chunks[0];
+  /* v7.33 Homescreen stabil: Seite 1 hat feste Plätze. Reihen 1-2 sind die
+     festen Apps (Einstellungen immer dabei), Reihe 3 beginnt mit einem festen
+     Slot für die zuletzt installierte/neue App, dann Post/Leben/Kalender.
+     Kein Dock mehr (Familie/Chats/Stadt stehen in der unteren Leiste).
+     Der Slot verdrängt keine feste App und die App bleibt nach dem ersten
+     Öffnen an derselben Stelle — nur das Neu-Schild geht weg. p.homeApp
+     merkt sich die Slot-App additiv im Save (alte Saves: wird hier gesetzt,
+     neue App übernimmt den Slot, solange sie ungesehen ist). */
+  let main=['inbox','bildung','jobs','liebe','klick','sport','bank','einst'].filter(id=>visA(id));
+  ['freizeit','shop','tagebuch','erfolge','news'].forEach(id=>{if(main.length<8&&visA(id)&&!main.includes(id))main.push(id)});
+  const row3=['post','leben','kalender'].filter(id=>visA(id)&&!main.includes(id));
+  ['freizeit','shop','tagebuch','erfolge'].forEach(id=>{if(row3.length<3&&visA(id)&&!main.includes(id)&&!row3.includes(id))row3.push(id)});
+  const fixed=[...main,...row3],barApps=['familie','chats','stadt'];
+  const candidates=Object.keys(APP).filter(id=>visA(id)&&!fixed.includes(id)&&!barApps.includes(id)&&
+    (isNew(id)||(typeof OPT!=='undefined'&&OPT[id]&&appInst(id))||id===p.homeApp));
+  const unseen=candidates.filter(isNew);
+  if(unseen.length&&!unseen.includes(p.homeApp))p.homeApp=unseen[0];
+  if(!candidates.includes(p.homeApp))p.homeApp=candidates[0]||null;
+  const slot=p.homeApp||(visA('store')&&!fixed.includes('store')?'store':null);
+  const grid=[...main,...(slot?[slot]:[]),...row3];
   const h=clockOn()?Math.floor((p.clock||420)/60)%24:9;
   const greet=h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend';
   const page1='<div class="hi-waves" aria-hidden="true"></div>'+
@@ -84,32 +94,37 @@ function hiHome(){
     '<div class="hi-greet">'+greet+', '+esc(p.first)+' · '+p.age+' Jahre · '+eur(p.money)+
     (p.prison?' · Gefängnis':'')+'</div></section>'+
     '<button class="hi-search" data-a="srch"><span>Apps, Orte, Leute suchen</span><span aria-hidden="true">⌕</span></button>'+
-    '<div class="apps hi-grid">'+main.map(id=>hiAppBtn(id)).join('')+'</div>'+
-    '<div class="hi-dock" aria-label="Dock">'+dock.map(id=>hiAppBtn(id,'hi-dockapp')).join('')+'</div>';
+    '<div class="apps hi-grid" aria-label="Apps auf dem Homescreen">'+grid.map(id=>hiAppBtn(id)).join('')+'</div>';
+  /* v7.33: „Weitere Apps“ + „Alle Apps“ sind eine Seite. Installierte/neue
+     Apps stehen oben einmal, darunter Favoriten (ohne die oben gezeigten),
+     Ordner und alle übrigen Apps — keine App zweimal auf dieser Seite
+     (versteckte Suchtreffer und Widgets ausgenommen). */
+  const favShown=fav.filter(id=>!candidates.includes(id));
+  const allIds=orderedApps().map(a=>a[0]).filter(id=>visA(id)&&!candidates.includes(id));
+  if(APP.inbox&&visA('inbox')&&!candidates.includes('inbox')&&!allIds.includes('inbox'))allIds.push('inbox');
   const page2=(typeof ls2AusbildungCard==='function'?ls2AusbildungCard():'')+
-    (fav.length?'<div class="hsec">Favoriten</div><div class="apps fav">'+fav.map(uiAppBtn).join('')+'</div>':'')+
-    '<div class="hsec">Ordner</div><div class="folds">'+vfFolderBtns()+'</div>'+
-    '<div class="hsec hsx">Alle Apps<span class="hsxb">'+
-    '<button class="lnk srbtn" data-a="srch" aria-label="Suchen">'+
-    '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>'+
-    '<button class="lnk" data-a="goto" data-g="einst">Einstellungen</button></span></div>'+
-    appSearchHtml(true)+recentHtml()+homeWidgets()+vfAllApps('phone')+
-    '<div class="phb">'+btn('appedit',null,'Apps anordnen','g')+vfWallBtn('phone')+'</div>';
+    (editApps?'<div class="hsec hsx">Alle Apps</div>'+vfAllApps('phone')
+    :(candidates.length?'<div class="hsec">Neu &amp; installiert</div><div class="apps hi-grid hi-installed">'+
+        candidates.map(id=>hiAppBtn(id)).join('')+'</div>':'')+
+      (favShown.length?'<div class="hsec">Favoriten</div><div class="apps fav">'+favShown.map(uiAppBtn).join('')+'</div>':'')+
+      '<div class="hsec">Ordner</div><div class="folds">'+vfFolderBtns()+'</div>'+
+      '<div class="hsec hsx">Alle Apps<span class="hsxb">'+
+      '<button class="lnk srbtn" data-a="srch" aria-label="Suchen">'+
+      '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></span></div>'+
+      appSearchHtml(true)+homeWidgets()+
+      '<div class="apps hi-allapps">'+allIds.map(id=>hiAppBtn(id)).join('')+'</div>'+
+      '<div class="phb">'+btn('appedit',null,'Apps anordnen','g')+vfWallBtn('phone')+'</div>');
   const page3=vfExtras()||'<div class="today vftoday"><div class="tdi none"><span>Hier landen Ziele, Lebenslinie und Erinnerungen.</span></div></div>';
-  const morePages=chunks.slice(1).map((c,i)=>
-    '<div class="vf-page hi-page hi-more" data-vfpage="'+(i+1)+'">'+
-    '<div class="hi-morehead"><b>Weitere Apps</b><span>Neu installierte Apps landen auf deinem Homescreen. Wische zurück oder tippe unten auf einen Punkt.</span></div>'+
-    '<div class="apps hi-grid">'+c.map(id=>hiAppBtn(id)).join('')+'</div></div>').join('');
-  const totalPages=chunks.length+2;
+  const pageNames=['Start','Alle Apps','Ziele'];
   const dots='<div class="vf-dots hi-dots" role="tablist" aria-label="Homescreen-Seite wählen">'+
-    Array.from({length:totalPages},(_,i)=>'<button data-a="vf_page" data-g="'+i+'" aria-label="Seite '+(i+1)+' von '+totalPages+'" aria-selected="'+(i===0)+'"></button>').join('')+'</div>';
+    pageNames.map((n,i)=>'<button data-a="vf_page" data-g="'+i+'" aria-label="Seite '+(i+1)+' von 3: '+n+'" aria-selected="'+(i===0)+'"><span>'+n+'</span></button>').join('')+'</div>';
   return '<section class="phone vf vf-phone hi-phone ph'+phoneTier()+(phoneOld()?' old':'')+(curFrame()?' frm':'')+
     '" style="background:linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%);--wall:'+vfWall('phone')+(curFrame()?';--frame:'+(curFrame()[0]==='#'?'linear-gradient('+curFrame()+','+curFrame()+')':curFrame()):'')+'">'+
     vfStatus('phone')+dayBar()+
     '<div class="vf-pages" aria-label="Homescreen-Seiten, seitlich wischen für nächste Seite">'+
-    '<div class="vf-page hi-page" data-vfpage="0">'+page1+'</div>'+morePages+
-    '<div class="vf-page" data-vfpage="'+chunks.length+'">'+page2+'</div>'+
-    '<div class="vf-page" data-vfpage="'+(chunks.length+1)+'">'+page3+'</div></div>'+dots+
+    '<div class="vf-page hi-page" data-vfpage="0">'+page1+'</div>'+
+    '<div class="vf-page hi-page" data-vfpage="1">'+page2+'</div>'+
+    '<div class="vf-page" data-vfpage="2">'+page3+'</div></div>'+dots+
     vfFolderSheet()+hiPanelHtml()+'</section>'}
 {const _hiHome=viewHome;viewHome=function(){
   if(!p||!p.alive||O.homeClassic)return _hiHome.apply(this,arguments);
@@ -122,23 +137,27 @@ function hiHome(){
   return _hiAct.apply(this,arguments)}}
 /* Runterziehen öffnet, Hochziehen schließt (nur Erwachsenen-Handy). */
 try{if(document.addEventListener){
-  let hiY=null,hiFromPanel=false,hiPanelTop=0;
+  let hiY=null,hiX=null,hiFromPanel=false,hiPanelTop=0;
   document.addEventListener('touchstart',e=>{
-    const t=e.touches&&e.touches[0];if(!t||!p||tab!=='home'){hiY=null;return}
+    const t=e.touches&&e.touches[0];if(!t||!p||tab!=='home'){hiY=null;hiX=null;return}
     const phone=e.target&&e.target.closest?e.target.closest('.hi-phone'):null;
-    if(!phone){hiY=null;return}
+    if(!phone){hiY=null;hiX=null;return}
     const panel=e.target.closest?e.target.closest('.hi-panel'):null;
     hiFromPanel=!!panel;hiPanelTop=panel?panel.scrollTop:0;
     const page=e.target.closest?e.target.closest('.vf-page'):null;
     const pageScrolled=page&&page.scrollTop>2;
     hiY=(!hiPanel&&t.clientY<150&&!pageScrolled)||hiFromPanel?t.clientY:null;
+    hiX=hiY==null?null:t.clientX;
   },{passive:true});
   document.addEventListener('touchend',e=>{
     if(hiY==null)return;
-    const t=e.changedTouches&&e.changedTouches[0],y0=hiY,fromPanel=hiFromPanel,panelTop=hiPanelTop;
-    hiY=null;hiFromPanel=false;
+    const t=e.changedTouches&&e.changedTouches[0],y0=hiY,x0=hiX,fromPanel=hiFromPanel,panelTop=hiPanelTop;
+    hiY=null;hiX=null;hiFromPanel=false;
     if(!t)return;
-    const dy=t.clientY-y0;
+    const dy=t.clientY-y0,dx=x0==null?0:t.clientX-x0;
+    /* v7.33 Richtungs-Wache: Panel nur, wenn senkrecht dominiert —
+       seitliches Wischen mit Runter-Drift wechselt die Seite. */
+    if(Math.abs(dy)<=Math.abs(dx))return;
     if(!fromPanel&&!hiPanel&&dy>55)act('hi_panel','auf');
     else if(fromPanel&&hiPanel&&panelTop<=2&&dy<-55)act('hi_panel','zu');
   },{passive:true});

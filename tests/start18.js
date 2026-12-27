@@ -13,20 +13,19 @@ const root=path.join(__dirname,'..');
 const html=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const js=fs.readFileSync(path.join(root,'src/js/48_start.js'),'utf8');
 const css=fs.readFileSync(path.join(root,'src/css/zzzzzzzzzzz_start.css'),'utf8');
-ok('Start-CSS Overlay + Auswahl',css.includes('.st-ov{')&&css.includes('.st-weg.haupt')&&html.includes('.st-rbi'));
+ok('Start-CSS Overlay + Auswahl',css.includes('.st-ov{')&&css.includes('.st1-wegs')&&css.includes('.st1-sheet')&&html.includes('.st-rbi'));
 ok('Casino-Cheat erhalten',fs.readFileSync(path.join(root,'src/js/06_casino.js'),'utf8').includes('data-a="cheat"')&&html.includes('Casino Goldküste'));
 ok('Build-Listen enthalten neues Modul',fs.readFileSync(path.join(root,'build.py'),'utf8').includes("'48_start.js'"));
 
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'
  +'global.T={applyCfg,newLife,act,CHANGES,HOOK,stEnsure,stSeedPast,stCheck,stChoiceHtml,stFirstDecision,ST_MS,bzPeople,get p(){return p},set p(v){p=v},get form(){return form}};';eval(src);
-ok('Version 7.32 oben in CHANGES',T.CHANGES[0].v==='7.32');
+ok('Version oben in CHANGES',/^7\.\d+$/.test(T.CHANGES[0].v));
 ok('Standard-Start ist 18 (empfohlen)',T.form.a===18&&T.form.weg==='erwachsen');
 let h=T.stChoiceHtml();
-ok('Startauswahl: drei Wege + ehrlicher Hinweis',h.includes('Mit 18 starten')&&h.includes('Von Anfang an')
-  &&h.includes('Überrasch mich')&&h.includes('16 bis 18')&&h.includes('Empfohlen'));
-ok('Hook in 60 Sekunden',h.includes('In 60 Sekunden'));
-ok('Startauswahl: Lebensstufen gezeigt',h.includes('Spielzeugkiste')&&h.includes('Schulranzen')&&h.includes('Kinderhandy'));
+ok('Startauswahl: drei Wege nebeneinander',h.includes('Mit 18 starten')&&h.includes('Von Anfang an')
+  &&h.includes('Überrasch mich')&&h.includes('Empfohlen')&&h.includes('st1-wegs'));
+ok('Startauswahl Erwachsen ohne Alterszeile',!h.includes('data-as='));
 ok('Sechs Meilensteine definiert',T.ST_MS.length===6
   &&['smartphone','job','achtzehn','wohnung','liebe','zeitung'].every(id=>T.ST_MS.some(m=>m.id===id)));
 

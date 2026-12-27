@@ -2886,6 +2886,115 @@ body.vf-on.vf-app .appbar{background:color-mix(in srgb,var(--bg) 96%,transparent
   .st-card{padding:18px 16px 16px}.st-rb{gap:8px;margin-top:12px}}
 @media (prefers-reduced-motion:reduce){.st-ico,.st-rbi,.st-conf i{animation:none!important}.st-conf{display:none}}
 .st-hook{font-weight:800;font-size:16px;line-height:1.45;margin:2px 0 8px}.st-first{display:grid;gap:8px;margin-top:16px;text-align:left}.st-first div{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:14px;padding:10px 12px}.st-first b{display:block}.st-first small{opacity:.88;line-height:1.4}
+
+/* ===== Optimierung Runde 2 (A1–A4): Start auf einem Bildschirm =====
+   412×800/915 ohne Scrollen, alle Trefferflächen ≥44px. Bei
+   geöffneter Tastatur scrollt .start in sich, .st1-bottom klebt. */
+.start.st1{gap:8px;padding:max(12px,env(safe-area-inset-top)) 16px 10px;
+  background:linear-gradient(180deg,light-dark(#FFF6EE,#241633),light-dark(#FFD9E8,#3A1B4D) 58%,light-dark(#C4E9FF,#17112B))}
+.start.st1>*{flex:none}
+.st1-top{display:flex;align-items:center;gap:12px}
+.st1-ava{width:50px;height:50px;border-radius:50%;overflow:hidden;flex:none;
+  background:linear-gradient(145deg,#FFD27A,#F08A4B);box-shadow:0 6px 16px rgba(90,40,60,.22)}
+.st1-ava svg{width:50px;height:50px;display:block}
+.st1-title{flex:1;min-width:0}
+.st1-title h1{margin:0;font-size:25px;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+.st1-title p{margin:2px 0 0;font-size:13.5px;line-height:1.35;color:var(--muted);font-weight:600}
+.st1-ready{margin-left:auto;flex:none;text-align:center;line-height:1.25;font-size:12px;font-weight:900;
+  background:light-dark(#E7F7EE,#123B28);color:light-dark(#116B3A,#8EF0B3);
+  border:1.5px solid light-dark(#9FD8B6,#2F9E5F);border-radius:99px;padding:6px 10px}
+.st1-ready small{display:block;font-size:11px;font-weight:800}
+.st1-sec{margin:2px 0 0;font-size:15px;line-height:1.3;color:var(--ink)}
+.st1-wegs{display:grid;grid-template-columns:1.25fr 1fr;gap:10px}
+.st1-weg{text-align:left;background:var(--card);color:var(--ink);border:2px solid var(--line);
+  border-radius:18px;padding:10px 12px;min-height:92px;box-shadow:0 6px 16px rgba(60,30,60,.10)}
+.st1-weg b{display:block;font-size:16.5px;line-height:1.25;margin:3px 0 4px}
+.st1-weg small{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;font-weight:600}
+.st1-weg.an{border-color:#E94F7A;outline:3px solid rgba(233,79,122,.25)}
+.st1-chip{display:inline-block;background:#FFE1EC;color:#8A1440;border-radius:99px;
+  padding:2px 9px;font-size:10.5px;font-weight:900;letter-spacing:.05em;text-transform:uppercase}
+.st1-surprise{width:100%;min-height:46px;background:light-dark(rgba(255,255,255,.72),rgba(255,255,255,.08));
+  border:1.5px dashed light-dark(#B7A8CC,#5B4B7A);border-radius:14px;font-weight:800;color:var(--ink);padding:6px 10px}
+.st1-surprise small{font-weight:600;color:var(--muted)}
+.st1-ages{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.st1-age{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;
+  min-height:52px;padding:6px 4px}
+.st1-age b{display:block;font-size:15px;line-height:1.25}
+.st1-age small{color:var(--muted);font-size:11.5px;font-weight:600}
+.st1-age.an{border-color:#E94F7A;outline:3px solid rgba(233,79,122,.25)}
+.st1-card{background:var(--card);border-radius:18px;padding:10px 13px 12px;box-shadow:0 6px 16px rgba(60,30,60,.10)}
+.st1-card h2{margin:0 0 6px;font-size:15px;line-height:1.3}
+.st1-names{display:grid;grid-template-columns:1fr 1fr 44px;gap:9px;align-items:end}
+.st1-f{font-size:11.5px;font-weight:800;color:var(--muted);display:block}
+.st1-f input{width:100%;margin-top:3px;border:1.5px solid var(--line);border-radius:12px;
+  padding:10px;font:inherit;font-size:16px;color:var(--ink);background:var(--card);min-height:44px}
+.st1-dice{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--line);
+  background:light-dark(#FFF8F2,#262331);display:grid;place-items:center;color:var(--ink)}
+.st1-seg{display:grid;grid-template-columns:repeat(3,1fr);background:light-dark(#F1EAF8,#262331);
+  border-radius:13px;padding:4px;margin-top:8px}
+.st1-seg button{border:0;background:transparent;border-radius:10px;min-height:44px;
+  font-weight:800;color:var(--muted)}
+.st1-seg button.an{background:var(--card);color:light-dark(#8A1440,#FF9DB8);box-shadow:0 3px 9px rgba(60,30,60,.14)}
+.st1-city{margin-top:8px;display:grid;grid-template-columns:118px 1fr;align-items:center;gap:9px}
+.st1-city span small{display:block;font-weight:600}
+.st1-city input{margin-top:0}
+.st1-ablauf{width:100%;text-align:left;background:var(--card);color:var(--ink);
+  border:2px solid var(--line);border-radius:18px;padding:10px 13px;box-shadow:0 6px 16px rgba(60,30,60,.10)}
+.st1-ablauf b{font-size:15px}
+.st1-chev{float:right;font-size:20px;color:var(--muted);line-height:1}
+.st1-sum{display:block;margin-top:4px;font-size:12.5px;line-height:1.45;color:var(--muted);font-weight:700}
+.st1-fest{display:block;margin-top:4px;font-size:12px;line-height:1.35;color:light-dark(#8A1440,#FF9DB8);font-weight:800}
+.st1-spacer{flex:1 1 auto!important;min-height:2px}
+.st1-bottom{position:sticky;bottom:0;padding-bottom:max(2px,env(safe-area-inset-bottom))}
+.st1-go{background:linear-gradient(90deg,#D81B60,#E65100);color:#fff;border:0;width:100%;
+  min-height:56px;border-radius:17px;font-size:18px;font-weight:900;box-shadow:0 10px 24px rgba(200,40,80,.35)}
+.st1-under{display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin-top:2px;font-size:12.5px;color:var(--muted);font-weight:600}
+.st1-under button{background:none;border:0;font-weight:800;color:light-dark(#8A1440,#FF9DB8);
+  min-height:44px;padding:0 4px;text-align:left}
+.st1-under button:last-child{text-align:right}
+/* Spielablauf-Bottom-Sheet (A3): scrollt innen, „Fertig“ klebt */
+.st1-sheetwrap{position:fixed;inset:0;z-index:65;display:flex;flex-direction:column}
+.st1-dim{flex:1;border:0;background:rgba(20,14,34,.55);cursor:pointer}
+.st1-sheet{background:var(--card);color:var(--ink);border-radius:24px 24px 0 0;
+  padding:8px 16px max(14px,env(safe-area-inset-bottom));max-height:86dvh;
+  display:flex;flex-direction:column;width:min(520px,100%);margin:0 auto}
+.st1-grab{width:54px;height:6px;border-radius:99px;background:var(--line);margin:6px auto 8px;flex:none}
+.st1-sheet h2{margin:0;font-size:19px}
+.st1-sub{margin:3px 0 4px;font-size:13px;line-height:1.45;color:var(--muted)}
+.st1-scroll{overflow-y:auto;padding-right:2px;min-height:0;-webkit-overflow-scrolling:touch}
+.st1-grp{margin:13px 0 6px;font-size:13px;font-weight:900}
+.st1-grp small{display:block;font-weight:600;color:var(--muted);margin-top:2px;line-height:1.4}
+.st1-chips{display:flex;flex-wrap:wrap;gap:7px}
+.st1-chips button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);
+  border-radius:99px;min-height:46px;padding:4px 16px;font-weight:800}
+.st1-chips button small{display:block;font-size:11px;font-weight:700;opacity:.85}
+.st1-chips button.an{background:#E94F7A;border-color:#E94F7A;color:#fff}
+.st1-tog{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+  background:light-dark(#FAF7FD,#211E2C);border:1.5px solid var(--line);border-radius:14px;
+  padding:10px 12px;min-height:56px;margin-top:7px;color:var(--ink)}
+.st1-tog b{font-size:14.5px}
+.st1-tog small{display:block;color:var(--muted);line-height:1.35}
+.st1-tog i{margin-left:auto;flex:none;width:52px;height:30px;border-radius:99px;
+  background:light-dark(#CFC4DE,#3A3648);position:relative}
+.st1-tog i:after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff}
+.st1-tog.on i{background:#12A150}.st1-tog.on i:after{left:25px}
+.st1-fertig{flex:none;margin-top:12px}
+@media (min-height:880px){.start.st1{gap:13px}.st1-weg{min-height:112px}
+  .st1-card{padding:14px}.st1-ablauf{padding:14px 13px}}
+.st1-surprise-note{font-size:12px;font-weight:800;color:light-dark(#8A1440,#FF9DB8)}
+/* Kindheit-Ansicht (mit Alterszeile) kompakter, damit sie bei
+   412×800 ebenfalls ohne Scrollen passt */
+.start.st1:has(.st1-ages){gap:6px}
+.start.st1:has(.st1-ages) .st1-weg{min-height:76px;padding:8px 12px}
+.start.st1:has(.st1-ages) .st1-card{padding:8px 13px 10px}
+.start.st1:has(.st1-ages) .st1-seg{margin-top:6px}
+.start.st1:has(.st1-ages) .st1-city{margin-top:6px}
+.start.st1:has(.st1-ages) .st1-ablauf{padding:8px 13px}
+.start.st1:has(.st1-ages) .st1-sum{margin-top:2px}
+.start.st1:has(.st1-ages) .st1-fest{margin-top:2px}
+@media (max-height:850px){.st1-weg{min-height:84px}.st1-age{min-height:48px}
+  .start.st1:has(.st1-ages) .st1-weg{min-height:72px}}
 /* Stadt-Design v7.18: Sonnenuntergang-Miniatur, ruhige Schilder, klare UI.
    Übersicht durch Gestaltung: Stadt groß, nur wichtige Schilder, keine
    doppelten Wetter-/Zeit-Chips, Kompass/Minikarte nur in der 2D-Übersicht. */
@@ -2947,12 +3056,7 @@ body.cityfull #city{position:fixed!important;inset:0!important;height:auto!impor
 .ls-dist b{display:block;font-size:13px}.ls-dist span{display:block;font-weight:800;font-size:12px}
 .ls-dist small{display:block;color:var(--muted);font-size:11px;line-height:1.3;overflow-wrap:anywhere}
 @media(max-width:380px){.ls-districts{grid-template-columns:1fr}}
-/* Start ohne Sprung, Stadt-Mini-Tutorial, Ausbildung auf dem Handy */
-.ls2-progress{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 11px;margin:10px 0;border-radius:16px;background:rgba(20,16,32,.88);color:#fff;border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px)}
-.ls2-progress span{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;opacity:.72}
-.ls2-progress span i{display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:rgba(255,255,255,.16);font-style:normal}
-.ls2-progress span.done{opacity:1;color:#8ef0b3}.ls2-progress span.done i{background:#2f9e5f;color:#fff}
-.ls2-progress b{margin-left:auto;font-size:11px}
+/* Tutorial-Karte + Ausbildung auf dem Handy (Start-Form: Start-CSS) */
 .ls2-selected{outline:3px solid #35c48d!important;outline-offset:2px;box-shadow:0 0 0 5px rgba(53,196,141,.18)}
 .ls2-tut{position:fixed;left:12px;right:12px;bottom:92px;z-index:80;display:flex;justify-content:center;pointer-events:none}
 .ls2-tut-card{pointer-events:auto;width:min(430px,100%);padding:16px;border-radius:22px;background:rgba(24,18,38,.94);color:#fff;border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 50px rgba(0,0,0,.38)}
@@ -2969,18 +3073,20 @@ body.cityfull #city{position:fixed!important;inset:0!important;height:auto!impor
 .ls2-ausbildung p{margin:6px 0;font-size:13px;line-height:1.4}
 .ls2-open{font-weight:800}.ls2-jobs{opacity:.92}
 .kidw .ls2-ausbildung{background:rgba(255,248,235,.92);color:#2b2118;border-color:rgba(180,154,94,.4)}
-/* Spotlight-Tutorial v7.24: nur ein Punkt leuchtet, Rest abgedunkelt */
-.spot-overlay{position:fixed;inset:0;z-index:70;background:rgba(8,6,18,.62);pointer-events:auto}
-.spot-on{position:relative!important;z-index:75!important;outline:3px solid #ffb347!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,179,71,.35),0 0 28px 8px rgba(255,179,71,.75)!important;border-radius:14px}
+/* Spotlight-Tutorial (8 Schritte): Ziel leuchtet, Rest abgedunkelt.
+   Keine Sperre: Die Abdunkelung lässt Tipps durch, Gebäude/Apps
+   bleiben antippbar. */
+.spot-overlay{position:fixed;inset:0;z-index:70;background:rgba(8,6,18,.62);pointer-events:none}
+.spot-on{position:relative!important;z-index:75!important;outline:3px solid #FFB347!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,179,71,.35),0 0 28px 8px rgba(255,179,71,.75)!important;border-radius:14px}
 .spot-tut{z-index:90}
+/* Schritte mit Ziel unten (Dock, +1 Jahr): Karte oben, Ziel frei */
+.spot-tut.spot-top{bottom:auto;top:max(76px,calc(env(safe-area-inset-top) + 64px))}
 .spot-card{padding:13px 15px}
 .spot-card h2{font-size:19px;margin:3px 0 4px}
 .spot-card p{font-size:14px}
 .spot-bar{height:5px;background:rgba(255,255,255,.18);border-radius:99px;margin:10px 0 9px;overflow:hidden}
-.spot-bar i{display:block;height:100%;background:#ffb347;border-radius:99px}
-.spot-lock{opacity:.32!important;filter:grayscale(1);pointer-events:none!important}
-body.spot-citylock .tbar .tbb[data-g="stadt"]{opacity:1}
-.spot-card .ls2-tut-btns{display:flex;gap:7px}.spot-card .ls2-tut-btns .btn{flex:1;padding:11px 4px;font-size:13px;white-space:nowrap}
+.spot-bar i{display:block;height:100%;background:#FFB347;border-radius:99px}
+.spot-card .ls2-tut-btns{display:flex;gap:7px}.spot-card .ls2-tut-btns .btn{flex:1;padding:11px 4px;font-size:13px;white-space:nowrap;min-height:44px}
 /* v7.25 Handy-Interface: nur Erwachsenen-Smartphone (.hi-phone) */
 .hi-phone{position:relative;overflow:hidden;color:#26303a;background:linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%)!important}
 .hi-page{position:relative;display:flex;flex-direction:column;padding:8px 20px 10px;overflow:hidden}
@@ -3228,16 +3334,54 @@ body.vf-stage-phone .appbar h2{color:#26303a!important}
 /* v7.31 Kontrast + Orte-Zustand */
 .opt-place{margin-top:10px;padding-top:10px;border-top:1px solid rgba(27,31,42,.14);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 .opt-state{margin:0;font-weight:800;color:#26304a}
-.seg button{color:#26304a}
-.seg button[aria-pressed="true"]{color:#fff;background:linear-gradient(135deg,#c2185b,#e65100)}
 .hi-search{color:#26304a;background:rgba(255,255,255,.92)}
-.hsec{color:#26304a}
 .hi-tile small{color:#dbe7ff}
 .card .note{color:#3d4a63}
-/* v7.32 Punkte sichtbar (nach app_design) */
-.hi-phone .vf-dots{display:flex!important}
-.hi-phone .vf-dots button{background:rgba(38,50,74,.45)!important}
-.hi-phone .vf-dots button[aria-selected="true"]{background:#e94f7a!important}
+
+/* v7.33 Kontrast wirksam: diese Datei lädt zuletzt, die Regeln sind aber
+   bewusst spezifischer als .phone.vf .hsec (vollbild) und
+   body.vf-stage-phone .seg.full button[aria-pressed=true] (handy_interface,
+   dort mit !important) — sonst gewinnen die alten hellen Regeln wieder.
+   .hsec dunkel auf Pastell ≈ 10:1, Weiß auf #c2185b→#bf360c ≈ 5,9–5,6:1
+   (vorher Weiß auf Rosa→Orange 2,9–2,3:1). */
+.hsec{color:#26304a}
+body.vf-stage-phone .hsec,.phone.vf.hi-phone .hsec{color:#26304a!important;text-shadow:none!important}
+.seg button{color:#26304a}
+body.vf-stage-phone .seg button{color:#26304a!important}
+.seg button[aria-pressed="true"],
+body.vf-stage-phone .seg button[aria-pressed="true"],
+body.vf-stage-phone .seg.full button[aria-pressed="true"],
+#cseg button[aria-pressed="true"]{color:#fff!important;background:linear-gradient(135deg,#c2185b,#bf360c)!important}
+.hi-date{color:#45525e}
+
+/* v7.33 Trefferflächen ≥44px: Runterziehen-Pille, Panel-Griff (120×44,
+   nicht zusammendrückbar), Panel-Zahnrad, Panel-Media-Knöpfe, Such-Lupe. */
+.hi-phone .hi-pull{min-height:44px;padding:10px 16px}
+.hi-phone .hi-search{min-height:44px}
+.hi-phone .hi-handle{width:120px;height:44px;min-height:44px;flex:0 0 auto;margin:2px auto 0}
+.hi-phone .hi-handle:after{top:19px}
+.hi-phone .hi-pgear{min-width:44px;min-height:44px;display:grid;place-items:center}
+.hi-phone .hi-media button{min-height:44px}
+.hi-phone .hsxb .srbtn{min-width:44px;min-height:44px;display:inline-grid;place-items:center}
+
+/* v7.33 Seiten-Punkte: eigener Streifen zwischen Seiten und unterer Leiste
+   (nicht mehr absolut über dem Dock), 44px hoch, mit Namen Start/Alle
+   Apps/Ziele. Sichtpunkt klein, Trefferfläche der ganze Knopf. */
+.phone.vf.hi-phone .vf-dots{position:static;flex:none;display:flex!important;justify-content:center;align-items:center;gap:4px;padding:2px 8px calc(2px + env(safe-area-inset-bottom));background:rgba(255,255,255,.5);backdrop-filter:blur(10px);pointer-events:auto;z-index:auto}
+.phone.vf.hi-phone .vf-dots button{width:auto!important;height:44px!important;min-width:64px;min-height:44px;padding:0 14px;border:0;border-radius:14px;background:transparent!important;box-shadow:none!important;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#26324a;font:inherit;font-size:11px;font-weight:800;line-height:1;transform:none}
+.phone.vf.hi-phone .vf-dots button:before{content:"";width:9px;height:9px;border-radius:99px;background:rgba(38,50,74,.6)}
+.phone.vf.hi-phone .vf-dots button[aria-selected="true"]{color:#b0124f;background:rgba(255,255,255,.65)!important}
+.phone.vf.hi-phone .vf-dots button[aria-selected="true"]:before{width:22px;background:#c2185b}
+
+/* v7.33 Seite 1 mit drei App-Reihen (statt Dock) + Punkte-Streifen:
+   bei Browser-Höhe (~800px) kompakter, damit alles ohne Scrollen passt. */
+@media(max-height:860px){
+ .phone.vf .hi-page{padding-top:4px}
+ .hi-clock{margin-top:10px}.hi-time{font-size:52px}
+ .hi-date{font-size:16px;margin-top:4px}.hi-greet{margin-top:6px}
+ .hi-search{margin:10px 4px 10px;padding:10px 18px}
+ .phone.vf .hi-page .hi-grid{gap:9px 12px}
+}
 </style>
 </head>
 <body>
@@ -5408,11 +5552,11 @@ function label(t,col){
   const w=Math.ceil(x.measureText(t).width)+52;c.width=w;c.height=58;x.font=F;
   const r=16;x.fillStyle='rgba(255,255,255,.95)';x.beginPath();x.moveTo(r,2);x.lineTo(w-r,2);x.quadraticCurveTo(w-2,2,w-2,r);x.lineTo(w-2,56-r);x.quadraticCurveTo(w-2,56,w-r,56);x.lineTo(r,56);x.quadraticCurveTo(2,56,2,56-r);x.lineTo(2,r);x.quadraticCurveTo(2,2,r,2);x.fill();
   x.fillStyle=hex(col);x.beginPath();x.arc(24,29,9,0,7);x.fill();x.fillStyle='#1B1F2A';x.textBaseline='middle';x.fillText(t,40,31);
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(w/58*2.3,2.3,1);s.renderOrder=10;return s}
+  const s=new THREE.Sprite(keep(new THREE.SpriteMaterial({map:keep(new THREE.CanvasTexture(c)),depthTest:false})));s.scale.set(w/58*2.3,2.3,1);s.renderOrder=10;return s}
 function initThree(){
   if(G)return true;if(!window.THREE){loadThree();return false}if(!glOK())return false;
   try{const qn=gfxQ(),q=GQ[qn],r=new THREE.WebGLRenderer({antialias:q.aa,powerPreference:qn==='low'?'low-power':'default'});r.setPixelRatio(Math.min(q.pr,window.devicePixelRatio||1));
-    if(q.sh){r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap}
+    if(q.sh){r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true}
     G={r,qn,q,cam:new THREE.PerspectiveCamera(45,1,1,q.far),tgt:new THREE.Vector3(),dist:142,yaw:.78,el:.62,distGoal:null,yawGoal:null,elGoal:.62,goal:null,ptr:new Map(),down:null,pick:[],pm:{},cars:[],seed:null,key:null,run:false,ray:new THREE.Raycaster(),mats:{},nk:0,uni:{night:{value:0},time:{value:0}},disp:[],fps:{n:0,t:0}};
     bindPointers(r.domElement);G.ro=new ResizeObserver(sizeThree);return true}catch(e){G=null;return false}
 }
@@ -5519,20 +5663,20 @@ function buildScene(){
   G.lampM=keep(new THREE.MeshBasicMaterial({color:0xffffff}));
   const MAT={wall:facadeMat2(),glow:G.lampM,lhead:G.lampM,ao:keep(new THREE.MeshBasicMaterial({map:aoTex(),transparent:true,depthWrite:false,color:0xffffff})),lglow:G.glowM};
   const lam=keep(new THREE.MeshLambertMaterial({color:0xffffff}));
-  Object.keys(PO).forEach(k=>{const A=PO[k],gm=GEO[k]?null:bldGeoMat(k),geo=k==='wall'?GEO.wall:(GEO[k]||(gm&&gm[0])),m=MAT[k]||(gm&&gm[1])||lam;if(!geo)return;const im=new THREE.InstancedMesh(geo,m,A.length);
+  Object.keys(PO).forEach(k=>{const A=PO[k],gm=GEO[k]?null:bldGeoMat(k),geo=k==='wall'?GEO.wall:(GEO[k]||(gm&&gm[0])),m=MAT[k]||(gm&&gm[1])||lam;if(!geo)return;const im=keep(new THREE.InstancedMesh(geo,m,A.length));
     if(k==='wall'){const kd=new Float32Array(A.length),md=new Float32Array(A.length);A.forEach((a,i)=>{kd[i]=a[8];md[i]=a[9]});geo.setAttribute('aKind',new THREE.InstancedBufferAttribute(kd,1));geo.setAttribute('aMat',new THREE.InstancedBufferAttribute(md,1))}
     A.forEach((a,i)=>{o.position.set(a[0],a[1],a[2]);o.rotation.set(k==='ao'||k==='lglow'?-Math.PI/2:a[10],a[7],0);if(k==='ao'||k==='lglow')o.rotation.set(-Math.PI/2,0,0);o.scale.set(a[3],k==='ao'?a[5]:a[4],k==='ao'?1:a[5]);if(k==='lglow'||k==='lpole'||k==='car')o.scale.set(1,1,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);if(k!=='lglow'&&k!=='ao')im.setColorAt(i,col.setHex(a[6]))});
     if(im.instanceColor)im.instanceColor.needsUpdate=true;if(q.sh&&(gm?gm[2]:!['mark','glow','ao','lglow','lpole','lhead'].includes(k))){im.castShadow=true;im.receiveShadow=true}else if(q.sh&&gm)im.receiveShadow=true;
     if(k==='ao'||k==='lglow'||k==='mark')im.renderOrder=1;root.add(im);G.im[k]=im;if(k==='glow')G.glowIM=im});
   // Autos (bewegt, instanziert)
   {const n=q.cars,CC=[0xE4572E,0x2B59C3,0xF2C14E,0xF4F4F4,0x3BB273,0x7768AE,0x222831,0x8E9AAF,0xB23A48],lanes=lines.filter(l=>Math.abs(l)<half-1||true);
-    G.carB=new THREE.InstancedMesh(GEO.car,lam,n);G.carC=new THREE.InstancedMesh(keep(new THREE.BoxGeometry(1.2,.5,1)),keep(new THREE.MeshLambertMaterial({color:0x9FC1DD})),n);G.carL=new THREE.InstancedMesh(GEO.box,G.lampM,n*2);
+    G.carB=keep(new THREE.InstancedMesh(GEO.car,lam,n));G.carC=keep(new THREE.InstancedMesh(keep(new THREE.BoxGeometry(1.2,.5,1)),keep(new THREE.MeshLambertMaterial({color:0x9FC1DD})),n));G.carL=keep(new THREE.InstancedMesh(GEO.box,G.lampM,n*2));
     for(let i=0;i<n;i++){G.carB.setColorAt(i,col.setHex(CC[i%CC.length]));G.carL.setColorAt(i*2,col.setHex(0xFFF3C4));G.carL.setColorAt(i*2+1,col.setHex(0xFFF3C4));const ax=i%2,dir=i%4<2?1:-1;let line=lanes[Math.floor(R()*lanes.length)];if(opt.tram&&!ax&&line===0)line=lanes[0];
       G.cars.push({ax,dir,road:line,line:line+dir*(ax?-1:1)*.95,pos:(R()-.5)*(ext-14),sp:5+R()*6,turn:0,ry:ax?(dir>0?-Math.PI/2:Math.PI/2):(dir>0?0:Math.PI)})}
     G.carB.instanceColor.needsUpdate=true;G.carL.instanceColor.needsUpdate=true;if(q.sh){G.carB.castShadow=true}root.add(G.carB,G.carC,G.carL);[G.carB,G.carC,G.carL].forEach(m=>{m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false})}
   // Fußgänger laufen um die Blöcke
   if(q.ped){const n=q.ped,SH=[0xE4572E,0x2B59C3,0xF2C14E,0x3BB273,0x7768AE,0xF4F4F4,0x222831,0xE88EB3];
-    G.pedB=new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(.2,.26,.9,6)),lam,n);G.pedH=new THREE.InstancedMesh(keep(new THREE.SphereGeometry(.2,6,5)),keep(new THREE.MeshLambertMaterial({color:0xE8C09A})),n);G.pedL=new THREE.InstancedMesh(keep(new THREE.BoxGeometry(.15,.58,.15)),lam,n*4);
+    G.pedB=keep(new THREE.InstancedMesh(keep(new THREE.CylinderGeometry(.2,.26,.9,6)),lam,n));G.pedH=keep(new THREE.InstancedMesh(keep(new THREE.SphereGeometry(.2,6,5)),keep(new THREE.MeshLambertMaterial({color:0xE8C09A})),n));G.pedL=keep(new THREE.InstancedMesh(keep(new THREE.BoxGeometry(.15,.58,.15)),lam,n*4));
     const walk=L.cells.filter(c=>c.zone!=='I'&&!c.sd);for(let i=0;i<n;i++){const c=walk[Math.floor(R()*walk.length)];G.peds.push({x:c.cx,z:c.cz,t:R()*4,sp:(.05+R()*.05)*(R()<.5?1:-1)});G.pedB.setColorAt(i,col.setHex(SH[i%SH.length]));for(let k=0;k<4;k++)G.pedL.setColorAt(i*4+k,col.setHex(k<2?0x334155:SH[i%SH.length]))}
     G.pedB.instanceColor.needsUpdate=true;G.pedL.instanceColor.needsUpdate=true;[G.pedB,G.pedH,G.pedL].forEach(m=>{m.instanceMatrix.setUsage(THREE.DynamicDrawUsage);m.frustumCulled=false});root.add(G.pedB,G.pedH,G.pedL)}
   // Boote auf dem Wasser
@@ -5546,6 +5690,7 @@ function buildScene(){
   G.pin.add(ball,cone);G.pin.visible=false;G.pin.userData.y=home.top+6.2;G.pin.position.set(home.cx,G.pin.userData.y,home.cz);root.add(G.pin);
   G.scene=s;G.tgt.set(0,0,0);G.ck=null;
   if(typeof sdYawA==='function'&&cityMode!=='2d'&&!sel){G.yaw=sdYawA(L);G.yawGoal=null;G.el=.62;G.elGoal=.62;if(!G.distGoal)G.dist=142}
+  if(G.q.sh)G.r.shadowMap.needsUpdate=true;
   highlight();pinsBuild();
 }
 function sizeThree(){if(!G)return;const cv=document.getElementById('cv');if(!cv)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;G.r.setSize(w,h);G.cam.aspect=w/h;G.cam.updateProjectionMatrix();G.ck=null}
@@ -5592,7 +5737,11 @@ function loop(t){
   if(G.yawGoal!=null){let d=G.yawGoal-G.yaw;while(d>Math.PI)d-=Math.PI*2;while(d<-Math.PI)d+=Math.PI*2;G.yaw+=d*.12;if(Math.abs(d)<.01){G.yaw=G.yawGoal;G.yawGoal=null}}
   G.el+=((G.elGoal==null?.62:G.elGoal)-G.el)*.12;
   if(typeof sdTick==='function')try{sdTick(t,dt)}catch(e){errLog(e,'sd-tick')}
-  updCam();G.sky.position.copy(G.cam.position);G.stars.position.copy(G.cam.position);G.r.render(G.scene,G.cam);
+  updCam();G.sky.position.copy(G.cam.position);G.stars.position.copy(G.cam.position);
+  /* v7.33: Schatten-Map nur jeden 6. Frame neu (Gebäude stehen, Sonne wandert
+     langsam, Auto-Schatten bleiben bei ~10 Hz aktuell) statt jeden Frame. */
+  if(G.q.sh){G.sf=((G.sf||0)+1)%6;if(!G.sf)G.r.shadowMap.needsUpdate=true}
+  G.r.render(G.scene,G.cam);
   // Pins nur neu setzen, wenn sich die Kamera bewegt hat (spart DOM-Arbeit)
   const P=G.cam.position,ck=P.x.toFixed(2)+','+P.y.toFixed(2)+','+P.z.toFixed(2)+','+G.tgt.x.toFixed(2)+','+G.tgt.z.toFixed(2);
   if(ck!==G.ck||t-(G.pt||0)>600){G.ck=ck;G.pt=t;cevProject();pinsProject()}
@@ -6796,6 +6945,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.33',t:'Optimierung Runde 2',neu:['Start auf einem Bildschirm und Tutorial in 8 klaren Schritten','Schnellerer Start: weniger Download, Wiederkehr fast ohne Daten','Homescreen stabil: neue Apps haben einen festen Platz, Einstellungen bleibt vorne, Gesten und Kontrast verbessert']},
 {v:'7.32',t:'Neue Apps auf dem Homescreen',neu:['Neu installierte Apps erscheinen jetzt vorne auf deinem Handy-Homescreen mit grünem Neu-Schild, statt nur unter Alle Apps versteckt zu sein','Wird es eng, kommen weitere installierte Apps auf die nächste Seite: einfach seitlich wischen. Die Punkte unten springen direkt zur Seite','Runterziehen öffnet weiter das Schnell-Panel, Hochziehen schließt es, und in Apps scrollst du normal weiter. Alte Spielstände laden wie bisher']},
 {v:'7.31',t:'Schneller starten, klarer spielen',neu:['Start repariert: Der Offline-Speicher installiert jetzt wirklich, die 3D-Stadt lädt erst beim Öffnen der Stadt statt bei jedem Start','Panel-„+1 Jahr“ funktioniert, nach dem Tutorial landest du auf dem Homescreen und die erste Entscheidung führt direkt zu Jobs, Chats oder Stadt','Homescreen ohne Dopplungen: Liebe und Sport vorne statt Familie und Chats doppelt, dazu lesbarere Kontraste','Stadt-Orte zeigen deinen Zustand und springen direkt in die passende App und den passenden Reiter','Kriminalität und Shoppen je ein klarer Weg statt drei Listen. Alte Spielstände laden wie bisher']},
 {v:'7.30',t:'Kleine Momente groß',neu:['Seltene Augenblicke werden jetzt eine kurze Szene statt einer Log-Zeile: erster Job, erstes Kind, Versöhnung, Wiedersehen nach Jahren, ein verratenes Geheimnis, Stadtfest mit deinen Leuten und der Abschied von den Eltern','Höchstens eine Szene pro Jahr und mindestens drei Jahre Abstand — die Entscheidung und ihre Folgen bleiben exakt dieselben wie bisher, nur größer erzählt, mit Ort und Erinnerungssatz','Immer überspringbar ohne Nachteil. In den Einstellungen unter Hilfe stellst du Selten, Öfter oder Aus ein — nur Anzeige, kein Spielwert ändert sich. Alte Spielstände laden wie bisher']},
@@ -7553,7 +7703,11 @@ function applyNames(txt){const S={};let cur=null;txt.split(/\r?\n/).forEach(l=>{
   (S['gebäude in der stadt']||[]).forEach(l=>{const [k,v]=l.split('=').map(x=>x.trim());if(PL[k]&&v)PL[k].n=v});
   (S['läden']||[]).forEach(l=>{const [k,v]=l.split('=').map(x=>x.trim());if(FR[k]&&v)FR[k].n=v});
   (S['parteien']||[]).forEach((l,i)=>{const [n,d]=l.split('|').map(x=>x.trim());if(PARTIES[i]&&n){PARTIES[i][0]=n;if(d)PARTIES[i][2]=d}})}
-try{if(typeof fetch==='function'&&location&&location.protocol.startsWith('http'))fetch('inhalte/namen.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{if(t&&!t.trimStart().startsWith('<')){applyNames(t);if(p)render();else if(typeof renderStart==='function'&&document.getElementById('app'))renderStart()}}).catch(()=>{})}catch(e){errLog(e)}
+/* v7.33: Namen nur übernehmen, kein zweites render()/renderStart() danach —
+   die sichtbare Seite bleibt stehen (Start-Formular behält Eingaben), neue
+   Namen gelten ab der nächsten Erzeugung/Anzeige. Der SW liefert die Datei
+   cache-first, sie ändert sich nur mit neuer SW-VERSION. */
+try{if(typeof fetch==='function'&&location&&location.protocol.startsWith('http'))fetch('inhalte/namen.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{if(t&&!t.trimStart().startsWith('<'))applyNames(t)}).catch(()=>{})}catch(e){errLog(e)}
 /* ================= Stadt bei Nacht: Licht nach Spieluhr, Karten-Pins mit Namen und Personen ================= */
 const NIGHTC=new (typeof THREE!=='undefined'?THREE.Color:function(){})(0x6E63C9);
 function cityHour(){if(p&&clockOn())return ((p.clock==null?DAYSTART:p.clock)/60)%24;return null}
@@ -17274,38 +17428,156 @@ function stMilestone(id){const m=ST_MS.find(x=>x.id===id);if(!m||stMsDone(id))re
   setTimeout(stNext,450);return true}
 function stCheck(){if(!p||!p.alive||p.prison)return;stEnsure();
   for(const m of ST_MS){if(!stMsDone(m.id)&&stCond(m.id))stMilestone(m.id)}}
-/* ---------- Startauswahl auf dem Startbildschirm ---------- */
-function stChoiceHtml(){const erw=form.a>=18,kind=form.a===0;
-  return '<section class="card sc st-choice"><div class="sh"><span class="sn">★</span><h2>Wie willst du starten?</h2></div>'+
-   '<p class="st-hook">In 60 Sekunden bist du 18 — mit Leuten, Vergangenheit und einer ersten Entscheidung.</p><p class="note st-hint">Das echte Leben — Jobs, Liebe, Geld, deine Stadt — geht mit <b>16 bis 18</b> so richtig los. Die Kindheit kannst du erleben, musst du aber nicht.</p>'+
-   '<div class="st-stufen" aria-hidden="true"><span>🧸<small>Spielzeugkiste</small></span><i>→</i><span>🎒<small>Schulranzen</small></span><i>→</i><span>📱<small>Kinderhandy</small></span><i>→</i><span>🏙️<small>Deine Stadt</small></span></div>'+
-   '<button class="st-weg haupt'+(erw?' an':'')+'" data-stweg="erwachsen" aria-pressed="'+erw+'"><b>🚀 Mit 18 starten</b><small>Direkt ins echte Leben — mit Vergangenheit, Leuten und offener Geschichte</small><em>Empfohlen</em></button>'+
-   '<button class="st-weg'+(kind?' an':'')+'" data-stweg="kindheit" aria-pressed="'+kind+'"><b>🧸 Von Anfang an</b><small>Kindheit erleben, Jahr für Jahr — von der Spielzeugkiste an</small></button>'+
-   '<button class="st-weg ruhig" data-stweg="zufall"><b>🎲 Überrasch mich</b><small>Der Zufall entscheidet, wo dein Leben beginnt</small></button>'+
-   (form.surprise?'<p class="note st-surprise">'+esc(form.surprise)+'</p>':'')+'</section>'}
+/* ---------- Start: ein Bildschirm (Optimierung Runde 2, A1–A4) ----------
+   Weg nebeneinander, Alterszeile nur unter „Von Anfang an“ (Baby/Kind/
+   Teenager — kein widersprüchliches „Erwachsen“ darunter), Wer kompakt,
+   Spielablauf als Wertzeile + Bottom-Sheet mit allen Optionen
+   unverändert, „✓ Bereit“ statt Fortschrittsleiste, „Leben starten“
+   klebt unten. Alle Defaults unverändert: form wird wie bisher in
+   renderStart (33) initialisiert, hier nur Darstellung + Verdrahtung.
+   Der Spielstand-Startbildschirm (Weiterspielen/Neues Leben) bleibt,
+   wie er ist — stMountForm greift nur beim Formular für ein neues
+   Leben (#go). Gibt es noch gar kein Leben, wird aus der Import-Karte
+   (44) ein Link in der Zeile unter „Leben starten“. */
+function stSyncWeg(){/* form.weg/form.a bleiben immer synchron */
+  if(form.weg==='kindheit'){if(![0,6,13].includes(form.a))form.a=[0,6,13].includes(form.aKind)?form.aKind:0}
+  else{form.weg='erwachsen';form.a=18}}
+function stChoiceHtml(){stSyncWeg();const erw=form.weg==='erwachsen';
+  return '<h2 class="st1-sec">Wie willst du starten?</h2><div class="st1-wegs">'+
+   '<button class="st1-weg haupt'+(erw?' an':'')+'" data-stweg="erwachsen" aria-pressed="'+erw+'"><span class="st1-chip">Empfohlen</span><b>🚀 Mit 18 starten</b><small>Mit Vergangenheit, Leuten und erster Entscheidung.</small></button>'+
+   '<button class="st1-weg'+(!erw?' an':'')+'" data-stweg="kindheit" aria-pressed="'+(!erw)+'"><b>🧸 Von Anfang an</b><small>Kindheit Jahr für Jahr erleben.</small></button></div>'+
+   /* Überrasch-Zeile nur bei „Mit 18“ (Mockup): Bei Kindheit steht
+      das Würfel-Ergebnis als Satz in der „Ab wann?“-Zeile, damit
+      auch diese Ansicht auf einen Bildschirm passt. */
+   (erw?'<button class="st1-surprise" data-stweg="zufall">'+(form.surprise?esc(form.surprise):'🎲 Überrasch mich <small>– der Zufall entscheidet</small>')+'</button>'
+     :'<h2 class="st1-sec">Ab wann?'+(form.surprise?' <small class="st1-surprise-note">'+esc(form.surprise)+'</small>':'')+'</h2><div class="st1-ages">'+
+     [[0,'🧸 Baby','ab Geburt'],[6,'🎒 Kind','ab 6 Jahren'],[13,'📱 Teenager','ab 13 Jahren']]
+     .map(([a,n,s])=>'<button class="st1-age'+(form.a===a?' an':'')+'" data-as="'+a+'" aria-pressed="'+(form.a===a)+'"><b>'+n+'</b><small>'+s+'</small></button>').join('')+'</div>')}
+function stAblaufSummary(){const ev={oft:'oft',normal:'normal',selten:'selten',aus:'aus'}[form.ev]||form.ev;
+  const wh={arm:'arm',normal:'normal',reich:'reich'}[form.wealth]||form.wealth;
+  return (+form.act===0?'∞':form.act)+' Aktionen · Tagesuhr '+(form.clock?'an':'aus')+
+   ' · Ereignisse '+ev+' · Herkunft '+wh+' · '+(form.tut?'Tutorial kurz':'Tutorial aus')}
+function stFormHtml(opts){stSyncWeg();
+  const P={g:form.g==='m'?'m':'w',st:{gl:88},skin:form.skin==null?(form.skin=R(0,4)):form.skin,
+    hair:form.hair==null?(form.hair=R(0,5)):form.hair,beard:false,bald:false,glasses:false};
+  const ag=form.a===0?1:form.a===6?8:form.a===13?15:25;
+  const dice='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg>';
+  return '<div class="st1-top"><div class="st1-ava">'+avatarSvg(ag,50,P)+'</div>'+
+   '<div class="st1-title"><h1>Lebenslauf</h1><p>'+(form.weg==='kindheit'?'Jede Entscheidung zählt.':'Ein ganzes Leben. Jede Entscheidung zählt.')+'</p></div>'+
+   '<div class="st1-ready" role="status">✓ Bereit<small>alles vorbelegt</small></div></div>'+
+   stChoiceHtml()+
+   '<section class="st1-card"><h2>Wer bist du?</h2><div class="st1-names">'+
+   '<label class="st1-f">Vorname<input type="text" id="fn" maxlength="20" value="'+esc(form.fn||'')+'"></label>'+
+   '<label class="st1-f">Nachname<input type="text" id="ln" maxlength="20" value="'+esc(form.ln||'')+'"></label>'+
+   '<button class="st1-dice" id="dice" aria-label="Zufälliger Name">'+dice+'</button></div>'+
+   '<div class="st1-seg" role="group" aria-label="Geschlecht">'+
+   [['w','Weiblich'],['m','Männlich'],['d','Divers']].map(([k,n])=>
+     '<button data-gs="'+k+'" aria-pressed="'+(form.g===k)+'" class="'+(form.g===k?'an':'')+'">'+n+'</button>').join('')+'</div>'+
+   '<label class="st1-f st1-city"><span>Deine Stadt<small>leer = Zufallsname</small></span>'+
+   '<input type="text" id="cn" maxlength="22" placeholder="z. B. Sonnenhafen" value="'+esc(form.cn||'')+'"></label></section>'+
+   '<button class="st1-ablauf" id="stAblauf" aria-haspopup="dialog"><span class="st1-chev" aria-hidden="true">⌄</span><b>⚙️ Spielablauf</b>'+
+   '<span class="st1-sum">'+esc(stAblaufSummary())+'</span>'+
+   '<span class="st1-fest">Tippen zum Ändern – gilt danach fest für dieses Leben</span></button>'+
+   '<div class="st1-spacer"></div>'+
+   '<div class="st1-bottom"><button class="st1-go" id="go">Leben starten →</button>'+
+   '<div class="st1-under"><button id="rnd">🎲 Zufälliges Leben</button>'+
+   (opts&&opts.import?'<button data-a="sl_import">Spielstand importieren</button>'
+     :opts&&opts.back?'<button id="back">‹ Zum Spielstand</button>'
+     :'<span>Spielstand bleibt auf diesem Gerät</span>')+'</div></div>'}
+/* Bottom-Sheet: alle heutigen Spielablauf-Optionen unverändert.
+   Ereignisse/Herkunft werden hier beim Wählen in je einem Satz
+   erklärt (statt hinterher im Tutorial). Rivale/Minispiele zeigen
+   die tatsächlich gespeicherten Werte (form.riv/form.mini aus O). */
+function stSheetHtml(){
+  const chips=(key,list)=>'<div class="st1-chips">'+list.map(([v,l,s])=>
+    '<button data-sk="'+key+'" data-sv="'+v+'" aria-pressed="'+(String(form[key])===String(v))+'" class="'+(String(form[key])===String(v)?'an':'')+'"><b>'+l+'</b>'+(s?'<small>'+s+'</small>':'')+'</button>').join('')+'</div>';
+  const tg=(key,l,s)=>'<button class="st1-tog'+(form[key]?' on':'')+'" data-st="'+key+'" aria-pressed="'+!!form[key]+'"><span><b>'+l+'</b><small>'+s+'</small></span><i aria-hidden="true"></i></button>';
+  const grp=(t,s)=>'<div class="st1-grp">'+t+(s?'<small>'+s+'</small>':'')+'</div>';
+  const actHint=+form.act===0?'Unbegrenzt: Nur die Tagesuhr begrenzt dich.':+form.act<=4?'Herausfordernd: Jede Entscheidung zählt.':+form.act>=12?'Entspannt: Du kannst viel ausprobieren.':'Ausgewogen, wie im Original.';
+  return '<div class="st1-sheetwrap" id="stSheetWrap"><button class="st1-dim" id="stSheetDim" aria-label="Spielablauf schließen"></button>'+
+   '<section class="st1-sheet" role="dialog" aria-modal="true" aria-label="Spielablauf"><div class="st1-grab" aria-hidden="true"></div>'+
+   '<h2>⚙️ Spielablauf</h2><p class="st1-sub">Standard ist schon gut. Was du hier wählst, gilt <b>fest für dieses Leben</b> – außer Rivale und Minispiele, die gehen später noch.</p>'+
+   '<div class="st1-scroll" id="stSheetScroll">'+
+   grp('Aktionen pro Jahr','Mehr Aktionen = mehr Leben pro Jahr. Reich wirst du durch Ausbildung und Job. '+actHint)+
+   chips('act',[[3,'3'],[4,'4'],[6,'6'],[9,'9'],[12,'12'],[18,'18'],[0,'∞']])+
+   tg('clock','Tagesuhr','Jede Aktion kostet Zeit. Um 3 Uhr nachts ist der Tag vorbei.')+
+   grp('Zufallsereignisse','Krankheiten, Glücksfälle, Streit oder Überraschungen – so viel Zufall kommt ins Leben.')+
+   chips('ev',[['oft','Oft'],['normal','Normal'],['selten','Selten'],['aus','Aus']])+
+   tg('big','Großereignisse','Seltene Eilmeldungen: Lottogewinn, Quizshow, Hochwasser …')+
+   tg('riv','Rivale','Eine Person aus der Schulzeit fordert dich heraus')+
+   grp('Herkunft','Startgeld und erste Chancen.')+
+   chips('wealth',[['arm','Arm','kein Taschengeld'],['normal','Normal','Durchschnitt'],['reich','Reich','40.000 € mit 18']])+
+   grp('Minispiele','Schichten und Co. als Minispiel – später in den Einstellungen änderbar.')+
+   chips('mini',[['ask','Fragen'],['play','Immer spielen'],['skip','Überspringen']])+
+   tg('sb','Sandbox','1 Million € Startgeld und du stirbst nicht')+
+   tg('tut','Tutorial kurz + App-Tipps',(form.weg==='kindheit'?'6':'8')+' Schritte, Rest als Tipp beim ersten Öffnen.')+
+   '</div><button class="st1-go st1-fertig" id="stSheetDone">Fertig – zurück zum Start</button></section></div>'}
+function stKeepNames(){const fn=document.getElementById('fn'),ln=document.getElementById('ln'),cn=document.getElementById('cn');
+  if(fn)form.fn=fn.value;if(ln)form.ln=ln.value;if(cn)form.cn=cn.value}
+function stOpenSheet(){stKeepNames();
+  const old=document.getElementById('stSheetWrap');if(old&&old.remove)old.remove();
+  const d=document.createElement('div');d.innerHTML=stSheetHtml();document.body.appendChild(d.firstChild);
+  const onKey=e=>{if(e.key==='Escape')close()};
+  const close=()=>{document.removeEventListener('keydown',onKey);
+    const w=document.getElementById('stSheetWrap');if(w&&w.remove)w.remove();
+    renderStart();const b=document.getElementById('stAblauf');if(b&&b.focus)b.focus()};
+  const wire=()=>{const wrap=document.getElementById('stSheetWrap');if(!wrap)return;
+    const refresh=()=>{const sc=document.getElementById('stSheetScroll'),y=sc?sc.scrollTop:0;
+      const nd=document.createElement('div');nd.innerHTML=stSheetHtml();
+      wrap.replaceWith(nd.firstChild);wire();
+      const nsc=document.getElementById('stSheetScroll');if(nsc)nsc.scrollTop=y};
+    wrap.querySelectorAll('[data-sk]').forEach(b=>b.onclick=()=>{const v=b.dataset.sv;
+      form[b.dataset.sk]=isNaN(+v)?v:+v;refresh()});
+    wrap.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{
+      form[b.dataset.st]=!form[b.dataset.st];refresh()});
+    const done=document.getElementById('stSheetDone'),dim=document.getElementById('stSheetDim');
+    if(done)done.onclick=close;if(dim)dim.onclick=close};
+  document.addEventListener('keydown',onKey);wire();
+  const done=document.getElementById('stSheetDone');if(done&&done.focus)done.focus()}
+function stMountForm(){const app=document.getElementById('app');
+  if(!app||!app.querySelector)return false;
+  const start=app.querySelector('.start');
+  if(!start||!app.querySelector('#go'))return false;
+  if(start.querySelector('.st1-top'))return true;
+  const opts={back:!!document.getElementById('back'),
+    import:!document.getElementById('back')&&!!start.querySelector('[data-a="sl_import"]')};
+  start.classList.add('st1');start.classList.remove('marke-start');
+  start.innerHTML=stFormHtml(opts);
+  const re=()=>{stKeepNames();renderStart()};
+  start.querySelectorAll('[data-stweg]').forEach(b=>b.onclick=()=>{stKeepNames();
+    const weg=b.dataset.stweg;
+    if(weg==='zufall'){const erw=Math.random()<.5;
+      form.weg=erw?'erwachsen':'kindheit';form.a=erw?18:0;if(!erw)form.aKind=0;
+      form.surprise=erw?'🎲 Überraschung: Du startest mit 18 — direkt ins echte Leben!':'🎲 Überraschung: Du startest von Anfang an — Kindheit erleben!'}
+    else{form.weg=weg;form.surprise=null;stSyncWeg()}
+    renderStart()});
+  start.querySelectorAll('[data-as]').forEach(b=>b.onclick=()=>{
+    form.a=+b.dataset.as;form.aKind=form.a;re()});
+  start.querySelectorAll('[data-gs]').forEach(b=>b.onclick=()=>{form.g=b.dataset.gs;re()});
+  const dice=document.getElementById('dice');
+  if(dice)dice.onclick=()=>{stKeepNames();
+    form.fn=pick(form.g==='m'?MN:form.g==='w'?FN:FN.concat(MN));form.ln=pick(LN);
+    form.skin=R(0,4);form.hair=R(0,5);renderStart()};
+  const back=document.getElementById('back');
+  if(back)back.onclick=()=>{form.neu=false;
+    try{if(typeof slWantNew!=='undefined')slWantNew=0}catch(e){}
+    renderStart();window.scrollTo(0,0)};
+  const ab=document.getElementById('stAblauf');
+  if(ab)ab.onclick=()=>stOpenSheet();
+  /* Start-Logik unverändert aus renderStart (33) übernommen */
+  const startLife=(fn,ln,g,a)=>{form.neu=false;O.tut=!!form.tut;O.spotTut=!!form.tut;
+    O.rival=!!form.riv;O.mini=form.mini;saveO();newLife(fn,ln,g,a,!!form.sb);applyCfg(form);
+    if((form.cn||'').trim()){p.cityN=form.cn.trim().slice(0,22);p.cityNS=p.seed;save()}
+    if(form.tut)setTimeout(()=>showTut(0),350);
+    if(p.skin!=null&&form.skin!=null){p.skin=form.skin;p.hair=form.hair;save();render()}};
+  const go=document.getElementById('go');
+  if(go)go.onclick=()=>{stKeepNames();stSyncWeg();
+    startLife((form.fn||'').trim()||'Lena',(form.ln||'').trim()||'Krüger',form.g,form.a)};
+  const rnd=document.getElementById('rnd');
+  if(rnd)rnd.onclick=()=>{const g=pick(['w','m']);form.skin=null;
+    startLife(pick(g==='m'?MN:FN),pick(LN),g,pick([0,6,13,18]))};
+  return true}
 if(typeof form!=='undefined'&&form.weg==null){form.weg='erwachsen';form.a=18}
-{const _rs=renderStart;renderStart=function(){const r=_rs.apply(this,arguments);
-  try{const app=document.getElementById('app');if(!app||!app.querySelector)return r;
-    if(!app.querySelector('#go')||app.querySelector('.st-choice'))return r;
-    const d=document.createElement('div');d.innerHTML=stChoiceHtml();
-    const card=d.firstChild,first=app.querySelector('.card.sc');
-    if(first&&first.parentNode)first.parentNode.insertBefore(card,first);
-    else{const s=app.querySelector('.start');if(s)s.appendChild(card)}
-    card.querySelectorAll('[data-stweg]').forEach(b=>b.onclick=()=>{
-      const fn=document.getElementById('fn'),ln=document.getElementById('ln'),cn=document.getElementById('cn');
-      if(fn)form.fn=fn.value;if(ln)form.ln=ln.value;if(cn)form.cn=cn.value;
-      const weg=b.dataset.stweg;
-      if(weg==='zufall'){const erw=Math.random()<.5;form.weg=erw?'erwachsen':'kindheit';form.a=erw?18:0;
-        form.surprise=erw?'🎲 Überraschung: Du startest mit 18 — direkt ins echte Leben!':'🎲 Überraschung: Du startest von Anfang an — Kindheit erleben!'}
-      else{form.weg=weg;form.a=weg==='erwachsen'?18:0;form.surprise=null}
-      renderStart();
-      /* Kein Sprung zum Seitenanfang und nicht ans Ende: Scroll-Position
-         bleibt (51), nur sanft zur nächsten Auswahlkarte führen. */
-      const next=document.querySelector('.card.sc:not(.st-choice)');
-      if(next&&next.scrollIntoView)setTimeout(()=>next.scrollIntoView({behavior:'smooth',block:'start'}),60);
-    })}
-  catch(e){errLog(e,'start-choice')}
-  return r}}
 /* ---------- Hooks ---------- */
 HOOK.on('life',()=>{try{if(!p)return;stEnsure();
   if(p.age===18&&(p.gen||1)<=1){stSeedPast();stFlashback()}
@@ -17917,66 +18189,40 @@ try{if(typeof window!=='undefined')window.__leuteStadt={
   grudge:id=>lsGrudge(id),props:()=>G?G.lsCount||0:0}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks steht am Ende von 50_leute_stadt.js. */
 /* Gesamt-Block geht in 51_start_tutorial_ausbildung.js weiter. */
-/* ================= Start ohne Sprung · Stadt-Mini-Tutorial · Ausbildung =================
-   Dennis' Zusatz: Nach jeder Auswahl am Start nicht zum Seitenanfang
-   springen, danach kurzes Mini-Tutorial mit kleiner Stadtansicht und den
-   Gebäuden, die man anfangs braucht. Auf dem Handy Ausbildung sichtbar:
+/* ================= Start auf 1 Bildschirm · Tutorial-Einstieg · Ausbildung =================
+   Optimierung Runde 2: Start-Formular ohne Scrollen (48), danach das
+   kurze Spotlight-Tutorial (52: Erwachsene 8, Kindheit 6 Schritte).
+   Auf dem Handy Ausbildung sichtbar:
    aktuelle Qualifikation, Fortschritt, nächster Schritt, bessere Jobs.
    Alles an vorhandene Systeme angebunden (24 Orte, Bildung/Jobs, Stadt-
    Design diagonal/ruhig, erste Entscheidung v7.19). Zustand additiv in
    p.start.tutCity, alte Spielstände bekommen kein Tutorial rückwärts. */
 let ls2TutStep=0,ls2TutActive=false;
-function ls2StartSteps(){return[
-  ['Start',!!(form&&form.weg)],['Wer',!!(form&&(form.fn||form.ln))],
-  ['Wann',form&&form.a!=null],['Ablauf',true],['Los',false]]}
-function ls2StartProgressHtml(){const steps=ls2StartSteps();
-  const done=steps.filter(s=>s[1]).length;
-  return '<div class="ls2-progress" role="status" aria-label="Fortschritt der Lebensauswahl">'+
-    steps.map((s,i)=>'<span class="'+(s[1]?'done':'')+'"><i>'+(s[1]?'✓':i+1)+'</i>'+s[0]+'</span>').join('')+
-    '<b>'+done+' von '+(steps.length-1)+' gewählt</b></div>'}
-/* Startauswahl: Scroll-Position erhalten, Auswahl markieren, Fortschritt zeigen.
-   Kein window.scrollTo(0,0) nach einer Auswahl; sanft nur zur nächsten Karte,
-   wenn die Auswahl ganz oben war (Startweg) — sonst bleibt man, wo man ist. */
+/* A4: Keine Fortschrittsleiste mehr („4 von 4 gewählt“ vor jeder
+   Eingabe war unehrlich, Defaults zählen) — ehrlich: alles vorbelegt.
+   Die Pill sitzt im Kopf der kompakten Start-Form (48); diese
+   Funktion bleibt als Auskunft für Tests/Alt-Code erhalten. */
+function ls2StartProgressHtml(){
+  return '<div class="st1-ready" role="status">✓ Bereit<small>alles vorbelegt</small></div>'}
+/* Start-Formular auf einen Bildschirm bringen (48: stMountForm).
+   Der Spielstand-Startbildschirm bleibt unverändert; nur das
+   Formular für ein neues Leben wird kompakt ersetzt. Kein Sprung
+   zum Seitenanfang nach einer Auswahl: Die Form passt ohne
+   Scrollen, bei geöffneter Tastatur scrollt sie in sich und
+   „Leben starten“ klebt unten (CSS .st1-bottom). */
 {const _renderStart=renderStart;renderStart=function(){
-  let y=0,anchor=null;
-  try{const sc=document.querySelector('.start');y=(sc&&sc.scrollTop)||window.scrollY||document.documentElement.scrollTop||0;
-    const app=document.getElementById('app');
-    if(app&&app.querySelector('.st-choice'))anchor='choice'}catch(e){}
   const r=_renderStart.apply(this,arguments);
-  try{const app=document.getElementById('app');if(!app||!app.querySelector)return r;
-    const start=app.querySelector('.start');
-    if(start&&app.querySelector('#go')&&!start.querySelector('.ls2-progress')){
-      const d=document.createElement('div');d.innerHTML=ls2StartProgressHtml();
-      const choice=start.querySelector('.st-choice');
-      if(choice&&choice.parentNode)choice.parentNode.insertBefore(d.firstChild,choice);
-      else start.insertBefore(d.firstChild,start.firstChild)}
-    app.querySelectorAll('[aria-pressed="true"]').forEach(b=>b.classList.add('ls2-selected'));
-    app.querySelectorAll('[aria-pressed="false"]').forEach(b=>b.classList.remove('ls2-selected'));
-    const sc=start;if(y>0&&sc)sc.scrollTop=y;else if(y>0&&window.scrollTo)window.scrollTo(0,y);
-    if(anchor==='choice'&&y>0){
-      const next=app.querySelector('.card.sc:not(.st-choice)');
-      /* Nur sanft weiterführen, wenn man nicht schon unten bei der Auswahl ist. */
-      if(next&&next.getBoundingClientRect&&next.getBoundingClientRect().top>window.innerHeight)
-        setTimeout(()=>next.scrollIntoView({behavior:'smooth',block:'start'}),80)}
-  }catch(e){errLog(e,'ls2-start-scroll')}
+  try{if(typeof stMountForm==='function')stMountForm()}
+  catch(e){errLog(e,'ls2-start-form')}
   return r}}
-/* ---------- Mini-Tutorial: kleine Stadtansicht, wichtige Gebäude ---------- */
-function ls2TutorialSteps(){const a=p?p.age:18;
-  const S=[{id:null,ico:'🏙️',t:'Deine Stadt auf einen Blick',
-    x:'Das ist deine Stadt, ruhig und schräg von oben. Tippe später auf ein Gebäude mit Namensschild — dort passiert dein Leben.'}];
-  const add=(id,x)=>{const pl=PL[id];if(pl)S.push({id,ico:'📍',t:pl.n,x})};
-  add('home','Hier wohnst du. Zuhause ist dein Rückzugsort — und später der Weg zur eigenen Wohnung.');
-  if(a<13)add('schule','Hier lernst du. Gute Noten öffnen später Ausbildung, Studium und bessere Jobs.');
-  else if(a<18){add('bschule','Berufsschule und Ausbildung: Hier wird aus Schulabschluss ein Beruf.');
-    add('jobcenter','Hier findest du Jobs und siehst, welche Qualifikation dir noch fehlt.')}
-  else{add('jobcenter','Hier findest du Jobs. Ausbildung und Abschluss entscheiden, welche Türen offen sind.');
-    add('buero','Büropark: Arbeiten, Leistung zeigen, befördert werden — dein Geld kommt von hier.');
-    add('bank','Hansebank: Konto, Sparen und Kredit. Pass auf Schulden und Bonität auf.')}
-  add('fitness','Fitnessstudio: Form und Gesundheit. Sport hält dich fit und öffnet Vereine und Turniere.');
-  add(a<18?'park':'mall',a<18?'Stadtpark: Treffen, Joggen, Stadtfest. Hier triffst du deine Leute.':
-    'Einkaufszentrum: Handy, Kleidung und Dinge, die neue Möglichkeiten freischalten.');
-  if(a>=18)add('kiosk','Kiosk: Kleinigkeiten und Lotto. Nett, aber kein Plan fürs Leben.');
-  return S.slice(0,7)}
+/* Erst-Render kann vor dieser Hülle laufen: Formular nachträglich mounten. */
+try{setTimeout(()=>{try{if(typeof stMountForm==='function')stMountForm()}catch(e){errLog(e,'ls2-start-mount')}},0)}catch(e){}
+/* ---------- Tutorial-Einstieg (Schritte in 52) ---------- */
+/* Die Schritte selbst stehen in 52 (Erwachsene 8, Kindheit 6
+   objektneutral). Diese Auskunft bleibt für Tests/Alt-Code. */
+function ls2TutorialSteps(){
+  if(typeof spotSteps==='function')return spotSteps().map(s=>({id:null,ico:'',t:s.t,x:s.x}));
+  return []}
 function ls2TutorialDone(){if(!p)return;stEnsure();
   p.start.tutCity='done';p.start.tutPending=false;ls2TutActive=false;
   const old=document.getElementById('ls2Tut');if(old&&old.remove)old.remove();
@@ -18020,9 +18266,12 @@ function ls2StartTutorial(){if(!p||!p.alive||p.prison)return false;
     save()}}catch(e){errLog(e,'ls2-newlife')}
   return r}}
 {const _showTut=showTut;showTut=function(i){
-  /* Das alte 8-Schritte-Tutorial bleibt in Einstellungen abrufbar, startet
-     aber nicht mehr als Wand vor dem neuen Leben. */
+  /* B5: Das alte Dialog-Tutorial (TUT, „in den Einstellungen
+     anpassen“) wird nirgends mehr gebraucht — showTut zeigt immer
+     das Spotlight-Tutorial (52) mit denselben Texten wie die Hilfe.
+     Beim 18er-Start erst die Rückblende, dann das Tutorial. */
   if(p&&p.start&&p.start.tutPending){if(p.age!==18)ls2StartTutorial();return}
+  if(p&&p.alive&&typeof ls2ReplayTutorial==='function')return ls2ReplayTutorial();
   return _showTut.apply(this,arguments)}}
 /* ---------- Ausbildung auf dem Handy ---------- */
 function ls2AusbildungInfo(){if(!p)return null;
@@ -18100,71 +18349,132 @@ try{if(typeof window!=='undefined')window.__startTutorial={
   steps:ls2TutorialSteps,start:ls2StartTutorial,ausbildung:ls2AusbildungInfo,
   progress:ls2StartProgressHtml}}catch(e){errLog(e)}
 /* Gesamt-Block wird am Ende von 52_spotlight_tutorial.js geschlossen. */
-/* ================= Spotlight-Tutorial v7.24 =================
-   Dennis' Freigabe: 23 Schritte, pro Schritt leuchtet nur EIN Punkt,
-   kleine Beschreibung unten, Weiter/Zurück/Überspringen, Fortschritt.
-   Einstellungen -> untere Leiste -> wichtigste Apps -> Stadtfunktionen.
-   Im Stadt-Teil ist nur die Stadt offen: Handy/Ich/Mitteilungen/+1 Jahr
-   sind funktional gesperrt (Klicks und goto-Aktionen werden geblockt),
-   nicht nur optisch abgedunkelt. Ehrliche Aktionen-Erklärung. */
-const SPOT_STEPS=[
- {phase:'Anfangseinstellungen',t:'⚡ Aktionen pro Jahr',x:'Das hast du vor Spielstart gewählt, hier siehst du es nur noch. Jede wichtige Sache kostet 1 Aktion, zum Beispiel Training, Date oder Schicht. Mehr Aktionen heißt mehr Leben pro Jahr. Ehrlich: Reich wirst du durch Ausbildung und Job, nicht durch Aktionen. Umstellen geht nur bei einem neuen Leben.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Aktionen pro Jahr')},
- {phase:'Anfangseinstellungen',t:'🕐 Tagesuhr',x:'Auch das gilt fest für dieses Leben: Jede Aktion kostet Stunden, zum Beispiel Training 2 Stunden. Um 3 Uhr nachts ist Schluss, dann startet der nächste Tag um 7 Uhr.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Aktionen pro Jahr')},
- {phase:'Anfangseinstellungen',t:'🎲 Ereignisse',x:'So viel Zufall hast du gewählt: Krankheiten, Glücksfälle, Streit oder Überraschungen kommen oft, normal, selten oder gar nicht. Im laufenden Leben bleibt das so.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Aktionen pro Jahr')},
- {phase:'Anfangseinstellungen',t:'🏠 Herkunft',x:'Arm, normal oder reich entscheidet Startgeld und erste Chancen. Das gilt für dieses ganze Leben. In den Einstellungen änderst du später nur Ton, Tasten, Anzeige und Tutorial — nichts am Spiel selbst.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotByText('.note','Anfangseinstellungen')||spotAfterLabel('Aktionen pro Jahr')},
- {phase:'Neues Handy',t:'📱 Homescreen',x:'Das ist dein Startbildschirm wie bei einem echten Handy: Uhrzeit, Suchleiste, Apps und Dock. Die Zahl am Icon heißt: Da wartet etwas, zum Beispiel neue Nachrichten. Neu installierte Apps erscheinen vorne mit Neu-Schild. Seitlich Wischen zeigt weitere Apps, alle Apps und Ordner; die Punkte unten springen direkt zur Seite.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-clock')||document.querySelector('.phone')},
- {phase:'Neues Handy',t:'⌄ Panel runterziehen',x:'Zieh mit dem Finger von oben nach unten oder tippe auf „Runterziehen“. Dann klappt ein Panel auf mit Schnell-Aktionen und den wichtigsten Sachen von heute.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-pull')},
- {phase:'Neues Handy',t:'⚡ Schnell-Aktionen im Panel',x:'Das sind deine Schnell-Aktionen: Job suchen, Training, Liebe und Suchen. Ein Tipp reicht, du musst nicht erst die passende App suchen. Hochziehen schließt das Panel.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=true;tab='home';render()},find:()=>document.querySelector('.hi-quick')},
- {phase:'Neues Handy',t:'📌 Dock',x:'Im Dock unten sind deine wichtigsten Apps immer griffbereit: Kontakte für deine Leute, Chats für Nachrichten, Stadt für Gebäude und Post für Briefe und Rechnungen.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-dock')},
- {phase:'Untere Leiste',t:'📱 Handy',x:'Hier unten geht es zu deinem Handy mit allen Apps. Als Kind ist das noch Spielzeugkiste, Schulranzen oder Kinderhandy — die Funktionen wachsen mit deinem Alter.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('home')},
- {phase:'Untere Leiste',t:'🏙️ Stadt',x:'Hier siehst du deine Stadt. Tippe auf ein Gebäude mit Namensschild, zum Beispiel Jobcenter oder Hansebank, dann siehst du, was du dort machen kannst.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('stadt')},
- {phase:'Untere Leiste',t:'+1 Jahr',x:'Das ist der wichtigste Knopf im Spiel: Ein ganzes Jahr vergeht. Schule, Gehalt und Beförderung laufen dabei weitgehend automatisch, deine Aktionen füllen das Jahr mit Leben.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>document.getElementById('up')},
- {phase:'Untere Leiste',t:'🙂 Ich',x:'Hier bist du selbst: Fähigkeiten wie Intelligenz und Charme, Gesundheit, Glück, Alter und deine Geschichte. Wenn ein Wert sinkt, siehst du hier warum.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('leben')},
- {phase:'Untere Leiste',t:'🔔 Mitteilungen',x:'Hier landen Mitteilungen: Nachrichten, Rechnungen, Einladungen und Warnungen. Die Zahl zeigt, wie viel ungelesen wartet. Rechnungen nicht liegen lassen, sonst wird es teuer.',go:()=>{homeF=null;tab='stadt';cityMode='3d';sel=null;render()},find:()=>spotNav('inbox')},
- {phase:'Wichtigste Apps',t:'🎓 Ausbildung',x:'Diese App zeigt deinen Bildungsweg: Schulabschluss, Ausbildung oder Studium, Fortschritt und nächster Schritt. Beispiel: Mit Abitur kannst du Medizin studieren und später Ärztin oder Arzt werden.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-app-bildung')||spotApp('bildung')||spotApp('bildung')},
- {phase:'Wichtigste Apps',t:'💼 Jobs',x:'Hier findest du Jobs und siehst Gehalt und Voraussetzungen. Beispiel: Ohne Ausbildung gibt es kleine Jobs, mit Ausbildung oder Studium deutlich bessere. Gehalt kommt jedes Jahr automatisch aufs Konto.',go:()=>spotFolder('karriere'),find:()=>spotApp('jobs')},
- {phase:'Wichtigste Apps',t:'📸 Klick',x:'Klick ist dein Social-Media wie Instagram und TikTok: Posts ansehen, selbst posten, Follower sammeln und als Influencer Geld verdienen. Aber Vorsicht: Shitstorms kosten Follower und Deals.',go:()=>spotFolder('social'),find:()=>spotApp('klick')},
- {phase:'Wichtigste Apps',t:'💬 Chats',x:'Hier schreibst du mit Familie und Freunden. Antworten stärkt Beziehungen, Ignorieren merken sie sich. Geburtstage und wichtige Momente kommen hier auch an.',go:()=>spotFolder('social'),find:()=>spotApp('chats')},
- {phase:'Wichtigste Apps',t:'👥 Kontakte & Familie',x:'Hier stehen deine Menschen: Familie, Freunde und Partner. Du siehst Beziehung, Erinnerungen und was sie sich merken. Zeit und Hilfe zahlen sich später aus, Groll auch.',go:()=>spotFolder('leben'),find:()=>spotApp('familie')},
- {phase:'Wichtigste Apps',t:'🏦 Geld',x:'Hier siehst du Konto, Sparkonto und Schulden. Beispiel: Geld aufs Sparkonto legen bringt Zinsen, Schulden kosten Zinsen und können deine Bonität drücken.',go:()=>spotFolder('geld'),find:()=>spotApp('bank')},
- {phase:'Stadtfunktionen',city:1,t:'🏠 Zuhause',x:'Zuhause ist dein Rückzugsort: schlafen, entspannen, später eigene Wohnung oder Haus. In diesem Tutorial-Teil ist nur die Stadt offen, Handy und +1 Jahr sind gesperrt, damit du dich hier in Ruhe umsehen kannst.',go:()=>spotCity('home'),find:()=>spotPin('home')},
- {phase:'Stadtfunktionen',city:1,t:'💼 Jobcenter',x:'Im Jobcenter findest du Arbeit und siehst, welche Qualifikation dir fehlt. Beispiel: Für einen Fachkraft-Job brauchst du erst eine Ausbildung, das steht hier klar dran.',go:()=>spotCity('jobcenter'),find:()=>spotPin('jobcenter')},
- {phase:'Stadtfunktionen',city:1,t:'🏦 Hansebank',x:'Bei der Hansebank verwaltest du Konto, Sparen und Kredit. Beispiel: Für ein Haus nimmst du hier einen Kredit und zahlst ihn über Jahre ab.',go:()=>spotCity('bank'),find:()=>spotPin('bank')},
- {phase:'Stadtfunktionen',city:1,t:'🏋️ Fitness',x:'Im Fitnessstudio trainierst du Form und Gesundheit. Beispiel: Regelmäßiges Training hält dich fit, öffnet Vereine und hilft später bei Sport-Karrieren.',go:()=>spotCity('fitness'),find:()=>spotPin('fitness')}];
-function spotAfterLabel(txt){const els=[...document.querySelectorAll('.sl')];
-  const l=els.find(e=>e.textContent.trim()===txt);return l?l.nextElementSibling||l:null}
-function spotByText(sel,txt){return [...document.querySelectorAll(sel)].find(e=>e.textContent.includes(txt))||null}
+/* ================= Spotlight-Tutorial: 8 Schritte (Optimierung Runde 2, B1–B5) =================
+   Erwachsene: 8 Schritte statt 23. Erklärt wird dort, wo man es
+   benutzt — keine Einstellungen-Schritte (Aktionen/Ereignisse/
+   Herkunft stehen für dieses Leben fest), kein Ordner-Umweg (Apps
+   dort, wo sie wirklich liegen: Seite 1 mit 3 Reihen, Familie/
+   Chats/Stadt in der unteren Leiste), kein Teleport in
+   die Stadt für die untere Leiste, Stadt 1 Schritt ohne Sperre
+   („Liste“ als sicherer Weg). Die ehrliche Aktionen-Erklärung steht
+   im Panel an der Aktionen-Kachel und setzt Aktionszahl/Tagesuhr
+   dynamisch ein. Kindheit (Baby/Kind/Teenager): 6 Schritte,
+   objektneutral (Kiste/Ranzen/Kinderhandy wächst mit), Panel/
+   Klick erst ab Smartphone. Rest als App-Tipp beim ersten Öffnen
+   (APPTIP: Klick neu, Bank/Liebe/Sport bleiben) und Gebäude-Tipp
+   beim ersten Antippen (ORT_TIP). Überspringen/Zurück/Weiter und
+   Fortschrittsbalken bleiben; nach Überspringen/Ende Homescreen +
+   erste Entscheidung wie bisher. */
+function spotActText(beispiele,schluss){
+  const c=p&&typeof cfg==='function'?cfg():{act:6,clock:true};
+  const kopf=+c.act===0?'Unbegrenzt Aktionen – nur die Tagesuhr bremst dich.':
+    c.act+' Aktionen pro Jahr: '+beispiele+'.';
+  const uhr=c.clock?(+c.act===0?'':' Jede kostet auch Stunden, um 3 Uhr nachts ist Schluss.'):'';
+  return kopf+uhr+' '+schluss}
+function spotHome(panel){homeF=null;
+  if(typeof hiPanel!=='undefined')hiPanel=!!panel;
+  tab='home';sel=null;render()}
+function spotCity(){homeF=null;tab='stadt';cityMode='3d';sel=null;render()}
+function spotAppBtn(id){
+  const els=[...document.querySelectorAll(
+    '.hi-grid .app[data-g="'+id+'"],'+
+    '.kwgrid [data-g="'+id+'"],.apps .app[data-g="'+id+'"]')]
+    .filter(e=>!(e.closest&&e.closest('.srchres')));
+  if(!els.length)return null;
+  /* Seite 1 bevorzugen: Element im sichtbaren Bereich */
+  const vis=els.find(e=>{try{const r=e.getBoundingClientRect();
+    return r.width>0&&r.left>=-4&&r.left<window.innerWidth&&r.top>=-4&&r.top<window.innerHeight}catch(err){return false}});
+  return vis||els[0]}
+function spotPin(id){return document.querySelector('.pinm[data-g="'+id+'"]')}
+function spotListe(){return document.querySelector('#cseg button[data-g="list"]')}
+function spotAdultSteps(){return[
+ {phase:'Los geht’s',t:'📱 Dein Homescreen',
+  x:'Das ist dein Handy: Apps antippen, rote Zahl heißt, da wartet was. Drei Reihen mit dem Wichtigsten, unten die Leiste mit Kontakte, Chats und Stadt. Wischen oder Punkte: Start, Alle Apps, Ziele.',
+  top:1,go:()=>spotHome(false),
+  find:()=>[document.querySelector('.hi-grid')||document.querySelector('.apps'),
+            document.querySelector('.tbar')]},
+ {phase:'Los geht’s',t:'⌄ Panel runterziehen',
+  x:'Zieh von oben runter oder tippe auf „Runterziehen“: Job suchen, Training, Liebe und Suchen gehen dann in einem Tipp. Hochziehen schließt das Panel wieder.',
+  go:()=>spotHome(true),
+  find:()=>document.querySelector('.hi-quick')||document.querySelector('.hi-pull')||document.querySelector('.apps')},
+ {phase:'Los geht’s',t:'⚡ Deine Aktionen',
+  x:spotActText('Training, Date, Schicht',
+    'Ehrlich: Reich wirst du durch Ausbildung und Job, nicht durch Aktionen.'),
+  go:()=>spotHome(true),
+  find:()=>[...document.querySelectorAll('.hi-tile')].find(e=>e.textContent.includes('Aktionen'))||
+    document.querySelector('.vfchips span')||document.querySelector('.hi-panel')},
+ {phase:'Los geht’s',t:'+1 Jahr halten',
+  x:'Halte „+1 Jahr“ gedrückt, dann vergeht ein Jahr. Schule, Gehalt und Beförderung laufen weitgehend automatisch – deine Aktionen füllen das Jahr mit Leben.',
+  top:1,go:()=>spotHome(false),
+  find:()=>document.getElementById('up')},
+ {phase:'Los geht’s',t:'🎓💼 Ausbildung & Jobs',
+  x:'Ausbildung ist deine Qualifikation, Jobs bringen Geld. Beispiel: Erst Ausbildung, dann Fachkraft-Job mit deutlich mehr Gehalt. Gehalt kommt jedes Jahr automatisch aufs Konto.',
+  go:()=>spotHome(false),
+  find:()=>[spotAppBtn('bildung'),spotAppBtn('jobs')]},
+ {phase:'Los geht’s',t:'💬 Deine Leute',
+  x:'In der unteren Leiste: Chats für Nachrichten, Kontakte für Familie und Freunde. Antworten stärkt Beziehungen – Ignorieren merken sie sich auch. Geburtstage kommen hier an.',
+  top:1,go:()=>spotHome(false),
+  find:()=>[spotNav('chats')||spotAppBtn('chats'),spotNav('familie')||spotAppBtn('familie')]},
+ {phase:'Los geht’s',t:'🏙️ Deine Stadt',
+  x:'Tippe auf ein Gebäude mit Namensschild, zum Beispiel Jobcenter oder Hansebank. Findest du was nicht, nimm oben „Liste“ – da steht jeder Ort.',
+  go:()=>spotCity(),
+  find:()=>[spotPin('jobcenter')||document.getElementById('city'),spotListe()]},
+ {phase:'Los geht’s',t:'🏁 Du bist dran',
+  x:'Bei „Mitteilungen“ landen Rechnungen, Einladungen und Warnungen – Rechnungen nicht liegen lassen, sonst wird es teuer. „Leben“ zeigt Werte und Geschichte. Jetzt deine erste Entscheidung.',
+  go:()=>spotHome(false),
+  find:()=>spotAppBtn('inbox')||spotNav('inbox')}]}
+function spotKindSteps(){
+  const stage=typeof vfStage==='function'?vfStage():'kinder';
+  const objekt={kiste:['🧸 Deine Spielzeugkiste','Das ist deine Spielzeugkiste: Tippe auf etwas, um damit zu spielen. Sie wächst mit dir – Schulranzen, Kinderhandy, später dein Smartphone.'],
+    ranzen:['🎒 Dein Schulranzen','Das ist dein Schulranzen: Alles, was später das Handy kann, steckt hier drin. Er wächst mit dir – Kinderhandy, später dein Smartphone.'],
+    kinder:['📱 Dein Kinderhandy','Das ist dein Kinderhandy: Klobig, Speicher fast voll, manches noch gesperrt. Es wächst mit dir – später kommt dein Smartphone.'],
+    phone:['📱 Dein Handy','Das ist dein Handy: Apps antippen, rote Zahl heißt, da wartet was. Seitlich wischen zeigt mehr Apps.'],
+    future:['📱 Dein Handy','Das ist dein Handy: Apps antippen, rote Zahl heißt, da wartet was. Seitlich wischen zeigt mehr Apps.']}[stage]||
+    ['🧸 Dein Objekt','Das wächst mit dir: Spielzeugkiste, Schulranzen, Kinderhandy, später dein Smartphone.'];
+  const schule=p&&p.age<6?['🎒 Später: Schule','Mit 6 geht es in die Schule. Gute Noten öffnen später Ausbildung, Studium und bessere Jobs – das siehst du hier in der Ausbildung.']
+    :p&&p.age<13?['🎒 Schule & Ausbildung','Hier siehst du Schule und deinen Bildungsweg: Abschluss schaffen, dann Ausbildung. Ausbildung ist deine Qualifikation für bessere Jobs.']
+    :['🎓 Ausbildung & Jobs','Ausbildung ist deine Qualifikation, Jobs bringen Geld. Beispiel: Erst Ausbildung, dann Fachkraft-Job mit deutlich mehr Gehalt.'];
+  return[
+  {phase:'Los geht’s',t:objekt[0],x:objekt[1],
+   go:()=>spotHome(false),
+   find:()=>document.querySelector('.phone')},
+  {phase:'Los geht’s',t:'⚡ Deine Aktionen',
+   x:spotActText('Spielen, Lernen, Freunde treffen',
+     'Ehrlich: Schule und später Ausbildung bringen dich weiter, nicht die Aktionen allein.'),
+   go:()=>spotHome(false),
+   find:()=>document.querySelector('.vfchips span')||document.querySelector('.phone')},
+  {phase:'Los geht’s',t:'+1 Jahr halten',
+   x:'Halte „+1 Jahr“ gedrückt, dann vergeht ein Jahr. Du wirst älter, Schule und Geburtstage laufen weitgehend automatisch – deine Aktionen füllen das Jahr mit Leben.',
+   top:1,go:()=>spotHome(false),
+   find:()=>document.getElementById('up')},
+  {phase:'Los geht’s',t:schule[0],x:schule[1],
+   go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='bildung';sel=null;render()},
+   find:()=>document.querySelector('.ls2-ausbildung')||document.querySelector('.appbar')},
+  {phase:'Los geht’s',t:'💬 Deine Leute',
+   x:'Familie und Freunde schreiben dir hier. Antworten stärkt Beziehungen – Ignorieren merken sie sich auch. Geburtstage kommen hier an.',
+   go:()=>spotHome(false),
+   find:()=>[spotAppBtn('chats'),spotAppBtn('familie')]},
+  {phase:'Los geht’s',t:'🏙️ Deine Stadt',
+   x:'Tippe auf ein Gebäude mit Namensschild, zum Beispiel Zuhause oder Schule. Findest du was nicht, nimm oben „Liste“ – da steht jeder Ort.',
+   go:()=>spotCity(),
+   find:()=>[spotPin('home')||spotPin('schule')||document.getElementById('city'),spotListe()]}]}
+function spotSteps(){return p&&p.age<18?spotKindSteps():spotAdultSteps()}
+/* Erwachsenen-Schritte als feste Auskunft (Texte mit Standardwerten) */
+const SPOT_STEPS=spotAdultSteps();
 function spotNav(g){return document.querySelector('.tbar .tbb[data-g="'+g+'"]')}
-function spotApp(id){return document.querySelector('.app[data-a="goto"][data-g="'+id+'"]')}
-function spotFolder(f){homeF=f;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()}
-function spotCity(id){homeF=null;tab='stadt';cityMode='3d';
-  if(typeof selectPlace==='function')selectPlace(id);else{sel=id;render()}}
-function spotPin(id){return document.querySelector('.pinm[data-g="'+id+'"]')||
-  document.querySelector('#view2 .pcard')||document.getElementById('city')}
 function spotCleanup(){document.querySelectorAll('.spot-on').forEach(e=>e.classList.remove('spot-on'));
-  document.querySelectorAll('.spot-lock').forEach(e=>{e.classList.remove('spot-lock');
-    if(e.removeAttribute)e.removeAttribute('aria-disabled')});
   const o=document.getElementById('spotOverlay');if(o&&o.remove)o.remove();
-  const c=document.getElementById('ls2Tut');if(c&&c.remove)c.remove();
-  if(document.body&&document.body.classList)document.body.classList.remove('spot-citylock')}
-function spotLockNav(on){document.querySelectorAll('.tbar .tbb,#up').forEach(e=>{
-  const g=e.dataset?e.dataset.g:null,locked=on&&g!=='stadt';
-  e.classList.toggle('spot-lock',!!locked);
-  if(locked)e.setAttribute('aria-disabled','true');else e.removeAttribute('aria-disabled')});
-  if(document.body&&document.body.classList)
-    document.body.classList.toggle('spot-citylock',!!on)}
-/* Funktionale Sperre: goto aus der Stadt heraus und +1 Jahr blocken. */
-{const _act=act;act=function(id,arg){
-  if(ls2TutActive&&SPOT_STEPS[ls2TutStep]&&SPOT_STEPS[ls2TutStep].city){
-    if(id==='goto'&&arg!=='stadt'){try{toast('Nur die Stadt ist offen — erst das Stadt-Tutorial fertig machen.')}catch(e){}return}
-    if(id==='age'||id==='ageup'||id==='up'){try{toast('Erst das Stadt-Tutorial fertig machen.')}catch(e){}return}}
-  return _act.apply(this,arguments)}}
-try{document.addEventListener('click',e=>{
-  if(!ls2TutActive||!SPOT_STEPS[ls2TutStep]||!SPOT_STEPS[ls2TutStep].city)return;
-  const t=e.target&&e.target.closest?e.target.closest('.tbar .tbb,#up'):null;
-  if(t&&(!t.dataset||t.dataset.g!=='stadt')){e.preventDefault();e.stopPropagation();
-    try{toast('Nur die Stadt ist offen — erst das Stadt-Tutorial fertig machen.')}catch(err){}}
-},true)}catch(e){errLog(e,'spot-lock')}
+  const c=document.getElementById('ls2Tut');if(c&&c.remove)c.remove()}
+/* Keine Sperre mehr (B2): Die Abdunkelung lässt Tipps durch, Gebäude
+   und Apps sind während des Tutorials antippbar. Nur „+1 Jahr“
+   wird während der Erklärung nicht ausgelöst, damit kein Jahr
+   versehentlich vergeht — Überspringen beendet das Tutorial. */
+try{document.addEventListener('pointerdown',e=>{
+  if(!ls2TutActive)return;
+  const t=e.target&&e.target.closest?e.target.closest('#up'):null;
+  if(t){e.preventDefault();e.stopPropagation();
+    try{toast('Erst das Tutorial fertig machen oder überspringen — dann vergeht das Jahr.')}catch(err){}}
+},true)}catch(e){errLog(e,'spot-up-guard')}
 ls2TutorialDone=function(){if(!p)return;stEnsure();
   p.start.tutCity='done';p.start.tutPending=false;ls2TutActive=false;
   spotCleanup();homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;
@@ -18172,40 +18482,87 @@ ls2TutorialDone=function(){if(!p)return;stEnsure();
   if(p.age===18&&typeof stFirstDecision==='function'&&stFirstDecision())return;
   tab='home';sel=null;render()};
 ls2TutorialShow=function(){if(!p||!p.alive)return false;
-  const s=SPOT_STEPS[ls2TutStep];
+  const steps=spotSteps(),s=steps[ls2TutStep];
   if(!s){ls2TutorialDone();return false}
   spotCleanup();
   try{s.go()}catch(e){errLog(e,'spot-go')}
-  /* Sperre + Abdunkelung sofort, nicht erst nach der Render-Verzögerung */
-  try{const ov0=document.createElement('div');ov0.id='spotOverlay';ov0.className='spot-overlay';
-    document.body.appendChild(ov0);spotLockNav(!!s.city)}catch(e){errLog(e,'spot-early')}
   setTimeout(()=>{try{
     spotCleanup();
     const ov=document.createElement('div');ov.id='spotOverlay';ov.className='spot-overlay';
     document.body.appendChild(ov);
-    let el=null;try{el=s.find()}catch(e){errLog(e,'spot-find')}
-    if(el){el.classList.add('spot-on');
-      if(el.scrollIntoView)el.scrollIntoView({block:'center',behavior:'auto'})}
-    spotLockNav(!!s.city);
-    const d=document.createElement('div');d.id='ls2Tut';d.className='ls2-tut spot-tut';
+    let els=[];try{const f=s.find();els=(Array.isArray(f)?f:[f]).filter(Boolean)}catch(e){errLog(e,'spot-find')}
+    els.forEach(el=>el.classList.add('spot-on'));
+    const d=document.createElement('div');d.id='ls2Tut';
+    d.className='ls2-tut spot-tut'+(s.top?' spot-top':'');
     d.innerHTML='<div class="ls2-tut-card spot-card" role="dialog" aria-label="Tutorial">'+
-      '<small>'+esc(s.phase)+' · Schritt '+(ls2TutStep+1)+' von '+SPOT_STEPS.length+'</small>'+
+      '<small>'+esc(s.phase)+' · Schritt '+(ls2TutStep+1)+' von '+steps.length+'</small>'+
       '<h2>'+esc(s.t)+'</h2><p>'+esc(s.x)+'</p>'+
-      '<div class="spot-bar"><i style="width:'+Math.round((ls2TutStep+1)/SPOT_STEPS.length*100)+'%"></i></div>'+
+      '<div class="spot-bar"><i style="width:'+Math.round((ls2TutStep+1)/steps.length*100)+'%"></i></div>'+
       '<div class="ls2-tut-btns"><button class="btn g" id="spotBack"'+(ls2TutStep===0?' disabled':'')+'>Zurück</button>'+
       '<button class="btn g" id="spotSkip">Überspringen</button>'+
-      '<button class="btn o" id="spotNext">'+(ls2TutStep===SPOT_STEPS.length-1?'Los ins Leben':'Weiter')+'</button></div></div>';
+      '<button class="btn o" id="spotNext">'+(ls2TutStep===steps.length-1?'Los ins Leben':'Weiter')+'</button></div></div>';
     document.body.appendChild(d);
     document.getElementById('spotSkip').onclick=()=>ls2TutorialDone();
     document.getElementById('spotBack').onclick=()=>{if(ls2TutStep>0){ls2TutStep--;ls2TutorialShow()}};
     document.getElementById('spotNext').onclick=()=>{ls2TutStep++;
-      if(ls2TutStep>=SPOT_STEPS.length)ls2TutorialDone();else ls2TutorialShow()};
+      if(ls2TutStep>=steps.length)ls2TutorialDone();else ls2TutorialShow()};
   }catch(e){errLog(e,'spot-show')}},380);
   return true};
 function ls2ReplayTutorial(){if(!p||!p.alive)return false;stEnsure();
   p.start.tutPending=true;p.start.tutCity=null;ls2TutActive=true;ls2TutStep=0;
   try{save()}catch(e){errLog(e)}return ls2TutorialShow()}
-try{if(typeof window!=='undefined')window.__spotTutorial={steps:SPOT_STEPS,replay:ls2ReplayTutorial,
+/* ---------- B3: App-Tipps statt Tutorial-Schritte ---------- */
+try{if(typeof APPTIP!=='undefined'){
+  APPTIP.klick='Posts ansehen, selbst posten, Follower sammeln, als Influencer Geld verdienen. Vorsicht: Shitstorms kosten Follower und Deals.';
+  APPTIP.einst='Hier änderst du nur Ton, Tasten, Anzeige und Tutorial. Aktionen, Ereignisse und Herkunft hast du beim Start gewählt – die gelten fest für dieses Leben.';
+  /* Bank/Geld, Liebe, Sport: vorhandene Tipps bleiben unverändert */
+}}catch(e){errLog(e,'spot-apptip')}
+/* Gebäude-Tipp beim ersten Antippen statt vier Pflichtschritte mit
+   Sperre. Läuft über APPTIP/tipCard (einzeln schließbar, abschaltbar,
+   „Alle Tipps erneut zeigen“ setzt auch diese zurück). */
+const ORT_TIP={
+ home:'Zuhause ist dein Rückzugsort: schlafen, entspannen, später eigene Wohnung oder Haus.',
+ schule:'Hier lernst du. Gute Noten öffnen später Ausbildung, Studium und bessere Jobs.',
+ uni:'Universität: Mit Abitur kannst du hier studieren – das öffnet die bestbezahlten Jobs.',
+ bschule:'Berufsschule und Ausbildung: Hier wird aus Schulabschluss ein Beruf.',
+ jobcenter:'Im Jobcenter findest du Arbeit und siehst, welche Qualifikation dir fehlt. Für einen Fachkraft-Job brauchst du erst eine Ausbildung.',
+ buero:'Büropark: Arbeiten, Leistung zeigen, befördert werden – dein Gehalt kommt von hier.',
+ klinik:'Klinikum: Arzt, Vorsorge und Behandlung, wenn du krank bist.',
+ fitness:'Im Fitnessstudio trainierst du Form und Gesundheit. Sport hält dich fit und öffnet Vereine und Turniere.',
+ park:'Stadtpark: Treffen, Joggen, Stadtfest. Hier triffst du deine Leute.',
+ club:'Club Nachtfalter: Feiern und Leute kennenlernen – abends ist hier was los.',
+ bank:'Bei der Hansebank verwaltest du Konto, Sparen und Kredit. Für ein Haus nimmst du hier einen Kredit und zahlst ihn über Jahre ab.',
+ boerse:'Börse: Aktien kaufen und verkaufen. Kurse schwanken jedes Jahr, Nachrichten helfen beim Einschätzen.',
+ mall:'Einkaufszentrum: Handy, Kleidung und Dinge, die neue Möglichkeiten freischalten.',
+ tierheim:'Tierheim: Hier findest du ein Haustier – es kostet Zeit und Geld, gibt aber Glück.',
+ autohaus:'Autohaus: Autos kaufen und pflegen. Ein Fahrer bringt dir später mehr Aktionen.',
+ hafen:'Hafen: Arbeiten, Schiffe und Rennen – hier geht es aufs Wasser.',
+ makler:'Immobilienbüro: Wohnungen und Häuser kaufen, vermieten und renovieren.',
+ reise:'Reisebüro: Urlaub buchen und die Welt sehen – gut fürs Glück.',
+ kiosk:'Kiosk: Kleinigkeiten und Lotto. Nett, aber kein Plan fürs Leben.',
+ villa:'Villenviertel: Reiche Häuser, teure Gegend – Einbrüche hier sind riskant.',
+ netcafe:'Internetcafé: Surfen und Hacken – Vorsicht, die Polizei schaut mit.',
+ polizei:'Polizei & Gericht: Hier steht deine Akte. Fahndung und Vorstrafen siehst du hier.',
+ casino:'Casino Goldküste: Automat, Roulette und Blackjack ab 18. Setz nur, was du verlieren kannst.',
+ jva:'Gefängnis: Wer erwischt wird, sitzt hier seine Strafe ab.'};
+try{if(typeof APPTIP!=='undefined')Object.keys(ORT_TIP).forEach(id=>{
+  APPTIP['ort_'+id]=ORT_TIP[id]})}catch(e){errLog(e,'spot-orttip')}
+{const _placeCard=placeCard;placeCard=function(id){
+  const h=_placeCard.apply(this,arguments);
+  try{if(!p||typeof tipCard!=='function')return h;
+    const tip=tipCard('ort_'+id);if(!tip||h.includes('data-g="ort_'+id+'"'))return h;
+    const i=h.indexOf('</div>')+6;
+    return i>5?h.slice(0,i)+tip+h.slice(i):h+tip}
+  catch(e){errLog(e,'spot-place-tip');return h}}}
+/* ---------- B5: Hilfe-Beschreibung angleichen ---------- */
+{const _viewEinst=viewEinst;viewEinst=function(){
+  const h=_viewEinst.apply(this,arguments);
+  try{const n=p&&p.age<18?'6':'8';
+    return h.replace('Spotlight-Einführung durch Einstellungen, Handy, Apps und Stadt — bei neuem Spiel standardmäßig an',
+      'Kurze Einführung in '+n+' Schritten: Handy, Aktionen, Stadt. Bei neuem Spiel standardmäßig an')}
+  catch(e){errLog(e,'spot-hilfe');return h}}}
+try{if(typeof window!=='undefined')window.__spotTutorial={steps:SPOT_STEPS,spotSteps,
+  kindSteps:spotKindSteps,replay:ls2ReplayTutorial,
   show:i=>{ls2TutActive=true;ls2TutStep=i||0;return ls2TutorialShow()}}}catch(e){errLog(e)}
 /* Gesamt-Block wird am Ende von 53_handy_interface.js geschlossen. */
 /* ================= v7.25: Handy wie richtiges Interface =================
@@ -18215,8 +18572,10 @@ try{if(typeof window!=='undefined')window.__spotTutorial={steps:SPOT_STEPS,repla
    Glück/Gesundheit/Aktionen und Weiter wie letztes Jahr/+1 Jahr.
    Spielzeugkiste, Schulranzen, Kinderhandy und Zukunft bleiben
    unverändert. Alle Apps/Ordner/Funktionen bleiben erreichbar
-   (Seite 2: Favoriten, Ordner, alle Apps, Suche, Widgets, Anordnen,
-   Hintergrund; Seite 3: Ziele/Lebenslinie). Kein Save-Eingriff. */
+   (Seite 2: Neu & installiert, Favoriten, Ordner, alle Apps, Suche,
+   Widgets, Anordnen, Hintergrund; Seite 3: Ziele/Lebenslinie).
+   v7.33: feste Plätze + Neu-Slot statt Dock, benannte Seiten-Punkte,
+   Richtungs-Wache bei der Panel-Geste. Save nur additiv (p.homeApp). */
 let hiPanel=false;
 function hiAppBtn(id,extra){
   if(!APP[id]||!visA(id))return '';
@@ -18272,19 +18631,27 @@ function hiPanelHtml(){
     '</section>'}
 function hiHome(){
   const fav=favApps();
-  let main=['inbox','bildung','jobs','liebe','klick','sport','bank','einst'].filter(id=>visA(id));
-  ['leben','freizeit','sport','kalender','news','post'].forEach(id=>{if(main.length<8&&visA(id)&&!main.includes(id))main.push(id)});
-  const dock=['familie','chats','stadt','post'];
-  /* v7.32: Neu installierte Apps stehen vorne auf dem Homescreen,
-     alle weiteren installierten Laden-Apps auf Wisch-Seiten danach,
-     statt nur unter Alle Apps versteckt zu sein. */
   const isNew=id=>p.appSeen&&p.appSeen[id]===0;
-  const extraApps=Object.keys(APP).filter(id=>visA(id)&&!main.includes(id)&&!dock.includes(id)&&
-    (isNew(id)||(typeof OPT!=='undefined'&&OPT[id]&&appInst(id))));
-  const ordered=[...extraApps.filter(isNew),...main,...extraApps.filter(id=>!isNew(id))];
-  const chunks=[ordered.slice(0,8)];
-  for(let i=8;i<ordered.length;i+=12)chunks.push(ordered.slice(i,i+12));
-  main=chunks[0];
+  /* v7.33 Homescreen stabil: Seite 1 hat feste Plätze. Reihen 1-2 sind die
+     festen Apps (Einstellungen immer dabei), Reihe 3 beginnt mit einem festen
+     Slot für die zuletzt installierte/neue App, dann Post/Leben/Kalender.
+     Kein Dock mehr (Familie/Chats/Stadt stehen in der unteren Leiste).
+     Der Slot verdrängt keine feste App und die App bleibt nach dem ersten
+     Öffnen an derselben Stelle — nur das Neu-Schild geht weg. p.homeApp
+     merkt sich die Slot-App additiv im Save (alte Saves: wird hier gesetzt,
+     neue App übernimmt den Slot, solange sie ungesehen ist). */
+  let main=['inbox','bildung','jobs','liebe','klick','sport','bank','einst'].filter(id=>visA(id));
+  ['freizeit','shop','tagebuch','erfolge','news'].forEach(id=>{if(main.length<8&&visA(id)&&!main.includes(id))main.push(id)});
+  const row3=['post','leben','kalender'].filter(id=>visA(id)&&!main.includes(id));
+  ['freizeit','shop','tagebuch','erfolge'].forEach(id=>{if(row3.length<3&&visA(id)&&!main.includes(id)&&!row3.includes(id))row3.push(id)});
+  const fixed=[...main,...row3],barApps=['familie','chats','stadt'];
+  const candidates=Object.keys(APP).filter(id=>visA(id)&&!fixed.includes(id)&&!barApps.includes(id)&&
+    (isNew(id)||(typeof OPT!=='undefined'&&OPT[id]&&appInst(id))||id===p.homeApp));
+  const unseen=candidates.filter(isNew);
+  if(unseen.length&&!unseen.includes(p.homeApp))p.homeApp=unseen[0];
+  if(!candidates.includes(p.homeApp))p.homeApp=candidates[0]||null;
+  const slot=p.homeApp||(visA('store')&&!fixed.includes('store')?'store':null);
+  const grid=[...main,...(slot?[slot]:[]),...row3];
   const h=clockOn()?Math.floor((p.clock||420)/60)%24:9;
   const greet=h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend';
   const page1='<div class="hi-waves" aria-hidden="true"></div>'+
@@ -18294,32 +18661,37 @@ function hiHome(){
     '<div class="hi-greet">'+greet+', '+esc(p.first)+' · '+p.age+' Jahre · '+eur(p.money)+
     (p.prison?' · Gefängnis':'')+'</div></section>'+
     '<button class="hi-search" data-a="srch"><span>Apps, Orte, Leute suchen</span><span aria-hidden="true">⌕</span></button>'+
-    '<div class="apps hi-grid">'+main.map(id=>hiAppBtn(id)).join('')+'</div>'+
-    '<div class="hi-dock" aria-label="Dock">'+dock.map(id=>hiAppBtn(id,'hi-dockapp')).join('')+'</div>';
+    '<div class="apps hi-grid" aria-label="Apps auf dem Homescreen">'+grid.map(id=>hiAppBtn(id)).join('')+'</div>';
+  /* v7.33: „Weitere Apps“ + „Alle Apps“ sind eine Seite. Installierte/neue
+     Apps stehen oben einmal, darunter Favoriten (ohne die oben gezeigten),
+     Ordner und alle übrigen Apps — keine App zweimal auf dieser Seite
+     (versteckte Suchtreffer und Widgets ausgenommen). */
+  const favShown=fav.filter(id=>!candidates.includes(id));
+  const allIds=orderedApps().map(a=>a[0]).filter(id=>visA(id)&&!candidates.includes(id));
+  if(APP.inbox&&visA('inbox')&&!candidates.includes('inbox')&&!allIds.includes('inbox'))allIds.push('inbox');
   const page2=(typeof ls2AusbildungCard==='function'?ls2AusbildungCard():'')+
-    (fav.length?'<div class="hsec">Favoriten</div><div class="apps fav">'+fav.map(uiAppBtn).join('')+'</div>':'')+
-    '<div class="hsec">Ordner</div><div class="folds">'+vfFolderBtns()+'</div>'+
-    '<div class="hsec hsx">Alle Apps<span class="hsxb">'+
-    '<button class="lnk srbtn" data-a="srch" aria-label="Suchen">'+
-    '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button>'+
-    '<button class="lnk" data-a="goto" data-g="einst">Einstellungen</button></span></div>'+
-    appSearchHtml(true)+recentHtml()+homeWidgets()+vfAllApps('phone')+
-    '<div class="phb">'+btn('appedit',null,'Apps anordnen','g')+vfWallBtn('phone')+'</div>';
+    (editApps?'<div class="hsec hsx">Alle Apps</div>'+vfAllApps('phone')
+    :(candidates.length?'<div class="hsec">Neu &amp; installiert</div><div class="apps hi-grid hi-installed">'+
+        candidates.map(id=>hiAppBtn(id)).join('')+'</div>':'')+
+      (favShown.length?'<div class="hsec">Favoriten</div><div class="apps fav">'+favShown.map(uiAppBtn).join('')+'</div>':'')+
+      '<div class="hsec">Ordner</div><div class="folds">'+vfFolderBtns()+'</div>'+
+      '<div class="hsec hsx">Alle Apps<span class="hsxb">'+
+      '<button class="lnk srbtn" data-a="srch" aria-label="Suchen">'+
+      '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button></span></div>'+
+      appSearchHtml(true)+homeWidgets()+
+      '<div class="apps hi-allapps">'+allIds.map(id=>hiAppBtn(id)).join('')+'</div>'+
+      '<div class="phb">'+btn('appedit',null,'Apps anordnen','g')+vfWallBtn('phone')+'</div>');
   const page3=vfExtras()||'<div class="today vftoday"><div class="tdi none"><span>Hier landen Ziele, Lebenslinie und Erinnerungen.</span></div></div>';
-  const morePages=chunks.slice(1).map((c,i)=>
-    '<div class="vf-page hi-page hi-more" data-vfpage="'+(i+1)+'">'+
-    '<div class="hi-morehead"><b>Weitere Apps</b><span>Neu installierte Apps landen auf deinem Homescreen. Wische zurück oder tippe unten auf einen Punkt.</span></div>'+
-    '<div class="apps hi-grid">'+c.map(id=>hiAppBtn(id)).join('')+'</div></div>').join('');
-  const totalPages=chunks.length+2;
+  const pageNames=['Start','Alle Apps','Ziele'];
   const dots='<div class="vf-dots hi-dots" role="tablist" aria-label="Homescreen-Seite wählen">'+
-    Array.from({length:totalPages},(_,i)=>'<button data-a="vf_page" data-g="'+i+'" aria-label="Seite '+(i+1)+' von '+totalPages+'" aria-selected="'+(i===0)+'"></button>').join('')+'</div>';
+    pageNames.map((n,i)=>'<button data-a="vf_page" data-g="'+i+'" aria-label="Seite '+(i+1)+' von 3: '+n+'" aria-selected="'+(i===0)+'"><span>'+n+'</span></button>').join('')+'</div>';
   return '<section class="phone vf vf-phone hi-phone ph'+phoneTier()+(phoneOld()?' old':'')+(curFrame()?' frm':'')+
     '" style="background:linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%);--wall:'+vfWall('phone')+(curFrame()?';--frame:'+(curFrame()[0]==='#'?'linear-gradient('+curFrame()+','+curFrame()+')':curFrame()):'')+'">'+
     vfStatus('phone')+dayBar()+
     '<div class="vf-pages" aria-label="Homescreen-Seiten, seitlich wischen für nächste Seite">'+
-    '<div class="vf-page hi-page" data-vfpage="0">'+page1+'</div>'+morePages+
-    '<div class="vf-page" data-vfpage="'+chunks.length+'">'+page2+'</div>'+
-    '<div class="vf-page" data-vfpage="'+(chunks.length+1)+'">'+page3+'</div></div>'+dots+
+    '<div class="vf-page hi-page" data-vfpage="0">'+page1+'</div>'+
+    '<div class="vf-page hi-page" data-vfpage="1">'+page2+'</div>'+
+    '<div class="vf-page" data-vfpage="2">'+page3+'</div></div>'+dots+
     vfFolderSheet()+hiPanelHtml()+'</section>'}
 {const _hiHome=viewHome;viewHome=function(){
   if(!p||!p.alive||O.homeClassic)return _hiHome.apply(this,arguments);
@@ -18332,23 +18704,27 @@ function hiHome(){
   return _hiAct.apply(this,arguments)}}
 /* Runterziehen öffnet, Hochziehen schließt (nur Erwachsenen-Handy). */
 try{if(document.addEventListener){
-  let hiY=null,hiFromPanel=false,hiPanelTop=0;
+  let hiY=null,hiX=null,hiFromPanel=false,hiPanelTop=0;
   document.addEventListener('touchstart',e=>{
-    const t=e.touches&&e.touches[0];if(!t||!p||tab!=='home'){hiY=null;return}
+    const t=e.touches&&e.touches[0];if(!t||!p||tab!=='home'){hiY=null;hiX=null;return}
     const phone=e.target&&e.target.closest?e.target.closest('.hi-phone'):null;
-    if(!phone){hiY=null;return}
+    if(!phone){hiY=null;hiX=null;return}
     const panel=e.target.closest?e.target.closest('.hi-panel'):null;
     hiFromPanel=!!panel;hiPanelTop=panel?panel.scrollTop:0;
     const page=e.target.closest?e.target.closest('.vf-page'):null;
     const pageScrolled=page&&page.scrollTop>2;
     hiY=(!hiPanel&&t.clientY<150&&!pageScrolled)||hiFromPanel?t.clientY:null;
+    hiX=hiY==null?null:t.clientX;
   },{passive:true});
   document.addEventListener('touchend',e=>{
     if(hiY==null)return;
-    const t=e.changedTouches&&e.changedTouches[0],y0=hiY,fromPanel=hiFromPanel,panelTop=hiPanelTop;
-    hiY=null;hiFromPanel=false;
+    const t=e.changedTouches&&e.changedTouches[0],y0=hiY,x0=hiX,fromPanel=hiFromPanel,panelTop=hiPanelTop;
+    hiY=null;hiX=null;hiFromPanel=false;
     if(!t)return;
-    const dy=t.clientY-y0;
+    const dy=t.clientY-y0,dx=x0==null?0:t.clientX-x0;
+    /* v7.33 Richtungs-Wache: Panel nur, wenn senkrecht dominiert —
+       seitliches Wischen mit Runter-Drift wechselt die Seite. */
+    if(Math.abs(dy)<=Math.abs(dx))return;
     if(!fromPanel&&!hiPanel&&dy>55)act('hi_panel','auf');
     else if(fromPanel&&hiPanel&&panelTop<=2&&dy<-55)act('hi_panel','zu');
   },{passive:true});

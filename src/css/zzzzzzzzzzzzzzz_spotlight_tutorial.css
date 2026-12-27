@@ -1,12 +1,14 @@
-/* Spotlight-Tutorial v7.24: nur ein Punkt leuchtet, Rest abgedunkelt */
-.spot-overlay{position:fixed;inset:0;z-index:70;background:rgba(8,6,18,.62);pointer-events:auto}
-.spot-on{position:relative!important;z-index:75!important;outline:3px solid #ffb347!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,179,71,.35),0 0 28px 8px rgba(255,179,71,.75)!important;border-radius:14px}
+/* Spotlight-Tutorial (8 Schritte): Ziel leuchtet, Rest abgedunkelt.
+   Keine Sperre: Die Abdunkelung lässt Tipps durch, Gebäude/Apps
+   bleiben antippbar. */
+.spot-overlay{position:fixed;inset:0;z-index:70;background:rgba(8,6,18,.62);pointer-events:none}
+.spot-on{position:relative!important;z-index:75!important;outline:3px solid #FFB347!important;outline-offset:3px;box-shadow:0 0 0 6px rgba(255,179,71,.35),0 0 28px 8px rgba(255,179,71,.75)!important;border-radius:14px}
 .spot-tut{z-index:90}
+/* Schritte mit Ziel unten (Dock, +1 Jahr): Karte oben, Ziel frei */
+.spot-tut.spot-top{bottom:auto;top:max(76px,calc(env(safe-area-inset-top) + 64px))}
 .spot-card{padding:13px 15px}
 .spot-card h2{font-size:19px;margin:3px 0 4px}
 .spot-card p{font-size:14px}
 .spot-bar{height:5px;background:rgba(255,255,255,.18);border-radius:99px;margin:10px 0 9px;overflow:hidden}
-.spot-bar i{display:block;height:100%;background:#ffb347;border-radius:99px}
-.spot-lock{opacity:.32!important;filter:grayscale(1);pointer-events:none!important}
-body.spot-citylock .tbar .tbb[data-g="stadt"]{opacity:1}
-.spot-card .ls2-tut-btns{display:flex;gap:7px}.spot-card .ls2-tut-btns .btn{flex:1;padding:11px 4px;font-size:13px;white-space:nowrap}
+.spot-bar i{display:block;height:100%;background:#FFB347;border-radius:99px}
+.spot-card .ls2-tut-btns{display:flex;gap:7px}.spot-card .ls2-tut-btns .btn{flex:1;padding:11px 4px;font-size:13px;white-space:nowrap;min-height:44px}
