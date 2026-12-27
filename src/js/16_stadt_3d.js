@@ -51,7 +51,9 @@ function layout(seed,opt){
   return {cells,ext:NB*PIT+RD,rot,sx,th,W};
 }
 let G=null;
-const glOK=(()=>{try{const c=document.createElement('canvas');return !!(window.THREE&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}})();
+let glOKCache=null,threeLoading=false,threeFailed=false;
+function glOK(){if(glOKCache!=null)return glOKCache;try{const c=document.createElement('canvas');glOKCache=!!(window.THREE&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){glOKCache=false}return glOKCache}
+function loadThree(){if(window.THREE||threeLoading||threeFailed||typeof document==='undefined'||!document.head||!document.head.appendChild)return;threeLoading=true;const s=document.createElement('script');s.src='vendor/three.min.js';s.onload=()=>{threeLoading=false;glOKCache=null;if(p&&tab==='stadt'){cityMode='3d';render()}};s.onerror=()=>{threeLoading=false;threeFailed=true;if(p&&tab==='stadt')render()};document.head.appendChild(s)}
 /* Grafikqualität: auto erkennt das Gerät und stuft bei Ruckeln herunter */
 const GQ={low:{pr:1,aa:false,sh:0,ao:0,far:320,fog:[130,290],cars:8,ped:0,det:0,fps:30},mid:{pr:1.35,aa:true,sh:1,ao:1,far:480,fog:[180,400],cars:14,ped:40,det:1,fps:60},high:{pr:2,aa:true,sh:1,ao:1,far:560,fog:[220,500],cars:18,ped:56,det:1,fps:60}};
 function gfxQ(){const o=O.gfx||'auto';if(GQ[o])return o;if(GQ[O.gfxA])return O.gfxA;const N=typeof navigator!=='undefined'?navigator:{},S=typeof screen!=='undefined'?screen:{},m=N.deviceMemory||4,c=N.hardwareConcurrency||4,small=Math.min(S.width||800,S.height||800)<500;return (m<=2||c<=2)?'low':(m>=8&&c>=8&&!small)?'high':'mid'}
@@ -62,7 +64,7 @@ function label(t,col){
   x.fillStyle=hex(col);x.beginPath();x.arc(24,29,9,0,7);x.fill();x.fillStyle='#1B1F2A';x.textBaseline='middle';x.fillText(t,40,31);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(w/58*2.3,2.3,1);s.renderOrder=10;return s}
 function initThree(){
-  if(G)return true;if(!glOK)return false;
+  if(G)return true;if(!window.THREE){loadThree();return false}if(!glOK())return false;
   try{const qn=gfxQ(),q=GQ[qn],r=new THREE.WebGLRenderer({antialias:q.aa,powerPreference:qn==='low'?'low-power':'default'});r.setPixelRatio(Math.min(q.pr,window.devicePixelRatio||1));
     if(q.sh){r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap}
     G={r,qn,q,cam:new THREE.PerspectiveCamera(45,1,1,q.far),tgt:new THREE.Vector3(),dist:142,yaw:.78,el:.62,distGoal:null,yawGoal:null,elGoal:.62,goal:null,ptr:new Map(),down:null,pick:[],pm:{},cars:[],seed:null,key:null,run:false,ray:new THREE.Raycaster(),mats:{},nk:0,uni:{night:{value:0},time:{value:0}},disp:[],fps:{n:0,t:0}};

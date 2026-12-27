@@ -62,7 +62,7 @@ function hiPanelHtml(){
     '</section>'}
 function hiHome(){
   const fav=favApps();
-  let main=['inbox','bildung','jobs','chats','klick','familie','bank','einst'].filter(id=>visA(id));
+  let main=['inbox','bildung','jobs','liebe','klick','sport','bank','einst'].filter(id=>visA(id));
   ['leben','freizeit','sport','kalender','news','post'].forEach(id=>{if(main.length<8&&visA(id)&&!main.includes(id))main.push(id)});
   const dock=['familie','chats','stadt','post'];
   const h=clockOn()?Math.floor((p.clock||420)/60)%24:9;
@@ -100,10 +100,7 @@ function hiHome(){
   return _hiHome.apply(this,arguments)}}
 {const _hiAct=act;act=function(id,arg){
   if(id==='hi_panel'){hiPanel=arg!=='zu';render();return}
-  if(id==='hi_age'){hiPanel=false;render();
-    const up=document.getElementById&&document.getElementById('up');
-    if(up&&up.click)up.click();else if(typeof ageUp==='function')ageUp();
-    return}
+  if(id==='hi_age'){hiPanel=false;if(typeof ageUp==='function')ageUp();return}
   if(id==='goto'||id==='ux_quick'||id==='ux_routine')hiPanel=false;
   return _hiAct.apply(this,arguments)}}
 /* Runterziehen öffnet, Hochziehen schließt (nur Erwachsenen-Handy). */

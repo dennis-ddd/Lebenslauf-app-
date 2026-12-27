@@ -143,4 +143,4 @@ HOOK.on('act',(id,arg)=>{if(id!=='momfreq')return undefined;
   O.momFreq=arg;saveO();render();return 1},35,'momente');
 try{if(typeof window!=='undefined')window.__momente={can:momCan,classify:momClassify,freq:momFreq}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks. */
-}
+/* Gesamt-Block wird am Ende von 55_optimierung.js geschlossen. */

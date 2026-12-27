@@ -66,7 +66,7 @@ try{document.addEventListener('click',e=>{
 ls2TutorialDone=function(){if(!p)return;stEnsure();
   p.start.tutCity='done';p.start.tutPending=false;ls2TutActive=false;
   spotCleanup();homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;
-  try{save()}catch(e){errLog(e)}
+  tab='home';sel=null;render();try{save()}catch(e){errLog(e)}
   if(p.age===18&&typeof stFirstDecision==='function'&&stFirstDecision())return;
   tab='home';sel=null;render()};
 ls2TutorialShow=function(){if(!p||!p.alive)return false;

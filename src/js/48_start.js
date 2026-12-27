@@ -138,7 +138,7 @@ function stFirstDecision(){const S=stEnsure();if(!S||S.firstChoice||p.age!==18)r
  ['leute','🧑‍🤝‍🧑 '+freund+' antworten','Samstag Stadtfest. Beziehungen erinnern sich an dich.'],
  ['stadt','🏙️ Stadt erkunden','Sieh dir an, wo dein Leben passiert: Zuhause, Casino, Immobilien, Rathaus.']];
  const html='<div class="st-kick">Deine erste Entscheidung</div><h2>Was machst du zuerst?</h2><p>Kein Tutorial-Wand. Wähl einen Anfang — den Rest entdeckst du im Spiel.</p><div class="st-first">'+opts.map(o=>'<div><b>'+o[1]+'</b><small>'+o[2]+'</small></div>').join('')+'</div>';
- stQueue.push(()=>{if(!stOverlay(html,opts.map((o,i)=>({label:o[1],haupt:i===0,fn:()=>{S.firstChoice=o[0];add('gl',3);log('Erster Schritt mit 18: '+o[1]+'. '+o[2]);try{save();render()}catch(e){errLog(e)}} }))))stShowing=false});
+ stQueue.push(()=>{if(!stOverlay(html,opts.map((o,i)=>({label:o[1],haupt:i===0,fn:()=>{S.firstChoice=o[0];add('gl',3);log('Erster Schritt mit 18: '+o[1]+'. '+o[2]);try{save();if(o[0]==='job')tab='jobs';else if(o[0]==='leute')tab='chats';else if(o[0]==='stadt'){tab='stadt';cityMode='3d'}else tab='home';render()}catch(e){errLog(e)}} }))))stShowing=false});
  setTimeout(stNext,80);return true}
 function stMilestone(id){const m=ST_MS.find(x=>x.id===id);if(!m||stMsDone(id))return false;
   p.start.ms[id]=p.age;

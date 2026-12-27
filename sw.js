@@ -2,9 +2,9 @@
 // Die Spielseite wird immer zuerst aus dem Netz geladen (so kommen Updates sofort an)
 // und nur offline aus dem Speicher. Three.js und Schriften liegen lokal in vendor/
 // und kommen aus dem Speicher (Cache zuerst), damit das Spiel auch offline startet.
-const VERSION = 'lebenslauf-v6';
+const VERSION = 'lebenslauf-v7';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png',
-  './vendor/three.min.js', './vendor/fonts/nunito-latin-ext.woff2'];
+  './vendor/three.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
@@ -29,7 +29,7 @@ self.addEventListener('fetch', e => {
   if (url.pathname.includes('/vendor/')) {
     e.respondWith(
       caches.open(VERSION).then(c => c.match(req).then(hit => hit ||
-        fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; })))
+        fetch(req).then(res => { if (res.ok) e.waitUntil(c.put(req, res.clone())); return res; })))
     );
     return;
   }
@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
   e.respondWith((async () => {
     const cache = await caches.open(VERSION);
     const netz = fetch(req, { cache: 'no-store' }).then(res => {
-      if (res.ok) cache.put(req, res.clone());
+      if (res.ok) e.waitUntil(cache.put(req, res.clone()));
       return res;
     });
     const gespeichert = await cache.match(req) || await cache.match('./index.html');

@@ -3213,6 +3213,15 @@ body.vf-stage-phone .appbar h2{color:#26303a!important}
   box-shadow:0 6px 16px rgba(180,70,110,.12)!important}
 .hi-phone .vfstatus{background:linear-gradient(90deg,#26303a,#3a2b3a);margin:0;padding-bottom:6px}
 .hi-phone .dayb{background:#26303a;margin:0;padding:2px 16px 8px;color:#fff}
+/* v7.31 Kontrast + Orte-Zustand */
+.opt-place{margin-top:10px;padding-top:10px;border-top:1px solid rgba(27,31,42,.14);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.opt-state{margin:0;font-weight:800;color:#26304a}
+.seg button{color:#26304a}
+.seg button[aria-pressed="true"]{color:#fff;background:linear-gradient(135deg,#c2185b,#e65100)}
+.hi-search{color:#26304a;background:rgba(255,255,255,.92)}
+.hsec{color:#26304a}
+.hi-tile small{color:#dbe7ff}
+.card .note{color:#3d4a63}
 </style>
 </head>
 <body>
@@ -3227,7 +3236,6 @@ body.vf-stage-phone .appbar h2{color:#26303a!important}
 </div></div></div>
 <div id="modal" role="dialog" aria-modal="true" aria-label="Dialog"><div class="dlg" id="dlg"></div></div>
 <div id="toast" role="status"></div>
-<script src="vendor/three.min.js"></script>
 <script>
 {
 const KEY='lebenslauf-save-v2',AKEY='lebenslauf-erfolge';
@@ -5373,7 +5381,9 @@ function layout(seed,opt){
   return {cells,ext:NB*PIT+RD,rot,sx,th,W};
 }
 let G=null;
-const glOK=(()=>{try{const c=document.createElement('canvas');return !!(window.THREE&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){return false}})();
+let glOKCache=null,threeLoading=false,threeFailed=false;
+function glOK(){if(glOKCache!=null)return glOKCache;try{const c=document.createElement('canvas');glOKCache=!!(window.THREE&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){glOKCache=false}return glOKCache}
+function loadThree(){if(window.THREE||threeLoading||threeFailed||typeof document==='undefined'||!document.head||!document.head.appendChild)return;threeLoading=true;const s=document.createElement('script');s.src='vendor/three.min.js';s.onload=()=>{threeLoading=false;glOKCache=null;if(p&&tab==='stadt'){cityMode='3d';render()}};s.onerror=()=>{threeLoading=false;threeFailed=true;if(p&&tab==='stadt')render()};document.head.appendChild(s)}
 /* Grafikqualität: auto erkennt das Gerät und stuft bei Ruckeln herunter */
 const GQ={low:{pr:1,aa:false,sh:0,ao:0,far:320,fog:[130,290],cars:8,ped:0,det:0,fps:30},mid:{pr:1.35,aa:true,sh:1,ao:1,far:480,fog:[180,400],cars:14,ped:40,det:1,fps:60},high:{pr:2,aa:true,sh:1,ao:1,far:560,fog:[220,500],cars:18,ped:56,det:1,fps:60}};
 function gfxQ(){const o=O.gfx||'auto';if(GQ[o])return o;if(GQ[O.gfxA])return O.gfxA;const N=typeof navigator!=='undefined'?navigator:{},S=typeof screen!=='undefined'?screen:{},m=N.deviceMemory||4,c=N.hardwareConcurrency||4,small=Math.min(S.width||800,S.height||800)<500;return (m<=2||c<=2)?'low':(m>=8&&c>=8&&!small)?'high':'mid'}
@@ -5384,7 +5394,7 @@ function label(t,col){
   x.fillStyle=hex(col);x.beginPath();x.arc(24,29,9,0,7);x.fill();x.fillStyle='#1B1F2A';x.textBaseline='middle';x.fillText(t,40,31);
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));s.scale.set(w/58*2.3,2.3,1);s.renderOrder=10;return s}
 function initThree(){
-  if(G)return true;if(!glOK)return false;
+  if(G)return true;if(!window.THREE){loadThree();return false}if(!glOK())return false;
   try{const qn=gfxQ(),q=GQ[qn],r=new THREE.WebGLRenderer({antialias:q.aa,powerPreference:qn==='low'?'low-power':'default'});r.setPixelRatio(Math.min(q.pr,window.devicePixelRatio||1));
     if(q.sh){r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap}
     G={r,qn,q,cam:new THREE.PerspectiveCamera(45,1,1,q.far),tgt:new THREE.Vector3(),dist:142,yaw:.78,el:.62,distGoal:null,yawGoal:null,elGoal:.62,goal:null,ptr:new Map(),down:null,pick:[],pm:{},cars:[],seed:null,key:null,run:false,ray:new THREE.Raycaster(),mats:{},nk:0,uni:{night:{value:0},time:{value:0}},disp:[],fps:{n:0,t:0}};
@@ -6770,6 +6780,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.31',t:'Schneller starten, klarer spielen',neu:['Start repariert: Der Offline-Speicher installiert jetzt wirklich, die 3D-Stadt lädt erst beim Öffnen der Stadt statt bei jedem Start','Panel-„+1 Jahr“ funktioniert, nach dem Tutorial landest du auf dem Homescreen und die erste Entscheidung führt direkt zu Jobs, Chats oder Stadt','Homescreen ohne Dopplungen: Liebe und Sport vorne statt Familie und Chats doppelt, dazu lesbarere Kontraste','Stadt-Orte zeigen deinen Zustand und springen direkt in die passende App und den passenden Reiter','Kriminalität und Shoppen je ein klarer Weg statt drei Listen. Alte Spielstände laden wie bisher']},
 {v:'7.30',t:'Kleine Momente groß',neu:['Seltene Augenblicke werden jetzt eine kurze Szene statt einer Log-Zeile: erster Job, erstes Kind, Versöhnung, Wiedersehen nach Jahren, ein verratenes Geheimnis, Stadtfest mit deinen Leuten und der Abschied von den Eltern','Höchstens eine Szene pro Jahr und mindestens drei Jahre Abstand — die Entscheidung und ihre Folgen bleiben exakt dieselben wie bisher, nur größer erzählt, mit Ort und Erinnerungssatz','Immer überspringbar ohne Nachteil. In den Einstellungen unter Hilfe stellst du Selten, Öfter oder Aus ein — nur Anzeige, kein Spielwert ändert sich. Alte Spielstände laden wie bisher']},
 {v:'7.29',t:'Tutorial an- und abstellbar',neu:['Das Spotlight-Tutorial ist jetzt in den Einstellungen unter Hilfe an- und abstellbar. Anschalten startet es sofort, auch in einem schon gestarteten Spiel','Bei einem neuen Spiel ist das Tutorial standardmäßig an. „Tutorial ansehen“ zeigt jetzt die Spotlight-Einführung statt des alten Tutorials. Alte Spielstände laden wie bisher','Einstellungen nach Spielstart ändern nichts mehr am Spiel: Skillpunkte, Aktionen, Herkunft und Ereignisse gelten fest wie gewählt, änderbar sind nur Ton, Tasten, Anzeige und Tutorial. Tutorial-Schritte erklären Apps, Stadtfunktionen und Gebäude jetzt klarer']},
 {v:'7.28',t:'Kriminalität fairer',neu:['Gefängnis ist nicht mehr das halbe Leben: Haft höchstens 3 Jahre, Jugendliche höchstens 1, Erstverurteilung oft milder, kleine Taten bei niedriger Fahndung oft nur Geldstrafe','Fahndung steigt jetzt tatabhängig statt pauschal, Flucht gelingt öfter, Tat-Chancen sind fairer — Banküberfall 40 statt 25 Prozent. Risiko bleibt: Wer lebenslang Taten macht, sitzt immer noch Jahre','Ausstieg aus Bande und Unterwelt ist früher und sicherer, die Vergangenheit verfolgt dich 10 Jahre statt für immer. Die Straße-App zeigt deine Fahndung mit Warnung ab 3 Sternen. Alte Spielstände laden wie bisher']},
@@ -12107,7 +12118,7 @@ function render(){/* Zustand wird nicht mehr hier repariert, sondern über HOOK 
   if(!APP[tab])tab='home';
   if(!shell)buildShell();
   const map=tab==='stadt'&&cityMode!=='list'&&initThree();
-  if(tab==='stadt'&&!map)cityMode='list';
+  if(tab==='stadt'&&!map&&typeof threeFailed!=='undefined'&&threeFailed)cityMode='list';
   document.getElementById('hd').innerHTML='<div class="ava">'+avatarSvg(p.age,58)+'<span class="agebadge">'+p.age+'</span></div><div><div class="n">'+esc(p.first+' '+p.last)+'</div><div class="s">'+p.age+' Jahre · '+esc(status())+(curTitle()?' · '+esc(curTitle()):'')+(p.sb?' · Sandbox':'')+'</div></div><div class="m"><small>Kontostand</small><b>'+eur(p.money)+'</b></div>';
   document.getElementById('cname').innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-12A7 7 0 0 0 5 9c0 5.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>'+esc(cityName(p.seed));
   document.getElementById('cseg').innerHTML=['3d','2d','list'].map(m=>'<button data-a="mode" data-g="'+m+'" aria-pressed="'+(cityMode===m)+'">'+(m==='list'?'Liste':m.toUpperCase())+'</button>').join('');
@@ -17225,7 +17236,7 @@ function stFirstDecision(){const S=stEnsure();if(!S||S.firstChoice||p.age!==18)r
  ['leute','🧑‍🤝‍🧑 '+freund+' antworten','Samstag Stadtfest. Beziehungen erinnern sich an dich.'],
  ['stadt','🏙️ Stadt erkunden','Sieh dir an, wo dein Leben passiert: Zuhause, Casino, Immobilien, Rathaus.']];
  const html='<div class="st-kick">Deine erste Entscheidung</div><h2>Was machst du zuerst?</h2><p>Kein Tutorial-Wand. Wähl einen Anfang — den Rest entdeckst du im Spiel.</p><div class="st-first">'+opts.map(o=>'<div><b>'+o[1]+'</b><small>'+o[2]+'</small></div>').join('')+'</div>';
- stQueue.push(()=>{if(!stOverlay(html,opts.map((o,i)=>({label:o[1],haupt:i===0,fn:()=>{S.firstChoice=o[0];add('gl',3);log('Erster Schritt mit 18: '+o[1]+'. '+o[2]);try{save();render()}catch(e){errLog(e)}} }))))stShowing=false});
+ stQueue.push(()=>{if(!stOverlay(html,opts.map((o,i)=>({label:o[1],haupt:i===0,fn:()=>{S.firstChoice=o[0];add('gl',3);log('Erster Schritt mit 18: '+o[1]+'. '+o[2]);try{save();if(o[0]==='job')tab='jobs';else if(o[0]==='leute')tab='chats';else if(o[0]==='stadt'){tab='stadt';cityMode='3d'}else tab='home';render()}catch(e){errLog(e)}} }))))stShowing=false});
  setTimeout(stNext,80);return true}
 function stMilestone(id){const m=ST_MS.find(x=>x.id===id);if(!m||stMsDone(id))return false;
   p.start.ms[id]=p.age;
@@ -18140,7 +18151,7 @@ try{document.addEventListener('click',e=>{
 ls2TutorialDone=function(){if(!p)return;stEnsure();
   p.start.tutCity='done';p.start.tutPending=false;ls2TutActive=false;
   spotCleanup();homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;
-  try{save()}catch(e){errLog(e)}
+  tab='home';sel=null;render();try{save()}catch(e){errLog(e)}
   if(p.age===18&&typeof stFirstDecision==='function'&&stFirstDecision())return;
   tab='home';sel=null;render()};
 ls2TutorialShow=function(){if(!p||!p.alive)return false;
@@ -18244,7 +18255,7 @@ function hiPanelHtml(){
     '</section>'}
 function hiHome(){
   const fav=favApps();
-  let main=['inbox','bildung','jobs','chats','klick','familie','bank','einst'].filter(id=>visA(id));
+  let main=['inbox','bildung','jobs','liebe','klick','sport','bank','einst'].filter(id=>visA(id));
   ['leben','freizeit','sport','kalender','news','post'].forEach(id=>{if(main.length<8&&visA(id)&&!main.includes(id))main.push(id)});
   const dock=['familie','chats','stadt','post'];
   const h=clockOn()?Math.floor((p.clock||420)/60)%24:9;
@@ -18282,10 +18293,7 @@ function hiHome(){
   return _hiHome.apply(this,arguments)}}
 {const _hiAct=act;act=function(id,arg){
   if(id==='hi_panel'){hiPanel=arg!=='zu';render();return}
-  if(id==='hi_age'){hiPanel=false;render();
-    const up=document.getElementById&&document.getElementById('up');
-    if(up&&up.click)up.click();else if(typeof ageUp==='function')ageUp();
-    return}
+  if(id==='hi_age'){hiPanel=false;if(typeof ageUp==='function')ageUp();return}
   if(id==='goto'||id==='ux_quick'||id==='ux_routine')hiPanel=false;
   return _hiAct.apply(this,arguments)}}
 /* Runterziehen öffnet, Hochziehen schließt (nur Erwachsenen-Handy). */
@@ -18521,6 +18529,75 @@ HOOK.on('act',(id,arg)=>{if(id!=='momfreq')return undefined;
   if(!['selten','oefter','aus'].includes(arg))return 1;
   O.momFreq=arg;saveO();render();return 1},35,'momente');
 try{if(typeof window!=='undefined')window.__momente={can:momCan,classify:momClassify,freq:momFreq}}catch(e){errLog(e)}
+/* Die schließende Klammer des Gesamt-Blocks. */
+/* Gesamt-Block wird am Ende von 55_optimierung.js geschlossen. */
+/* v7.31 Optimierung: Orte tief verlinken, Krimi/Shop je ein Weg. */
+const OPT_PLACE={
+ home:['wohnen','home','Zuhause öffnen'],schule:['bildung',null,'Bildung öffnen'],uni:['bildung',null,'Studium ansehen'],
+ bschule:['bildung',null,'Ausbildung ansehen'],jobcenter:['jobs',null,'Jobs öffnen'],buero:['jobs',null,'Jobs öffnen'],
+ klinik:['freizeit','gesund','Gesundheit öffnen'],fitness:['sport',null,'Sport öffnen'],park:['liebe',null,'Liebe öffnen'],
+ club:['liebe',null,'Liebe öffnen'],bank:['bank',null,'Bank öffnen'],boerse:['boerse',null,'Börse öffnen'],
+ mall:['shop',null,'Shop öffnen'],tierheim:['familie','tiere','Tiere öffnen'],autohaus:['garage',null,'Garage öffnen'],
+ hafen:['garage',null,'Garage öffnen'],makler:['wohnen','immo','Immobilien öffnen'],reise:['freizeit','aktiv','Freizeit öffnen'],
+ kiosk:['freizeit','aktiv','Freizeit öffnen'],villa:['strasse',null,'Straße öffnen'],netcafe:['strasse',null,'Straße öffnen'],
+ polizei:['strasse',null,'Kriminalität öffnen'],casino:['casino',null,'Casino öffnen'],jva:['jva',null,'Gefängnis öffnen']};
+function optPlaceState(id){
+ try{
+  if(id==='klinik'){const ill=Object.keys(p.ill||{});return ill.length?'Krank: '+ill.map(k=>(ILLS[k]||{}).n||k).join(', '):'Gesundheit '+p.st.ge+' %'}
+  if(id==='bank')return 'Konto '+eur(p.money)+(p.money<0?' · im Minus':'');
+  if(id==='jobcenter'||id==='buero')return p.job?'Job: '+p.job.t:'Gerade ohne Job';
+  if(id==='schule'||id==='uni'||id==='bschule')return p.study?'Studium läuft':p.azubi?'Ausbildung läuft':(p.edu||'Bildungsweg offen');
+  if(id==='home'){const H=HOMES[p.home];return H?H.n+' · '+(H.buy?'eigenes Zuhause':'Miete/Kostgeld '+eur(px$(H.c+(p.home==='eltern'?1200:0)))):'Zuhause'}
+  if(id==='polizei'||id==='villa'||id==='netcafe')return 'Fahndung '+(p.wanted||0)+' von 5'+(p.crimes?' · '+p.crimes+' Straftat(en)':'');
+  if(id==='fitness')return 'Form '+Math.round(p.sk.form)+' · Gesundheit '+p.st.ge+' %';
+  if(id==='park'||id==='club')return p.partner?'Mit '+p.partner.name:'Single';
+  if(id==='tierheim')return (p.pets||[]).length?(p.pets.length+' Haustier(e) zuhause'):'Noch kein Haustier';
+  if(id==='autohaus'||id==='hafen')return (p.cars||[]).length?(p.cars.length+' Fahrzeug(e)'):'Noch kein Auto';
+  if(id==='makler')return (p.props||[]).length?(p.props.length+' Immobilie(n)'):'Noch keine Immobilie';
+  if(id==='boerse')return 'Depot '+(typeof stockVal==='function'?eur(stockVal()):'—');
+  if(id==='mall')return 'Stil '+(typeof stil==='function'?stil()+' von 8':'—')+' · '+(p.items||[]).length+' Gerät(e)';
+  if(id==='casino')return p.age>=18?'Ab 18 geöffnet':'Erst ab 18';
+  if(id==='jva')return p.prison?'Noch '+p.prison+' Jahr(e) Haft':'Gerade frei';
+ }catch(e){errLog(e,'opt-state')}
+ return 'Tippe dich direkt zur passenden Funktion.'}
+{const _optPlaceCard=placeCard;placeCard=function(id){
+ const h=_optPlaceCard(id),t=OPT_PLACE[id];
+ if(!t||!p||p.prison&&id!=='jva')return h;
+ const deep='<div class="opt-place"><p class="opt-state">'+esc(optPlaceState(id))+'</p>'+
+  '<button class="btn sm o" data-a="opt_place" data-g="'+id+'">'+esc(t[2])+' →</button></div>';
+ const i=h.lastIndexOf('</section>');
+ return i>0?h.slice(0,i)+deep+h.slice(i):h+deep}}
+function optCrimeIn(){return !!(p.crime&&p.crime.in&&!p.crime.clean)}
+{const _optViewApp=viewApp;viewApp=function(id){
+ if(id==='wege'&&typeof karTab!=='undefined'&&karTab==='gang')karTab='sport';
+ let h=_optViewApp.apply(this,arguments);
+ if(!p)return h;
+ if(id==='strasse'&&optCrimeIn()){
+  const head=h.slice(0,h.indexOf('</div>')+6);
+  return head+card('Kriminalität — ein Weg',
+   '<p class="note">Du bist drin. Alle Taten, Leute, Gebiete und der Ausstieg stehen jetzt nur noch in der Unterwelt-App — keine doppelte Liste mehr.</p>'+
+   row('Fahndung',(p.wanted||0)+' von 5')+row('Schwarzgeld',eur(p.dirty||0))+
+   '<div class="btns">'+btn('goto','unterwelt','Unterwelt öffnen','o')+'</div>')+
+   card('Polizei & Gericht',special('record'))}
+ if(id==='wege'){
+  h=h.replace(/<button data-a="kartab" data-g="gang"[^>]*>Untergrund<\/button>/g,
+   '<button data-a="goto" data-g="'+(optCrimeIn()?'unterwelt':'strasse')+'" aria-pressed="false">Kriminalität</button>')}
+ if(id==='freizeit'){
+  h=h.replace(/<button data-a="ftab" data-g="shop"[^>]*>Shoppen<\/button>/,'');
+  if(fTab==='shop')h=h.replace('</div>','</div>'+card('Shoppen ist jetzt im Shop','<p class="note">Geräte, Kleidung und Stil findest du an einem Ort.</p><div class="btns">'+btn('goto','shop','Shop öffnen','o')+'</div>'))}
+ if(id==='shop'){
+  let kleidung='';
+  try{const old=fTab;fTab='shop';kleidung=viewFreizeit();fTab=old;
+   kleidung=kleidung.replace(/<div class="seg full ft">[\s\S]*?<\/div>/,'')}catch(e){errLog(e,'opt-shop')}
+  h+=card('Kleidung & Stil','<p class="note">Alles zum Kaufen an einem Ort: oben Geräte, hier Kleidung und Accessoires.</p>')+kleidung}
+ return h}}
+HOOK.on('act',(id,arg)=>{
+ if(id!=='opt_place')return undefined;
+ const t=OPT_PLACE[arg];if(!t)return 1;
+ if(t[1]){if(t[0]==='freizeit')fTab=t[1];else if(t[0]==='wohnen')wTab=t[1];
+  else if(t[0]==='familie')famTab=t[1]}
+ act('goto',t[0]);return 1},20,'optimierung');
+try{if(typeof window!=='undefined')window.__optimierung={placeState:optPlaceState,crimeIn:optCrimeIn}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks. */
 }
 </script>

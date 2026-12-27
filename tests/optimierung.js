@@ -1,0 +1,34 @@
+// v7.31 Top-5-Optimierung
+require('./lib/zufall').seed();
+global.setInterval=()=>({});global.clearInterval=()=>{};global.setTimeout=f=>{try{f()}catch(e){}return 0};global.clearTimeout=()=>{};global.console.warn=()=>{};
+const store={};const els={};function el(id){return els[id]||(els[id]={id,innerHTML:'',style:{},children:[],scrollTop:0,addEventListener(){},classList:{s:new Set(),add(c){this.s.add(c)},remove(c){this.s.delete(c)},contains(c){return this.s.has(c)},toggle(c,f){f?this.s.add(c):this.s.delete(c)}},querySelectorAll:()=>[],querySelector:()=>({focus(){},click(){},addEventListener(){}}),insertAdjacentHTML(){},setAttribute(){},dataset:{},value:''})}
+global.document={getElementById:el,addEventListener(){},createElement:()=>({getContext:()=>null,style:{},classList:{add(){},remove(){}}}),querySelector:()=>null,querySelectorAll:()=>[],body:el('body'),head:el('head')};global.window={scrollTo(){}};global.localStorage={getItem:k=>store[k]??null,setItem(k,v){store[k]=String(v)},removeItem(k){delete store[k]}};global.navigator={};
+const fs=require('fs'),path=require('path');let src=(s=>s.split('<script>')[1].split('</script>')[0])(fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8')).trim();
+src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';toast=function(){};global.T={applyCfg,newLife,act,viewApp,placeCard,optPlaceState,PLACES,APPVER,get p(){return p},get tab(){return tab},get fTab(){return fTab}};';eval(src);
+let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};
+T.newLife('Kim','Berger','w',25,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});
+const p=T.p;
+ok('Version 7.31',T.APPVER==='7.31');
+ok('24 Orte',T.PLACES.length===24);
+const sw=fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8');
+ok('SW keine fehlende Schrift',!sw.includes('nunito-latin-ext.woff2')&&sw.includes('lebenslauf-v7'));
+const shell=fs.readFileSync(path.join(__dirname,'..','src/shell.html'),'utf8');
+ok('Three nicht blockierend',!shell.includes('vendor/three.min.js'));
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+ok('Three lazy Loader',html.includes("s.src='vendor/three.min.js'"));
+ok('Kein Geld-Ziele',!html.includes('Dein nächstes Geld-Ziel')&&!html.includes('geldziele'));
+const klinik=T.placeCard('klinik');
+ok('Ort Zustandszeile+Tiefenlink',klinik.includes('opt-state')&&klinik.includes('Gesundheit öffnen'));
+T.act('opt_place','klinik');ok('Tiefenlink Klinik->Freizeit Gesundheit',T.tab==='freizeit'&&T.fTab==='gesund');
+p.apps={wege:1,strasse:1};p.crime={in:true,clean:false};p.wanted=3;p.dirty=5000;
+const strasse=T.viewApp('strasse');
+ok('Krimi ein Weg',strasse.includes('Unterwelt öffnen')&&!strasse.includes('Ladendiebstahl'));
+p.gang={lvl:1,rep:30};const wege=T.viewApp('wege');
+ok('Karriere kein Untergrund-Duplikat',!wege.includes('>Untergrund<')&&wege.includes('Kriminalität'));
+const shop=T.viewApp('shop');
+ok('Shop Geräte+Kleidung',shop.includes('Einkaufszentrum')&&shop.includes('Kleidung & Stil'));
+const frei=T.viewApp('freizeit');
+ok('Freizeit ohne Shoppen-Reiter',!frei.includes('data-g="shop"'));
+const casino=fs.readFileSync(path.join(__dirname,'..','src/js/06_casino.js'),'utf8');
+ok('Casino-Cheat unverändert',/p\.cheat/.test(casino));
+console.log('errors',errs);process.exit(errs?1:0);

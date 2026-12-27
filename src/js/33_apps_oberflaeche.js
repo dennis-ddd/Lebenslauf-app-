@@ -195,7 +195,7 @@ function render(){/* Zustand wird nicht mehr hier repariert, sondern über HOOK 
   if(!APP[tab])tab='home';
   if(!shell)buildShell();
   const map=tab==='stadt'&&cityMode!=='list'&&initThree();
-  if(tab==='stadt'&&!map)cityMode='list';
+  if(tab==='stadt'&&!map&&typeof threeFailed!=='undefined'&&threeFailed)cityMode='list';
   document.getElementById('hd').innerHTML='<div class="ava">'+avatarSvg(p.age,58)+'<span class="agebadge">'+p.age+'</span></div><div><div class="n">'+esc(p.first+' '+p.last)+'</div><div class="s">'+p.age+' Jahre · '+esc(status())+(curTitle()?' · '+esc(curTitle()):'')+(p.sb?' · Sandbox':'')+'</div></div><div class="m"><small>Kontostand</small><b>'+eur(p.money)+'</b></div>';
   document.getElementById('cname').innerHTML='<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.4 7-12A7 7 0 0 0 5 9c0 5.6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>'+esc(cityName(p.seed));
   document.getElementById('cseg').innerHTML=['3d','2d','list'].map(m=>'<button data-a="mode" data-g="'+m+'" aria-pressed="'+(cityMode===m)+'">'+(m==='list'?'Liste':m.toUpperCase())+'</button>').join('');
