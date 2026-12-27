@@ -41,7 +41,7 @@ rule('Schulranzen Mini-Stufe ab 780px (Seite 1 passt bei 760px)',/@media \(max-h
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'+
  'global.T={applyCfg,newLife,ageUp,act,viewHome,viewEinst,CHANGES,O,FOLD,vfStage,vfWallIdx,get p(){return p},set p(v){p=v},get tab(){return tab},set tab(v){tab=v}};';eval(src);
-ok('Version 7.31 oben in CHANGES',T.CHANGES[0].v==='7.31');
+ok('Version 7.32 oben in CHANGES',T.CHANGES[0].v==='7.32');
 const life=(age)=>{T.newLife('Kim','Berger','w',age,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});return T.p};
 
 // --- Erwachsene: Homescreen wie Entwurf ---
@@ -58,8 +58,8 @@ ok('Panel mit Heute wichtig',h.includes('hi-panel')&&h.includes('Heute wichtig')
 ok('Heute-wichtig höchstens zwei Einträge (Rest über Alle)',
   (h.split('Heute wichtig')[1].match(/hi-newsi/g)||[]).length<=3);
 ok('Schnell-Aktionen im Panel',h.includes('hi-quick')&&h.includes('Weiter wie letztes Jahr'));T.act('hi_panel','zu');h=T.viewHome();ok('Panel wieder zu',!h.includes('hi-panel'));
-ok('Drei Homescreen-Seiten',h.includes('vf-pages')&&(h.match(/data-vfpage=/g)||[]).length===3);
-ok('Keine Seiten-Punkte im neuen Handy',!h.includes('vf-dots'));
+ok('Homescreen-Seiten mit Wisch-Überlauf',h.includes('vf-pages')&&(h.match(/data-vfpage=/g)||[]).length>=3);
+ok('Seiten-Punkte mit Funktion',h.includes('vf-dots')&&h.includes('data-a="vf_page"'));
 ok('App-Design-CSS gebaut',html.includes('vf-stage-phone')&&html.includes('hi-panel{overscroll-behavior:contain'));
 ok('Stadt-Wisch nicht am neuen Handy',html.includes("!t.closest('.hi-phone')"));
 ok('Ordner vorhanden',h.includes('data-a="hfold"')&&h.includes('Ordner'));

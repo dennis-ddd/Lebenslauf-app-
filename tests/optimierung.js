@@ -8,7 +8,7 @@ src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';toast=function(){};global.T={ap
 let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};
 T.newLife('Kim','Berger','w',25,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});
 const p=T.p;
-ok('Version 7.31',T.APPVER==='7.31');
+ok('Version 7.32',T.APPVER==='7.32');
 ok('24 Orte',T.PLACES.length===24);
 const sw=fs.readFileSync(path.join(__dirname,'..','sw.js'),'utf8');
 ok('SW keine fehlende Schrift',!sw.includes('nunito-latin-ext.woff2')&&sw.includes('lebenslauf-v7'));

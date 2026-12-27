@@ -3080,6 +3080,18 @@ body.vf-stage-phone .seg.full{background:#F1E9F7!important}
 body.vf-stage-phone .seg.full button{color:#3a3350!important}
 body.vf-stage-phone .seg.full button[aria-pressed=true]{background:linear-gradient(90deg,#ff5c8a,#ff8a5c)!important;color:#fff!important}
 body.vf-stage-phone .note{color:#5a6472}
+
+/* v7.32: weitere Homescreen-Seiten + funktionierende Punkte */
+.hi-morehead{color:#26324a;background:rgba(255,255,255,.72);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.hi-morehead b{font-size:20px}.hi-morehead span{font-size:13px;line-height:1.35}
+.hi-phone .vf-dots{padding:5px 0 8px}
+.hi-phone .vf-dots button{background:rgba(38,50,74,.28);width:9px;height:9px}
+.hi-phone .vf-dots button[aria-selected="true"]{background:#e94f7a}
+.hi-grid .badge.nb{background:#0b7a61!important;color:#fff!important}
+.hi-phone .vf-dots{display:flex!important}
+.hi-phone{position:relative}
+.hi-phone .vf-dots{position:absolute;left:0;right:0;bottom:2px;z-index:6;pointer-events:none}
+.hi-phone .vf-dots button{pointer-events:auto;box-shadow:0 0 0 2px rgba(255,255,255,.65)}
 /* v7.26: Alle Erwachsenen-App-Screens im neuen Handy-Design.
    Nur Stufe Smartphone (body.vf-stage-phone): helle Wellen-Farben,
    weiße Glas-Karten, runde Pink/Orange-Buttons, Nunito statt Retro-
@@ -3222,6 +3234,10 @@ body.vf-stage-phone .appbar h2{color:#26303a!important}
 .hsec{color:#26304a}
 .hi-tile small{color:#dbe7ff}
 .card .note{color:#3d4a63}
+/* v7.32 Punkte sichtbar (nach app_design) */
+.hi-phone .vf-dots{display:flex!important}
+.hi-phone .vf-dots button{background:rgba(38,50,74,.45)!important}
+.hi-phone .vf-dots button[aria-selected="true"]{background:#e94f7a!important}
 </style>
 </head>
 <body>
@@ -6780,6 +6796,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.32',t:'Neue Apps auf dem Homescreen',neu:['Neu installierte Apps erscheinen jetzt vorne auf deinem Handy-Homescreen mit grünem Neu-Schild, statt nur unter Alle Apps versteckt zu sein','Wird es eng, kommen weitere installierte Apps auf die nächste Seite: einfach seitlich wischen. Die Punkte unten springen direkt zur Seite','Runterziehen öffnet weiter das Schnell-Panel, Hochziehen schließt es, und in Apps scrollst du normal weiter. Alte Spielstände laden wie bisher']},
 {v:'7.31',t:'Schneller starten, klarer spielen',neu:['Start repariert: Der Offline-Speicher installiert jetzt wirklich, die 3D-Stadt lädt erst beim Öffnen der Stadt statt bei jedem Start','Panel-„+1 Jahr“ funktioniert, nach dem Tutorial landest du auf dem Homescreen und die erste Entscheidung führt direkt zu Jobs, Chats oder Stadt','Homescreen ohne Dopplungen: Liebe und Sport vorne statt Familie und Chats doppelt, dazu lesbarere Kontraste','Stadt-Orte zeigen deinen Zustand und springen direkt in die passende App und den passenden Reiter','Kriminalität und Shoppen je ein klarer Weg statt drei Listen. Alte Spielstände laden wie bisher']},
 {v:'7.30',t:'Kleine Momente groß',neu:['Seltene Augenblicke werden jetzt eine kurze Szene statt einer Log-Zeile: erster Job, erstes Kind, Versöhnung, Wiedersehen nach Jahren, ein verratenes Geheimnis, Stadtfest mit deinen Leuten und der Abschied von den Eltern','Höchstens eine Szene pro Jahr und mindestens drei Jahre Abstand — die Entscheidung und ihre Folgen bleiben exakt dieselben wie bisher, nur größer erzählt, mit Ort und Erinnerungssatz','Immer überspringbar ohne Nachteil. In den Einstellungen unter Hilfe stellst du Selten, Öfter oder Aus ein — nur Anzeige, kein Spielwert ändert sich. Alte Spielstände laden wie bisher']},
 {v:'7.29',t:'Tutorial an- und abstellbar',neu:['Das Spotlight-Tutorial ist jetzt in den Einstellungen unter Hilfe an- und abstellbar. Anschalten startet es sofort, auch in einem schon gestarteten Spiel','Bei einem neuen Spiel ist das Tutorial standardmäßig an. „Tutorial ansehen“ zeigt jetzt die Spotlight-Einführung statt des alten Tutorials. Alte Spielstände laden wie bisher','Einstellungen nach Spielstart ändern nichts mehr am Spiel: Skillpunkte, Aktionen, Herkunft und Ereignisse gelten fest wie gewählt, änderbar sind nur Ton, Tasten, Anzeige und Tutorial. Tutorial-Schritte erklären Apps, Stadtfunktionen und Gebäude jetzt klarer']},
@@ -18095,7 +18112,7 @@ const SPOT_STEPS=[
  {phase:'Anfangseinstellungen',t:'🕐 Tagesuhr',x:'Auch das gilt fest für dieses Leben: Jede Aktion kostet Stunden, zum Beispiel Training 2 Stunden. Um 3 Uhr nachts ist Schluss, dann startet der nächste Tag um 7 Uhr.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Aktionen pro Jahr')},
  {phase:'Anfangseinstellungen',t:'🎲 Ereignisse',x:'So viel Zufall hast du gewählt: Krankheiten, Glücksfälle, Streit oder Überraschungen kommen oft, normal, selten oder gar nicht. Im laufenden Leben bleibt das so.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotAfterLabel('Aktionen pro Jahr')},
  {phase:'Anfangseinstellungen',t:'🏠 Herkunft',x:'Arm, normal oder reich entscheidet Startgeld und erste Chancen. Das gilt für dieses ganze Leben. In den Einstellungen änderst du später nur Ton, Tasten, Anzeige und Tutorial — nichts am Spiel selbst.',go:()=>{einTab='spiel';tab='einst';render()},find:()=>spotByText('.note','Anfangseinstellungen')||spotAfterLabel('Aktionen pro Jahr')},
- {phase:'Neues Handy',t:'📱 Homescreen',x:'Das ist dein Startbildschirm wie bei einem echten Handy: Uhrzeit, Suchleiste, Apps und Dock. Die Zahl am Icon heißt: Da wartet etwas, zum Beispiel neue Nachrichten. Wischen zeigt alle Apps und Ordner.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-clock')||document.querySelector('.phone')},
+ {phase:'Neues Handy',t:'📱 Homescreen',x:'Das ist dein Startbildschirm wie bei einem echten Handy: Uhrzeit, Suchleiste, Apps und Dock. Die Zahl am Icon heißt: Da wartet etwas, zum Beispiel neue Nachrichten. Neu installierte Apps erscheinen vorne mit Neu-Schild. Seitlich Wischen zeigt weitere Apps, alle Apps und Ordner; die Punkte unten springen direkt zur Seite.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-clock')||document.querySelector('.phone')},
  {phase:'Neues Handy',t:'⌄ Panel runterziehen',x:'Zieh mit dem Finger von oben nach unten oder tippe auf „Runterziehen“. Dann klappt ein Panel auf mit Schnell-Aktionen und den wichtigsten Sachen von heute.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-pull')},
  {phase:'Neues Handy',t:'⚡ Schnell-Aktionen im Panel',x:'Das sind deine Schnell-Aktionen: Job suchen, Training, Liebe und Suchen. Ein Tipp reicht, du musst nicht erst die passende App suchen. Hochziehen schließt das Panel.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=true;tab='home';render()},find:()=>document.querySelector('.hi-quick')},
  {phase:'Neues Handy',t:'📌 Dock',x:'Im Dock unten sind deine wichtigsten Apps immer griffbereit: Kontakte für deine Leute, Chats für Nachrichten, Stadt für Gebäude und Post für Briefe und Rechnungen.',go:()=>{homeF=null;if(typeof hiPanel!=='undefined')hiPanel=false;tab='home';render()},find:()=>document.querySelector('.hi-dock')},
@@ -18203,10 +18220,10 @@ try{if(typeof window!=='undefined')window.__spotTutorial={steps:SPOT_STEPS,repla
 let hiPanel=false;
 function hiAppBtn(id,extra){
   if(!APP[id]||!visA(id))return '';
-  const lock=p.prison&&!PRISON_APPS.includes(id),b=badgeOf(id);
-  return '<button class="app hi-app hi-app-'+id+(extra?' '+extra:'')+'" data-a="goto" data-g="'+id+'"'+
-    (lock?' disabled':'')+' aria-label="'+esc(APP[id][1])+'">'+
-    uiIc(id).replace('</span>',(b&&!lock?badgeTxt(id,b):'')+'</span>')+
+  const lock=p.prison&&!PRISON_APPS.includes(id),b=badgeOf(id),nw=p.appSeen&&p.appSeen[id]===0;
+  return '<button class="app hi-app hi-app-'+id+(nw?' newapp':'')+(extra?' '+extra:'')+'" data-a="goto" data-g="'+id+'"'+
+    (lock?' disabled':'')+' aria-label="'+esc(APP[id][1])+(nw?', neu installiert':'')+'">'+
+    uiIc(id).replace('</span>',(!lock?(nw?'<span class="badge nb">Neu</span>':b?badgeTxt(id,b):''):'')+'</span>')+
     '<span class="hi-appname">'+esc(APP[id][1])+'</span></button>'}
 function hiDateTxt(){
   const seasons=['Frühling','Sommer','Herbst','Winter'];
@@ -18258,6 +18275,16 @@ function hiHome(){
   let main=['inbox','bildung','jobs','liebe','klick','sport','bank','einst'].filter(id=>visA(id));
   ['leben','freizeit','sport','kalender','news','post'].forEach(id=>{if(main.length<8&&visA(id)&&!main.includes(id))main.push(id)});
   const dock=['familie','chats','stadt','post'];
+  /* v7.32: Neu installierte Apps stehen vorne auf dem Homescreen,
+     alle weiteren installierten Laden-Apps auf Wisch-Seiten danach,
+     statt nur unter Alle Apps versteckt zu sein. */
+  const isNew=id=>p.appSeen&&p.appSeen[id]===0;
+  const extraApps=Object.keys(APP).filter(id=>visA(id)&&!main.includes(id)&&!dock.includes(id)&&
+    (isNew(id)||(typeof OPT!=='undefined'&&OPT[id]&&appInst(id))));
+  const ordered=[...extraApps.filter(isNew),...main,...extraApps.filter(id=>!isNew(id))];
+  const chunks=[ordered.slice(0,8)];
+  for(let i=8;i<ordered.length;i+=12)chunks.push(ordered.slice(i,i+12));
+  main=chunks[0];
   const h=clockOn()?Math.floor((p.clock||420)/60)%24:9;
   const greet=h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend';
   const page1='<div class="hi-waves" aria-hidden="true"></div>'+
@@ -18279,13 +18306,20 @@ function hiHome(){
     appSearchHtml(true)+recentHtml()+homeWidgets()+vfAllApps('phone')+
     '<div class="phb">'+btn('appedit',null,'Apps anordnen','g')+vfWallBtn('phone')+'</div>';
   const page3=vfExtras()||'<div class="today vftoday"><div class="tdi none"><span>Hier landen Ziele, Lebenslinie und Erinnerungen.</span></div></div>';
+  const morePages=chunks.slice(1).map((c,i)=>
+    '<div class="vf-page hi-page hi-more" data-vfpage="'+(i+1)+'">'+
+    '<div class="hi-morehead"><b>Weitere Apps</b><span>Neu installierte Apps landen auf deinem Homescreen. Wische zurück oder tippe unten auf einen Punkt.</span></div>'+
+    '<div class="apps hi-grid">'+c.map(id=>hiAppBtn(id)).join('')+'</div></div>').join('');
+  const totalPages=chunks.length+2;
+  const dots='<div class="vf-dots hi-dots" role="tablist" aria-label="Homescreen-Seite wählen">'+
+    Array.from({length:totalPages},(_,i)=>'<button data-a="vf_page" data-g="'+i+'" aria-label="Seite '+(i+1)+' von '+totalPages+'" aria-selected="'+(i===0)+'"></button>').join('')+'</div>';
   return '<section class="phone vf vf-phone hi-phone ph'+phoneTier()+(phoneOld()?' old':'')+(curFrame()?' frm':'')+
     '" style="background:linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%);--wall:'+vfWall('phone')+(curFrame()?';--frame:'+(curFrame()[0]==='#'?'linear-gradient('+curFrame()+','+curFrame()+')':curFrame()):'')+'">'+
     vfStatus('phone')+dayBar()+
-    '<div class="vf-pages" aria-label="Homescreen-Seiten">'+
-    '<div class="vf-page hi-page" data-vfpage="0">'+page1+'</div>'+
-    '<div class="vf-page" data-vfpage="1">'+page2+'</div>'+
-    '<div class="vf-page" data-vfpage="2">'+page3+'</div></div>'+
+    '<div class="vf-pages" aria-label="Homescreen-Seiten, seitlich wischen für nächste Seite">'+
+    '<div class="vf-page hi-page" data-vfpage="0">'+page1+'</div>'+morePages+
+    '<div class="vf-page" data-vfpage="'+chunks.length+'">'+page2+'</div>'+
+    '<div class="vf-page" data-vfpage="'+(chunks.length+1)+'">'+page3+'</div></div>'+dots+
     vfFolderSheet()+hiPanelHtml()+'</section>'}
 {const _hiHome=viewHome;viewHome=function(){
   if(!p||!p.alive||O.homeClassic)return _hiHome.apply(this,arguments);

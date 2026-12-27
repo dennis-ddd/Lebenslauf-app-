@@ -10,10 +10,10 @@
 let hiPanel=false;
 function hiAppBtn(id,extra){
   if(!APP[id]||!visA(id))return '';
-  const lock=p.prison&&!PRISON_APPS.includes(id),b=badgeOf(id);
-  return '<button class="app hi-app hi-app-'+id+(extra?' '+extra:'')+'" data-a="goto" data-g="'+id+'"'+
-    (lock?' disabled':'')+' aria-label="'+esc(APP[id][1])+'">'+
-    uiIc(id).replace('</span>',(b&&!lock?badgeTxt(id,b):'')+'</span>')+
+  const lock=p.prison&&!PRISON_APPS.includes(id),b=badgeOf(id),nw=p.appSeen&&p.appSeen[id]===0;
+  return '<button class="app hi-app hi-app-'+id+(nw?' newapp':'')+(extra?' '+extra:'')+'" data-a="goto" data-g="'+id+'"'+
+    (lock?' disabled':'')+' aria-label="'+esc(APP[id][1])+(nw?', neu installiert':'')+'">'+
+    uiIc(id).replace('</span>',(!lock?(nw?'<span class="badge nb">Neu</span>':b?badgeTxt(id,b):''):'')+'</span>')+
     '<span class="hi-appname">'+esc(APP[id][1])+'</span></button>'}
 function hiDateTxt(){
   const seasons=['Frühling','Sommer','Herbst','Winter'];
@@ -65,6 +65,16 @@ function hiHome(){
   let main=['inbox','bildung','jobs','liebe','klick','sport','bank','einst'].filter(id=>visA(id));
   ['leben','freizeit','sport','kalender','news','post'].forEach(id=>{if(main.length<8&&visA(id)&&!main.includes(id))main.push(id)});
   const dock=['familie','chats','stadt','post'];
+  /* v7.32: Neu installierte Apps stehen vorne auf dem Homescreen,
+     alle weiteren installierten Laden-Apps auf Wisch-Seiten danach,
+     statt nur unter Alle Apps versteckt zu sein. */
+  const isNew=id=>p.appSeen&&p.appSeen[id]===0;
+  const extraApps=Object.keys(APP).filter(id=>visA(id)&&!main.includes(id)&&!dock.includes(id)&&
+    (isNew(id)||(typeof OPT!=='undefined'&&OPT[id]&&appInst(id))));
+  const ordered=[...extraApps.filter(isNew),...main,...extraApps.filter(id=>!isNew(id))];
+  const chunks=[ordered.slice(0,8)];
+  for(let i=8;i<ordered.length;i+=12)chunks.push(ordered.slice(i,i+12));
+  main=chunks[0];
   const h=clockOn()?Math.floor((p.clock||420)/60)%24:9;
   const greet=h<11?'Guten Morgen':h<18?'Guten Tag':'Guten Abend';
   const page1='<div class="hi-waves" aria-hidden="true"></div>'+
@@ -86,13 +96,20 @@ function hiHome(){
     appSearchHtml(true)+recentHtml()+homeWidgets()+vfAllApps('phone')+
     '<div class="phb">'+btn('appedit',null,'Apps anordnen','g')+vfWallBtn('phone')+'</div>';
   const page3=vfExtras()||'<div class="today vftoday"><div class="tdi none"><span>Hier landen Ziele, Lebenslinie und Erinnerungen.</span></div></div>';
+  const morePages=chunks.slice(1).map((c,i)=>
+    '<div class="vf-page hi-page hi-more" data-vfpage="'+(i+1)+'">'+
+    '<div class="hi-morehead"><b>Weitere Apps</b><span>Neu installierte Apps landen auf deinem Homescreen. Wische zurück oder tippe unten auf einen Punkt.</span></div>'+
+    '<div class="apps hi-grid">'+c.map(id=>hiAppBtn(id)).join('')+'</div></div>').join('');
+  const totalPages=chunks.length+2;
+  const dots='<div class="vf-dots hi-dots" role="tablist" aria-label="Homescreen-Seite wählen">'+
+    Array.from({length:totalPages},(_,i)=>'<button data-a="vf_page" data-g="'+i+'" aria-label="Seite '+(i+1)+' von '+totalPages+'" aria-selected="'+(i===0)+'"></button>').join('')+'</div>';
   return '<section class="phone vf vf-phone hi-phone ph'+phoneTier()+(phoneOld()?' old':'')+(curFrame()?' frm':'')+
     '" style="background:linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%);--wall:'+vfWall('phone')+(curFrame()?';--frame:'+(curFrame()[0]==='#'?'linear-gradient('+curFrame()+','+curFrame()+')':curFrame()):'')+'">'+
     vfStatus('phone')+dayBar()+
-    '<div class="vf-pages" aria-label="Homescreen-Seiten">'+
-    '<div class="vf-page hi-page" data-vfpage="0">'+page1+'</div>'+
-    '<div class="vf-page" data-vfpage="1">'+page2+'</div>'+
-    '<div class="vf-page" data-vfpage="2">'+page3+'</div></div>'+
+    '<div class="vf-pages" aria-label="Homescreen-Seiten, seitlich wischen für nächste Seite">'+
+    '<div class="vf-page hi-page" data-vfpage="0">'+page1+'</div>'+morePages+
+    '<div class="vf-page" data-vfpage="'+chunks.length+'">'+page2+'</div>'+
+    '<div class="vf-page" data-vfpage="'+(chunks.length+1)+'">'+page3+'</div></div>'+dots+
     vfFolderSheet()+hiPanelHtml()+'</section>'}
 {const _hiHome=viewHome;viewHome=function(){
   if(!p||!p.alive||O.homeClassic)return _hiHome.apply(this,arguments);

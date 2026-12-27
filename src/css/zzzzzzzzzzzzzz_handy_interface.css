@@ -97,3 +97,15 @@ body.vf-stage-phone .seg.full{background:#F1E9F7!important}
 body.vf-stage-phone .seg.full button{color:#3a3350!important}
 body.vf-stage-phone .seg.full button[aria-pressed=true]{background:linear-gradient(90deg,#ff5c8a,#ff8a5c)!important;color:#fff!important}
 body.vf-stage-phone .note{color:#5a6472}
+
+/* v7.32: weitere Homescreen-Seiten + funktionierende Punkte */
+.hi-morehead{color:#26324a;background:rgba(255,255,255,.72);border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.hi-morehead b{font-size:20px}.hi-morehead span{font-size:13px;line-height:1.35}
+.hi-phone .vf-dots{padding:5px 0 8px}
+.hi-phone .vf-dots button{background:rgba(38,50,74,.28);width:9px;height:9px}
+.hi-phone .vf-dots button[aria-selected="true"]{background:#e94f7a}
+.hi-grid .badge.nb{background:#0b7a61!important;color:#fff!important}
+.hi-phone .vf-dots{display:flex!important}
+.hi-phone{position:relative}
+.hi-phone .vf-dots{position:absolute;left:0;right:0;bottom:2px;z-index:6;pointer-events:none}
+.hi-phone .vf-dots button{pointer-events:auto;box-shadow:0 0 0 2px rgba(255,255,255,.65)}

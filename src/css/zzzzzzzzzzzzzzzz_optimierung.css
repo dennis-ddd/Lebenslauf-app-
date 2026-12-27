@@ -7,3 +7,7 @@
 .hsec{color:#26304a}
 .hi-tile small{color:#dbe7ff}
 .card .note{color:#3d4a63}
+/* v7.32 Punkte sichtbar (nach app_design) */
+.hi-phone .vf-dots{display:flex!important}
+.hi-phone .vf-dots button{background:rgba(38,50,74,.45)!important}
+.hi-phone .vf-dots button[aria-selected="true"]{background:#e94f7a!important}
