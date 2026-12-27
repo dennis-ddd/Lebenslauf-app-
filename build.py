@@ -84,7 +84,7 @@ JS_REIHENFOLGE = [
     '37_stadt_reagiert.js', '38_ux.js', '39_dynastie.js',
     '39b_handy.js', '40_geschichten.js', '41_vollbild.js',
     '42_klick2.js', '43_karrieren.js', '44_spielstaende.js',
-    '45_alter.js', '46_stadt_lebendig.js', '47_marke.js', '48_start.js', '49_stadt_design.js', '50_leute_stadt.js', '51_start_tutorial_ausbildung.js', '52_spotlight_tutorial.js', '53_handy_interface.js',
+    '45_alter.js', '46_stadt_lebendig.js', '47_marke.js', '48_start.js', '49_stadt_design.js', '50_leute_stadt.js', '51_start_tutorial_ausbildung.js', '52_spotlight_tutorial.js', '53_handy_interface.js', '54_momente.js',
 ]
 
 

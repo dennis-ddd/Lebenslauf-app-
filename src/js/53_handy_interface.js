@@ -194,5 +194,4 @@ function hiZoomPlay(from){
   return r}}
 try{if(typeof window!=='undefined')window.__handyInterface=Object.assign(window.__handyInterface||{},{zoom:()=>hiZoomBusy})}catch(e){errLog(e)}
 
-/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 53_handy_interface.js. */
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von 54_momente.js. */

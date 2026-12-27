@@ -33,3 +33,7 @@
 .vmpts{color:#F6D365!important}
 .vm .row .t b{color:#FFF7E0}
 .vm .row .t small{color:#D8C49A}
+.momtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.momkicker{font-size:12px;letter-spacing:.04em;opacity:.85;font-weight:700}
+.momskip{border:0;background:transparent;color:inherit;font:inherit;font-size:13px;opacity:.75;cursor:pointer;padding:6px 2px;white-space:nowrap}
+.momnote{margin-top:8px;text-align:center}
