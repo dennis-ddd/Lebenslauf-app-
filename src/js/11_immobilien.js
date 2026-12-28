@@ -76,7 +76,7 @@ function listings(){const r=rng(p.seed%100000+p.age*977),L=[];const keys=['wohnu
     const cond=PT[t].land?100:R0i(r,55,100);L.push({id:p.age+'-'+i,t,d,val,cond,price:Math.round(val*(.7+.3*cond/100)/1000)*1000,occ:PT[t].land?0:r()})}
   return L.filter(x=>!(p.boughtL||[]).includes(x.id))}
 function R0i(r,a,b){return a+Math.floor(r()*(b-a+1))}
-const propName=pr=>{const d=DIST[pr.d][0];return PT[pr.t].n+' '+(d==='Hafen'?'am ':['Altstadt','Südstadt','Vorstadt'].includes(d)?'in der ':'im ')+d};
+let propName=pr=>{const d=DIST[pr.d][0];return PT[pr.t].n+' '+(d==='Hafen'?'am ':['Altstadt','Südstadt','Vorstadt'].includes(d)?'in der ':'im ')+d};
 function rentIncome(){return (p.props||[]).reduce((s,pr)=>s+(pr.use==='rent'?pr.ten.reduce((t,x)=>t+x.rent,0):0),0)}
 function propsValue(){return (p.props||[]).reduce((s,pr)=>s+propVal(pr),0)}
 function setEigenHome(pr){const T=PT[pr.t];HOMES.eigen={n:propName(pr),ar:'Dein eigenes '+T.n.replace('Eigentumswohnung','Zuhause'),c:Math.round(pr.val*.006/p.econ.idx),gl:T.gl+pr.lvl+(pr.bd.fassade?1:0),sl:T.sl+(pr.bd.anbau?2:0)+(pr.bd.dach?1:0),min:18}}

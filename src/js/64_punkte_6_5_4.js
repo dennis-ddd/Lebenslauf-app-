@@ -205,5 +205,4 @@ try{if(typeof window!=='undefined')window.__p654={ensure:p654Ensure,
   exitStart:p654ExitStart,exitReason:p654ExitReason,exitNext:p654ExitNext,exitFinish:p654ExitFinish,
   distScore:p654DistScore,distYear:p654DistYear,peopleYear:p654PeopleYear,
   distCard:p654DistCard,peopleCard:p654PeopleCard}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks. */
-}
+/* Gesamt-Block geht in 65_individualitaet.js weiter. */
