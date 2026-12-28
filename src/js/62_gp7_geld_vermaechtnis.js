@@ -74,5 +74,4 @@ HOOK.on('year',()=>{try{gp7CheckOpen()}catch(e){errLog(e,'gp7-year')}},74,'gp7-g
 HOOK.on('view:app',(h,id)=>{if(!['wohnen','bank'].includes(id))return undefined;
   try{const c=gp7Card();return c?c+h:undefined}catch(e){errLog(e,'gp7-view');return undefined}},44,'gp7-geld');
 try{if(typeof window!=='undefined')window.__gp7={card:gp7Card,checkOpen:gp7CheckOpen,ensure:gp7Ensure,neighbor:gp7Neighbor}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks (vorher Ende von 55_optimierung.js). */
-}
+/* Gesamt-Block-Klammer: jetzt Ende von 63_bauprojekte_lage.js. */

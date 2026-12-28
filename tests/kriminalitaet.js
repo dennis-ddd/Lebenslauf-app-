@@ -52,8 +52,10 @@ ok('Coup ausgeführt',c.coups===coups0+1&&p.crimes>0);
 
 // Schulden blockieren Ausstieg, Tilgung + Ausstieg versteckt App
 T.act('uw_loan');ok('Banden-Kredit',c.debt>0);
-T.act('uw_exit');ok('Ausstieg mit Schulden blockiert',c.in&&!c.clean);
-p.money=500000;T.act('uw_debt');ok('Schulden getilgt',c.debt===0);
+// Punkt 6: Ausstieg als Geschichte — ohne Geld blockieren Schulden den Ausstieg
+const money0=p.money;p.money=0;
+T.act('uw_exit');ok('Ausstieg mit Schulden ohne Geld blockiert',c.in&&!c.clean&&c.debt>0);
+p.money=500000;T.act('uw_exit');ok('Ausstieg-Geschichte klärt Schulden',c.debt===0);
 T.act('uw_exit');
 ok('Sauber: App weg, Vergangenheit bleibt',!c.in&&c.clean&&c.past&&!p.gang&&!T.appVisible('unterwelt'));
 
