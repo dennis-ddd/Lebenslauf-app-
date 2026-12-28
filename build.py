@@ -85,6 +85,12 @@ JS_REIHENFOLGE = [
     '39b_handy.js', '40_geschichten.js', '41_vollbild.js',
     '42_klick2.js', '43_karrieren.js', '44_spielstaende.js',
     '45_alter.js', '46_stadt_lebendig.js', '47_marke.js', '48_start.js', '49_stadt_design.js', '50_leute_stadt.js', '51_start_tutorial_ausbildung.js', '52_spotlight_tutorial.js', '53_handy_interface.js', '54_momente.js', '55_optimierung.js',
+    # Großes Paket: 7 einzeln abnehmbare Scheiben (56–62). Jede Scheibe =
+    # eine Datei + eine Zeile hier; die Gesamt-Block-Klammer steht am Ende
+    # von 62_… (vorher Ende von 55_optimierung.js).
+    '56_gp1_handy_apps.js', '57_gp2_stadtfest.js', '58_gp3_leute_kalender.js',
+    '59_gp4_stadt_zeitung.js', '60_gp5_sport_leute.js', '61_gp6_berufe.js',
+    '62_gp7_geld_vermaechtnis.js',
 ]
 
 

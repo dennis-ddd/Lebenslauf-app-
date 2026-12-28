@@ -65,5 +65,5 @@ HOOK.on('act',(id,arg)=>{
   else if(t[0]==='familie')famTab=t[1]}
  act('goto',t[0]);return 1},20,'optimierung');
 try{if(typeof window!=='undefined')window.__optimierung={placeState:optPlaceState,crimeIn:optCrimeIn}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks. */
-}
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von
+   62_gp7_geld_vermaechtnis.js (Großes Paket, Scheiben 56–62). */

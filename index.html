@@ -6945,6 +6945,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.34',t:'Großes Paket: alles hängt zusammen',neu:['Handy-Apps verbunden: „Heute wichtig — direkt öffnen“ führt per Tipp direkt in den richtigen Chat, Kalender, Bank oder Klick','Stadtfest mit deinen Leuten: nimm jemanden mit, danach Erinnerung, Chat und freiwilliger Klick-Post. Jahrestage, Wiedersehen und offene Wunden mit Reparatur-Knopf in Kalender und Familie','Stadt, Zeitung und Ruf erklären Ursache und Wirkung, ein reagierender Bezirk kann selbst Schlagzeile werden. Sport mit Trainingspartner und Publikum, bei Verletzung Klinikum und Sorge-Chat','Berufe vertieft: Berufskarte mit Ziel, Kollegen-, Mentor- und Rivalen-Chats, Beförderung als Moment — ohne Leistungslohn. Immobilien, Stiftung und Großprojekte werden in Wohnen und Bank sichtbar, Projekt-Eröffnung als Moment. Alte Spielstände laden wie bisher']},
 {v:'7.33',t:'Optimierung Runde 2',neu:['Start auf einem Bildschirm und Tutorial in 8 klaren Schritten','Schnellerer Start: weniger Download, Wiederkehr fast ohne Daten','Homescreen stabil: neue Apps haben einen festen Platz, Einstellungen bleibt vorne, Gesten und Kontrast verbessert']},
 {v:'7.32',t:'Neue Apps auf dem Homescreen',neu:['Neu installierte Apps erscheinen jetzt vorne auf deinem Handy-Homescreen mit grünem Neu-Schild, statt nur unter Alle Apps versteckt zu sein','Wird es eng, kommen weitere installierte Apps auf die nächste Seite: einfach seitlich wischen. Die Punkte unten springen direkt zur Seite','Runterziehen öffnet weiter das Schnell-Panel, Hochziehen schließt es, und in Apps scrollst du normal weiter. Alte Spielstände laden wie bisher']},
 {v:'7.31',t:'Schneller starten, klarer spielen',neu:['Start repariert: Der Offline-Speicher installiert jetzt wirklich, die 3D-Stadt lädt erst beim Öffnen der Stadt statt bei jedem Start','Panel-„+1 Jahr“ funktioniert, nach dem Tutorial landest du auf dem Homescreen und die erste Entscheidung führt direkt zu Jobs, Chats oder Stadt','Homescreen ohne Dopplungen: Liebe und Sport vorne statt Familie und Chats doppelt, dazu lesbarere Kontraste','Stadt-Orte zeigen deinen Zustand und springen direkt in die passende App und den passenden Reiter','Kriminalität und Shoppen je ein klarer Weg statt drei Listen. Alte Spielstände laden wie bisher']},
@@ -19008,7 +19009,629 @@ HOOK.on('act',(id,arg)=>{
   else if(t[0]==='familie')famTab=t[1]}
  act('goto',t[0]);return 1},20,'optimierung');
 try{if(typeof window!=='undefined')window.__optimierung={placeState:optPlaceState,crimeIn:optCrimeIn}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks. */
+/* Die schließende Klammer des Gesamt-Blocks steht am Ende von
+   62_gp7_geld_vermaechtnis.js (Großes Paket, Scheiben 56–62). */
+/* ================= Großes Paket Scheibe 1: Handy-Apps verbinden =================
+   „Heute wichtig" führt nicht mehr nur in die App, sondern direkt ans Ziel:
+   ungelesener Chat → genau diese Person, Geburtstag/Termin → Kalender mit
+   Hervorhebung, Konto-Minus/Rate → Bank mit Grund, Klick-Deal/Post von
+   gefolgten Leuten → Klick-Reiter. Nur vorhandene Systeme (contacts, people,
+   p.terms/p.cal, badgeOf-Logik, klPeople/klFollowed), keine neue App, kein
+   neuer Spielwert. Zustand additiv in p.gp1 (nur „zuletzt geöffnet" für die
+   Hervorhebung), alte Saves laden. Lebensphasen bleiben: Karte nur auf dem
+   Handy (nicht Spielzeugkiste/Schulranzen), Ziele nur wenn die App sichtbar
+   ist (visA) und im Gefängnis nur erlaubte Apps. */
+function gp1Ensure(){if(!p)return null;
+  if(!p.gp1||typeof p.gp1!=='object')p.gp1={};
+  if(p.gp1.openY==null)p.gp1.openY=-99;
+  return p.gp1}
+function gp1Visible(id){try{return visA(id)&&(!p.prison||PRISON_APPS.includes(id))}catch(e){return false}}
+/* Tiefen-Einträge aus echten Zuständen, wichtigstes zuerst, max. 4. */
+function gp1Items(){const L=[];if(!p||!p.alive)return L;
+  try{if(gp1Visible('chats'))contacts().filter(c=>c.un>0)
+    .sort((a,b)=>b.un-a.un).slice(0,2).forEach(c=>L.push({
+      deep:'chat:'+c.id,app:'chats',pr:5,
+      t:c.n+': '+c.un+' ungelesene Nachricht'+(c.un>1?'en':''),
+      s:'Tippen öffnet genau diesen Chat'}))}catch(e){errLog(e,'gp1-chats')}
+  try{if(gp1Visible('bank')&&p.age>=16){
+    if(p.money<0)L.push({deep:'bank:minus',app:'bank',pr:5,
+      t:'Konto im Minus: '+eur(p.money),s:'Tippen öffnet die Bank mit dem Grund'});
+    else{const rate=(p.loans||[]).reduce((t,l)=>t+(l.pay||0),0);
+      if(rate&&p.money<rate)L.push({deep:'bank:rate',app:'bank',pr:4,
+        t:'Kreditrate '+eur(rate)+' steht an',s:'Kontostand '+eur(p.money)+' — Bank öffnen'})}}}catch(e){errLog(e,'gp1-bank')}
+  try{if(gp1Visible('kalender')&&p.age>=10){
+    const bd=people().find(([id])=>!(p.grat&&p.grat[id]===p.age));
+    if(bd)L.push({deep:'kal:bd:'+bd[0],app:'kalender',pr:4,
+      t:'Geburtstag: '+bd[1],s:'Tippen öffnet den Kalender an dieser Stelle'});
+    const ti=(p.terms||[]).findIndex(t=>!t.done&&TERM[t.k]);
+    if(ti>=0)L.push({deep:'kal:term:'+ti,app:'kalender',pr:3,
+      t:'Termin: '+TERM[p.terms[ti].k][0],s:'Tippen öffnet den Kalender an dieser Stelle'});
+    const oi=(p.cal||[]).findIndex(e=>(e.rep||e.a===p.age)&&e.done!==p.age);
+    if(oi>=0)L.push({deep:'kal:own:'+oi,app:'kalender',pr:3,
+      t:'Dein Eintrag: '+p.cal[oi].t,s:'Tippen öffnet den Kalender an dieser Stelle'})}}catch(e){errLog(e,'gp1-kal')}
+  try{if(gp1Visible('klick')&&p.sm){
+    if((p.sm.deals||[]).length)L.push({deep:'klick:deals',app:'klick',pr:3,
+      t:p.sm.deals.length+' Sponsor-Angebot'+(p.sm.deals.length>1?'e':'')+' auf Klick',
+      s:'Tippen öffnet Klick → Business'});
+    else if(typeof klPeople==='function'&&typeof klPersonPost==='function'){
+      const fresh=klPeople().map(x=>klPersonPost(x)).find(x=>x&&x.fresh&&klFollowed(x.x));
+      if(fresh)L.push({deep:'klick:feed',app:'klick',pr:2,
+        t:String(fresh.x.n).split(' ')[0]+' hat auf Klick gepostet',
+        s:'Nur von Leuten, denen du folgst — Tippen öffnet den Feed'})}}}catch(e){errLog(e,'gp1-klick')}
+  return L.sort((a,b)=>b.pr-a.pr).slice(0,4)}
+function gp1Card(){if(!p||!p.alive)return '';
+  if(typeof kidMode==='function'&&kidMode())return ''; /* Kiste/Ranzen bleiben wie sie sind */
+  const L=gp1Items();if(!L.length)return '';
+  return card('📱 Heute wichtig — direkt öffnen',
+    L.map(x=>'<div class="row"><div class="t"><b>'+esc(x.t)+'</b><small>'+esc(x.s)+'</small></div>'+
+      btn('gp1_open',x.deep,'Öffnen','o')+'</div>').join('')+
+    '<p class="note">Ein Tipp führt ans Ziel, nicht nur in die App. Nichts davon kostet eine Aktion.</p>')}
+/* Ziel öffnen: vorhandene Navigation benutzen (act goto/chat, Reiter setzen). */
+function gp1Open(deep){const S=gp1Ensure();if(!S)return{ok:false};
+  const parts=String(deep||'').split(':'),kind=parts[0];
+  S.last=deep;S.openY=p.age;
+  if(kind==='chat'){const id=parts.slice(1).join(':');
+    if(!contacts().some(c=>c.id===id))return{ok:false,txt:'Dieser Chat ist gerade nicht da.'};
+    act('goto','chats');chatSel=id;render();return{ok:true,app:'chats',chat:id}}
+  if(kind==='kal'){act('goto','kalender');render();
+    return{ok:true,app:'kalender',mark:deep}}
+  if(kind==='bank'){act('goto','bank');render();
+    return{ok:true,app:'bank',grund:parts[1]||'minus'}}
+  if(kind==='klick'){smTab=parts[1]==='deals'?'biz':'feed';act('goto','klick');render();
+    return{ok:true,app:'klick',tab:smTab}}
+  return{ok:false}}
+HOOK.on('act',(id,arg)=>{if(id!=='gp1_open')return undefined;
+  try{const r=gp1Open(arg);if(!r.ok&&r.txt)toast(r.txt)}catch(e){errLog(e,'gp1-act')}
+  return 1},25,'gp1-handy');
+/* Karte auf dem Homescreen (im Handy) und in den Mitteilungen. */
+HOOK.on('view:home',h=>{try{const c=gp1Card();if(!c)return undefined;
+  return typeof handyInPhone==='function'?handyInPhone(h,c):h+c}catch(e){errLog(e,'gp1-home');return undefined}},45,'gp1-handy');
+HOOK.on('view:app',(h,id)=>{if(id!=='inbox')return undefined;
+  try{const c=gp1Card();return c?c+h:undefined}catch(e){errLog(e,'gp1-inbox');return undefined}},45,'gp1-handy');
+/* Kalender/Bank: geöffnetes Ziel oben erklären (Hervorhebung als Satz). */
+HOOK.on('view:app',(h,id)=>{const S=p&&p.gp1;if(!S||S.openY!==p.age||!S.last)return undefined;
+  try{
+    if(id==='kalender'&&S.last.startsWith('kal:')){
+      const what=S.last.startsWith('kal:bd:')?'Geburtstag — gratulieren kostet keine Aktion.':
+        S.last.startsWith('kal:term:')?'Dein Termin steht hier in der Liste — „Hingehen" erledigt ihn.':
+        'Dein eigener Eintrag steht hier in der Liste.';
+      return card('📅 Direkt aus „Heute wichtig"', '<p class="note">'+esc(what)+'</p>')+h}
+    if(id==='bank'&&S.last.startsWith('bank:')){
+      const why=S.last==='bank:rate'
+        ?'Grund: Eine Kreditrate steht an und dein Kontostand ist kleiner als die Rate.'
+        :'Grund: Dein Konto ist im Minus ('+eur(p.money)+'). Hier siehst du Konto, Kredite und Raten.';
+      return card('🏦 Direkt aus „Heute wichtig"', '<p class="note">'+esc(why)+'</p>')+h}
+  }catch(e){errLog(e,'gp1-mark')}
+  return undefined},45,'gp1-handy');
+try{if(typeof window!=='undefined')window.__gp1={items:gp1Items,card:gp1Card,open:gp1Open,ensure:gp1Ensure}}catch(e){errLog(e)}
+/* ================= Großes Paket Scheibe 2: Stadtfest-Erlebnisse =================
+   Verbindet Saisonfest (p.fest, lebFestDo-Stände) mit Leute-Gedächtnis
+   (bzRemember/bzRel), Chats (msg) und Klick (klPostEvent 'fest', klfollow).
+   Neu ist nur die Wahl „Wen nimmst du mit?" in der Stadt-App: Wer mitkommt,
+   erinnert sich daran, schreibt danach im Chat und postet frisch auf Klick —
+   sichtbar aber nur, wenn du der Person folgst (bestehende Feed-Regel).
+   Dein eigener Post bleibt freiwillig (bestehender klpost-Knopf), kein
+   Auto-Post, keine Gesamt-Likes. Caps: 1 Fest-Erinnerung + 1 Chat pro Jahr.
+   Zustand additiv in p.gp2, alte Saves laden. */
+function gp2Ensure(){if(!p)return null;
+  if(!p.gp2||typeof p.gp2!=='object')p.gp2={};
+  const S=p.gp2;
+  if(S.doneY==null)S.doneY=-99;
+  if(S.chatY==null)S.chatY=-99;
+  return S}
+function gp2FestOpen(){try{return typeof lebFestOpen==='function'&&lebFestOpen()}catch(e){return false}}
+function gp2FestName(){return (p.fest&&p.fest.titel)||
+  (typeof lebFestDef==='function'?lebFestDef().titel:'Stadtfest')}
+function gp2Candidates(){try{return bzPeople()
+  .filter(x=>!['rival','mentor'].includes(x.id)&&!String(x.id).startsWith('ex')&&
+    !String(x.id).startsWith('nb:')).slice(0,5)}catch(e){return[]}}
+function gp2Companion(){const S=gp2Ensure();if(!S||!S.with||S.with.a!==p.age)return null;
+  return gp2Candidates().find(x=>x.id===S.with.id)||null}
+function gp2Choose(id){const S=gp2Ensure();if(!S)return{ok:false};
+  if(!gp2FestOpen())return{ok:false,txt:'Gerade läuft kein Fest.'};
+  const x=gp2Candidates().find(y=>y.id===id);
+  if(!x)return{ok:false,txt:'Diese Person kannst du gerade nicht mitnehmen.'};
+  S.with={id:x.id,n:x.n,a:p.age};save();render();
+  return{ok:true,txt:x.n+' kommt mit zum '+gp2FestName()+'.'}}
+/* Nach dem Fest (Stand besucht oder Fest-Ereignis erledigt): Erinnerung,
+   Beziehung, Chat danach — höchstens einmal pro Jahr. */
+function gp2AfterFest(){const S=gp2Ensure();if(!S||S.doneY===p.age)return null;
+  const x=gp2Companion();if(!x)return null;
+  const fest=gp2FestName();S.doneY=p.age;
+  try{bzRemember(x.id,'Ihr wart zusammen auf dem '+fest+' — Musik, Lichter, ein richtig guter Tag',2,
+    '„Das machen wir nächstes Jahr wieder.“')}catch(e){errLog(e,'gp2-mem')}
+  try{bzRel(x.id,4)}catch(e){errLog(e,'gp2-rel')}
+  add('gl',3);
+  log(fest+' mit '+x.n+': ein Tag, an den ihr euch beide erinnert.');
+  let chat=false;
+  if(S.chatY!==p.age&&typeof contacts==='function'&&contacts().some(c=>c.id===x.id)){
+    S.chatY=p.age;chat=true;
+    msg(x.id,'Das '+fest+' war richtig schön mit dir. Nächstes Jahr wieder? 🎪')}
+  save();
+  return{ok:true,person:x,fest,chat}}
+function gp2Check(){const S=gp2Ensure();if(!S||S.doneY===p.age||!gp2Companion())return null;
+  const festDone=(p.fest&&p.fest.a===p.age&&p.fest.done)||
+    (p.stadtL&&p.stadtL.festLog&&p.stadtL.festLog[p.age]);
+  return festDone?gp2AfterFest():null}
+HOOK.on('acted',(id)=>{if(id!=='leb_fest')return;
+  try{gp2AfterFest()}catch(e){errLog(e,'gp2-acted')}},40,'gp2-fest');
+HOOK.on('year',()=>{try{gp2Check()}catch(e){errLog(e,'gp2-year')}},71,'gp2-fest');
+function gp2Card(){if(!p||!p.alive||p.prison||p.age<3)return '';
+  const S=gp2Ensure(),open=gp2FestOpen(),x=gp2Companion();
+  if(S.doneY===p.age&&x){
+    let h=card('🎪 Nach dem '+esc(gp2FestName()),
+      '<p class="note">'+esc(x.n)+' erinnert sich an den Tag mit dir'+
+      (S.chatY===p.age?' und hat dir im Chat geschrieben':'')+'.</p>');
+    /* Ihr Post: nur sichtbar, wenn du folgst (bestehende Regel) */
+    try{if(p.sm&&typeof klFollowed==='function'){
+      if(klFollowed(x))h+=card('📸 Auf Klick','<p class="note">'+esc(String(x.n).split(' ')[0])+
+        ' hat frisch vom Fest gepostet — du folgst, also siehst du es im Feed.</p>'+
+        '<div class="btns">'+btn('goto','klick','Zum Klick-Feed','o')+'</div>');
+      else h+=card('📸 Auf Klick','<p class="note">'+esc(String(x.n).split(' ')[0])+
+        ' hat vom Fest gepostet. Sehen kannst du es nur, wenn du folgst.</p>'+
+        '<div class="btns">'+btn('klfollow',x.id,'Folgen','o')+'</div>')}}catch(e){errLog(e,'gp2-klick')}
+    /* Dein Post: freiwillig, vorhandener Mechanismus */
+    try{if(p.sm&&typeof klConnects==='function'){
+      const c=klConnects().find(y=>y.key==='fest'&&!y.posted);
+      if(c)h+=card('📸 Dein Post?','<p class="note">Freiwillig: Teile das Fest als eigenen Post '+
+        '(ca. '+kfmt(c.likes)+' Likes). Kein Zwang, kein Auto-Post.</p>'+
+        '<div class="btns">'+btn('klpost','fest','Posten','o')+'</div>')}}catch(e){errLog(e,'gp2-post')}
+    return h}
+  if(!open)return '';
+  const cand=gp2Candidates();if(!cand.length)return '';
+  return card('🎪 Wen nimmst du mit zum '+esc(gp2FestName())+'?',
+    (x?'<p class="note"><b>'+esc(x.n)+'</b> kommt mit. Besuche einen Stand am Fest — '+
+       'danach erinnert sich '+esc(String(x.n).split(' ')[0])+' daran und schreibt dir.</p>'
+      :'<p class="note">Nimm eine Person mit: Sie erinnert sich an den Tag, '+
+       'schreibt dir danach im Chat und postet frisch auf Klick (nur sichtbar, wenn du folgst).</p>')+
+    '<div class="btns">'+cand.map(y=>btn('gp2_with',y.id,
+      (x&&x.id===y.id?'✓ ':'')+esc(String(y.n).split(' ')[0]),x&&x.id===y.id?'o':'g')).join('')+'</div>')}
+HOOK.on('act',(id,arg)=>{if(id!=='gp2_with')return undefined;
+  try{const r=gp2Choose(arg);if(r.ok)toast(r.txt);else if(r.txt)toast(r.txt)}catch(e){errLog(e,'gp2-act')}
+  return 1},25,'gp2-fest');
+HOOK.on('view:app',(h,id)=>{if(id!=='stadt')return undefined;
+  try{gp2Check();const c=gp2Card();return c?c+h:undefined}catch(e){errLog(e,'gp2-view');return undefined}},44,'gp2-fest');
+try{if(typeof window!=='undefined')window.__gp2={choose:gp2Choose,after:gp2AfterFest,check:gp2Check,card:gp2Card,ensure:gp2Ensure}}catch(e){errLog(e)}
+/* ================= Großes Paket Scheibe 3: Leute + Chats + Kalender ========
+   Der Kalender zeigt jetzt auch eure Geschichte: Jahrestage starker
+   Erinnerungen (5/10/15/20 Jahre), lange nicht gesehene Leute
+   (Wiedersehen) und offene Wunden mit direktem Reparatur-Knopf — jeweils
+   mit Chat-Knopf zur Person. Alles vorhandene Systeme (bzPeople/
+   Erinnerungen, lsGrudge/lsRepair, msg/contacts). Harte Caps, damit es
+   nicht farmbar wird: max. 1 Jahrestag-Chat, 1 Wiedersehen (1 Aktion)
+   und 1 Reparatur-Versuch pro Jahr über diese Karte; max. 3 Einträge.
+   Zustand additiv in p.gp3, alte Saves laden. */
+function gp3Ensure(){if(!p)return null;
+  if(!p.gp3||typeof p.gp3!=='object')p.gp3={};
+  const S=p.gp3;
+  ['chatY','meetY','repairY'].forEach(k=>{if(S[k]==null)S[k]=-99});
+  return S}
+function gp3Anniversaries(){const L=[];if(!p||p.age<8)return L;
+  try{bzPeople().forEach(x=>{
+    const mem=(typeof lsMemories==='function'?lsMemories(x.id):[])
+      .filter(m=>Math.abs(m.v)>=2&&[5,10,15,20,25,30].includes(p.age-m.a))
+      .sort((a,b)=>(p.age-a.a)-(p.age-b.a)||Math.abs(b.v)-Math.abs(a.v))[0];
+    if(mem)L.push({x,mem,years:p.age-mem.a})})}catch(e){errLog(e,'gp3-anniv')}
+  return L.sort((a,b)=>Math.abs(b.mem.v)-Math.abs(a.mem.v)).slice(0,2)}
+function gp3Reunion(){if(!p||p.age<16)return null;
+  try{const B=p.bz;if(!B||!B.people)return null;
+    const cand=bzPeople().filter(x=>{const o=B.people[x.id];
+      return o&&p.age-(o.seen||p.age)>=6&&!['mama','papa','partner'].includes(x.id)});
+    return cand.length?cand[0]:null}catch(e){errLog(e,'gp3-reunion');return null}}
+function gp3Wound(){if(!p||p.age<12||typeof lsGrudge!=='function')return null;
+  try{const cand=bzPeople().map(x=>({x,g:lsGrudge(x.id)}))
+    .filter(y=>y.g>=14).sort((a,b)=>b.g-a.g)[0];
+    return cand||null}catch(e){errLog(e,'gp3-wound');return null}}
+function gp3Chat(id){const S=gp3Ensure();if(!S)return{ok:false};
+  if(S.chatY===p.age)return{ok:false,txt:'Dieses Jahr hast du schon einen Jahrestag gefeiert. Nächstes Jahr wieder.'};
+  const a=gp3Anniversaries().find(y=>y.x.id===id);
+  if(!a)return{ok:false,txt:'Kein Jahrestag mit dieser Person in diesem Jahr.'};
+  S.chatY=p.age;
+  try{bzRel(id,3);const m=bzRemember(id,'Ihr habt den Jahrestag gefeiert: '+a.mem.t,1);
+    if(m)m.done=1}catch(e){errLog(e,'gp3-chat-mem')}
+  add('gl',3);
+  let chat=false;
+  if(typeof contacts==='function'&&contacts().some(c=>c.id===id)){chat=true;
+    msg(id,'Weißt du noch? Vor '+a.years+' Jahren: '+a.mem.t+'. Ich denke gern daran. 💛',true);
+    msg(id,'Natürlich weiß ich das noch. Danke, dass du dich meldest. 💛')}
+  save();render();
+  return{ok:true,chat,txt:'Jahrestag mit '+a.x.n+' gefeiert ('+a.years+' Jahre).'}}
+function gp3Meet(id){const S=gp3Ensure();if(!S)return{ok:false};
+  if(S.meetY===p.age)return{ok:false,txt:'Dieses Jahr gab es schon ein Wiedersehen über den Kalender.'};
+  const x=gp3Reunion();if(!x||x.id!==id)return{ok:false,txt:'Gerade steht kein Wiedersehen an.'};
+  if(p.prison)return{ok:false,txt:'Im Gefängnis geht das nicht.'};
+  CUR='familie';if(!useAct())return{ok:false,txt:'Keine Aktion mehr übrig.'};
+  S.meetY=p.age;
+  try{bzRel(id,6);bzRemember(id,'Das Wiedersehen nach all den Jahren — ihr habt euch gesucht und gefunden',2)}catch(e){errLog(e,'gp3-meet-mem')}
+  add('gl',5);save();
+  const txt='Wiedersehen mit '+x.n+': erst fremd, dann wie früher. Ihr tauscht Nummern und Geschichten.';
+  done(txt);return{ok:true,txt}}
+function gp3Repair(id){const S=gp3Ensure();if(!S)return{ok:false};
+  if(S.repairY===p.age)return{ok:false,txt:'Dieses Jahr hast du schon eine Reparatur versucht. Gib der Sache Zeit.'};
+  if(typeof lsRepair!=='function')return{ok:false,txt:'Reparatur ist gerade nicht möglich.'};
+  S.repairY=p.age;
+  const r=lsRepair(id);save();render();
+  return r}
+function gp3Card(){if(!p||!p.alive||p.age<8)return '';
+  const S=gp3Ensure(),ann=gp3Anniversaries(),reu=gp3Reunion(),w=gp3Wound();
+  if(!ann.length&&!reu&&!w)return '';
+  let h='<p class="note">Eure Geschichte im Kalender — harte Caps: je höchstens einmal pro Jahr.</p>';
+  ann.forEach(a=>{h+='<div class="row"><div class="t"><b>💛 '+a.years+' Jahre: '+esc(a.x.n)+'</b>'+
+    '<small>Mit '+a.mem.a+': '+esc(a.mem.t)+'</small></div>'+
+    btn('gp3_chat',a.x.id,S.chatY===p.age?'Gefeiert ✓':'Im Chat feiern','o',S.chatY===p.age)+'</div>'});
+  if(reu)h+='<div class="row"><div class="t"><b>👋 Wiedersehen: '+esc(reu.n)+'</b>'+
+    '<small>Lange nicht gesehen. Ein Treffen kostet 1 Aktion.</small></div>'+
+    btn('gp3_meet',reu.id,S.meetY===p.age?'Gesehen ✓':'Treffen','o',S.meetY===p.age||p.act<=0||!!p.prison)+'</div>';
+  if(w)h+='<div class="row"><div class="t"><b>💔 Offene Wunde: '+esc(w.x.n)+'</b>'+
+    '<small>Groll '+Math.round(w.g)+' — ehrlich reparieren senkt ihn, löscht aber nichts.</small></div>'+
+    btn('gp3_repair',w.x.id,S.repairY===p.age?'Versucht ✓':'Reparieren','o',S.repairY===p.age||p.act<=0||!!p.prison)+'</div>';
+  return card('👨‍👩‍👧 Leute, Chats & Kalender',h)}
+HOOK.on('act',(id,arg)=>{
+  if(!['gp3_chat','gp3_meet','gp3_repair'].includes(id))return undefined;
+  try{const r=id==='gp3_chat'?gp3Chat(arg):id==='gp3_meet'?gp3Meet(arg):gp3Repair(arg);
+    if(r&&r.txt)toast(r.txt);render()}catch(e){errLog(e,'gp3-act')}
+  return 1},25,'gp3-leute');
+HOOK.on('view:app',(h,id)=>{if(!['kalender','familie'].includes(id))return undefined;
+  try{const c=gp3Card();return c?c+h:undefined}catch(e){errLog(e,'gp3-view');return undefined}},44,'gp3-leute');
+try{if(typeof window!=='undefined')window.__gp3={anniversaries:gp3Anniversaries,reunion:gp3Reunion,wound:gp3Wound,chat:gp3Chat,meet:gp3Meet,repair:gp3Repair,card:gp3Card,ensure:gp3Ensure}}catch(e){errLog(e)}
+/* ================= Großes Paket Scheibe 4: Stadt / Zeitung / Ruf ===========
+   Schlagzeilen bekommen eine lesbare Ursache→Wirkung-Kette: Warum steht
+   das in der Zeitung (aus Art/Text der Schlagzeile und deinem Zustand
+   abgeleitet) und was bewirkt es (welches Viertel wie reagiert, Ansehen
+   mit seinen größten Teilen). Bezirke bleiben sichtbar (vorhandene
+   Karten), hier kommt die Erklärung dazu. Zusätzlich erzeugt ein
+   Viertel, das deutlich stolz oder besorgt ist, höchstens 1× pro Jahr
+   eine eigene Schlagzeile mit Grund — über das vorhandene srHeadline,
+   mit den vorhandenen Caps der Viertelwerte. Zustand additiv in p.gp4. */
+function gp4Ensure(){if(!p)return null;
+  if(!p.gp4||typeof p.gp4!=='object')p.gp4={};
+  if(p.gp4.headY==null)p.gp4.headY=-99;
+  return p.gp4}
+function gp4Cause(head){if(!head)return 'Noch keine Schlagzeile über dich.';
+  const t=head.t||'';
+  if(head.k==='polizei'||/Fahndung|Polizei|Gefängnis|Angst|Protest|Kontrolle/.test(t))
+    return 'Ursache: Kriminalität, Fahndung oder Sorgen im Viertel — die Stadt fühlt sich unsicherer.';
+  if(head.k==='ehre'||/Ehrung|Stiftung|eröffnet|baut|Straße|Schlüssel|Ehrenbürger/.test(t))
+    return 'Ursache: Du hast etwas für die Stadt gebaut, gestiftet oder wurdest geehrt.';
+  if(/Klick|Post|Follower|Stream/.test(t))
+    return 'Ursache: Deine Reichweite auf Klick — die Stadt liest mit.';
+  if(/Wettkampf|Sport|Titel|Verein|Stadion/.test(t))
+    return 'Ursache: Dein Sport — der Verein und die Fans tragen deinen Namen durch die Stadt.';
+  if(/Fest|Feier|Ehrengast/.test(t))
+    return 'Ursache: Ein Fest im Viertel — und du gehörst inzwischen dazu.';
+  if(/Job|Beruf|Firma|Betrieb|Beförderung/.test(t))
+    return 'Ursache: Dein Berufsweg — Arbeit und Betrieb verändern, wie die Stadt dich sieht.';
+  return 'Ursache: Dein Leben in dieser Stadt — Ruf, Leute und Viertel reagieren darauf.'}
+function gp4Effect(){try{
+  const ranked=DIST.map((d,i)=>({i,n:d[0],score:typeof lsDistrictScore==='function'?lsDistrictScore(i):0,
+    txt:typeof lsDistrictTxt==='function'?lsDistrictTxt(i):'',mood:typeof srMood==='function'?srMood(i):0}))
+    .sort((a,b)=>Math.abs(b.score)-Math.abs(a.score));
+  const top=ranked[0];
+  const parts=(typeof srParts==='function'?srParts():[]).slice(0,3)
+    .map(x=>x[0]+' '+(x[1]>=0?'+':'')+x[1]).join(' · ');
+  return{dist:top,ansehen:typeof srAnsehen==='function'?srAnsehen():0,
+    title:typeof srTitle==='function'?srTitle():'',parts}}catch(e){errLog(e,'gp4-effect');return null}}
+function gp4Card(){if(!p||!p.alive||p.age<14)return '';
+  const S=typeof srEnsure==='function'?srEnsure():null;
+  const head=S&&S.head?S.head[0]:null,eff=gp4Effect();
+  let h='';
+  if(head)h+='<div class="row"><div class="t"><b>📰 „'+esc(head.t)+'“</b>'+
+    '<small>'+esc(gp4Cause(head))+'</small></div></div>';
+  else h+='<p class="note">Noch keine Schlagzeile über dich. Baue, stifte, gewinne — oder fall auf: '+
+    'Die Zeitung erklärt dann hier, warum sie über dich schreibt.</p>';
+  if(eff&&eff.dist)h+='<div class="row"><div class="t"><b>Wirkung: '+esc(eff.dist.n)+' ist '+esc(eff.dist.txt)+'</b>'+
+    '<small>Stärkste Bezirks-Reaktion gerade. Ansehen: '+eff.ansehen+' ('+esc(eff.title)+')'+
+    (eff.parts?' · größte Teile: '+esc(eff.parts):'')+'</small></div>'+
+    btn('goto','stadt','Bezirke ansehen','o')+'</div>';
+  h+='<p class="note">Bezirke reagieren langsam und mit Caps: Stolz, Sicherheit und Wohlstand '+
+    'steigen oder fallen nur begrenzt pro Jahr — nichts lässt sich farmen.</p>';
+  return card('🏙️ Stadt, Zeitung & Ruf — Ursache und Wirkung',h)}
+/* Ein deutlich reagierendes Viertel wird selbst zur Schlagzeile (1×/Jahr). */
+function gp4Year(){const S=gp4Ensure();if(!S||!p.alive||p.age<14||p.prison)return null;
+  if(S.headY===p.age)return null;
+  try{const ranked=DIST.map((d,i)=>({i,n:d[0],score:lsDistrictScore(i),x:lsDistrict(i)}))
+      .sort((a,b)=>Math.abs(b.score)-Math.abs(a.score));
+    const top=ranked[0];if(!top||Math.abs(top.score)<22)return null;
+    const cityR=srEnsure();
+    if(cityR.head.length&&cityR.head[0].a===p.age)return null; /* schon Schlagzeile dieses Jahr */
+    S.headY=p.age;
+    if(top.score>0)return srHeadline(top.n+' ist stolz auf '+srName(),
+      'Ursache: Was du für die Stadt getan hast, kommt im Viertel an. Wirkung: '+top.n+
+      ' steht hinter dir (Stolz '+top.x.stolz+', Wohlstand '+top.x.wohl+').','leute');
+    return srHeadline('Sorgen in '+top.n+': Anwohner sprechen über '+srName(),
+      'Ursache: Unsicherheit und schlechte Stimmung im Viertel. Wirkung: '+top.n+
+      ' beobachtet dich kritisch (Sicherheit '+top.x.sicherheit+'). Zuhören hilft.','stadt');
+  }catch(e){errLog(e,'gp4-year');return null}}
+HOOK.on('year',()=>{try{gp4Year()}catch(e){errLog(e,'gp4-year-hook')}},72,'gp4-stadt');
+HOOK.on('view:app',(h,id)=>{if(!['zeitung','news','stadt'].includes(id))return undefined;
+  try{const c=gp4Card();return c?h+c:undefined}catch(e){errLog(e,'gp4-view');return undefined}},44,'gp4-stadt');
+try{if(typeof window!=='undefined')window.__gp4={cause:gp4Cause,effect:gp4Effect,card:gp4Card,year:gp4Year,ensure:gp4Ensure}}catch(e){errLog(e)}
+/* ================= Großes Paket Scheibe 5: Sport/Gesundheit mit Leuten ====
+   Sport ist nicht mehr solo: Trainingspartner/in wählen und zusammen
+   trainieren (Form + Beziehung + Erinnerung), Publikum zum Spieltag
+   einladen (Chat + Erinnerung danach) und bei Verletzung der Weg ins
+   Klinikum mit Sorge-Chat von deinen Leuten. Nur vorhandene Systeme
+   (p.spo/Verletzung, p.ill.verletzt, bzPeople/bzRemember, msg/contacts,
+   Form/Gesundheit). Caps: Trainingspartner-Training, Publikum und
+   Klinikum/Sorge-Chat je höchstens 1× pro Jahr. Zustand additiv p.gp5. */
+function gp5Ensure(){if(!p)return null;
+  if(!p.gp5||typeof p.gp5!=='object')p.gp5={};
+  const S=p.gp5;
+  ['trainY','watchY','thankY','klinikY','sorgeY'].forEach(k=>{if(S[k]==null)S[k]=-99});
+  return S}
+function gp5People(){try{return bzPeople()
+  .filter(x=>!['rival','mentor'].includes(x.id)&&!String(x.id).startsWith('ex')&&
+    !String(x.id).startsWith('nb:')).slice(0,4)}catch(e){return[]}}
+function gp5Partner(){const S=gp5Ensure();if(!S||!S.partnerId)return null;
+  return gp5People().find(x=>x.id===S.partnerId)||null}
+function gp5Injured(){return !!((p.spo&&p.spo.inj>0)||(p.ill&&p.ill.verletzt))}
+function gp5Choose(id){const S=gp5Ensure();if(!S)return{ok:false};
+  const x=gp5People().find(y=>y.id===id);
+  if(!x)return{ok:false,txt:'Diese Person ist gerade nicht da.'};
+  S.partnerId=id;save();render();
+  return{ok:true,txt:x.n+' ist jetzt deine Trainingspartnerin/dein Trainingspartner.'}}
+function gp5Train(){const S=gp5Ensure(),x=gp5Partner();
+  if(!x)return{ok:false,txt:'Wähle erst eine Trainingspartnerin/einen Trainingspartner.'};
+  if(S.trainY===p.age)return{ok:false,txt:'Dieses Jahr habt ihr schon zusammen trainiert.'};
+  if(p.prison)return{ok:false,txt:'Im Gefängnis geht das nicht.'};
+  if(gp5Injured())return{ok:false,txt:'Du bist verletzt — erst ins Klinikum, dann wieder Training.'};
+  CUR='sport';if(!useAct())return{ok:false,txt:'Keine Aktion mehr übrig.'};
+  S.trainY=p.age;p.lastSport=p.age;
+  p.sk.form=Math.min(100,(p.sk.form||0)+3);add('ge',2);add('gl',3);
+  try{bzRel(x.id,4);bzRemember(x.id,'Ihr habt zusammen trainiert und euch gegenseitig gepusht',1)}catch(e){errLog(e,'gp5-train-mem')}
+  const txt='Training mit '+x.n+': schwitzen, lachen, gegenseitig pushen. Form +3, Gesundheit +2.';
+  done(txt);return{ok:true,txt}}
+function gp5Watch(id){const S=gp5Ensure();if(!S)return{ok:false};
+  const x=gp5People().find(y=>y.id===id);
+  if(!x)return{ok:false,txt:'Diese Person ist gerade nicht da.'};
+  S.watchId=id;S.watchY=p.age;save();render();
+  return{ok:true,txt:x.n+' kommt als Publikum zu deinem nächsten Spiel/Wettkampf.'}}
+function gp5ThankAudience(){const S=gp5Ensure();
+  if(!S||S.watchY!==p.age||S.thankY===p.age||!S.watchId)return null;
+  const x=gp5People().find(y=>y.id===S.watchId);if(!x)return null;
+  S.thankY=p.age;add('gl',3);
+  try{bzRel(x.id,4);bzRemember(x.id,'Du warst als Publikum da und hast angefeuert',1)}catch(e){errLog(e,'gp5-watch-mem')}
+  let chat=false;
+  if(typeof contacts==='function'&&contacts().some(c=>c.id===x.id)){chat=true;
+    msg(x.id,'Ich hab dich angefeuert bis zum Schluss! Stark gespielt. 🏅')}
+  log(x.n+' war als Publikum da und hat dich angefeuert.');
+  save();return{ok:true,person:x,chat}}
+HOOK.on('acted',(id)=>{if(!['sp_game','turnier','nk_sp_cup'].includes(id))return;
+  try{gp5ThankAudience()}catch(e){errLog(e,'gp5-acted')}},40,'gp5-sport');
+function gp5Klinik(){const S=gp5Ensure();if(!S)return{ok:false};
+  if(!gp5Injured())return{ok:false,txt:'Du bist gerade nicht verletzt.'};
+  if(S.klinikY===p.age)return{ok:false,txt:'Dieses Jahr warst du schon im Klinikum.'};
+  if(p.prison)return{ok:false,txt:'Im Gefängnis entscheidet der Anstaltsarzt.'};
+  CUR='freizeit';if(!useAct())return{ok:false,txt:'Keine Aktion mehr übrig.'};
+  S.klinikY=p.age;add('ge',4);add('gl',1);
+  /* Sorge-Chat: die nächste Person meldet sich (1× pro Jahr) */
+  let sorge=null;
+  if(S.sorgeY!==p.age){const cand=gp5People()
+      .find(x=>typeof contacts==='function'&&contacts().some(c=>c.id===x.id));
+    if(cand){S.sorgeY=p.age;sorge=cand;
+      msg(cand.id,'Ich hab gehört, du bist verletzt und im Klinikum. Geht es dir gut? Ich komme vorbei. ❤️');
+      try{bzRemember(cand.id,'Hat sich Sorgen gemacht und ist im Klinikum vorbeigekommen',2)}catch(e){errLog(e,'gp5-sorge-mem')}
+      try{bzRel(cand.id,3)}catch(e){}}}
+  const txt='Klinikum: Untersuchung, Reha-Plan, ehrliche Worte. Gesundheit +4.'+
+    (sorge?' '+sorge.n+' hat sich im Chat gemeldet und kommt vorbei.':'');
+  done(txt);return{ok:true,txt,sorge}}
+function gp5Card(){if(!p||!p.alive||p.age<6||p.prison)return '';
+  const S=gp5Ensure(),x=gp5Partner(),people=gp5People();
+  if(!people.length&&!gp5Injured())return '';
+  let h='';
+  if(gp5Injured())h+='<div class="row"><div class="t"><b>🏥 Verletzt — ab ins Klinikum</b>'+
+    '<small>Untersuchung und Reha-Plan. Deine Leute machen sich Sorgen und melden sich im Chat.</small></div>'+
+    btn('gp5_klinik',null,S.klinikY===p.age?'Erledigt ✓':'Ins Klinikum','o',S.klinikY===p.age||p.act<=0)+'</div>';
+  if(people.length){
+    h+='<p class="note">Trainingspartner/in: '+(x?'<b>'+esc(x.n)+'</b>':'noch keine/r gewählt')+
+      ' · Publikum: '+(S.watchY===p.age&&S.watchId?esc((gp5People().find(y=>y.id===S.watchId)||{}).n||'eingeladen'):'niemand eingeladen')+'</p>';
+    h+='<div class="btns">'+people.map(y=>btn('gp5_choose',y.id,
+      (x&&x.id===y.id?'✓ ':'')+esc(String(y.n).split(' ')[0]),x&&x.id===y.id?'o':'g')).join('')+'</div>';
+    h+='<div class="btns">'+
+      btn('gp5_train',null,S.trainY===p.age?'Trainiert ✓':'Zusammen trainieren · 1 Aktion','o',
+        !x||S.trainY===p.age||p.act<=0||gp5Injured())+
+      (x?btn('gp5_watch',x.id,S.watchY===p.age?'Publikum ✓':esc(String(x.n).split(' ')[0])+' als Publikum einladen','g',
+        S.watchY===p.age):'')+'</div>';
+    h+='<p class="note">Caps: Zusammen-Training, Publikum und Klinikum je höchstens 1× pro Jahr.</p>'}
+  return card('🏃 Sport & Gesundheit mit deinen Leuten',h)}
+HOOK.on('act',(id,arg)=>{
+  if(!['gp5_choose','gp5_train','gp5_watch','gp5_klinik'].includes(id))return undefined;
+  try{const r=id==='gp5_choose'?gp5Choose(arg):id==='gp5_train'?gp5Train():
+      id==='gp5_watch'?gp5Watch(arg):gp5Klinik();
+    if(r&&r.txt&&!['gp5_train','gp5_klinik'].includes(id))toast(r.txt);
+    if(r&&!r.ok&&r.txt)toast(r.txt);render()}catch(e){errLog(e,'gp5-act')}
+  return 1},25,'gp5-sport');
+HOOK.on('view:app',(h,id)=>{if(id!=='sport')return undefined;
+  try{const c=gp5Card();return c?c+h:undefined}catch(e){errLog(e,'gp5-view');return undefined}},44,'gp5-sport');
+try{if(typeof window!=='undefined')window.__gp5={choose:gp5Choose,train:gp5Train,watch:gp5Watch,thank:gp5ThankAudience,klinik:gp5Klinik,card:gp5Card,ensure:gp5Ensure,injured:gp5Injured}}catch(e){errLog(e)}
+/* ================= Großes Paket Scheibe 6: Berufe vertiefen ================
+   Berufskarte in der Jobs-App: Arbeitsplatz-Ziel aus Rang/Leistung/
+   Dienstjahren (nur Anzeige und Orientierung — ausdrücklich KEIN
+   Leistungslohn, kein Gehalt wird angefasst), Kollegen-/Mentor-/Rivale-
+   Chat (vorhandene Kontakte chef/rival + Mentor-Erinnerung) und ein
+   Beförderungs-Moment als kleine Szene über die vorhandene Warteschlange.
+   Der Moment respektiert „max. 1 Szene/Jahr" der Kleinen Momente: Lief
+   dieses Jahr schon eine, gibt es nur Log + Chat statt zweiter Szene.
+   Caps: je 1 Chat pro Person und Jahr, 1 Moment pro Jahr.
+   Zustand additiv in p.gp6, alte Saves laden. */
+function gp6Ensure(){if(!p)return null;
+  if(!p.gp6||typeof p.gp6!=='object')p.gp6={};
+  const S=p.gp6;
+  if(!S.chatY||typeof S.chatY!=='object')S.chatY={};
+  if(S.promoY==null)S.promoY=-99;
+  return S}
+function gp6Colleague(){const S=gp6Ensure();if(!S)return 'Kollege/in';
+  if(!S.kollege){const h=Math.abs((p.seed||7)*41+13);
+    const first=(h%2?FN:MN)[h%(h%2?FN:MN).length];
+    S.kollege=first+' '+(typeof LN!=='undefined'?LN[Math.floor(h/8)%LN.length]:'Sommer')}
+  return S.kollege}
+function gp6Goal(){const j=p.job;if(!j)return null;
+  const rk=j.rank||1,perf=j.perf==null?50:j.perf;
+  if(j.id==='influ')return 'Arbeitsplatz-Ziel: Community pflegen — Reichweite wächst über Klick, nicht über Druck.';
+  if(rk>=4)return 'Arbeitsplatz-Ziel: Ganz oben angekommen. Jetzt zählt: Wissen weitergeben und gesund bleiben.';
+  if(perf>=70)return 'Arbeitsplatz-Ziel: Beförderung in Reichweite (Rang '+rk+' von 4, Leistung '+perf+' %). Gute Arbeit wird gesehen.';
+  if(perf<40)return 'Arbeitsplatz-Ziel: Leistung stabilisieren (aktuell '+perf+' %). Ein Gespräch mit Mentor/in oder Kolleg/innen hilft.';
+  return 'Arbeitsplatz-Ziel: Rang '+(rk+1)+' von 4 erreichen — Leistung über 70 % bringt die Beförderung näher (aktuell '+perf+' %).'}
+function gp6Chat(who){const S=gp6Ensure();if(!S)return{ok:false};
+  if(!p.job)return{ok:false,txt:'Dafür brauchst du einen Job.'};
+  if(S.chatY[who]===p.age)return{ok:false,txt:'Dieses Jahr habt ihr schon ausführlich gesprochen.'};
+  const kol=gp6Colleague();
+  const mentor=(p.bz&&p.bz.mentor)||'Dein/e Mentor/in';
+  const rival=p.rival?p.rival.n:'Dein/e Rivale/Rivalin';
+  let txt='',chat=false;
+  if(who==='kollege'){
+    txt=kol+' (Kolleg/in) in der Pause: „Ohne dich wäre der Laden halb so gut. Kaffee geht auf mich.“';
+    if(typeof contacts==='function'&&contacts().some(c=>c.id==='chef')){
+      msg('chef','[Team] '+kol+': Kaffee geht auf mich — danke für deine Hilfe diese Woche!');chat=true}
+    add('gl',3)}
+  else if(who==='mentor'){
+    txt=mentor+' (Mentor/in): „Ich sehe, wie du wächst. Bleib ehrlich, bleib neugierig — der Rest kommt.“';
+    try{bzRemember('mentor','Ein Gespräch über deinen Berufsweg — Ermutigung zur richtigen Zeit',1)}catch(e){errLog(e,'gp6-mentor-mem')}
+    add('gl',3);if(p.job)p.job.perf=clamp((p.job.perf||50)+2,0,100)}
+  else if(who==='rivale'){
+    if(!p.rival)return{ok:false,txt:'Gerade gibt es keine/n Rivalin/Rivalen.'};
+    txt=rival+': „Du machst dich. Aber den nächsten Schritt mache ich.“ — Ansporn, kein Hass.';
+    if(typeof contacts==='function'&&contacts().some(c=>c.id==='rival')){
+      msg('rival','Nicht schlecht, dein Weg als '+p.job.t+'. Mal sehen, wer von uns weiter kommt.');chat=true}
+    try{bzRemember('rival','Ein ehrliches Gespräch über eure Berufe — Respekt statt nur Rivalität',1)}catch(e){errLog(e,'gp6-rival-mem')}
+    add('gl',2)}
+  else return{ok:false};
+  S.chatY[who]=p.age;save();
+  dialog('💼 Beruf',txt,[['Weiter',null]]);render();
+  return{ok:true,txt,chat}}
+/* Beförderung erkennen (Rang steigt) → Moment, max. 1 Szene/Jahr. */
+function gp6CheckPromo(){const S=gp6Ensure();if(!S||!p.job)return null;
+  const rk=p.job.rank||1,key=p.job.id;
+  if(S.lastJob!==key){S.lastJob=key;S.lastRank=rk;return null}
+  if(rk<=(S.lastRank||1)){S.lastRank=rk;return null}
+  S.lastRank=rk;
+  if(S.promoY===p.age)return null;
+  S.promoY=p.age;
+  const momUsed=p.mom&&p.mom.lastY===p.age;
+  if(momUsed||p.prison){
+    log('Beförderung als '+p.job.t+' (Rang '+rk+' von 4) — leise gefeiert, die Szene des Jahres war schon vergeben.');
+    if(typeof contacts==='function'&&contacts().some(c=>c.id==='chef'))
+      msg('chef','Glückwunsch zur Beförderung! Rang '+rk+' — verdient.');
+    save();return{ok:true,scene:false}}
+  if(!p.q.some(q=>q.id==='gp6_promo'))p.q.push({id:'gp6_promo',d:{rank:rk}});
+  save();return{ok:true,scene:true}}
+QEV.gp6_promo=d=>{if(!p.job)return null;const rk=(d&&d.rank)||p.job.rank||1;
+  const kol=gp6Colleague();
+  return E('Beförderung: Rang '+rk+' von 4',
+    'Dein Name steht jetzt eine Zeile höher an der Tür. Als '+p.job.t+' hast du dich hochgearbeitet — '+
+    kol+' klopft dir auf die Schulter: „Verdient. Wirklich.“',
+    ()=>!!p.job&&!p.prison,[
+    ['Mit den Kolleg/innen feiern',()=>{add('gl',7);
+      if(typeof contacts==='function'&&contacts().some(c=>c.id==='chef'))
+        msg('chef','[Team] '+kol+': Auf die Beförderung! Erste Runde geht auf mich. 🎉');
+      return 'Kaffee, Kuchen, ehrliche Glückwünsche. So fühlt sich Ankommen an.'}],
+    [!p.parentsGone?'Mama anrufen':'Jemandem schreiben',()=>{add('gl',6);
+      if(!p.parentsGone){try{bzRel('mama',5);bzRemember('mama','Du hast wegen der Beförderung angerufen',2)}catch(e){}
+        msg('mama','Mama, ich wurde befördert! Rang '+rk+'. ❤️',true);
+        return 'Mama ist so stolz, dass sie es gleich der Nachbarin erzählt.'}
+      return 'Eine Nachricht, ein Herz zurück. Geteilte Freude zählt doppelt.'}],
+    ['Still genießen und weiter',()=>{add('gl',4);
+      return 'Kein großes Tamtam. Du schaust kurz aufs neue Türschild — und lächelst.'}]])};
+HOOK.on('year',()=>{try{gp6CheckPromo()}catch(e){errLog(e,'gp6-year')}},73,'gp6-berufe');
+function gp6Card(){if(!p||!p.alive||!p.job||p.prison)return '';
+  const S=gp6Ensure(),j=p.job,rk=j.rank||1,kol=gp6Colleague();
+  const mentor=(p.bz&&p.bz.mentor)||null;
+  let h=row('💼 '+esc(j.t),'Rang '+rk+' von 4 · seit '+(j.yrs||0)+' Jahr(en) · Leistung '+(j.perf==null?50:j.perf)+' %',
+    '<span class="num">'+eur(j.pay)+'</span>');
+  h+='<p class="note">'+esc(gp6Goal())+'</p>';
+  h+='<p class="note">Kolleg/in: '+esc(kol)+(mentor?' · Mentor/in: '+esc(mentor):'')+
+    (p.rival?' · Rivale/Rivalin: '+esc(p.rival.n):'')+
+    '. Gehalt bleibt, wie es ist — hier geht es um Leute und Ziele, nicht um Leistungslohn.</p>';
+  h+='<div class="btns">'+
+    btn('gp6_chat','kollege',S.chatY.kollege===p.age?'Kolleg/in ✓':'Mit Kolleg/in reden','o',S.chatY.kollege===p.age)+
+    (mentor?btn('gp6_chat','mentor',S.chatY.mentor===p.age?'Mentor/in ✓':'Mentor/in fragen','g',S.chatY.mentor===p.age):'')+
+    (p.rival?btn('gp6_chat','rivale',S.chatY.rivale===p.age?'Rivale ✓':'Mit Rivale/Rivalin reden','g',S.chatY.rivale===p.age):'')+
+    '</div>';
+  return card('💼 Dein Beruf & deine Leute',h)}
+HOOK.on('act',(id,arg)=>{if(id!=='gp6_chat')return undefined;
+  try{const r=gp6Chat(arg);if(r&&!r.ok&&r.txt)toast(r.txt)}catch(e){errLog(e,'gp6-act')}
+  return 1},25,'gp6-berufe');
+HOOK.on('view:app',(h,id)=>{if(id!=='jobs')return undefined;
+  try{const c=gp6Card();if(!c)return undefined;
+    const i=h.indexOf('<section');return i>=0?h.slice(0,i)+c+h.slice(i):c+h}catch(e){errLog(e,'gp6-view');return undefined}},44,'gp6-berufe');
+try{if(typeof window!=='undefined')window.__gp6={goal:gp6Goal,chat:gp6Chat,checkPromo:gp6CheckPromo,card:gp6Card,ensure:gp6Ensure,colleague:gp6Colleague}}catch(e){errLog(e)}
+/* ================= Großes Paket Scheibe 7: Geld/Vermächtnis sichtbar =======
+   Geld wird sichtbar, ohne neues System: Jede Immobilie zeigt Bezirk und
+   die Nachbarin/den Nachbarn von dort (vorhandene Stadt-Nachbarn, Treffen
+   über den vorhandenen leb_nb-Knopf), die Bank zeigt kompakt, was dein
+   Geld in der Stadt schon bewirkt (Objekte, Bezirke, Stiftung, fertige
+   Projekte) — ausdrücklich KEIN Geld-Ziele-System, keine Zielbeträge,
+   keine neuen Belohnungen. Projekt-Eröffnung wird ein Moment über die
+   vorhandene Warteschlange, respektiert „max. 1 Szene/Jahr" der Kleinen
+   Momente und läuft höchstens 1× pro Jahr. Zustand additiv in p.gp7. */
+function gp7Ensure(){if(!p)return null;
+  if(!p.gp7||typeof p.gp7!=='object')p.gp7={};
+  const S=p.gp7;
+  if(!S.seenOpen||typeof S.seenOpen!=='object')S.seenOpen={};
+  if(S.openY==null)S.openY=-99;
+  return S}
+function gp7Neighbor(dist){try{const S=p.stadtL;
+  if(S&&Array.isArray(S.nachbarn))return S.nachbarn.find(nb=>nb.dist===dist)||null}catch(e){}
+  return null}
+function gp7PropRows(){const L=p.props||[];if(!L.length)return '';
+  return L.slice(0,4).map(pr=>{
+    const nb=gp7Neighbor(pr.d);
+    const distTxt=(typeof lsDistrictTxt==='function')?lsDistrictTxt(pr.d):'';
+    return '<div class="row"><div class="t"><b>'+esc(propName(pr))+'</b>'+
+      '<small>Bezirk '+esc(DIST[pr.d][0])+(distTxt?' · das Viertel ist '+esc(distTxt):'')+
+      (nb?' · Nachbar/in dort: '+esc(nb.n)+' ('+esc(nb.rolle)+')':'')+'</small></div>'+
+      (nb?btn('leb_nb','plaudern:'+nb.id,'Nachbar/in treffen','o',p.act<=0||!!p.prison):'')+'</div>'}).join('')}
+function gp7Card(){if(!p||!p.alive||p.age<18)return '';
+  const props=p.props||[],L=p.leg||{};
+  const fertig=(typeof VM_PROJ!=='undefined')?VM_PROJ.filter(x=>L.proj&&L.proj[x.id]&&L.proj[x.id].state==='fertig'):[];
+  if(!props.length&&!fertig.length&&!L.found)return '';
+  const dists=[...new Set(props.map(pr=>DIST[pr.d][0]))];
+  let h='';
+  if(props.length)h+=row('🏠 Deine Immobilien',props.length+' Objekt(e) in '+dists.join(', ')+
+    ' · Wert '+eur(typeof propsValue==='function'?propsValue():0)+
+    ' · Miete '+eur(typeof rentIncome==='function'?rentIncome():0)+' im Jahr');
+  h+=gp7PropRows();
+  if(L.found)h+=row('🤲 Deine Stiftung','Bisher ausgeschüttet: '+eur(L.given||0)+
+    ' — das Geld arbeitet sichtbar in der Stadt');
+  if(fertig.length)h+=row('🏛️ Fertige Großprojekte',fertig.map(x=>x.ico+' '+esc(x.n)).join(' · '));
+  h+='<p class="note">Sichtbar statt Zielsystem: Hier steht, was dein Geld schon bewirkt — '+
+    'keine Zielbeträge, keine neuen Belohnungen.</p>';
+  return card('💶 Geld & Vermächtnis — sichtbar in der Stadt',h)}
+/* Projekt-Eröffnung als Moment (einmal pro Projekt, max. 1 Szene/Jahr). */
+function gp7CheckOpen(){const S=gp7Ensure();if(!S||!p.alive||p.prison)return null;
+  if(typeof VM_PROJ==='undefined'||!p.leg||!p.leg.proj)return null;
+  const x=VM_PROJ.find(y=>{const st=p.leg.proj[y.id];
+    return st&&st.state==='fertig'&&!S.seenOpen[y.id]});
+  if(!x)return null;
+  S.seenOpen[x.id]=p.age;
+  if(S.openY===p.age||(p.mom&&p.mom.lastY===p.age)){
+    log('Eröffnung: '+x.n+' — leise gefeiert, die Szene des Jahres war schon vergeben.');
+    save();return{ok:true,scene:false,proj:x}}
+  S.openY=p.age;
+  if(!p.q.some(q=>q.id==='gp7_open'))p.q.push({id:'gp7_open',d:{id:x.id}});
+  save();return{ok:true,scene:true,proj:x}}
+QEV.gp7_open=d=>{const x=(typeof VM_PROJ!=='undefined')?VM_PROJ.find(y=>y.id===(d&&d.id)):null;
+  if(!x)return null;
+  return E('Eröffnung: '+x.n,
+    'Band, Applaus, dein Name am Gebäude. '+x.n+' gehört jetzt zur Stadt — '+
+    'und die Nachbarschaft feiert mit. Geld, das man sehen kann.',
+    ()=>!p.prison,[
+    ['Mit der Nachbarschaft feiern',()=>{add('gl',8);addRuf(3);
+      try{if(typeof lsCityPulse==='function')
+        lsCityPulse(0,{stolz:6,wohl:3},'Altstadt feiert die Eröffnung: '+x.n,{kind:'ehre'})}catch(e){}
+      return 'Kuchen, Musik, Kinder auf dem Platz. Genau dafür war das Geld da.'}],
+    ['Familie einladen und zeigen',()=>{add('gl',7);
+      (p.kids||[]).forEach((k,i)=>{if(k.alive!==false){
+        try{bzRemember('kid'+i,'Du hast uns dein Projekt gezeigt: '+x.n,2)}catch(e){}}});
+      if(p.partner)try{bzRemember('partner','Die Eröffnung: '+x.n+' — wir waren dabei',2)}catch(e){}
+      return 'Stolze Blicke, Fotos vor dem Schild. Das bleibt.'}],
+    ['Bescheiden am Rand stehen',()=>{add('gl',5);addRuf(2);
+      return 'Du schaust zu, wie die Stadt dein Projekt in Besitz nimmt. Schönster Lohn.'}]])};
+HOOK.on('year',()=>{try{gp7CheckOpen()}catch(e){errLog(e,'gp7-year')}},74,'gp7-geld');
+HOOK.on('view:app',(h,id)=>{if(!['wohnen','bank'].includes(id))return undefined;
+  try{const c=gp7Card();return c?c+h:undefined}catch(e){errLog(e,'gp7-view');return undefined}},44,'gp7-geld');
+try{if(typeof window!=='undefined')window.__gp7={card:gp7Card,checkOpen:gp7CheckOpen,ensure:gp7Ensure,neighbor:gp7Neighbor}}catch(e){errLog(e)}
+/* Die schließende Klammer des Gesamt-Blocks (vorher Ende von 55_optimierung.js). */
 }
 </script>
 <script>

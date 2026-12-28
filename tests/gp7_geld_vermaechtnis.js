@@ -1,0 +1,21 @@
+// Scheibe 7: Immobilie->Nachbarn/Bezirk, Projekt-Eroeffnung Moment, kein Geld-Ziele
+const {T,ok,finish,adult,casinoCheat,fs,path}=require('./lib/gp_harness');
+const G=global.window.__gp7;let p=adult(45);
+delete p.gp7;ok('Alter Save: p.gp7 additiv',!!G.ensure());
+p.props=[{id:'x1',t:'haus',d:3,val:400000,cond:85,units:1,use:'rent',ten:[],bd:{},jobs:[],paid:350000,equity:350000,lvl:1,rb:1,hist:[]}];
+p.leg={unlocked:true,proj:{theater:{state:'fertig',doneAge:p.age}},life:{},found:{capital:1000000,since:p.age-2,years:2,focus:'stadt'},given:120000,spent:0,decideY:p.age};
+let card=G.card();
+ok('Karte zeigt Immobilie+Bezirk',card.includes('Südstadt')||card.includes('Suedstadt'));
+ok('Karte zeigt Stiftung/Projekt',card.includes('Stiftung')&&card.includes('Theater'));
+ok('Kein Geld-Ziele-System (Text)',card.includes('keine Zielbeträge')||card.includes('kein Geld-Ziele')||card.includes('Sichtbar statt Zielsystem'));
+const src=fs.readFileSync(path.join(__dirname,'..','src/js/62_gp7_geld_vermaechtnis.js'),'utf8');
+ok('Kein Geld-Ziele-Code (kein Zielbetrag-System)',!/zielbetrag|geldZiel|gp7.*target/i.test(src.replace(/KEIN Geld-Ziele|keine Zielbeträge/g,'')));
+let r=G.checkOpen();ok('Projekt-Eroeffnung Moment eingereiht',!!r&&r.scene===true&&p.q.some(q=>q.id==='gp7_open'));
+const ev=T.QEV.gp7_open({id:'theater'});
+ok('Moment mit 3 Wahlen',!!ev&&ev.o.length===3);
+ok('Einmal pro Projekt',G.checkOpen()===null);
+p.leg.proj.klinik={state:'fertig',doneAge:p.age};p.mom=p.mom||{};p.mom.lastY=p.age;
+r=G.checkOpen();ok('Moment respektiert 1 Szene/Jahr',!!r&&r.scene===false);
+ok('24 Orte erhalten',T.PLACES.length===24);
+ok('Casino-Cheat unveraendert',casinoCheat());
+finish();

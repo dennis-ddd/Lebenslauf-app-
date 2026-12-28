@@ -1,0 +1,22 @@
+// Scheibe 2: Stadtfest mit Person, Erinnerung, Chat danach, Klick nur Follower
+const {T,ok,finish,adult,casinoCheat}=require('./lib/gp_harness');
+const G=global.window.__gp2;let p=adult(38);
+delete p.gp2;ok('Alter Save: p.gp2 additiv',!!G.ensure());
+p.partner={name:'Sara',rel:80,mar:true};p.friend='Jonas';
+p.fest={a:p.age,season:'sommer',titel:'Stadtfest',ort:'Altstadt',banner:'Stadtfest',done:0};
+let r=G.choose('partner');ok('Person mitnehmen waehlbar',r.ok);
+ok('Karte zeigt Begleitung',G.card().includes('Sara'));
+p.stadtL=p.stadtL||{};p.stadtL.festLog={};p.stadtL.festLog[p.age]='buehne';
+let a=G.check();ok('Nach Fest: Erinnerung+Chat',!!a&&a.chat===true);
+ok('Erinnerung gespeichert',JSON.stringify(p.bz.people.partner.mem).includes('Stadtfest'));
+ok('Chat danach angekommen',(p.chats.partner.msgs||[]).some(m=>/Stadtfest/.test(m.t)));
+ok('Cap: zweites Mal kein Effekt',G.after()===null);
+let card=G.card();
+ok('Nach-Karte mit Klick-Hinweis',card.includes('Nach dem'));
+p.sm={h:'@kim',fol:5000,follows:10,nposts:3,posts:[],vids:[],deals:[],nf:0,priv:{react:{},follow:{},saved:{},posted:{}},spon:[],trust:80};
+card=G.card();
+ok('Ihr Post nur mit Folgen sichtbar (Folgen-Knopf)',card.includes('klfollow')||card.includes('folgst'));
+ok('Eigener Post freiwillig angeboten',card.includes('klpost')||card.includes('Posten'));
+ok('24 Orte erhalten',T.PLACES.length===24);
+ok('Casino-Cheat unveraendert',casinoCheat());
+finish();
