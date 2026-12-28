@@ -242,7 +242,8 @@ function stSheetHtml(){
    chips('mini',[['ask','Fragen'],['play','Immer spielen'],['skip','Überspringen']])+
    tg('sb','Sandbox','1 Million € Startgeld und du stirbst nicht')+
    tg('tut','Tutorial kurz + App-Tipps',(form.weg==='kindheit'?'6':'8')+' Schritte, Rest als Tipp beim ersten Öffnen.')+
-   '</div><button class="st1-go st1-fertig" id="stSheetDone">Fertig – zurück zum Start</button></section></div>'}
+   '</div><div class="st1-scrollhint" id="stScrollHint" aria-hidden="true">↓ Weiter runterscrollen für mehr Einstellungen</div>'+
+   '<button class="st1-go st1-fertig" id="stSheetDone">Fertig – zurück zum Start</button></section></div>'}
 function stKeepNames(){const fn=document.getElementById('fn'),ln=document.getElementById('ln'),cn=document.getElementById('cn');
   if(fn)form.fn=fn.value;if(ln)form.ln=ln.value;if(cn)form.cn=cn.value}
 function stOpenSheet(){stKeepNames();
@@ -262,7 +263,10 @@ function stOpenSheet(){stKeepNames();
     wrap.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{
       form[b.dataset.st]=!form[b.dataset.st];refresh()});
     const done=document.getElementById('stSheetDone'),dim=document.getElementById('stSheetDim');
-    if(done)done.onclick=close;if(dim)dim.onclick=close};
+    if(done)done.onclick=close;if(dim)dim.onclick=close;
+    const sc=document.getElementById('stSheetScroll'),hint=document.getElementById('stScrollHint');
+    if(sc&&hint){const upd=()=>{hint.style.display=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-24?'none':''};
+      sc.addEventListener('scroll',upd,{passive:true});upd()}};
   document.addEventListener('keydown',onKey);wire();
   const done=document.getElementById('stSheetDone');if(done&&done.focus)done.focus()}
 function stMountForm(){const app=document.getElementById('app');

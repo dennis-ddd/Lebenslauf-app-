@@ -209,7 +209,7 @@ const SKYK=[[0x7FA8C9,0xF6C98F,0xFFD9A8,.92,.72],[0x4A3A7E,0xF79B63,0xFFAB6B,.58
 const _sc={a:null,b:null};
 function skyAt(nk){const a=nk<.5?SKYK[0]:SKYK[1],b=nk<.5?SKYK[1]:SKYK[2],k=nk<.5?nk*2:(nk-.5)*2;_sc.a=_sc.a||new THREE.Color();_sc.b=_sc.b||new THREE.Color();
   G.skyU.top.value.copy(_sc.a.setHex(a[0]).lerp(_sc.b.setHex(b[0]),k));G.skyU.hor.value.copy(_sc.a.setHex(a[1]).lerp(_sc.b.setHex(b[1]),k));G.scene.fog.color.copy(G.skyU.hor.value);G.skyU.bot.value.copy(G.skyU.hor.value).multiplyScalar(.75);
-  G.sun.color.copy(_sc.a.setHex(a[2]).lerp(_sc.b.setHex(b[2]),k));G.sun.intensity=a[3]+(b[3]-a[3])*k;G.hemi.intensity=a[4]+(b[4]-a[4])*k;G.hemi.color.setHex(0xffffff).lerp(NIGHTC,Math.max(0,nk-.3));
+  G.sun.color.copy(_sc.a.setHex(a[2]).lerp(_sc.b.setHex(b[2]),k));G.sun.intensity=a[3]+(b[3]-a[3])*k;G.hemi.intensity=a[4]+(b[4]-a[4])*k;const _nc=typeof nightColor==='function'?nightColor():null;G.hemi.color.setHex(0xffffff);if(_nc)G.hemi.color.lerp(_nc,Math.max(0,nk-.3));
   const el=(1-Math.min(1,nk*1.6))*.9+.12;G.sun.position.set(G.tgt.x+Math.cos(.8)*120*Math.cos(el),Math.sin(el)*120,G.tgt.z+Math.sin(.8)*120*Math.cos(el));G.sun.target.position.copy(G.tgt)}
 const _m4={o:null};
 function loop(t){

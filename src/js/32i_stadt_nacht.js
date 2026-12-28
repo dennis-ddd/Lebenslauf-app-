@@ -1,5 +1,10 @@
 /* ================= Stadt bei Nacht: Licht nach Spieluhr, Karten-Pins mit Namen und Personen ================= */
-const NIGHTC=new (typeof THREE!=='undefined'?THREE.Color:function(){})(0x6E63C9);
+/* THREE lädt erst beim Öffnen der Stadt (vendor/three.min.js), also darf
+   die Nachtfarbe nicht beim Modulstart erzeugt werden: Ein leeres Objekt
+   ohne r/g/b machte hemi.color per lerp zu NaN und die ganze Stadt schwarz.
+   Deshalb lazy erzeugen, sobald THREE da ist. */
+let NIGHTC=null;
+function nightColor(){if(!NIGHTC&&typeof THREE!=='undefined')NIGHTC=new THREE.Color(0x6E63C9);return NIGHTC}
 function cityHour(){if(p&&clockOn())return ((p.clock==null?DAYSTART:p.clock)/60)%24;return null}
 function nightK(t){const h=cityHour();if(h==null)return (Math.cos((t||0)/1000/180*2*Math.PI)+1)/2;
   if(h>=7&&h<17)return 0;if(h>=17&&h<20.5)return (h-17)/3.5;if(h>=5&&h<7)return 1-(h-5)/2;return 1}

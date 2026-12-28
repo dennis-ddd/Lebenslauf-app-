@@ -63,3 +63,31 @@ button{min-width:0}
   .vfstatus{gap:6px;font-size:11px}
   .vfstatus .vfs-m{justify-content:flex-start}
 }
+
+/* v7.34.2 Start übersichtlicher: Spielablauf-Sheet deckend statt
+   durchsichtig (Aurora --card ist rgba(255,255,255,.075), dadurch
+   schien der Start durch und alles überlagerte sich unleserlich).
+   Scrollbereich klar abgegrenzt und per Wischen scrollbar,
+   „Fertig“ bleibt unten kleben. Start-Karten ebenfalls deckender. */
+.st1-dim{background:rgba(10,6,20,.72)}
+.st1-sheet{background:light-dark(#FFF9F2,#211638);color:light-dark(#1B1F2A,#F4F0FF);
+  border-top:2px solid light-dark(#E9D8C8,#4A3570);
+  box-shadow:0 -18px 44px rgba(10,6,20,.45);max-height:92dvh}
+.st1-sheet .st1-sub{color:light-dark(#5D5866,#C8BFDC)}
+.st1-sheet .st1-grp small{color:light-dark(#5D5866,#C8BFDC)}
+.st1-chips button{background:light-dark(#FFFFFF,#2E2148);color:light-dark(#1B1F2A,#F4F0FF);
+  border-color:light-dark(#D8CBE8,#55437A)}
+.st1-chips button.an{background:#E94F7A;border-color:#E94F7A;color:#fff}
+.st1-tog{background:light-dark(#FFFFFF,#2E2148);color:light-dark(#1B1F2A,#F4F0FF);
+  border-color:light-dark(#D8CBE8,#55437A)}
+.st1-tog small{color:light-dark(#5D5866,#C8BFDC)}
+.st1-scroll{flex:1 1 auto;overflow-y:auto;touch-action:pan-y;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;padding:2px 6px 10px 2px;
+  border-top:1px solid light-dark(#EFE3D2,#3A2A58);
+  border-bottom:1px solid light-dark(#EFE3D2,#3A2A58)}
+.st1-scrollhint{flex:none;text-align:center;font-size:12px;font-weight:800;
+  color:light-dark(#8A1440,#FF9DB8);padding:6px 0 0}
+.start.st1 .st1-weg,.start.st1 .st1-card,.start.st1 .st1-ablauf{
+  background:light-dark(rgba(255,255,255,.94),rgba(38,26,62,.94))}
+.start.st1 .st1-age{background:light-dark(rgba(255,255,255,.94),rgba(38,26,62,.94))}

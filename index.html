@@ -3396,6 +3396,34 @@ button{min-width:0}
   .vfstatus{gap:6px;font-size:11px}
   .vfstatus .vfs-m{justify-content:flex-start}
 }
+
+/* v7.34.2 Start übersichtlicher: Spielablauf-Sheet deckend statt
+   durchsichtig (Aurora --card ist rgba(255,255,255,.075), dadurch
+   schien der Start durch und alles überlagerte sich unleserlich).
+   Scrollbereich klar abgegrenzt und per Wischen scrollbar,
+   „Fertig“ bleibt unten kleben. Start-Karten ebenfalls deckender. */
+.st1-dim{background:rgba(10,6,20,.72)}
+.st1-sheet{background:light-dark(#FFF9F2,#211638);color:light-dark(#1B1F2A,#F4F0FF);
+  border-top:2px solid light-dark(#E9D8C8,#4A3570);
+  box-shadow:0 -18px 44px rgba(10,6,20,.45);max-height:92dvh}
+.st1-sheet .st1-sub{color:light-dark(#5D5866,#C8BFDC)}
+.st1-sheet .st1-grp small{color:light-dark(#5D5866,#C8BFDC)}
+.st1-chips button{background:light-dark(#FFFFFF,#2E2148);color:light-dark(#1B1F2A,#F4F0FF);
+  border-color:light-dark(#D8CBE8,#55437A)}
+.st1-chips button.an{background:#E94F7A;border-color:#E94F7A;color:#fff}
+.st1-tog{background:light-dark(#FFFFFF,#2E2148);color:light-dark(#1B1F2A,#F4F0FF);
+  border-color:light-dark(#D8CBE8,#55437A)}
+.st1-tog small{color:light-dark(#5D5866,#C8BFDC)}
+.st1-scroll{flex:1 1 auto;overflow-y:auto;touch-action:pan-y;
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;padding:2px 6px 10px 2px;
+  border-top:1px solid light-dark(#EFE3D2,#3A2A58);
+  border-bottom:1px solid light-dark(#EFE3D2,#3A2A58)}
+.st1-scrollhint{flex:none;text-align:center;font-size:12px;font-weight:800;
+  color:light-dark(#8A1440,#FF9DB8);padding:6px 0 0}
+.start.st1 .st1-weg,.start.st1 .st1-card,.start.st1 .st1-ablauf{
+  background:light-dark(rgba(255,255,255,.94),rgba(38,26,62,.94))}
+.start.st1 .st1-age{background:light-dark(rgba(255,255,255,.94),rgba(38,26,62,.94))}
 </style>
 </head>
 <body>
@@ -5713,7 +5741,7 @@ const SKYK=[[0x7FA8C9,0xF6C98F,0xFFD9A8,.92,.72],[0x4A3A7E,0xF79B63,0xFFAB6B,.58
 const _sc={a:null,b:null};
 function skyAt(nk){const a=nk<.5?SKYK[0]:SKYK[1],b=nk<.5?SKYK[1]:SKYK[2],k=nk<.5?nk*2:(nk-.5)*2;_sc.a=_sc.a||new THREE.Color();_sc.b=_sc.b||new THREE.Color();
   G.skyU.top.value.copy(_sc.a.setHex(a[0]).lerp(_sc.b.setHex(b[0]),k));G.skyU.hor.value.copy(_sc.a.setHex(a[1]).lerp(_sc.b.setHex(b[1]),k));G.scene.fog.color.copy(G.skyU.hor.value);G.skyU.bot.value.copy(G.skyU.hor.value).multiplyScalar(.75);
-  G.sun.color.copy(_sc.a.setHex(a[2]).lerp(_sc.b.setHex(b[2]),k));G.sun.intensity=a[3]+(b[3]-a[3])*k;G.hemi.intensity=a[4]+(b[4]-a[4])*k;G.hemi.color.setHex(0xffffff).lerp(NIGHTC,Math.max(0,nk-.3));
+  G.sun.color.copy(_sc.a.setHex(a[2]).lerp(_sc.b.setHex(b[2]),k));G.sun.intensity=a[3]+(b[3]-a[3])*k;G.hemi.intensity=a[4]+(b[4]-a[4])*k;const _nc=typeof nightColor==='function'?nightColor():null;G.hemi.color.setHex(0xffffff);if(_nc)G.hemi.color.lerp(_nc,Math.max(0,nk-.3));
   const el=(1-Math.min(1,nk*1.6))*.9+.12;G.sun.position.set(G.tgt.x+Math.cos(.8)*120*Math.cos(el),Math.sin(el)*120,G.tgt.z+Math.sin(.8)*120*Math.cos(el));G.sun.target.position.copy(G.tgt)}
 const _m4={o:null};
 function loop(t){
@@ -6959,6 +6987,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.34.2',t:'Start klarer, Stadt wieder hell',neu:['Spielablauf-Einstellungen am Start sind jetzt deckend statt durchsichtig: nichts scheint mehr durch, alles lesbar, mit Scroll-Hinweis und klar abgegrenztem Scrollbereich. „Fertig“ bleibt unten erreichbar','Stadt war schwarz: Die Nachtfarbe wurde erzeugt, bevor die 3D-Bibliothek geladen war, und hat das Stadtlicht kaputt gemacht. Jetzt lädt die Farbe erst mit der Stadt — Häuser, Straßen und Himmel sind wieder hell. Alte Spielstände laden wie bisher']},
 {v:'7.34.1',t:'Kleine Geräte, große Schrift',neu:['Auf schmalen Falt-Handys und bei großer Systemschrift wird Text in Chips, Buttons und App-Namen jetzt umgebrochen statt abgeschnitten. Alte Spielstände laden wie bisher']},
 {v:'7.34',t:'Großes Paket: alles hängt zusammen',neu:['Handy-Apps verbunden: „Heute wichtig — direkt öffnen“ führt per Tipp direkt in den richtigen Chat, Kalender, Bank oder Klick','Stadtfest mit deinen Leuten: nimm jemanden mit, danach Erinnerung, Chat und freiwilliger Klick-Post. Jahrestage, Wiedersehen und offene Wunden mit Reparatur-Knopf in Kalender und Familie','Stadt, Zeitung und Ruf erklären Ursache und Wirkung, ein reagierender Bezirk kann selbst Schlagzeile werden. Sport mit Trainingspartner und Publikum, bei Verletzung Klinikum und Sorge-Chat','Berufe vertieft: Berufskarte mit Ziel, Kollegen-, Mentor- und Rivalen-Chats, Beförderung als Moment — ohne Leistungslohn. Immobilien, Stiftung und Großprojekte werden in Wohnen und Bank sichtbar, Projekt-Eröffnung als Moment. Alte Spielstände laden wie bisher']},
 {v:'7.33',t:'Optimierung Runde 2',neu:['Start auf einem Bildschirm und Tutorial in 8 klaren Schritten','Schnellerer Start: weniger Download, Wiederkehr fast ohne Daten','Homescreen stabil: neue Apps haben einen festen Platz, Einstellungen bleibt vorne, Gesten und Kontrast verbessert']},
@@ -7725,7 +7754,12 @@ function applyNames(txt){const S={};let cur=null;txt.split(/\r?\n/).forEach(l=>{
    cache-first, sie ändert sich nur mit neuer SW-VERSION. */
 try{if(typeof fetch==='function'&&location&&location.protocol.startsWith('http'))fetch('inhalte/namen.txt',{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{if(t&&!t.trimStart().startsWith('<'))applyNames(t)}).catch(()=>{})}catch(e){errLog(e)}
 /* ================= Stadt bei Nacht: Licht nach Spieluhr, Karten-Pins mit Namen und Personen ================= */
-const NIGHTC=new (typeof THREE!=='undefined'?THREE.Color:function(){})(0x6E63C9);
+/* THREE lädt erst beim Öffnen der Stadt (vendor/three.min.js), also darf
+   die Nachtfarbe nicht beim Modulstart erzeugt werden: Ein leeres Objekt
+   ohne r/g/b machte hemi.color per lerp zu NaN und die ganze Stadt schwarz.
+   Deshalb lazy erzeugen, sobald THREE da ist. */
+let NIGHTC=null;
+function nightColor(){if(!NIGHTC&&typeof THREE!=='undefined')NIGHTC=new THREE.Color(0x6E63C9);return NIGHTC}
 function cityHour(){if(p&&clockOn())return ((p.clock==null?DAYSTART:p.clock)/60)%24;return null}
 function nightK(t){const h=cityHour();if(h==null)return (Math.cos((t||0)/1000/180*2*Math.PI)+1)/2;
   if(h>=7&&h<17)return 0;if(h>=17&&h<20.5)return (h-17)/3.5;if(h>=5&&h<7)return 1-(h-5)/2;return 1}
@@ -17527,7 +17561,8 @@ function stSheetHtml(){
    chips('mini',[['ask','Fragen'],['play','Immer spielen'],['skip','Überspringen']])+
    tg('sb','Sandbox','1 Million € Startgeld und du stirbst nicht')+
    tg('tut','Tutorial kurz + App-Tipps',(form.weg==='kindheit'?'6':'8')+' Schritte, Rest als Tipp beim ersten Öffnen.')+
-   '</div><button class="st1-go st1-fertig" id="stSheetDone">Fertig – zurück zum Start</button></section></div>'}
+   '</div><div class="st1-scrollhint" id="stScrollHint" aria-hidden="true">↓ Weiter runterscrollen für mehr Einstellungen</div>'+
+   '<button class="st1-go st1-fertig" id="stSheetDone">Fertig – zurück zum Start</button></section></div>'}
 function stKeepNames(){const fn=document.getElementById('fn'),ln=document.getElementById('ln'),cn=document.getElementById('cn');
   if(fn)form.fn=fn.value;if(ln)form.ln=ln.value;if(cn)form.cn=cn.value}
 function stOpenSheet(){stKeepNames();
@@ -17547,7 +17582,10 @@ function stOpenSheet(){stKeepNames();
     wrap.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{
       form[b.dataset.st]=!form[b.dataset.st];refresh()});
     const done=document.getElementById('stSheetDone'),dim=document.getElementById('stSheetDim');
-    if(done)done.onclick=close;if(dim)dim.onclick=close};
+    if(done)done.onclick=close;if(dim)dim.onclick=close;
+    const sc=document.getElementById('stSheetScroll'),hint=document.getElementById('stScrollHint');
+    if(sc&&hint){const upd=()=>{hint.style.display=sc.scrollTop+sc.clientHeight>=sc.scrollHeight-24?'none':''};
+      sc.addEventListener('scroll',upd,{passive:true});upd()}};
   document.addEventListener('keydown',onKey);wire();
   const done=document.getElementById('stSheetDone');if(done&&done.focus)done.focus()}
 function stMountForm(){const app=document.getElementById('app');
@@ -17784,7 +17822,7 @@ function sdTick(t,dt){if(!G||!G.run||!G.sdBikes)return;
     [-.45,.45].forEach((dx,k)=>{o.position.set(b.x+dx*b.dir,.62,half+3.2);o.rotation.set(Math.PI/2,0,0);o.updateMatrix();
       G.sdBikeR.setMatrixAt(i*2+k,o.matrix)})});
   G.sdBikeB.instanceMatrix.needsUpdate=true;G.sdBikeR.instanceMatrix.needsUpdate=true}
-try{if(typeof window!=='undefined')window.__stadtDesign={info:()=>G&&G.r?{calls:G.r.info.render.calls,triangles:G.r.info.render.triangles,dist:G.dist,el:G.el,sd:G.sdCount||0,cars:G.cars.length,peds:(G.peds||[]).length}:null,plots:()=>G?G.L.cells.filter(c=>c.sd==='plot').length:0,yaw:()=>G?G.yaw:null,mode:()=>cityMode}}catch(e){errLog(e)}
+try{if(typeof window!=='undefined')window.__stadtDesign={info:()=>G&&G.r?{calls:G.r.info.render.calls,triangles:G.r.info.render.triangles,dist:G.dist,el:G.el,sd:G.sdCount||0,cars:G.cars.length,peds:(G.peds||[]).length,nk:G.nk,sun:G.sun?G.sun.intensity:null,hemi:G.hemi?G.hemi.intensity:null,skyTop:G.skyU?G.skyU.top.value.getHexString():null,skyHor:G.skyU?G.skyU.hor.value.getHexString():null,cam:G.cam.position.toArray(),tgt:G.tgt.toArray(),rootScale:G.root?G.root.scale.toArray():null,rootRot:G.root?G.root.rotation.y:null,children:G.scene?G.scene.children.length:0,programs:G.r.info.programs?G.r.info.programs.length:0,clear:G.r.getClearColor?G.r.getClearColor(new THREE.Color()).getHexString():null,hemiCol:G.hemi?G.hemi.color.getHexString()+'/'+G.hemi.groundColor.getHexString()+' vis='+G.hemi.visible+' parent='+(G.hemi.parent===G.scene):null,sunCol:G.sun?G.sun.color.getHexString()+' vis='+G.sun.visible+' parent='+(G.sun.parent===G.scene)+' pos='+G.sun.position.toArray().map(x=>Math.round(x)):null,groundMat:G.root&&G.root.children[0]?{vc:G.root.children[0].material.vertexColors,fog:G.root.children[0].material.fog,side:G.root.children[0].material.side,transparent:G.root.children[0].material.transparent,opacity:G.root.children[0].material.opacity}:null}:null,plots:()=>G?G.L.cells.filter(c=>c.sd==='plot').length:0,yaw:()=>G?G.yaw:null,mode:()=>cityMode}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks steht am Ende von 49_stadt_design.js. */
 /* Gesamt-Block geht in 50_leute_stadt.js weiter. */
 /* ================= Leute vergessen nichts · Stadt reagiert (v7.22) =================

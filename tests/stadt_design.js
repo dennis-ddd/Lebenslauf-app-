@@ -21,6 +21,7 @@ ok('Brücken/Promenade/Südufer/Rathaus/Grundstücke',js.includes('drei Brücken
 ok('Landschaftsrand statt Brettspiel',js.includes('Windrad')&&js.includes('Vorstadt, Bauernhof')&&js.includes('Felder'));
 ok('Nur wichtige Schilder Übersicht',js.includes("SD_WICHTIG=['home','casino','makler','bank','boerse','klinik','park']"));
 ok('Minikarte/Kompass nur 2D + Übersicht D',js.includes('sd-map')&&js.includes('sd-compass')&&js.includes('sd_over')&&css.includes('body.sd-2d .sd-compass')&&js.includes('G.elGoal=1.02'));
+ok('Nachtfarbe lazy (Stadt nicht schwarz)',fs.readFileSync(path.join(root,'src/js/32i_stadt_nacht.js'),'utf8').includes('function nightColor()')&&stadt.includes('nightColor()')&&!fs.readFileSync(path.join(root,'src/js/32i_stadt_nacht.js'),'utf8').includes('new (typeof THREE'));
 ok('Casino-Cheat erhalten',fs.readFileSync(path.join(root,'src/js/06_casino.js'),'utf8').includes('data-a="cheat"')&&html.includes('Casino Goldküste'));
 ok('Kein neues Save-Feld im Design-Modul',!/\bp\.[a-zA-Z]+\s*=/.test(js));
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
