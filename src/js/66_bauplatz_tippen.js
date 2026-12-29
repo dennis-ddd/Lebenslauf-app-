@@ -331,5 +331,4 @@ try{if(typeof window!=='undefined')window.__bp={start:bpStart,tippen:bpTippen,
   bestaetigen:bpBestaetigen,abbrechen:bpAbbrechen,overlay:bpOverlayHtml,
   wahl:()=>bpWahl,parse:bpParse,ver:APPVER,places:PLACES,
   layout:(seed,opt)=>layout(seed,opt),opts:()=>cityOpts(),own:()=>ownList()}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks. */
-}
+/* Gesamt-Block-Klammer: jetzt Ende von 67_fassade_preise.js. */

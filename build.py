@@ -90,7 +90,7 @@ JS_REIHENFOLGE = [
     # von 62_… (vorher Ende von 55_optimierung.js).
     '56_gp1_handy_apps.js', '57_gp2_stadtfest.js', '58_gp3_leute_kalender.js',
     '59_gp4_stadt_zeitung.js', '60_gp5_sport_leute.js', '61_gp6_berufe.js',
-    '62_gp7_geld_vermaechtnis.js', '63_bauprojekte_lage.js', '64_punkte_6_5_4.js', '65_individualitaet.js', '66_bauplatz_tippen.js',
+    '62_gp7_geld_vermaechtnis.js', '63_bauprojekte_lage.js', '64_punkte_6_5_4.js', '65_individualitaet.js', '66_bauplatz_tippen.js', '66b_stadtrand.js', '67_fassade_preise.js',
 ]
 
 

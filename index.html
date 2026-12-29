@@ -6988,6 +6988,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.38',t:'Name auf der Fassade',neu:['Dein Name steht jetzt direkt auf dem Gebäude: als Holzschild, Werbetafel, Glas & Licht, Goldbuchstaben, Neonschrift oder riesige Dach-Werbetafel — an Vorder- und Seitenwand, beim Zoomen lesbar, kein schwebendes Schild mehr','Schildart, Größe, Licht und Animation wählst du selbst bei Immobilien, Läden und Bauprojekten, auch direkt beim Bauplatz-Tippen. Standard-Schild nach Bauart ist inklusive, Upgrades kosten nur den Aufpreis','Preise nach Lage und Auswahl: Mitte und weiter oben in der Stadt teurer, außen und hinterm Fluss günstiger — das gilt fürs Schild und für den angetippten Bauplatz. Alte Spielstände laden wie bisher und bekommen automatisch das passende Standard-Schild']},
 {v:'7.37',t:'Bauplatz auf der Karte tippen',neu:['Genauer Platz statt nur Wunschlage: Beim Immobilien- und Ladenkauf, bei Bauprojekten und bei eigenen Gebäuden tippst du die Zelle direkt auf der Stadtkarte an. Grüne Zellen sind frei, Straße, Fluss, Park, Orte und belegte Zellen gehen nicht','Kurz tippen wählt, Ziehen bewegt die Kamera — Wischen kauft nichts. Erst die Bestätigung mit Viertel und Preis kauft oder baut, Abbrechen geht jederzeit','Preis folgt dem angetippten Viertel: Zentrum und Seeviertel teuer, Stadtrand und Südufer hinterm Fluss günstig. Name, Bauart und Schild stehen danach genau an dieser Zelle, „In der Stadt ansehen“ fliegt hin','Wunschlage und Automatik bleiben als Rückfallweg. Alte Spielstände laden wie bisher']},
 {v:'7.36',t:'Deine Stadt, dein Stil',neu:['Mehr Auswahl: Reihenhaus, Tiny House, Loft, Café-Haus, Gewerbehalle und Bauernhof auf dem Markt, dazu Grundstücke hinterm Fluss am Südufer','Bauart wählen: Klassisch, Modern Glas, Fachwerk, Ziegelrot, Grün & Holz oder Neon Nacht — Farbe, Dach und Schild erkennst du auf der Stadtkarte','Läden, Immobilien und Bauprojekte selbst benennen: der Name steht auf dem Schild am Geschäft und ist beim Zoomen in der Stadt lesbar','Bauplatz wählen: automatisch, Zentrum, am Fluss, Stadtrand oder hinterm Fluss. Fertiges Gebäude per Klick in der Stadt ansehen, Kamera fliegt hin','Handy-Seiten per Wischen wechseln, Punkte folgen. App auf Handy-Startseite laden: Knopf in den Einstellungen, Android/Chrome und iPhone-Anleitung. Alte Spielstände laden wie bisher']},
 {v:'7.35',t:'Bauprojekte, Stadt kippt, Leute altern',neu:['Mehrere Bauprojekte gleichzeitig: Mehrfamilienhaus, Wohnturm, Hotel, Bürohaus und Einkaufshaus wachsen über Jahre in Stufen, stehen sichtbar in der Stadt und kommen in die Zeitung. Kinder erben sie','Preise nach Lage: Penthouse und Zentrum teuer, Randbezirk billig — bei Immobilien, Grundstücken und Bauprojekten','Ausstieg aus Krimi als Geschichte: Grund wählen, Schulden klären, letzter Job oder Leute auszahlen, Abschied. Kein Knopf mehr','Stadt kippt sichtbar: deine Projekte heben ein Viertel, Krimi drückt es runter, Leute ziehen hin oder weg, Zeitung meldet Kipppunkte','Leute altern mit dir: Freunde werden krank, ziehen weg, neue Leute kommen über Arbeit, Stadtfest und Elternabend. Alte Spielstände laden wie bisher']},
@@ -20525,6 +20526,853 @@ try{if(typeof window!=='undefined')window.__bp={start:bpStart,tippen:bpTippen,
   bestaetigen:bpBestaetigen,abbrechen:bpAbbrechen,overlay:bpOverlayHtml,
   wahl:()=>bpWahl,parse:bpParse,ver:APPVER,places:PLACES,
   layout:(seed,opt)=>layout(seed,opt),opts:()=>cityOpts(),own:()=>ownList()}}catch(e){errLog(e)}
+/* Gesamt-Block-Klammer: jetzt Ende von 67_fassade_preise.js. */
+/* ================= Stadtrand D+A: weiche Welt statt Spielbrett =================
+   Dennis: Straßenecken sehen nach Spielbrett aus. Lösung als Paket D+A
+   (Konzept vorschau-fassade/stadtrand-konzept.png):
+   D Felder/Wald-Ring, abgerundete Ecken, Asphalt -> Schotter -> Gras.
+   A Drei geschwungene Landstraßen mit Ortsschildern zu fernen Dörfern,
+     Straßen laufen aus statt abgeschnitten zu enden.
+   Dazu Auen/Schilf an den Fluss-Ecken im Süden (Südufer/Brücken bleiben).
+   Nur Optik: keine Stadtfunktion, kein Ort, kein Save-Feld, kein Preis.
+   Performance: alles Flache in EINER vertex-farbigen Geometrie, Bäume/
+   Hecken/Häuser instanziert (wenige Draw Calls, Lowpoly, keine Lichter,
+   keine Schatten für den Rand). Detailstufe folgt der Grafikqualität.
+   Läuft als Wrapper nach sdDraw() (49) und vor der Fassade (67), damit
+   Fassaden-Schilder unverändert obenauf sitzen. */
+const SR_VILLAGES=[
+  {n:'Lindenau',x:-90,z:-98,haeuser:7,kirche:1},
+  {n:'Auenfeld',x:94,z:-94,haeuser:7,kirche:1},
+  {n:'Birkenfeld',x:-124,z:46,haeuser:4,kirche:0}];
+const SR_ROAD_DEF=[
+  {n:'Lindenau',schild:'↖ Lindenau',sx:-36,sz:-61.5,ry:0,
+   p:[[-28,-53],[-37,-71],[-61,-87],[-84,-95]]},
+  {n:'Auenfeld',schild:'Auenfeld ↗',sx:36,sz:-61.5,ry:0,
+   p:[[28,-53],[41,-73],[67,-87],[88,-92]]},
+  {n:'Birkenfeld',schild:'← Birkenfeld',sx:-61.5,sz:8.5,ry:Math.PI/2,
+   p:[[-53,15],[-75,18],[-97,29],[-117,42]]}];
+function srBezier(p,t){const u=1-t;
+  return [u*u*u*p[0][0]+3*u*u*t*p[1][0]+3*u*t*t*p[2][0]+t*t*t*p[3][0],
+          u*u*u*p[0][1]+3*u*u*t*p[1][1]+3*u*t*t*p[2][1]+t*t*t*p[3][1]]}
+function srRoads(){return SR_ROAD_DEF.map(d=>{const pts=[];
+  for(let i=0;i<=28;i++)pts.push(srBezier(d.p,i/28));
+  return Object.assign({},d,{pts})})}
+function srDistSeg(x,z,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],
+  L2=dx*dx+dz*dz||1,t=clamp(((x-a[0])*dx+(z-a[1])*dz)/L2,0,1);
+  return Math.hypot(x-(a[0]+dx*t),z-(a[1]+dz*t))}
+function srRoadDist(x,z,roads){let m=1e9;
+  (roads||srRoads()).forEach(r=>{for(let i=0;i<r.pts.length-1;i++)
+    m=Math.min(m,srDistSeg(x,z,r.pts[i],r.pts[i+1]))});return m}
+function srVillageDist(x,z){return Math.min(...SR_VILLAGES.map(v=>Math.hypot(x-v.x,z-v.z)))}
+/* Punkt in abgerundetem Quadrat (Halbkante half, Eckenradius r) */
+function srInRounded(x,z,half,r){const ax=Math.abs(x),az=Math.abs(z);
+  if(ax>half||az>half)return false;
+  const cx=half-r,cz=half-r;
+  if(ax<=cx||az<=cz)return true;
+  return Math.hypot(ax-cx,az-cz)<=r}
+/* Squircle-Ringpunkt: folgt der quadratischen Stadt, ohne Ecke zu sein */
+function srSquircle(R,a){const c=Math.cos(a),s=Math.sin(a),
+  d=Math.pow(Math.pow(Math.abs(c),10)+Math.pow(Math.abs(s),10),-.1);
+  return [R*d*c,R*d*s]}
+const SR_FELD={fruehling:[0xA8C686,0xC9D98A,0x8FBC6E,0xD9C27A,0xB7C47A,0x9DBE6E],
+  sommer:[0xB7C47A,0xD9C27A,0x9DBE6E,0xCBB46E,0xA8C686,0xE0C98A],
+  herbst:[0xC9A86A,0xD9B96A,0xA89A5E,0xB98A4E,0xCBB46E,0x9A8A52],
+  winter:[0xDDE6EA,0xCFDCE2,0xE6EDF0,0xC4D2D8,0xD8E2E6,0xBFCED6]};
+function srFields(seed,det,season){const R=rng(seed*97+13),roads=srRoads(),
+  pal=SR_FELD[season]||SR_FELD.sommer,out=[],seg=det?28:22;
+  [[66,88],[88,115]].forEach(([r0,r1],ring)=>{
+    for(let i=0;i<seg;i++){const a0=i/seg*Math.PI*2+(ring?Math.PI/seg:0),
+      a1=(i+1)/seg*Math.PI*2+(ring?Math.PI/seg:0),am=(a0+a1)/2,
+      jr=()=> (R()-.5)*5,
+      pts=[srSquircle(r0+jr(),a0),srSquircle(r0+jr(),a1),
+           srSquircle(r1+jr(),a1),srSquircle(r1+jr(),a0)],
+      cx=pts.reduce((s,p)=>s+p[0],0)/4,cz=pts.reduce((s,p)=>s+p[1],0)/4;
+      if(pts.some(p=>p[1]>57))continue;              /* Süden ist Fluss */
+      if(srRoadDist(cx,cz,roads)<16)continue;        /* Straße frei halten */
+      if(srVillageDist(cx,cz)<19)continue;           /* Dorf frei halten */
+      if(R()<.12)continue;                           /* Graslücken */
+      out.push({pts,cx,cz,ring,col:pal[Math.floor(R()*pal.length)]})}});
+  return out}
+function srTrees(seed,det){const R=rng(seed*61+7),roads=srRoads(),out=[],
+  ziel=det?165:78;
+  const frei=(x,z)=>!srInRounded(x,z,64,17)&&z<56&&
+    srRoadDist(x,z,roads)>5.2&&srVillageDist(x,z)>10.5;
+  const add=(x,z,s)=>{if(out.length<ziel&&frei(x,z))
+    out.push({x,z,s:s*(0.85+R()*.7),pine:R()<.45,
+      col:[0x4E9455,0x63A85C,0x3E7A45,0x74B464,0x5E9A52][Math.floor(R()*5)],
+      ry:R()*Math.PI*2})};
+  /* Waldgürtel an den Ecken + Westwald am Straßenende */
+  [[-76,-76,26],[76,-76,26],[-80,42,22],[80,38,22],[-112,34,20],
+   [-40,-84,18],[44,-86,18],[0,-92,16]].forEach(([cx,cz,rad])=>{
+    const n=det?22:11;
+    for(let i=0;i<n;i++){const a=R()*Math.PI*2,d=Math.sqrt(R())*rad;
+      add(cx+Math.cos(a)*d,cz+Math.sin(a)*d,1.05)}});
+  /* Einzelbäume/Heckenbäume im Felder-Ring + Dorf-Ringe */
+  for(let i=0;i<(det?260:130)&&out.length<ziel;i++){
+    const a=R()*Math.PI*2,p=srSquircle(70+R()*48,a);add(p[0],p[1],.9)}
+  SR_VILLAGES.forEach(v=>{for(let i=0;i<(det?12:6);i++){
+    const a=R()*Math.PI*2,d=11+R()*7;
+    add(v.x+Math.cos(a)*d,v.z+Math.sin(a)*d,1)}});
+  return out}
+function srHouses(){const out=[];
+  SR_VILLAGES.forEach((v,vi)=>{const R=rng(4000+vi*131);
+    for(let i=0;i<v.haeuser;i++){const a=i/v.haeuser*Math.PI*2+R()*.5,
+      d=i?6.5+R()*4.5:0;
+      out.push({x:v.x+Math.cos(a)*d,z:v.z+Math.sin(a)*d*.8,
+        w:4+R()*2.2,d:3.4+R()*1.4,h:2.6+R()*1.3,ry:(R()-.5)*.7,
+        col:[0xF2E3C8,0xEDE3D0,0xE6EEF2,0xF2E6DA][i%4],
+        roof:[0xB5563F,0x7A3B2E,0xA85A44][i%3],dorf:v.n})}
+    if(v.kirche)out.push({x:v.x+3.5,z:v.z-3,w:2.1,d:2.1,h:8.5,ry:0,
+      col:0xE8E2D0,roof:0x334155,kirche:1,dorf:v.n})});
+  return out}
+/* Geschlossene Fahr-Schleife je Landstraße: raus auf der rechten Spur,
+   Wendebogen am Dorf, zurück auf der anderen Spur, Bogen an der Kreuzung.
+   So fährt das Auto raus/rein statt am Stadtrand zu wenden/zu verschwinden. */
+function srLoop(road){const pts=road.pts,off=.95,side=(p,q,s)=>{
+    const dx=q[0]-p[0],dz=q[1]-p[1],L=Math.hypot(dx,dz)||1;
+    return [p[0]-dz/L*off*s,p[1]+dx/L*off*s]};
+  const out=pts.map((p,i)=>side(p,pts[Math.min(i+1,pts.length-1)],1)),
+    back=pts.slice().reverse().map((p,i,arr)=>
+      side(p,arr[Math.min(i+1,arr.length-1)],1)),
+    arc=(c,a,b)=>{const r=[];for(let i=1;i<6;i++){const t=i/6;
+      r.push([a[0]+(b[0]-a[0])*t+Math.sin(t*Math.PI)*(c[0]-(a[0]+b[0])/2)*.9,
+              a[1]+(b[1]-a[1])*t+Math.sin(t*Math.PI)*(c[1]-(a[1]+b[1])/2)*.9])}
+      return r},
+    end=pts[pts.length-1],start=pts[0],
+    loop=out.concat(arc([end[0]+(end[0]-pts[pts.length-3][0])*.14,
+      end[1]+(end[1]-pts[pts.length-3][1])*.14],out[out.length-1],back[0]),
+      back,arc([start[0]-(pts[2][0]-start[0])*.14,
+      start[1]-(pts[2][1]-start[1])*.14],back[back.length-1],out[0]));
+  let total=0;const cum=[0];
+  for(let i=1;i<=loop.length;i++){const a=loop[i-1],b=loop[i%loop.length];
+    total+=Math.hypot(b[0]-a[0],b[1]-a[1]);cum.push(total)}
+  return {pts:loop,cum,total}}
+function srLoopPos(loop,dist){const d=((dist%loop.total)+loop.total)%loop.total;
+  let i=1;while(i<loop.cum.length-1&&loop.cum[i]<d)i++;
+  const a=loop.pts[i-1],b=loop.pts[i%loop.pts.length],
+    seg=(loop.cum[i]-loop.cum[i-1])||1,t=(d-loop.cum[i-1])/seg,
+    x=a[0]+(b[0]-a[0])*t,z=a[1]+(b[1]-a[1])*t;
+  return {x,z,ry:Math.atan2(-(b[1]-a[1]),b[0]-a[0])}}
+function srSeasonCol(hex,season,kind){if(typeof THREE==='undefined')return hex;
+  const c=new THREE.Color(hex);
+  if(season==='herbst'&&kind==='crown')c.lerp(new THREE.Color(0xC9853F),.55);
+  else if(season==='winter')c.lerp(new THREE.Color(0xDCE8EC),kind==='crown'?.45:.3);
+  else if(season==='fruehling'&&kind==='crown')c.lerp(new THREE.Color(0x8FD07A),.3);
+  return c.getHex()}
+function srDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
+  const q=G.q,det=!!q.det,half=G.L.ext/2,roads=srRoads(),
+    season=(typeof cwState==='function'?cwState().season:'sommer'),
+    R=rng(p.seed*43+3);
+  /* --- Flache Welt in einer Geometrie (Felder, Ringe, Straßen) --- */
+  const pos=[],colA=[],nor=[],cc=new THREE.Color();
+  const tri=(a,b,c,y,hex)=>{cc.setHex(hex);
+    [a,c,b].forEach(p=>{pos.push(p[0],y,p[1]);nor.push(0,1,0);
+      colA.push(cc.r,cc.g,cc.b)})};
+  const quad=(a,b,c,d,y,hex)=>{tri(a,b,c,y,hex);tri(a,c,d,y,hex)};
+  const fan=(pts,y,hex)=>{const cx=pts.reduce((s,p)=>s+p[0],0)/pts.length,
+      cz=pts.reduce((s,p)=>s+p[1],0)/pts.length;
+    pts.forEach((p,i)=>tri([cx,cz],p,pts[(i+1)%pts.length],y,hex))};
+  const roundedPts=(h,r)=>{const pts=[],seg=7;
+    [[h-r,-(h-r),-Math.PI/2],[h-r,h-r,0],[-(h-r),h-r,Math.PI/2],
+     [-(h-r),-(h-r),Math.PI]].forEach(([cx,cz,a0])=>{
+      for(let i=0;i<=seg;i++){const a=a0+i/seg*Math.PI/2;
+        pts.push([cx+Math.cos(a)*r,cz+Math.sin(a)*r])}});return pts};
+  const ribbon=(pts,w0,w1,y,hex)=>{for(let i=0;i<pts.length-1;i++){
+      const a=pts[i],b=pts[i+1],dx=b[0]-a[0],dz=b[1]-a[1],
+        L=Math.hypot(dx,dz)||1,nx=-dz/L,nz=dx/L,
+        wa=(w0+(w1-w0)*i/(pts.length-1))/2,
+        wb=(w0+(w1-w0)*(i+1)/(pts.length-1))/2;
+      quad([a[0]+nx*wa,a[1]+nz*wa],[a[0]-nx*wa,a[1]-nz*wa],
+           [b[0]-nx*wb,b[1]-nz*wb],[b[0]+nx*wb,b[1]+nz*wb],y,hex)}};
+  /* Asphalt -> Schotter -> Gras: Ringe unter/um die Stadtplatte */
+  fan(roundedPts(half+9,19),.01,srSeasonCol(0x86A860,season,'grass'));
+  fan(roundedPts(half+4.5,15),.018,srSeasonCol(0xB8A88F,season,'gravel'));
+  /* Felder-Ring mit Hecken-Kanten (Büsche kommen instanziert dazu) */
+  const fields=srFields(p.seed,det,season),hedges=[];
+  /* Punktreihenfolge umgekehrt: sonst zeigt die Feld-Normale nach unten
+     und das Feld wirkt wie eine dunkle Wand (Vorschau geprüft). */
+  fields.forEach((f,i)=>{quad(f.pts[0],f.pts[3],f.pts[2],f.pts[1],
+      .022+(i%3)*.004,f.col);
+    if(det&&i%2===0)for(let k=0;k<3;k++){const t=.2+k*.3;
+      hedges.push([f.pts[0][0]+(f.pts[1][0]-f.pts[0][0])*t,
+                   f.pts[0][1]+(f.pts[1][1]-f.pts[0][1])*t])}});
+  /* Auen-Inseln an den Fluss-Ecken (über dem Wasser, neben den Brücken) */
+  [[-92,66],[92,66],[-78,74],[80,75]].forEach(([x,z],i)=>{
+    fan([[x-13,z-4],[x+11,z-5],[x+14,z+3],[x+2,z+6],[x-12,z+4]],
+      .075,srSeasonCol(i%2?0x7FAE62:0x8FBC6E,season,'grass'))});
+  /* Landstraßen: Schotter-Schulter, Asphalt, Mittelstriche */
+  const roadCol=season==='winter'?0x6A7280:0x4B515E;
+  roads.forEach(r=>{ribbon(r.pts,6.6,5.4,.033,
+      srSeasonCol(0xB8A88F,season,'gravel'));
+    ribbon(r.pts,4.5,3.7,.045,roadCol);
+    let acc=0;
+    for(let i=1;i<r.pts.length;i++){const a=r.pts[i-1],b=r.pts[i],
+        L=Math.hypot(b[0]-a[0],b[1]-a[1]);acc+=L;
+      if(acc<7||i%2)continue;const dx=(b[0]-a[0])/L,dz=(b[1]-a[1])/L,
+        nx=-dz*.09,nz=dx*.09;
+      quad([a[0]+nx,a[1]+nz],[a[0]-nx,a[1]-nz],
+           [a[0]+dx*1.4-nx,a[1]+dz*1.4-nz],[a[0]+dx*1.4+nx,a[1]+dz*1.4+nz],
+           .058,0xF2F2F2)}});
+  const flatGeo=keep(new THREE.BufferGeometry());
+  flatGeo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  flatGeo.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));
+  flatGeo.setAttribute('color',new THREE.Float32BufferAttribute(colA,3));
+  const flat=new THREE.Mesh(flatGeo,keep(new THREE.MeshLambertMaterial(
+    {vertexColors:true,side:THREE.DoubleSide})));
+  /* Kein Schatten-Empfang: außerhalb der Schatten-Kamera (Stadtbereich)
+     würden Felder sonst als dunkle Wand erscheinen (Vorschau geprüft). */
+  flat.receiveShadow=false;flat.frustumCulled=false;G.root.add(flat);
+  /* --- Stadtplatte selbst abrunden (Ecken weg vom Spielbrett) --- */
+  const plateGeo=()=>{const pts=roundedPts(half,11),pp=[],nn=[];
+    pts.forEach((pt,i)=>{const n=pts[(i+1)%pts.length];
+      pp.push(0,0,0,pt[0],pt[1],0,n[0],n[1],0);
+      nn.push(0,0,1,0,0,1,0,0,1)});
+    const g=keep(new THREE.BufferGeometry());
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pp,3));
+    g.setAttribute('normal',new THREE.Float32BufferAttribute(nn,3));
+    return g};
+  G.root.children.forEach(m=>{if(m.geometry&&m.geometry.parameters&&
+      Math.abs(m.geometry.parameters.width-G.L.ext)<.01&&
+      Math.abs(m.position.y-.03)<.01)m.geometry=plateGeo()});
+  if(G.cw&&G.cw.snowGround)G.cw.snowGround.geometry=plateGeo();
+  /* Markierungen/Lampen außerhalb der gerundeten Platte verstecken */
+  const hideOutside=(im,half2,r2)=>{if(!im)return 0;let n=0;
+    const m4=new THREE.Matrix4(),v=new THREE.Vector3(),
+      qt=new THREE.Quaternion(),sv=new THREE.Vector3();
+    for(let i=0;i<im.count;i++){im.getMatrixAt(i,m4);
+      m4.decompose(v,qt,sv);
+      if(!srInRounded(v.x,v.z,half2,r2)){sv.set(0,0,0);
+        m4.compose(v,qt,sv);im.setMatrixAt(i,m4);n++}}
+    if(n)im.instanceMatrix.needsUpdate=true;return n};
+  let cleared=hideOutside(G.im&&G.im.mark,half+.3,11.3)+
+    hideOutside(G.im&&G.im.lpole,half+4.5,15)+
+    hideOutside(G.im&&G.im.lhead,half+4.5,15)+
+    hideOutside(G.im&&G.im.lglow,half+4.5,15);
+  /* Bestehenden Landschaftsrand (49) aus Straßen-/Dorf-Korridoren räumen,
+     damit keine Feldplatte/Haus/Hügel auf der Landstraße steht. */
+  const known=new Set([].concat(Object.values(G.im||{}),
+    [G.carB,G.carC,G.carL,G.pedB,G.pedH,G.pedL,G.sdBikeB,G.sdBikeR],
+    G.cw?[G.cw.snowRoof,G.cw.umb,G.cw.birds,G.cw.clouds,G.cw.flags]:[]));
+  G.root.children.filter(m=>m.isInstancedMesh&&!known.has(m)&&
+      m.instanceMatrix.usage!==THREE.DynamicDrawUsage).forEach(im=>{
+    const m4=new THREE.Matrix4(),v=new THREE.Vector3(),
+      qt=new THREE.Quaternion(),sv=new THREE.Vector3();let n=0;
+    for(let i=0;i<im.count;i++){im.getMatrixAt(i,m4);
+      m4.decompose(v,qt,sv);
+      if(sv.x===0||v.y>14)continue;
+      if(Math.abs(v.x)<=60&&Math.abs(v.z)<=60)continue;   /* Stadt */
+      if(v.z>98)continue;                                  /* Südufer */
+      if(v.z>58&&Math.abs(v.x)<76){                        /* Promenade/Brücken */
+        /* Promenaden-Platte endet sonst eckig über der gerundeten Ecke */
+        if(Math.abs(sv.x)>100&&Math.abs(sv.y)<1){sv.x=G.L.ext-8;
+          m4.compose(v,qt,sv);im.setMatrixAt(i,m4);n++}
+        continue}
+      const big=Math.max(Math.abs(sv.x),Math.abs(sv.z)),
+        rd=srRoadDist(v.x,v.z,roads),vd=srVillageDist(v.x,v.z),
+        slab=big>14&&Math.abs(sv.y)<1,hill=big>25&&Math.abs(sv.y)>4,
+        weg=slab?(rd<12+big*.32||vd<20+big*.3)
+          :hill?(rd<20||vd<28):(rd<5.5+big*.25||vd<11);
+      if(weg){sv.set(0,0,0);m4.compose(v,qt,sv);
+        im.setMatrixAt(i,m4);n++}}
+    if(n){im.instanceMatrix.needsUpdate=true;cleared+=n}});
+  /* --- Instanzierte Lowpoly-Details --- */
+  const sph=[],cone=[],trunk=[],boxL=[],roof=[],glow=[];
+  const trees=srTrees(p.seed,det);
+  trees.forEach(t=>{trunk.push([t.x,.6*t.s,t.z,.3*t.s,1.2*t.s,.3*t.s,0x7A5C42,0]);
+    if(t.pine){cone.push([t.x,1.1*t.s+1.3*t.s,t.z,2*t.s,3.4*t.s,2*t.s,
+        srSeasonCol(0x3C7A4E,season,'crown'),t.ry])}
+    else sph.push([t.x,1.1*t.s+1.05*t.s,t.z,2.2*t.s,2.4*t.s,2.2*t.s,
+        srSeasonCol(t.col,season,'crown'),t.ry])});
+  hedges.forEach(([x,z])=>sph.push([x,.55,z,1.7+R(),1.1,1.5+R(),
+    srSeasonCol(0x3E7A45,season,'crown'),R()*3]));
+  /* Keine eigenen Hügel: flache Icosahedron-Facetten wirkten wie eine
+     dunkle Klippe (Vorschau geprüft). Horizont machen Felder/Wald/Nebel. */
+  /* Schilf an den Auen */
+  [[-92,66],[92,66],[-78,74],[80,75]].forEach(([x,z])=>{
+    for(let i=0;i<(det?14:7);i++)cone.push([x+(R()-.5)*20,.7,z+(R()-.5)*7,
+      .5,1.5,.5,srSeasonCol(0x6DAE5F,season,'crown'),R()*3])});
+  /* Dörfer: Häuser, Kirche, warme Fenster (kein echtes Licht) */
+  const houses=srHouses();
+  houses.forEach(hs=>{boxL.push([hs.x,hs.h/2,hs.z,hs.w,hs.h,hs.d,hs.col,hs.ry]);
+    roof.push([hs.x,hs.h+(hs.kirche?2.2:.85),hs.z,
+      hs.w*1.25,hs.kirche?4.4:1.7,hs.d*1.25,hs.roof,Math.PI/4+hs.ry]);
+    if(!hs.kirche)for(let k=-1;k<=1;k+=2)
+      glow.push([hs.x+k*hs.w*.24,hs.h*.55,hs.z+hs.d/2+.06,
+        .55,.7,.08,0xFFE2A6,hs.ry])});
+  /* Ortsschilder: Pfosten + gelbe Tafel (Text als eigene kleine Fläche) */
+  roads.forEach(r=>{boxL.push([r.sx,2.25,r.sz,7,1.7,.18,0xF2C14E,r.ry]);
+    [-2.6,2.6].forEach(dx=>trunk.push([
+      r.sx+Math.cos(r.ry)*dx,.8,r.sz-Math.sin(r.ry)*dx,
+      .16,1.6,.16,0x6B5A44,0]))});
+  /* Leitpfosten mit Reflektoren entlang der Landstraßen */
+  if(det)roads.forEach(r=>{for(let i=4;i<r.pts.length-2;i+=4){
+    const a=r.pts[i],b=r.pts[i+1],dx=b[0]-a[0],dz=b[1]-a[1],
+      L=Math.hypot(dx,dz)||1,nx=-dz/L*3.1,nz=dx/L*3.1;
+    [1,-1].forEach(s=>{trunk.push([a[0]+nx*s,.45,a[1]+nz*s,
+        .14,.9,.14,0xF4F4F4,0]);
+      glow.push([a[0]+nx*s,.82,a[1]+nz*s,.2,.22,.2,
+        s>0?0xFFFFFF:0xE5484D,0])})}});
+  const lam=keep(new THREE.MeshLambertMaterial({color:0xffffff})),
+    o=new THREE.Object3D(),col=new THREE.Color();
+  const makeIM=(geo,list,material)=>{if(!list.length)return null;
+    const im=new THREE.InstancedMesh(keep(geo),material||lam,list.length);
+    list.forEach((a,i)=>{o.position.set(a[0],a[1],a[2]);
+      o.rotation.set(0,a[7]||0,0);o.scale.set(a[3],a[4],a[5]);
+      o.updateMatrix();im.setMatrixAt(i,o.matrix);
+      im.setColorAt(i,col.setHex(a[6]))});
+    if(im.instanceColor)im.instanceColor.needsUpdate=true;
+    im.frustumCulled=false;G.root.add(im);return im};
+  makeIM(new THREE.IcosahedronGeometry(.5,0),sph);
+  makeIM(new THREE.ConeGeometry(.5,1,7),cone);
+  makeIM(new THREE.CylinderGeometry(.5,.5,1,5),trunk);
+  makeIM(new THREE.BoxGeometry(1,1,1),boxL);
+  makeIM(new THREE.ConeGeometry(.5,1,4),roof);
+  makeIM(new THREE.BoxGeometry(1,1,1),glow,
+    keep(new THREE.MeshBasicMaterial({color:0xffffff})));
+  /* Schild-Text (3 kleine Canvas-Flächen, keine Sprites/UI-Pins) */
+  roads.forEach(r=>{const c=document.createElement('canvas');
+    c.width=512;c.height=128;const x=c.getContext('2d');
+    x.fillStyle='#F2C14E';x.fillRect(0,0,512,128);
+    x.strokeStyle='#26221C';x.lineWidth=10;x.strokeRect(6,6,500,116);
+    x.fillStyle='#26221C';x.font='800 58px Nunito, system-ui, sans-serif';
+    x.textAlign='center';x.textBaseline='middle';
+    x.fillText(r.schild,256,68);
+    const m=new THREE.Mesh(keep(new THREE.PlaneGeometry(6.9,1.62)),
+      keep(new THREE.MeshBasicMaterial(
+        {map:keep(new THREE.CanvasTexture(c))})));
+    m.position.set(r.sx+Math.sin(r.ry)*.12,2.25,r.sz+Math.cos(r.ry)*.12);
+    m.rotation.y=r.ry;G.root.add(m)});
+  /* Je Landstraße fährt ein bestehendes Auto raus zum Dorf und zurück */
+  G.srCars=[];
+  if(G.carB&&G.cars&&G.cars.length>=4){
+    const n=det?3:2;
+    for(let i=0;i<n;i++)G.srCars.push({idx:G.cars.length-1-i,
+      loop:srLoop(roads[i]),dist:i*37+11,sp:7.5+i*.8,n:roads[i].n})}
+  G.sr={fields:fields.length,trees:trees.length,houses:houses.length,
+    hedges:hedges.length,cleared,season,
+    instances:sph.length+cone.length+trunk.length+boxL.length+
+      roof.length+glow.length,
+    tris:Math.round(pos.length/9),cars:G.srCars.length};
+  if(G.q.sh)G.r.shadowMap.needsUpdate=true}
+function srTickCars(dt){if(!G||!G.srCars||!G.carB)return;
+  const o=_m4.o||(_m4.o=new THREE.Object3D());
+  G.srCars.forEach(c=>{c.dist+=c.sp*dt;
+    const p=srLoopPos(c.loop,c.dist);
+    o.rotation.set(0,p.ry,0);o.scale.set(1,1,1);
+    o.position.set(p.x,0,p.z);o.updateMatrix();
+    G.carB.setMatrixAt(c.idx,o.matrix);
+    o.position.y=1.15;o.translateX(-.15);o.updateMatrix();
+    G.carC.setMatrixAt(c.idx,o.matrix);
+    const on=G.nk>.35;
+    o.position.set(p.x,.6,p.z);o.translateX(1.17);
+    o.scale.set(on?.08:0,on?.18:0,on?.25:0);o.translateZ(-.35);
+    o.updateMatrix();G.carL.setMatrixAt(c.idx*2,o.matrix);
+    o.translateZ(.7);o.updateMatrix();
+    G.carL.setMatrixAt(c.idx*2+1,o.matrix)});
+  G.carB.instanceMatrix.needsUpdate=true;
+  G.carC.instanceMatrix.needsUpdate=true;
+  G.carL.instanceMatrix.needsUpdate=true}
+{const _bs=buildScene;buildScene=function(){const r=_bs.apply(this,arguments);
+  try{srDraw()}catch(e){errLog(e,'stadtrand')}return r}}
+if(typeof sdTick==='function'){const _tick=sdTick;
+  sdTick=function(t,dt){_tick(t,dt);
+    try{srTickCars(dt)}catch(e){errLog(e,'stadtrand-autos')}}}
+try{if(typeof window!=='undefined')window.__stadtrand={
+  roads:srRoads,fields:srFields,trees:srTrees,houses:srHouses,
+  villages:SR_VILLAGES,roadDist:srRoadDist,inRounded:srInRounded,
+  loop:srLoop,loopPos:srLoopPos,places:PLACES,ver:APPVER,
+  info:()=>G&&G.sr?Object.assign({},G.sr,
+    {calls:G.r?G.r.info.render.calls:0,
+     triangles:G.r?G.r.info.render.triangles:0,
+     srCars:(G.srCars||[]).map(c=>({n:c.n,idx:c.idx,
+       pos:srLoopPos(c.loop,c.dist)}))}):null,
+  kamera:(x,z,dist,el)=>{if(!G||!G.L)return false;
+    const w=G.L.W(x,z);G.goal=null;G.tgt.set(w[0],0,w[1]);
+    G.dist=dist||120;G.distGoal=null;
+    G.el=G.elGoal=el==null?.62:el;return true}}}catch(e){errLog(e)}
+/* Gesamt-Block-Klammer: jetzt Ende von 67_fassade_preise.js. */
+/* ================= Name auf der Fassade + Lage-/Feature-Preise =================
+   Dennis (Bilder mit blauen Markierungen): Name direkt auf dem Gebäude wie
+   Werbetafel oder Neonschrift, variierend — nicht nur schwebendes Schild.
+   Lage und Feature-Auswahl preislich eingestuft: Mitte und weiter oben in
+   der Stadt teurer, außen/Südufer günstiger.
+   Nur Bestehendes verbunden: Bauart/Namen (v7.36), Bauplatz-Tippen (v7.37),
+   DIST-Lagepreise, eigene Gebäude in der 3D-Stadt.
+   Additiv im Save: pr.fassade / bau.fassade / p.biz.frontFassaden[k]
+   = {art,groesse,licht,anim}. Alte Saves ohne Feld: Standard nach Bauart,
+   kostenlos. Kein Save-Break, kein neues System. */
+const FAS_ART=[
+ {id:'holz',n:'Holzschild',pr:0,d:'Warm, handgemacht — passt zu Klassisch/Fachwerk'},
+ {id:'werbetafel',n:'Werbetafel',pr:8000,d:'Große Tafel an der Fassade, von weitem lesbar'},
+ {id:'glas',n:'Glas & Licht',pr:15000,d:'Dunkles Glas, helle Schrift, moderner Look'},
+ {id:'gold',n:'Goldbuchstaben',pr:25000,d:'Schwarz und Gold, wie ein teures Hotel'},
+ {id:'neon',n:'Neonschrift',pr:35000,d:'Leuchtende Röhren-Schrift an der Wand'},
+ {id:'dach',n:'Dach-Werbetafel',pr:50000,d:'Riesige Tafel auf dem Dach, sieht die ganze Straße'}];
+/* Mittel ist die inklusive Standardgröße (0 €): Standardschild kostet
+   wirklich nichts, nur darüber wird es teurer. Faktoren etwas größer als
+   v7.38, damit der Name auch aus der Stadt-Übersicht lesbar ist. */
+const FAS_GROESSE=[
+ {id:'klein',n:'Klein',pr:0,f:.66},{id:'mittel',n:'Mittel',pr:0,f:.94},
+ {id:'gross',n:'Groß',pr:8000,f:1.18},{id:'riesig',n:'Riesig',pr:26000,f:1.5}];
+const FAS_LICHT=[
+ {id:'aus',n:'Kein Licht',pr:0},{id:'warm',n:'Warmlicht',pr:6000},
+ {id:'neonlicht',n:'Neon-Glühen',pr:18000}];
+const FAS_ANIM=[
+ {id:'keine',n:'Still',pr:0},{id:'pulsieren',n:'Pulsieren',pr:10000},
+ {id:'laufschrift',n:'Laufschrift',pr:22000},{id:'farbwechsel',n:'Farbwechsel',pr:30000}];
+const FAS_FELDER=[['art','Schildart',FAS_ART],['groesse','Größe',FAS_GROESSE],
+ ['licht','Licht',FAS_LICHT],['anim','Animation',FAS_ANIM]];
+const fasFind=(liste,id)=>liste.find(x=>x.id===id)||liste[0];
+/* Standard-Schild folgt der Bauart (kostenlos, alte Saves sehen sofort gut aus) */
+function fasStandard(stil){const art={klassisch:'holz',modern:'glas',fachwerk:'holz',
+  ziegel:'werbetafel',gruen:'holz',neon:'neon'}[stil]||'holz';
+  return{art,groesse:'mittel',licht:art==='neon'?'neonlicht':'aus',anim:'keine'}}
+function fasNorm(cfg,stil){const s=fasStandard(stil);if(!cfg||typeof cfg!=='object')return s;
+  return{art:fasFind(FAS_ART,cfg.art).id,groesse:fasFind(FAS_GROESSE,cfg.groesse).id,
+    licht:fasFind(FAS_LICHT,cfg.licht).id,anim:fasFind(FAS_ANIM,cfg.anim).id}}
+/* Namen graphem-sicher kürzen: Emoji/ZWJ/Familien-Emoji nie zerschneiden */
+function fasGrapheme(s){s=String(s||'');
+  try{if(typeof Intl!=='undefined'&&Intl.Segmenter)
+    return[...new Intl.Segmenter('de',{granularity:'grapheme'}).segment(s)].map(x=>x.segment)}
+  catch(e){}
+  return Array.from(s)}
+function fasNameClean(s,max){const t=String(s||'').replace(/[\u0000-\u001f\u007f]/g,' ')
+  .replace(/\s+/g,' ').trim();return fasGrapheme(t).slice(0,max||28).join('').trim()}
+/* Lage-Faktor: DIST-Viertel × Position. Mitte teuer, oben (Norden, j klein)
+   teurer, außen und Südufer (j=9) günstig. */
+function fasPosFaktor(i,j){if(j===9)return .5;
+  const norm=Math.hypot(i-3.5,j-3.5)/4.95;         /* 0 Mitte … 1 Ecke */
+  const mitte=1.45-.65*norm,oben=1.22-(j/7)*.44;   /* oben 1,22 … unten ,78 */
+  return mitte*oben/1.1}
+function fasLageFaktor(info){if(!info)return 1;
+  const d=info.dist==null?2:info.dist,v=DIST[d]?DIST[d][1]:1;
+  if(info.i==null||info.j==null)return v;
+  return v*fasPosFaktor(info.i,info.j)}
+function fasBasis(cfg){cfg=fasNorm(cfg);
+  return fasFind(FAS_ART,cfg.art).pr+fasFind(FAS_GROESSE,cfg.groesse).pr+
+    fasFind(FAS_LICHT,cfg.licht).pr+fasFind(FAS_ANIM,cfg.anim).pr}
+function fasPreis(cfg,info){return Math.round(fasBasis(cfg)*fasLageFaktor(info)/100)*100}
+function fasDelta(alt,neu,info){return Math.max(0,fasPreis(neu,info)-fasPreis(alt,info))}
+function fasLageTxt(info){if(!info)return'';
+  if(info.j===9)return'Hinterm Fluss · günstigste Lage';
+  /* Ohne Zelle (z. B. nächstes Bauprojekt) zählt nur das Viertel. */
+  const f=(info.i==null||info.j==null)?fasLageFaktor(info):fasPosFaktor(info.i,info.j);
+  return f>=1.18?'Mitte/oben · Premiumlage':f>=.95?'Gute Lage':f>=.75?'Normale Lage':'Außen · günstig'}
+/* Lage-Faktor lesbar: ×1,61 / ×0,57 (deutsches Komma) */
+function fasFaktorTxt(info){return '×'+fasLageFaktor(info).toFixed(2).replace('.',',')}
+/* Preis-Aufschlüsselung in einem Satz: Basis × Lage = Auswahl, jetziges
+   Schild wird angerechnet, nur die Differenz ist der Aufpreis. */
+function fasPreisTxt(alt,cur,info,altLabel){
+  const basis=fasBasis(cur),gesamt=fasPreis(cur,info),altWert=fasPreis(alt,info),
+    delta=Math.max(0,gesamt-altWert);
+  return 'Auswahl '+eur(basis)+' × Lage '+fasFaktorTxt(info)+' = <b>'+eur(gesamt)+
+    '</b> · '+(altLabel||'dein jetziges Schild zählt')+' '+eur(altWert)+' · '+
+    (delta?'Aufpreis <b>'+eur(delta)+'</b>'
+      :gesamt<altWert?'Aufpreis <b>0 €</b> (günstiger geht, aber kein Geld zurück)'
+      :'Aufpreis <b>0 €</b>')}
+/* Lange Namen zweizeilig, nach gemessener Breite ausgewogen statt nach
+   Zeichenzahl (misst über die übergebene Messfunktion). */
+function fasZeilen(txt,mess){
+  const woerter=txt.split(' ');
+  if(woerter.length<2||fasGrapheme(txt).length<=13)return[txt];
+  let best=null,bestW=1e18;
+  for(let k=1;k<woerter.length;k++){
+    const a=woerter.slice(0,k).join(' '),b=woerter.slice(k).join(' ');
+    const w=Math.max(mess(a),mess(b));
+    if(w<bestW){bestW=w;best=[a,b]}}
+  return best||[txt]}
+/* Konfiguration eines eigenen Gebäudes lesen (Save oder Standard) */
+function fasVonOwn(o){if(!o)return fasStandard();
+  if(o.id&&String(o.id).startsWith('f_'))return fasNorm(
+    ((p.biz||{}).frontFassaden||{})[String(o.id).slice(2)],o.stil);
+  if(o.id&&String(o.id)[0]==='p'){const pr=(p.props||[]).find(x=>'p'+x.id===o.id);
+    if(pr)return fasNorm(pr.fassade,pr.stil||o.stil)}
+  if(o.kind==='legacy'){const pr=((p.leg||{}).bau||[]).find(x=>x.id===o.id);
+    if(pr)return fasNorm(pr.fassade,pr.stil||o.stil)}
+  return fasNorm(o.fassade,o.stil)}
+function fasSetzen(kind,id,cfg){cfg=fasNorm(cfg);
+  if(kind==='prop'){const pr=(p.props||[]).find(x=>String(x.id)===String(id));
+    if(pr)pr.fassade=cfg;return cfg}
+  if(kind==='bau'){const pr=((p.leg||{}).bau||[]).find(x=>x.id===id);
+    if(pr)pr.fassade=cfg;return cfg}
+  if(kind==='front'){p.biz.frontFassaden=p.biz.frontFassaden||{};
+    p.biz.frontFassaden[id]=cfg;return cfg}
+  return cfg}
+function fasAktuell(kind,id,stil){
+  if(kind==='prop'){const pr=(p.props||[]).find(x=>String(x.id)===String(id));
+    return fasNorm(pr&&pr.fassade,(pr&&pr.stil)||stil)}
+  if(kind==='bau'){const pr=((p.leg||{}).bau||[]).find(x=>x.id===id);
+    return fasNorm(pr&&pr.fassade,(pr&&pr.stil)||stil)}
+  if(kind==='front')return fasNorm(((p.biz||{}).frontFassaden||{})[id],
+    ((p.biz||{}).frontStile||{})[id]||stil);
+  return fasStandard(stil)}
+function fasInfoVon(kind,id){
+  let zelle=null,dist=2;
+  if(kind==='prop'){const pr=(p.props||[]).find(x=>String(x.id)===String(id));
+    if(pr){zelle=pr.zelle;dist=pr.d}}
+  if(kind==='bau'){const pr=((p.leg||{}).bau||[]).find(x=>x.id===id);
+    if(pr){zelle=pr.zelle;dist=pr.d}}
+  if(kind==='front'){zelle=((p.biz||{}).frontZellen||{})[id];
+    const o=ownList().find(x=>x.id==='f_'+id);if(o&&o.dist!=null)dist=o.dist}
+  const z=zelle&&typeof bpParse==='function'?bpParse(zelle):null;
+  return z?{i:z.i,j:z.j,dist:z.j===9?6:dist}:{dist}}
+/* ownList/cityOpts: Fassade mitgeben, Szene bei Änderung neu bauen */
+{const _ol=ownList;ownList=function(){const L=_ol();try{
+  L.forEach(o=>{o.fassade=fasVonOwn(o)});
+ }catch(e){errLog(e,'fas-own')}return L}}
+{const _co=cityOpts;cityOpts=function(){const o=_co();try{
+  /* Kompakter Schlüssel statt JSON je Gebäude (cityOpts läuft oft) */
+  o.key+='|fas:'+ownList().map(x=>{const f=x.fassade||{};
+    return x.id+':'+f.art+'/'+f.groesse+'/'+f.licht+'/'+f.anim}).join(',');
+ }catch(e){errLog(e)}return o}}
+/* ---------- 3D: Name als Tafel direkt auf der Fassade ----------
+   Performance: eine geteilte Einheits-Geometrie für alle Tafeln (Skalierung
+   je Mesh), geteilte Rahmen-/Pfosten-/Glow-Materialien, Textur-Cache je
+   Name+Config innerhalb der Szene, Auflösung nach Größe (klein 512,
+   mittel 768, groß/riesig/Dach 1024). Rahmen ist in die Textur gebacken
+   statt eigenes Mesh; Glow nur auf der Hauptfläche statt auf jeder Seite. */
+let fasTexCache={},fasGeo=null,fasStats={tex:0,mesh:0,gebaeude:0};
+function fasShared(){
+  if(fasGeo)return fasGeo;
+  fasGeo={plane:keep(new THREE.PlaneGeometry(1,1)),
+    post:keep(new THREE.CylinderGeometry(.09,.09,1.5,6)),
+    postMat:keep(new THREE.MeshLambertMaterial({color:0x3A3F4A})),
+    glowWarm:keep(new THREE.MeshBasicMaterial({color:0xFFD27A,transparent:true,
+      opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending})),
+    glowNeon:keep(new THREE.MeshBasicMaterial({color:0xFF6BD6,transparent:true,
+      opacity:.32,depthWrite:false,blending:THREE.AdditiveBlending}))};
+  return fasGeo}
+function fasTexture(name,cfg,stil){
+  const res=cfg.art==='dach'||cfg.groesse==='gross'||cfg.groesse==='riesig'?1024
+    :cfg.groesse==='mittel'?768:512;
+  const key=name+'|'+cfg.art+'|'+cfg.licht+'|'+cfg.anim+'|'+stil+'|'+res;
+  if(fasTexCache[key])return fasTexCache[key];
+  fasStats.tex++;
+  const c=document.createElement('canvas');c.width=res;c.height=Math.round(res*224/1024);
+  const x=c.getContext('2d');x.scale(res/1024,res/1024);
+  const art=cfg.art;
+  const stilCol='#'+(stilOf(stil).schild>>>0).toString(16).padStart(6,'0');
+  const pal={holz:{bg:'#5E4028',bg2:'#7D5838',fg:'#FFF6DE',rand:'#3E2A18',font:'Georgia,serif',ls:'1px'},
+    werbetafel:{bg:'#F6C453',bg2:'#F9D976',fg:'#211D16',rand:'#C0392B',font:'Nunito,system-ui,sans-serif',ls:'0px',caps:1},
+    glas:{bg:'#0E2236',bg2:'#1D3E5C',fg:'#D8F4FF',rand:'#7FD6FF',font:'Nunito,system-ui,sans-serif',ls:'3px'},
+    gold:{bg:'#141419',bg2:'#26262F',fg:'#F2C14E',rand:'#C9A227',font:'Georgia,serif',ls:'7px',caps:1},
+    neon:{bg:'#170C2C',bg2:'#241344',fg:'#FFD7F4',rand:'#FF6BD6',font:'Nunito,system-ui,sans-serif',ls:'2px'},
+    dach:{bg:'#E9C46A',bg2:'#F4D47C',fg:'#211D16',rand:'#8A6A2A',font:'Nunito,system-ui,sans-serif',ls:'0px',caps:1}}[art];
+  const g=x.createLinearGradient(0,0,0,224);g.addColorStop(0,pal.bg2);g.addColorStop(1,pal.bg);
+  x.fillStyle=g;x.fillRect(0,0,1024,224);
+  /* Design-Varianz je Schildart */
+  if(art==='holz'){x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=3;
+    [56,112,168].forEach(y=>{x.beginPath();x.moveTo(0,y);x.lineTo(1024,y);x.stroke()});
+    x.strokeStyle='rgba(255,240,210,.14)';x.lineWidth=2;
+    [59,115,171].forEach(y=>{x.beginPath();x.moveTo(0,y);x.lineTo(1024,y);x.stroke()})}
+  if(art==='glas'){x.fillStyle='rgba(255,255,255,.14)';x.beginPath();
+    x.moveTo(120,224);x.lineTo(430,0);x.lineTo(610,0);x.lineTo(300,224);x.fill()}
+  if(art==='dach'){x.fillStyle='#C0392B';x.fillRect(0,196,1024,28)}
+  if(art==='werbetafel'){x.fillStyle=pal.rand;x.fillRect(0,0,1024,16);x.fillRect(0,208,1024,16)}
+  /* Gebackener Rahmen mit Schattenkante: Tafel sitzt auf der Wand */
+  x.strokeStyle='rgba(0,0,0,.55)';x.lineWidth=18;x.strokeRect(9,9,1006,206);
+  x.strokeStyle=pal.rand;x.lineWidth=art==='neon'?7:11;
+  if(art==='neon'||cfg.licht==='neonlicht'){x.shadowColor=pal.rand;x.shadowBlur=24}
+  x.strokeRect(16,16,992,192);x.shadowBlur=0;
+  if(art==='gold'||art==='glas'||art==='neon'){x.strokeStyle=pal.rand;
+    x.globalAlpha=.55;x.lineWidth=3;x.strokeRect(30,30,964,164);x.globalAlpha=1}
+  if(art==='werbetafel'||art==='dach'||art==='holz'){x.fillStyle='rgba(0,0,0,.5)';
+    [[38,38],[986,38],[38,186],[986,186]].forEach(([a,b])=>{
+      x.beginPath();x.arc(a,b,9,0,7);x.fill();
+      x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.arc(a-3,b-3,3,0,7);x.fill();
+      x.fillStyle='rgba(0,0,0,.5)'})}
+  /* Text: Schrift wächst bis sie die Tafel füllt (kurze Namen groß),
+     lange Namen zweizeilig ausgewogen, dann schrumpft sie bis es passt. */
+  let txt=fasNameClean(name,28)||'Ohne Name';
+  if(pal.caps)txt=txt.toUpperCase();
+  try{x.letterSpacing=pal.ls}catch(e){}
+  const setzen=fs=>{x.font='800 '+fs+'px '+pal.font};
+  setzen(100);
+  const zeilen=fasZeilen(txt,z=>x.measureText(z).width);
+  let fs=zeilen.length>1?86:148;
+  setzen(fs);
+  while(fs>28&&zeilen.some(z=>x.measureText(z).width>930)){fs-=4;setzen(fs)}
+  x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
+  const ys=zeilen.length>1?[64,160]:[116];
+  zeilen.forEach((z,k)=>{
+    /* Dunkle Outline unter jeder Schrift = Kontrast auf jeder Fassade */
+    x.strokeStyle=art==='werbetafel'||art==='dach'?'rgba(255,248,225,.85)':'rgba(0,0,0,.72)';
+    x.lineWidth=Math.max(5,fs/11);x.strokeText(z,512,ys[k]);
+    if(art==='neon'||cfg.licht==='neonlicht'){x.shadowColor='#FF6BD6';x.shadowBlur=26}
+    if(art==='gold'){const gg=x.createLinearGradient(0,ys[k]-fs/2,0,ys[k]+fs/2);
+      gg.addColorStop(0,'#FFEFC0');gg.addColorStop(.55,'#F2C14E');gg.addColorStop(1,'#C9930A');
+      x.fillStyle=gg}
+    else if(art==='neon'){x.fillStyle='#FFF0FA'}  /* weißer Neon-Kern */
+    else x.fillStyle=pal.fg;
+    x.fillText(z,512,ys[k]);x.shadowBlur=0});
+  try{x.letterSpacing='0px'}catch(e){}
+  /* Bauart-Farbpunkt unten rechts: Stil bleibt erkennbar */
+  x.fillStyle=stilCol;x.beginPath();x.arc(968,178,17,0,7);x.fill();
+  x.strokeStyle='rgba(255,255,255,.9)';x.lineWidth=4;x.stroke();
+  const t=keep(new THREE.CanvasTexture(c));
+  if(cfg.anim==='laufschrift')t.wrapS=THREE.RepeatWrapping;
+  if(THREE.SRGBColorSpace)t.colorSpace=THREE.SRGBColorSpace;
+  /* Schräge Fassaden: hohe Anisotropie hält Schrift im Zoom scharf */
+  try{t.anisotropy=Math.min(8,G.r.capabilities.getMaxAnisotropy())}catch(e){t.anisotropy=4}
+  const eintrag={tex:t,mat:keep(new THREE.MeshBasicMaterial({map:t}))};
+  fasTexCache[key]=eintrag;return eintrag}
+function fasTafel(o,lot,cfg){
+  const name=fasNameClean(String(o.n||'').replace(/^🏗️ /,''),28);
+  if(!name)return[];
+  const S=fasShared(),eintrag=fasTexture(name,cfg,o.stil);
+  const gr=fasFind(FAS_GROESSE,cfg.groesse).f;
+  const w=Math.max(2.4,lot.w*gr),h=w*224/1024;
+  const gruppe=new THREE.Group();let haupt=null;
+  const flaeche=(breite,hoehe)=>{const m=new THREE.Mesh(S.plane,eintrag.mat);
+    m.scale.set(breite,hoehe,1);m.renderOrder=4;fasStats.mesh++;return m};
+  if(cfg.art==='dach'){
+    /* Werbetafel auf dem Dach mit zwei Pfosten (wie auf Dennis' Bild) */
+    const bw=Math.max(4.8,lot.w*1.3*gr),bh=bw*224/1024,top=.44+lot.h;
+    haupt=flaeche(bw,bh);haupt.position.set(lot.x,top+bh/2+1.15,lot.z);
+    gruppe.add(haupt);
+    [-bw*.32,bw*.32].forEach(dx=>{const pf=new THREE.Mesh(S.post,S.postMat);
+      pf.position.set(lot.x+dx,top+.55,lot.z);gruppe.add(pf);fasStats.mesh++});
+    /* kleine Fassaden-Zeile darunter, damit man es auch nah erkennt */
+    const klein=flaeche(w*.78,h*.78);
+    klein.position.set(lot.x,.44+Math.min(lot.h*.8,lot.h-.7),lot.z+lot.d/2+.07);
+    gruppe.add(klein);
+  }else{
+    const y=.44+Math.max(1.6,Math.min(lot.h*.82,lot.h-h/2-.25));
+    haupt=flaeche(w,h);
+    haupt.position.set(lot.x,y,lot.z+lot.d/2+.07);gruppe.add(haupt);
+    /* Seitenwand auch (blaue Markierungen auf beiden Fassaden) — nur wenn
+       sie breit genug zum Lesen ist, sonst Mesh sparen */
+    if(cfg.groesse!=='klein'&&lot.d>=3.2){
+      const sw=Math.max(2.2,lot.d*gr),sh=sw*224/1024;
+      const seite=flaeche(sw,sh);seite.rotation.y=Math.PI/2;
+      seite.position.set(lot.x+lot.w/2+.07,y,lot.z);gruppe.add(seite)}
+  }
+  if(cfg.licht!=='aus'&&haupt){
+    const gl=new THREE.Mesh(S.plane,
+      cfg.licht==='neonlicht'?S.glowNeon:S.glowWarm);
+    gl.scale.set(haupt.scale.x*1.22,haupt.scale.y*1.9,1);
+    gl.position.copy(haupt.position);gl.rotation.copy(haupt.rotation);
+    gl.translateZ(-.03);gl.renderOrder=3;gruppe.add(gl);fasStats.mesh++}
+  gruppe.userData.fas={mat:eintrag.mat,tex:eintrag.tex,cfg,x:lot.x,z:lot.z};
+  fasStats.gebaeude++;
+  return[gruppe]}
+{const _bs=buildScene;buildScene=function(){const r=_bs.apply(this,arguments);try{
+  if(G&&G.root&&G.L&&typeof THREE!=='undefined'){
+    /* Schwebendes Pin-Schild der eigenen Gebäude entfernen — Name steht
+       jetzt auf der Fassade. (Nur direkte Sprite-Kinder = v7.36-Schild.) */
+    [...G.root.children].forEach(ch=>{if(ch.isSprite)G.root.remove(ch)});
+    fasTexCache={};fasGeo=null;fasStats={tex:0,mesh:0,gebaeude:0};
+    G.fasAnim=[];
+    /* Eigene Gebäude einmal indizieren statt je Gebäude alle Zellen suchen */
+    const index=new Map();
+    G.L.cells.forEach(c=>(c.own||[]).forEach(e=>index.set(e.id,{c,e})));
+    ownList().forEach(o=>{const treffer=index.get(o.id);if(!treffer)return;
+      const lot=treffer.c.lots[treffer.e.li];if(!lot)return;
+      const cfg=fasVonOwn(o);
+      fasTafel(o,lot,cfg).forEach(gr=>{G.root.add(gr);
+        if(cfg.anim!=='keine')G.fasAnim.push(gr.userData.fas)})})}
+ }catch(e){errLog(e,'fas-szene')}return r}}
+/* Animation nur für sichtbare Schilder (nahe am Kamera-Ziel), max. ~30 fps.
+   In der Übersicht (dist groß) ist fast alles sichtbar, im Zoom nur das
+   Umfeld des Ziels — ferne Schilder kosten dann keine Tick-Arbeit. */
+function fasSichtbar(a,tgt,dist){
+  const dx=a.x-tgt.x,dz=a.z-tgt.z,reich=dist*1.15+30;
+  return dx*dx+dz*dz<reich*reich}
+if(typeof sdTick==='function'){const _tick=sdTick;let fasLast=0;
+  sdTick=function(t,dt){
+  const r=_tick(t,dt);try{
+    if(G&&G.fasAnim&&G.fasAnim.length&&t-fasLast>=33){fasLast=t;
+      G.fasAnim.forEach(a=>{
+        if(!fasSichtbar(a,G.tgt,G.dist))return;
+        if(a.cfg.anim==='pulsieren'){const s=.88+.12*Math.sin(t/280);
+          a.mat.color.setScalar(s)}
+        else if(a.cfg.anim==='farbwechsel'){
+          a.mat.color.setHSL((t/6000)%1,.45,.72)}
+        else if(a.cfg.anim==='laufschrift'&&a.tex){
+          a.tex.offset.x=-((t/5200)%1)}})}
+  }catch(e){errLog(e,'fas-anim')}return r}}
+/* ---------- Preise in Kauf-Flüssen ---------- */
+/* Bauplatz-Tippen: Lage-Position + Feature-Auswahl im Preis */
+let fasBauWahl=fasStandard('klassisch'),fasSkipBauCharge=false;
+{const _pr=bpPreis;bpPreis=function(w,info){const pr=_pr(w,info);try{
+  const pos=fasPosFaktor(info.i,info.j);
+  const cfg=fasNorm(w.fassade||fasStandard(w.stil),w.stil);
+  if(w.art==='prop'||w.art==='front'){
+    const altPreis=pr.price,basis=Math.round(altPreis*pos/1000)*1000;
+    /* Nur Aufpreis über dem inklusiven Standardschild der Bauart */
+    const feat=fasDelta(fasStandard(w.stil),cfg,info);
+    pr.price=basis+feat;
+    /* Eigenkapital-Anteil folgt der Lage, Schild wird bar dazugezahlt */
+    pr.faellig=Math.round(pr.faellig*(altPreis?basis/altPreis:1))+feat;
+    if(pr.val!=null)pr.val=Math.round(pr.val*pos/1000)*1000;
+    pr.txt=eur(pr.price)+' · '+fasLageTxt(info)+
+      (feat?' · Schild-Aufpreis '+eur(feat):' · Standardschild inklusive');
+    pr.fasFeat=feat;pr.fasPos=pos}
+  else if(w.art==='bau'){
+    const total=Math.round(pr.price*pos/1000)*1000,
+      feat=fasDelta(fasStandard(w.stil),cfg,info);
+    pr.price=total+feat;pr.rate=Math.round(total/BAU_STUFEN.length);
+    pr.faellig=pr.rate+feat;pr.fasFeat=feat;pr.fasPos=pos;
+    pr.txt=eur(pr.price)+' gesamt · erste Rate '+eur(pr.rate)+
+      (feat?' + Schild-Aufpreis '+eur(feat):' · Standardschild inklusive')+
+      ' · '+fasLageTxt(info)}
+  else{ /* Umziehen: Lagewechsel des Schilds kann Aufpreis kosten */
+    const alt=fasAktuell(w.art==='moveProp'?'prop':w.art==='moveFront'?'front':'bau',
+      w.art==='moveFront'?w.k:w.id,w.stil);
+    const delta=fasDelta(alt,cfg,info);
+    pr.price=delta;pr.faellig=delta;pr.fasFeat=delta;
+    pr.txt=delta?'Platz ändern + Schild-Aufpreis '+eur(delta)+' ('+fasLageTxt(info)+')'
+      :'Platz ändern ist kostenlos · '+fasLageTxt(info)}
+ }catch(e){errLog(e,'fas-bppreis')}return pr}}
+{const _best=bpBestaetigen;bpBestaetigen=function(){
+  const w=bpWahl?Object.assign({},bpWahl):null;
+  /* Erwarteter Betrag mit Lage-Position + Schild; Original bucht den
+     unskalierten Basisbetrag ab, Differenz wird hier ausgeglichen. */
+  let erwartet=null;try{if(w&&w.zelle){const z=bpParse(w.zelle);
+    erwartet=bpPreis(w,bpZelleInfo(z.i,z.j,w.ownId))}}catch(e){errLog(e)}
+  const geldVor=p.money;
+  fasSkipBauCharge=true;
+  let r;try{r=_best()}finally{fasSkipBauCharge=false}
+  try{if(r&&erwartet){const bezahlt=geldVor-p.money;
+    p.money-=(erwartet.faellig-bezahlt);
+    if(w.art==='prop'&&r&&typeof r==='object'){
+      if(erwartet.val!=null)r.val=erwartet.val;r.paid=erwartet.price}
+  }}catch(e){errLog(e,'fas-bpausgleich')}
+  try{if(r&&w){const cfg=fasNorm(w.fassade||fasStandard(w.stil),w.stil);
+    if(w.art==='prop'||w.art==='moveProp')fasSetzen('prop',r.id||w.id,cfg);
+    else if(w.art==='front'||w.art==='moveFront')fasSetzen('front',w.k,cfg);
+    else if(w.art==='bau'||w.art==='moveBau')fasSetzen('bau',r.id||w.id,cfg);
+    if(typeof save==='function')save()}}catch(e){errLog(e,'fas-bpconfirm')}
+  return r}}
+{const _start=bpStart;bpStart=function(w){const r=_start(w);try{
+  if(r&&bpWahl&&!bpWahl.fassade)
+    bpWahl.fassade=fasAktuell(
+      w.art==='moveProp'?'prop':w.art==='moveFront'?'front':w.art==='moveBau'?'bau':'neu',
+      w.art==='moveFront'||w.art==='front'?w.k:w.id,w.stil);
+ }catch(e){errLog(e,'fas-bpstart')}return r}}
+/* Bauprojekt ohne Karte: Auswahl gilt fürs nächste, Aufpreis bei Start */
+{const _bs2=bauStart;bauStart=function(typId,d){const pr=_bs2(typId,d);try{
+  if(pr&&!fasSkipBauCharge){const cfg=fasNorm(fasBauWahl,bauStilWahl);
+    const feat=fasDelta(fasStandard(bauStilWahl),cfg,{dist:d});
+    if(feat>0&&p.money>=feat){p.money-=feat;pr.fassade=cfg;
+      log('🪧 Fassaden-Schild für '+bauAnzeige(pr)+': '+eur(feat)+' ('+fasLageTxt({dist:d})+').')}
+    else if(feat>0){pr.fassade=fasStandard(bauStilWahl);
+      toast('Schild-Aufpreis '+eur(feat)+' nicht gedeckt — Standardschild steht.')}
+    else pr.fassade=cfg}
+ }catch(e){errLog(e,'fas-baustart')}return pr}}
+/* Namen beim Tippen graphem-sicher lesen */
+{const _nl=bpNameLesen;bpNameLesen=function(){const n=_nl();
+  if(bpWahl)bpWahl.name=fasNameClean(bpWahl.name,28);return bpWahl?bpWahl.name:n}}
+/* ---------- UI: Auswahl mit Preisen ----------
+   Kompakt im 2-Spalten-Raster, hoher Kontrast (kein blasses .note-Grau),
+   gewählte Option invertiert + ✓. Jeder Knopf zeigt den echten Aufpreis
+   für die ganze Auswahl gegenüber dem jetzigen/inklusiven Schild —
+   nicht den Listenpreis, der an dieser Lage gar nicht anfällt.
+   Inline-Styles statt neuer CSS-Datei: nichts am Build ändern. */
+const fasSel={};
+const FAS_NOTE='color:inherit;opacity:.92;font-size:14px;line-height:1.45';
+function fasBtns(actPrefix,cur,info,alt){
+  return FAS_FELDER.map(([feld,label,liste])=>
+   '<p style="margin:10px 0 4px;font-weight:800">'+label+'</p>'+
+   '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">'+
+   liste.map(o=>{const probe=Object.assign({},cur,{[feld]:o.id});
+     const delta=fasDelta(alt,probe,info),sel=cur[feld]===o.id;
+     return '<button class="amt" data-a="'+actPrefix+feld+'" data-g="'+o.id+
+       '" aria-pressed="'+sel+'" style="min-height:54px;text-align:left;'+
+       'padding:8px 10px;line-height:1.25;white-space:normal;overflow-wrap:anywhere'+
+       (sel?';background:#FFD27A;color:#26221C;border:3px solid #26221C;font-weight:900':'')+
+       '">'+(sel?'✓ ':'')+o.n+
+       '<span style="display:block;font-size:13px;font-weight:700;opacity:.85">'+
+       (sel?'gewählt':delta?'+'+eur(delta)+' Aufpreis'
+         :fasPreis(probe,info)<fasPreis(alt,info)?'günstiger · 0 €':'0 € Aufpreis')+
+       '</span></button>'}).join('')+'</div>'+
+   (feld==='art'?'<p class="note" style="margin:4px 0 0;'+FAS_NOTE+'">'+
+     esc(fasFind(FAS_ART,cur.art).d)+'</p>':'')).join('')}
+function fasCard(kind,id,stil){
+  const info=fasInfoVon(kind,id),alt=fasAktuell(kind,id,stil);
+  const key=kind+':'+id,cur=fasNorm(fasSel[key]||alt,stil);
+  const delta=fasDelta(alt,cur,info);
+  return '<section class="card"><b>🪧 Name auf der Fassade</b>'+
+   '<p class="note" style="margin:4px 0;'+FAS_NOTE+'">Der Name steht direkt auf dem Gebäude — Werbetafel, Holz, Glas, Gold, Neon oder Dach-Tafel.<br>'+
+   '📍 <b>'+esc(fasLageTxt(info))+'</b> · Lage-Faktor <b>'+fasFaktorTxt(info)+
+   '</b> (Mitte/oben teurer, außen günstiger).<br>'+fasPreisTxt(alt,cur,info)+'.</p>'+
+   fasBtns('fas_set:'+kind+':'+id+':',cur,info,alt)+
+   '<div class="btns" style="margin-top:10px">'+
+   btn('fas_apply:'+kind,id,delta?'Schild anbringen ('+eur(delta)+')':'Schild übernehmen',
+     'o',p.money<delta||!!p.prison)+'</div></section>'}
+{const _vp=viewProp;viewProp=function(pr,lock){let h=_vp(pr,lock);try{
+  h+=fasCard('prop',pr.id,pr.stil)}catch(e){errLog(e,'fas-viewprop')}return h}}
+{const _bc=bauCard;bauCard=function(){let h=_bc();try{
+  const info={dist:0},alt=fasStandard(bauStilWahl);
+  h+='<section class="card"><b>🪧 Fassaden-Schild fürs nächste Bauprojekt</b>'+
+   '<p class="note" style="margin:4px 0;'+FAS_NOTE+'">Name direkt auf der Fassade statt schwebend. '+
+   'Standardschild inklusive, nur der Aufpreis darüber kostet. Preis folgt der Lage beim Start: Mitte/oben teuer, außen/Südufer günstig.<br>'+
+   'Beispiel Altstadt: '+fasPreisTxt(alt,fasNorm(fasBauWahl,bauStilWahl),info,
+     'inklusives Standardschild zählt')+'.</p>'+
+   fasBtns('fas_next:',fasNorm(fasBauWahl,bauStilWahl),info,alt)+'</section>';
+  const L=bauEnsure();
+  if(L&&L.bau.length)h+=L.bau.map(pr=>fasCard('bau',pr.id,pr.stil)).join('');
+ }catch(e){errLog(e,'fas-baucard')}return h}}
+{const _br=bizRaw;bizRaw=function(){let h=_br();try{const B=p.biz;
+  if(B&&B.fronts&&B.fronts.length)
+    h+=B.fronts.map(k=>fasCard('front',k,(B.frontStile||{})[k])).join('');
+ }catch(e){errLog(e,'fas-biz')}return h}}
+/* Bauplatz-Overlay: Feature-Auswahl direkt bei der Bestätigung */
+{const _ov=bpOverlayHtml;bpOverlayHtml=function(){let h=_ov();try{
+  if(bpWahl&&bpWahl.zelle){const z=bpParse(bpWahl.zelle),
+      info=bpZelleInfo(z.i,z.j,bpWahl.ownId);
+    const alt=fasAktuell(bpWahl.art==='moveProp'?'prop':
+      bpWahl.art==='moveFront'?'front':bpWahl.art==='moveBau'?'bau':'neu',
+      bpWahl.art==='moveFront'||bpWahl.art==='front'?bpWahl.k:bpWahl.id,bpWahl.stil);
+    const cur=fasNorm(bpWahl.fassade||alt,bpWahl.stil);
+    const box='<div style="border-top:1px solid #E5E0D8;margin-top:10px;padding-top:8px">'+
+      '<b>🪧 Name auf der Fassade</b><p class="note" style="margin:4px 0;'+FAS_NOTE+'">'+
+      '📍 <b>'+esc(fasLageTxt(info))+'</b> · Lage-Faktor <b>'+fasFaktorTxt(info)+'</b><br>'+
+      fasPreisTxt(alt,cur,info,
+        bpWahl.art.startsWith('move')?'dein jetziges Schild zählt'
+          :'inklusives Standardschild zählt')+
+      ' — Aufpreis steht schon im Gesamtpreis oben.</p>'+
+      fasBtns('fas_bp:',cur,info,alt)+'</div>';
+    /* vor die Bestätigen-Knöpfe einfügen (letztes btns im Overlay) */
+    const idx=h.lastIndexOf('<div class="btns">');
+    h=idx>=0?h.slice(0,idx)+box+h.slice(idx):h+box}
+ }catch(e){errLog(e,'fas-overlay')}return h}}
+HOOK.on('act',(id,arg)=>{
+  if(id.startsWith('fas_set:')){const teile=id.split(':');
+    const kind=teile[1],bid=teile.slice(2,-1).join(':'),feld=teile[teile.length-1];
+    const key=kind+':'+bid;
+    fasSel[key]=fasNorm(Object.assign({},fasSel[key]||fasAktuell(kind,bid),{[feld]:arg}));
+    render();return 1}
+  if(id.startsWith('fas_apply:')){const kind=id.slice(10),bid=arg;
+    const info=fasInfoVon(kind,bid),alt=fasAktuell(kind,bid);
+    const neu=fasNorm(fasSel[kind+':'+bid]||alt);
+    const delta=fasDelta(alt,neu,info);
+    if(p.prison){toast('Im Gefängnis geht das nicht.');return 1}
+    if(p.money<delta){toast('Dir fehlen '+eur(delta-p.money)+' für dieses Schild.');return 1}
+    p.money-=delta;fasSetzen(kind,bid,neu);delete fasSel[kind+':'+bid];
+    if(delta>=20000&&typeof addRuf==='function')addRuf(1);
+    toast(delta?'🪧 Neues Fassaden-Schild hängt ('+eur(delta)+'). In der Stadt zoomen und lesen.'
+      :'🪧 Fassaden-Schild übernommen. In der Stadt zoomen und lesen.');
+    if(typeof save==='function')save();render();return 1}
+  if(id.startsWith('fas_next:')){const feld=id.slice(9);
+    fasBauWahl=fasNorm(Object.assign({},fasBauWahl,{[feld]:arg}));render();return 1}
+  if(id.startsWith('fas_bp:')){const feld=id.slice(7);
+    if(bpWahl){bpNameLesen();
+      bpWahl.fassade=fasNorm(Object.assign({},
+        bpWahl.fassade||fasStandard(bpWahl.stil),{[feld]:arg}));render()}
+    return 1}
+  return undefined},44,'fassade-preise');
+try{if(typeof window!=='undefined')window.__fas={
+  art:FAS_ART,groesse:FAS_GROESSE,licht:FAS_LICHT,anim:FAS_ANIM,
+  standard:fasStandard,norm:fasNorm,preis:fasPreis,delta:fasDelta,basis:fasBasis,
+  posFaktor:fasPosFaktor,lageFaktor:fasLageFaktor,lageTxt:fasLageTxt,
+  nameClean:fasNameClean,grapheme:fasGrapheme,aktuell:fasAktuell,
+  setzen:fasSetzen,infoVon:fasInfoVon,card:fasCard,btns:fasBtns,
+  faktorTxt:fasFaktorTxt,preisTxt:fasPreisTxt,zeilen:fasZeilen,
+  sichtbar:fasSichtbar,stats:()=>Object.assign({},fasStats),
+  texturBild:(name,cfg,stil)=>fasTexture(name,fasNorm(cfg,stil),stil).tex.image.toDataURL(),
+  next:()=>fasBauWahl,bpStart,bpPreis,bpOverlay:bpOverlayHtml,bpBestaetigen,ver:APPVER,places:PLACES,own:()=>ownList(),
+  layout:(seed,opt)=>layout(seed,opt),opts:()=>cityOpts()}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks. */
 }
 </script>

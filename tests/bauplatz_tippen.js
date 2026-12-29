@@ -3,7 +3,7 @@
 const {T,ok,finish,adult,casinoCheat,els}=require('./lib/gp_harness');
 let p=adult(45);p.money=90000000;
 const BP=global.window.__bp;
-ok('Version 7.37',BP.ver==='7.37');
+ok('Version 7.38',BP.ver==='7.38');
 ok('Modul geladen',!!BP);
 ok('24 Orte',BP.places.length===24);
 ok('Casino-Cheat unverändert im Code',casinoCheat()===true);
@@ -62,9 +62,9 @@ BP.abbrechen(null,'test');
 BP.start({art:'prop',id:angebot.id,t:angebot.t,d0:angebot.d,price0:angebot.price,
   val0:angebot.val,cond:angebot.cond,occ:angebot.occ,zurueck:'wohnen',stil:'neon'});
 BP.tippen(ziel.i,ziel.j);
-const erwartet=BP.preis(BP.wahl(),BP.info(ziel.i,ziel.j));
+const erwartet=global.window.__fas.bpPreis(BP.wahl(),BP.info(ziel.i,ziel.j));
 document.getElementById('bpName').value='Café Dennis am allerbesten Platz der ganzen Stadt!!';
-const np=BP.bestaetigen();
+const np=global.window.__fas.bpBestaetigen();
 ok('Immobilie gekauft',!!np&&p.props.includes(np));
 ok('Exakte Zelle gespeichert',np&&np.zelle===ziel.key&&np.platz==='karte');
 ok('Bezirk folgt Zelle',np&&np.d===ziel.dist);
@@ -89,8 +89,8 @@ BP.abbrechen(null,'test');
 BP.start({art:'front',k:'kiosk',zurueck:'geschaefte',stil:'ziegel'});
 BP.tippen(3,9);
 document.getElementById('bpName').value='Kiosk Südufer';
-const frontPreis=BP.preis(BP.wahl(),suedInfo).price,geld2=p.money;
-ok('Laden gekauft',BP.bestaetigen()==='kiosk'&&p.biz.fronts.includes('kiosk'));
+const frontPreis=global.window.__fas.bpPreis(BP.wahl(),suedInfo).price,geld2=p.money;
+ok('Laden gekauft',global.window.__fas.bpBestaetigen()==='kiosk'&&p.biz.fronts.includes('kiosk'));
 ok('Laden-Zelle + Name + Stil',p.biz.frontZellen.kiosk==='3,9'&&
   p.biz.frontNames.kiosk==='Kiosk Südufer'&&p.biz.frontStile.kiosk==='ziegel');
 ok('Laden Lagepreis abgebucht',geld2-p.money===frontPreis);
