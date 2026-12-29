@@ -88,6 +88,28 @@ function fasZeilen(txt,mess){
     const w=Math.max(mess(a),mess(b));
     if(w<bestW){bestW=w;best=[a,b]}}
   return best||[txt]}
+/* Name IMMER passend (Dennis): erst Zeilen ausbalancieren, Schrift
+   schrumpfen, ein langes Wort graphem-sicher auf 2 Zeilen brechen und
+   erst als letzte Rettung mit … kürzen — nie über die Tafel hinaus,
+   nie Emoji/ZWJ zerschneiden. mess(txt,fs) misst echte Pixelbreite. */
+function fasTextFit(txt,mess,maxW,startFs,minFs,maxFs2){
+  minFs=minFs||20;let fs=startFs;
+  let zeilen=fasZeilen(txt,z=>mess(z,100));
+  if(zeilen.length>1)fs=Math.min(fs,maxFs2||86);
+  const passt=()=>zeilen.every(z=>mess(z,fs)<=maxW);
+  while(fs>minFs&&!passt())fs-=2;
+  if(!passt()&&zeilen.length===1){
+    const g=fasGrapheme(zeilen[0]);
+    if(g.length>4){let best=null,bestW=1e18;
+      for(let k=2;k<g.length-1;k++){const a=g.slice(0,k).join(''),
+        b=g.slice(k).join(''),w=Math.max(mess(a,100),mess(b,100));
+        if(w<bestW){bestW=w;best=[a,b]}}
+      if(best){zeilen=best;fs=Math.min(fs,maxFs2||86);
+        while(fs>minFs&&!passt())fs-=2}}}
+  if(!passt())zeilen=zeilen.map(z=>{let g=fasGrapheme(z);
+    while(g.length>1&&mess(g.join('')+'…',fs)>maxW)g.pop();
+    return g.join('')+'…'});
+  return{zeilen,fs}}
 /* Konfiguration eines eigenen Gebäudes lesen (Save oder Standard) */
 function fasVonOwn(o){if(!o)return fasStandard();
   if(o.id&&String(o.id).startsWith('f_'))return fasNorm(
@@ -194,11 +216,14 @@ function fasTexture(name,cfg,stil){
   if(pal.caps)txt=txt.toUpperCase();
   try{x.letterSpacing=pal.ls}catch(e){}
   const setzen=fs=>{x.font='800 '+fs+'px '+pal.font};
-  setzen(100);
-  const zeilen=fasZeilen(txt,z=>x.measureText(z).width);
-  let fs=zeilen.length>1?86:148;
-  setzen(fs);
-  while(fs>28&&zeilen.some(z=>x.measureText(z).width>930)){fs-=4;setzen(fs)}
+  /* letterSpacing zählt in measureText nicht überall mit: pro Graphem
+     dazurechnen, sonst läuft Gold/Glas mit weiter Laufweite über. */
+  const ls=parseFloat(pal.ls)||0;
+  const mess=(z,fs)=>{setzen(fs);
+    return x.measureText(z).width+ls*fasGrapheme(z).length};
+  const startFs=fasZeilen(txt,z=>mess(z,100)).length>1?86:148;
+  const fit=fasTextFit(txt,mess,900,startFs,20);
+  const zeilen=fit.zeilen,fs=fit.fs;setzen(fs);
   x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';
   const ys=zeilen.length>1?[64,160]:[116];
   zeilen.forEach((z,k)=>{
@@ -493,10 +518,9 @@ try{if(typeof window!=='undefined')window.__fas={
   posFaktor:fasPosFaktor,lageFaktor:fasLageFaktor,lageTxt:fasLageTxt,
   nameClean:fasNameClean,grapheme:fasGrapheme,aktuell:fasAktuell,
   setzen:fasSetzen,infoVon:fasInfoVon,card:fasCard,btns:fasBtns,
-  faktorTxt:fasFaktorTxt,preisTxt:fasPreisTxt,zeilen:fasZeilen,
-  sichtbar:fasSichtbar,phi:fasPhi,seiten:fasSeiten,stats:()=>Object.assign({},fasStats),
+  faktorTxt:fasFaktorTxt,preisTxt:fasPreisTxt,
+  sichtbar:fasSichtbar,phi:fasPhi,seiten:fasSeiten,textFit:fasTextFit,zeilen:fasZeilen,stats:()=>Object.assign({},fasStats),
   texturBild:(name,cfg,stil)=>fasTexture(name,fasNorm(cfg,stil),stil).tex.image.toDataURL(),
   next:()=>fasBauWahl,bpStart,bpPreis,bpOverlay:bpOverlayHtml,bpBestaetigen,ver:APPVER,places:PLACES,own:()=>ownList(),
   layout:(seed,opt)=>layout(seed,opt),opts:()=>cityOpts()}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks. */
-}
+/* Gesamt-Block schließt in 68_grosses_paket2.js */

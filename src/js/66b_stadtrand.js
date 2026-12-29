@@ -216,9 +216,8 @@ function srDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
         m4.compose(v,qt,sv);im.setMatrixAt(i,m4);n++}}
     if(n)im.instanceMatrix.needsUpdate=true;return n};
   let cleared=hideOutside(G.im&&G.im.mark,half+.3,11.3)+
-    hideOutside(G.im&&G.im.lpole,half+4.5,15)+
-    hideOutside(G.im&&G.im.lhead,half+4.5,15)+
-    hideOutside(G.im&&G.im.lglow,half+4.5,15);
+    ['lpole','lbase','larm','lcap','lbulb','lglow'].reduce((sum,k)=>
+      sum+hideOutside(G.im&&G.im[k],half+4.5,15),0);
   /* Bestehenden Landschaftsrand (49) aus Straßen-/Dorf-Korridoren räumen,
      damit keine Feldplatte/Haus/Hügel auf der Landstraße steht. */
   const known=new Set([].concat(Object.values(G.im||{}),

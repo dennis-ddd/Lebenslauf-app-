@@ -81,6 +81,13 @@ function gableGeo(){const g=new THREE.BufferGeometry(),A=[-.5,0,-.5],B=[.5,0,-.5
   /* Wicklung gegen den Uhrzeigersinn von außen: Normalen zeigen nach außen (vorher innen: Giebel unsichtbar) */
   const v=[].concat(A,F,E,A,D,F,B,F,C,B,E,F,A,E,B,D,C,F);g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();return g}
 function aoTex(){const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d'),g=x.createRadialGradient(32,32,8,32,32,32);g.addColorStop(0,'rgba(0,0,0,.42)');g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return keep(new THREE.CanvasTexture(c))}
+/* Kleine Geometrien zu einer verschmelzen (Laternen-Arm/Gehäuse):
+   ein InstancedMesh statt vieler Einzelteile. */
+function mergeGeo(gs){let n=0;const parts=gs.map(g=>{const h=g.index?g.toNonIndexed():g;n+=h.attributes.position.count;return h});
+  const pos=new Float32Array(n*3),nor=new Float32Array(n*3);let o=0;
+  parts.forEach(h=>{pos.set(h.attributes.position.array,o*3);nor.set(h.attributes.normal.array,o*3);o+=h.attributes.position.count});
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  g.setAttribute('normal',new THREE.BufferAttribute(nor,3));return g}
 function buildScene(){
   if(G.scene)cityDispose();G.mats={};G.im={};G.btx=null;G.bk=null;
   const opt=typeof cityOpts==='function'?cityOpts():{key:''},q=G.q;
@@ -160,23 +167,42 @@ function buildScene(){
   // Baustelle, Stadtfest und neuer Turm
   if(opt.bau!=null&&L.cells[opt.bau]){const c=L.cells[opt.bau];box(c.cx,.44,c.cz,BS-.4,.06,BS-.4,0x9C8462);[[0,4.6,BS-.4,.2],[0,-4.6,BS-.4,.2],[4.6,0,.2,BS-.4],[-4.6,0,.2,BS-.4]].forEach(([a,b,w,d])=>box(c.cx+a,.44,c.cz+b,w,1,d,0xF2C14E));box(c.cx-2.5,.44,c.cz-2.5,.5,14,.5,0xE0A33A);box(c.cx-.5,14.4,c.cz-2.5,8,.5,.5,0xE0A33A);box(c.cx+1.2,.44,c.cz+1,4,3,4,0xA8A39A)}
   if(opt.fest){const c=L.cells.find(x=>x.place==='park');if(c){box(c.cx,.44,c.cz-3.4,4.4,.6,2,0x3A3550);box(c.cx,.44+.6,c.cz-4.2,4.4,2.6,.2,0x2A2540);for(let k=0;k<12;k++)put('glow',c.cx-4+k*.75,.44+2.4+Math.sin(k)*.3,c.cz+3.6,.25,.25,.25,[0xFF6B6B,0xFFD93D,0x6BCB77,0x4D96FF][k%4])}}
-  // Laternen
-  {const pos=[];lines.forEach(a=>lines.forEach(b=>pos.push([a+RD/2+.4,b+RD/2+.4])));lines.forEach(a=>{for(let v=-half+PIT/2;v<half;v+=PIT)pos.push([a+RD/2+.4,v],[v,a+RD/2+.4])});
-    pos.forEach(([a,b])=>{put('lpole',a,1.65,b,1,1,1,0x3B3550);put('lhead',a,3.35,b,.62,.5,.62,0xFFF2CF);put('lglow',a,.08,b,1,1,1,0)});}
+  // Straßenlaternen wie echte: Sockel, verjüngter Mast, gebogener Arm
+  // über die Fahrbahn, Gehäuse mit Leuchte darunter. Arm zeigt zur Straße
+  // (lokal -x/-z bzw. diagonal an Kreuzungen). Alle Teile instanziert:
+  // 6 Draw Calls für alle Laternen, keine Einzel-Meshes.
+  {const pos=[];lines.forEach(a=>lines.forEach(b=>pos.push([a+RD/2+.4,b+RD/2+.4,-Math.SQRT1_2,-Math.SQRT1_2])));
+    lines.forEach(a=>{for(let v=-half+PIT/2;v<half;v+=PIT)pos.push([a+RD/2+.4,v,-1,0],[v,a+RD/2+.4,0,-1])});
+    pos.forEach(([a,b,dx,dz])=>{const ry=Math.atan2(-dz,dx),dark=0x3D4654;
+      put('lbase',a,0,b,1,1,1,dark,ry);put('lpole',a,0,b,1,1,1,dark,ry);
+      put('larm',a,0,b,1,1,1,dark,ry);put('lcap',a,0,b,1,1,1,0x4A5464,ry);
+      put('lbulb',a,0,b,1,1,1,0xFFF2CF,ry);
+      put('lglow',a+dx*1.25,.08,b+dz*1.25,1,1,1,0)});}
   // Instanzen erzeugen
   const GEO={box:keep(new THREE.BoxGeometry(1,1,1)),wall:keep(new THREE.BoxGeometry(1,1,1)),mark:null,gable:keep(gableGeo()),cyl:keep(new THREE.CylinderGeometry(.5,.5,1,10)),cone:keep(new THREE.ConeGeometry(.5,1,8)),sph:keep(new THREE.SphereGeometry(.5,14,8,0,Math.PI*2,0,Math.PI/2)),
-    crown:keep(new THREE.IcosahedronGeometry(.5,1)),trunk:keep(new THREE.CylinderGeometry(.35,.5,1,6)),glow:null,ao:keep(new THREE.PlaneGeometry(1,1)),lpole:keep(new THREE.CylinderGeometry(.09,.12,3.3,5)),lhead:keep(new THREE.SphereGeometry(.5,8,6)),lglow:keep(new THREE.PlaneGeometry(5.5,5.5)),car:null};
+    crown:keep(new THREE.IcosahedronGeometry(.5,1)),trunk:keep(new THREE.CylinderGeometry(.35,.5,1,6)),glow:null,ao:keep(new THREE.PlaneGeometry(1,1)),lpole:null,lbase:null,larm:null,lcap:null,lbulb:null,lglow:keep(new THREE.PlaneGeometry(5.5,5.5)),car:null};
+  {const tr=(g,x,y,z,rz)=>{if(rz)g.rotateZ(rz);g.translate(x,y,z);return keep(g)};
+   GEO.lbase=tr(new THREE.CylinderGeometry(.16,.30,.55,8),0,.27,0);
+   GEO.lpole=tr(new THREE.CylinderGeometry(.07,.12,4.1,7),0,2.45,0);
+   /* Arm: zwei Segmente = Bogen vom Mast über die Straße (+x lokal) */
+   const arm1=new THREE.CylinderGeometry(.06,.075,1.05,6);arm1.rotateZ(-1.12);arm1.translate(.42,4.62,0);
+   const arm2=new THREE.CylinderGeometry(.055,.06,.85,6);arm2.rotateZ(-Math.PI/2+.10);arm2.translate(1.02,4.86,0);
+   GEO.larm=keep(mergeGeo([arm1,arm2]));
+   const cap=new THREE.BoxGeometry(1.15,.20,.52);cap.translate(1.28,4.88,0);
+   const ridge=new THREE.BoxGeometry(.8,.09,.26);ridge.translate(1.24,4.99,0);
+   GEO.lcap=keep(mergeGeo([cap,ridge]));
+   GEO.lbulb=tr(new THREE.BoxGeometry(.88,.12,.38),1.32,4.79,0)}
   GEO.mark=GEO.box;GEO.glow=GEO.box;
   {const cg=keep(new THREE.BoxGeometry(2.3,.7,1.1));cg.translate(0,.55,0);GEO.car=cg}
   const gc=document.createElement('canvas');gc.width=gc.height=64;{const gx=gc.getContext('2d'),gg=gx.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,205,120,.85)');gg.addColorStop(1,'rgba(255,205,120,0)');gx.fillStyle=gg;gx.fillRect(0,0,64,64)}
   G.glowM=keep(new THREE.MeshBasicMaterial({map:keep(new THREE.CanvasTexture(gc)),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
   G.lampM=keep(new THREE.MeshBasicMaterial({color:0xffffff}));
-  const MAT={wall:facadeMat2(),glow:G.lampM,lhead:G.lampM,ao:keep(new THREE.MeshBasicMaterial({map:aoTex(),transparent:true,depthWrite:false,color:0xffffff})),lglow:G.glowM};
+  const MAT={wall:facadeMat2(),glow:G.lampM,lbulb:G.lampM,ao:keep(new THREE.MeshBasicMaterial({map:aoTex(),transparent:true,depthWrite:false,color:0xffffff})),lglow:G.glowM};
   const lam=keep(new THREE.MeshLambertMaterial({color:0xffffff}));
   Object.keys(PO).forEach(k=>{const A=PO[k],gm=GEO[k]?null:bldGeoMat(k),geo=k==='wall'?GEO.wall:(GEO[k]||(gm&&gm[0])),m=MAT[k]||(gm&&gm[1])||lam;if(!geo)return;const im=keep(new THREE.InstancedMesh(geo,m,A.length));
     if(k==='wall'){const kd=new Float32Array(A.length),md=new Float32Array(A.length);A.forEach((a,i)=>{kd[i]=a[8];md[i]=a[9]});geo.setAttribute('aKind',new THREE.InstancedBufferAttribute(kd,1));geo.setAttribute('aMat',new THREE.InstancedBufferAttribute(md,1))}
-    A.forEach((a,i)=>{o.position.set(a[0],a[1],a[2]);o.rotation.set(k==='ao'||k==='lglow'?-Math.PI/2:a[10],a[7],0);if(k==='ao'||k==='lglow')o.rotation.set(-Math.PI/2,0,0);o.scale.set(a[3],k==='ao'?a[5]:a[4],k==='ao'?1:a[5]);if(k==='lglow'||k==='lpole'||k==='car')o.scale.set(1,1,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);if(k!=='lglow'&&k!=='ao')im.setColorAt(i,col.setHex(a[6]))});
-    if(im.instanceColor)im.instanceColor.needsUpdate=true;if(q.sh&&(gm?gm[2]:!['mark','glow','ao','lglow','lpole','lhead'].includes(k))){im.castShadow=true;im.receiveShadow=true}else if(q.sh&&gm)im.receiveShadow=true;
+    A.forEach((a,i)=>{o.position.set(a[0],a[1],a[2]);o.rotation.set(k==='ao'||k==='lglow'?-Math.PI/2:a[10],a[7],0);if(k==='ao'||k==='lglow')o.rotation.set(-Math.PI/2,0,0);o.scale.set(a[3],k==='ao'?a[5]:a[4],k==='ao'?1:a[5]);if(['lglow','lpole','lbase','larm','lcap','lbulb','car'].includes(k))o.scale.set(1,1,1);o.updateMatrix();im.setMatrixAt(i,o.matrix);if(k!=='lglow'&&k!=='ao')im.setColorAt(i,col.setHex(a[6]))});
+    if(im.instanceColor)im.instanceColor.needsUpdate=true;if(q.sh&&(gm?gm[2]:!['mark','glow','ao','lglow','lpole','lbase','larm','lcap','lbulb'].includes(k))){im.castShadow=true;im.receiveShadow=true}else if(q.sh&&gm)im.receiveShadow=true;
     if(k==='ao'||k==='lglow'||k==='mark')im.renderOrder=1;root.add(im);G.im[k]=im;if(k==='glow')G.glowIM=im});
   // Autos (bewegt, instanziert)
   {const n=q.cars,CC=[0xE4572E,0x2B59C3,0xF2C14E,0xF4F4F4,0x3BB273,0x7768AE,0x222831,0x8E9AAF,0xB23A48],lanes=lines.filter(l=>Math.abs(l)<half-1||true);
@@ -261,7 +287,7 @@ function bindPointers(el){
   el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);G.ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});G.down=G.ptr.size===1?{x:e.clientX,y:e.clientY,t:performance.now(),mv:0}:Object.assign(G.down||{},{mv:99})});
   el.addEventListener('pointermove',e=>{const o=G.ptr.get(e.pointerId);if(!o)return;
     if(G.ptr.size===2){const [a,b]=[...G.ptr.values()];const d0=Math.hypot(a.x-b.x,a.y-b.y),r0=Math.atan2(b.y-a.y,b.x-a.x);o.x=e.clientX;o.y=e.clientY;
-      const [a2,b2]=[...G.ptr.values()];const d1=Math.hypot(a2.x-b2.x,a2.y-b2.y),r1=Math.atan2(b2.y-a2.y,b2.x-a2.x);if(d1>0){G.dist=clamp(G.dist*d0/d1,18,215);G.distGoal=null}if(cityMode!=='2d'){G.yaw-=r1-r0;G.yawGoal=null}return}
+      const [a2,b2]=[...G.ptr.values()];const d1=Math.hypot(a2.x-b2.x,a2.y-b2.y),r1=Math.atan2(b2.y-a2.y,b2.x-a2.x);if(d1>0){G.dist=clamp(G.dist*d0/d1,10,215);G.distGoal=null}if(cityMode!=='2d'){G.yaw-=r1-r0;G.yawGoal=null}return}
     const dx=e.clientX-o.x,dy=e.clientY-o.y;o.x=e.clientX;o.y=e.clientY;if(G.down)G.down.mv+=Math.abs(dx)+Math.abs(dy);
     const k=G.dist*.0019,sy=Math.sin(G.yaw),cy=Math.cos(G.yaw),lim=G.L.ext/2;
     G.tgt.x=clamp(G.tgt.x-(cy*dx+sy*dy)*k,-lim,lim);G.tgt.z=clamp(G.tgt.z-(-sy*dx+cy*dy)*k,-lim,lim);G.goal=null});
@@ -270,7 +296,7 @@ function bindPointers(el){
       G.ray.setFromCamera({x:(e.clientX-rc.left)/rc.width*2-1,y:-(e.clientY-rc.top)/rc.height*2+1},G.cam);const h=G.ray.intersectObjects(G.pick,false)[0];if(h)selectPlace(h.object.userData.place)}
     if(!G.ptr.size)G.down=null};
   el.addEventListener('pointerup',up);el.addEventListener('pointercancel',e=>{G.ptr.delete(e.pointerId);G.down=null});
-  el.addEventListener('wheel',e=>{e.preventDefault();G.dist=clamp(G.dist*(1+Math.sign(e.deltaY)*.1),18,215);G.distGoal=null},{passive:false});
+  el.addEventListener('wheel',e=>{e.preventDefault();G.dist=clamp(G.dist*(1+Math.sign(e.deltaY)*.1),10,215);G.distGoal=null},{passive:false});
 }
 function highlight(){if(!G||!G.L||!G.selR)return;const c=sel&&G.L.cells.find(x=>x.place===sel);G.selR.visible=!!c;if(c)G.selR.position.set(c.cx,.5,c.cz);pinsBuild()}
 function selectPlace(id){sel=id;if(G&&G.L){const c=G.L.cells.find(x=>x.place===id);if(c&&tab==='stadt'&&cityMode!=='list'){G.goal=new THREE.Vector3(c.x,0,c.z);G.distGoal=58;G.elGoal=.68}}highlight();render()}

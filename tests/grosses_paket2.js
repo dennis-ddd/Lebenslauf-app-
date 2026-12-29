@@ -1,0 +1,17 @@
+const {T,ok,finish,adult,casinoCheat}=require('./lib/gp_harness');
+let p=adult(40);p.money=5000000;p.pol={lvl:2,pop:60,g:{wirtschaft:50}};p.job={id:'pol',t:'Bürgermeister/in',pay:80000,rank:2,perf:70,yrs:2};
+const G=global.window.__gp8;
+ok('Version 7.39',global.window.__fas.ver==='7.39');ok('Modul geladen',!!G);ok('Cheat unverändert',casinoCheat()===true);
+ok('Alter Save ohne gp8 bekommt Defaults',G.ensure().budget>0&&Array.isArray(G.ensure().builds));
+ok('Gesetz an',G.law('polizei').ok&&G.ensure().laws.polizei===true);
+ok('Bauen sichtbar Liste',G.build('park').ok&&G.ensure().builds.some(x=>x.id==='park'));
+ok('Doppelt bauen abgelehnt',!G.build('park').ok);
+ok('Abreißen',G.demolish('park').ok&&!G.ensure().builds.length);
+ok('Straße umbenennen',G.street(0).ok&&/straße/.test(G.ensure().streets['Hauptstraße']));
+ok('Bürgermeister Erlebnis',G.event().ok&&G.path()==='buergermeister');
+ok('Max 1 Erlebnis/Jahr',!G.event().ok);
+p.sm={h:'@dennis',fol:100000,trust:60};ok('Klick Umfrage',G.klick('umfrage').ok);
+ok('Klick doppelt abgelehnt',!G.klick('umfrage').ok);
+ok('Karte Budget/Gesetze',/Stadtbudget/.test(G.mayorCard())&&/Mehr Polizei/.test(G.mayorCard()));
+ok('Save JSON Rundreise',JSON.parse(JSON.stringify(p.gp8)).budget===G.ensure().budget);
+finish();

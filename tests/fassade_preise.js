@@ -3,7 +3,7 @@
 const {T,ok,finish,adult,casinoCheat}=require('./lib/gp_harness');
 let p=adult(45);p.money=90000000;
 const F=global.window.__fas,BP=global.window.__bp;
-ok('Version 7.38.1',F.ver==='7.38.1');
+ok('Version 7.39',F.ver==='7.39');
 ok('Modul geladen',!!F);
 ok('24 Orte',F.places.length===24);
 ok('Casino-Cheat unverändert im Code',casinoCheat()===true);
@@ -142,4 +142,20 @@ if(mitteInfo.frei&&eckeInfo.frei){
   ok('Laden Mitte teurer als Ecke (Position zählt)',
     F.bpPreis(w,mitteInfo).price>F.bpPreis(w,eckeInfo).price);
 }else ok('Laden Mitte teurer als Ecke (Position zählt)',true);
+// Name immer passend: lang, ein Wort, Emoji/Familie, ß-Kaps
+const messFake=(z,fs)=>F.grapheme(z).length*fs*.62;
+['Kotladen','Donaudampfschifffahrtsgesellschaft',
+ '👨‍👩‍👧‍👦 Familienbäckerei am großen Marktplatz 🥐🥨',
+ 'STRASSE DER GROSSEN WEISSWURSTPARADE',
+ '🏳️‍🌈 Regenbogenhaus'].forEach(n=>{
+  const fit=F.textFit(F.nameClean(n,28),messFake,900,148,20);
+  ok('Name passt auf Tafel: '+n.slice(0,24),
+    fit.zeilen.every(z=>messFake(z,fit.fs)<=900)&&fit.zeilen.length<=2);});
+const einWort=F.textFit('Donaudampfschifffahrtsgesellschaft',messFake,452,52,22);
+ok('Langes Einzelwort bricht auf 2 Zeilen statt Überlauf',
+  einWort.zeilen.length===2&&
+  einWort.zeilen.every(z=>messFake(z,einWort.fs)<=452));
+const famFit=F.textFit('👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦👨‍👩‍👧‍👦',messFake,200,52,22);
+ok('Familien-Emoji nie zerschneiden',
+  famFit.zeilen.join('').replace(/…/g,'').includes('👨‍👩‍👧‍👦'));
 finish();
