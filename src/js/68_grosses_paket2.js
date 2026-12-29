@@ -191,5 +191,4 @@ function gp8Schild(txt,w,h){const grp=new THREE.Group();
  }catch(e){errLog(e,'gp8-szene')}return r}}
 try{if(typeof window!=='undefined')window.__gp8={ensure:gp8Ensure,law:gp8Law,build:gp8Build,demolish:gp8Demolish,street:gp8Street,event:gp8Event,klick:gp8Klick,path:gp8Path,mayorCard:gp8MayorCard,schildBild:t=>gp8Tex(t).image.toDataURL()}}catch(e){}
 
-/* Die schließende Klammer des Gesamt-Blocks. */
-}
+/* Gesamt-Block schließt in 69_dev_notizen.js */

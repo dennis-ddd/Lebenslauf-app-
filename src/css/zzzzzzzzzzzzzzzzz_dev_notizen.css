@@ -1,0 +1,45 @@
+/* Entwickler-Notizen: großes Feld, lange Texte/Emoji brechen sauber um. */
+.devnote-input{width:100%;box-sizing:border-box;min-height:84px;resize:vertical;
+  font:inherit;font-size:16px;line-height:1.45;padding:12px;border-radius:14px;
+  border:1px solid var(--line,rgba(255,255,255,.25));background:rgba(0,0,0,.18);color:inherit}
+.devnote-input:focus{outline:2px solid var(--acc,#ffb86b);outline-offset:1px}
+.devnote-list{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.devnote-item{padding:10px 12px;border-radius:14px;background:rgba(0,0,0,.16);
+  border:1px solid var(--line,rgba(255,255,255,.18))}
+.devnote-meta{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.devnote-meta small{opacity:.75}
+.devnote-item p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.45}
+.devnote .btns{flex-wrap:wrap}
+.devnote-file{display:inline-flex;align-items:center;cursor:pointer}
+/* Kleiner Seiten-Knopf: schmaler Tab am rechten Rand, Mitte, nicht im Weg.
+   Safe-Area, Rotation/Fold/große Schrift: feste Pixelgröße, Panel scrollt. */
+.devnote-fab{position:fixed;right:0;top:50%;transform:translateY(-50%);
+  z-index:85;width:34px;min-height:64px;padding:10px 0;
+  border:1px solid rgba(255,255,255,.35);border-right:0;
+  border-radius:14px 0 0 14px;background:rgba(43,33,64,.88);color:#fff6e8;
+  font-size:22px;font-weight:700;line-height:1;cursor:pointer;opacity:.92;
+  box-shadow:-2px 2px 10px rgba(0,0,0,.35);touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent}
+.devnote-fab:active{opacity:1;width:40px}
+.devnote-fab:focus-visible{outline:2px solid var(--acc,#ffb86b);outline-offset:2px}
+.devnote-panel{position:fixed;inset:0;z-index:86;display:flex;
+  align-items:flex-end;justify-content:center;background:rgba(10,6,20,.55);
+  padding:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));
+  box-sizing:border-box}
+.devnote-sheet{width:min(100%,440px);max-height:min(88dvh,760px);overflow-y:auto;
+  box-sizing:border-box;border-radius:20px;padding:16px;
+  background:#2b2140;color:var(--ink,#fff6e8);
+  border:1px solid var(--line,rgba(255,255,255,.25));
+  box-shadow:0 12px 40px rgba(0,0,0,.5);overscroll-behavior:contain}
+.devnote-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.devnote-head .h{margin:0;overflow-wrap:anywhere}
+.devnote-close{flex:0 0 auto;min-width:44px;min-height:44px}
+.devnote-sheet .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.devnote-sheet .btn{min-height:44px}
+@media (orientation:landscape){.devnote-panel{align-items:center}
+  .devnote-sheet{max-height:94dvh}}
+@media (max-width:380px){.devnote-fab{width:30px;min-height:56px;font-size:17px}
+  .devnote-panel{padding:8px}.devnote-sheet{padding:12px;border-radius:16px}}
+
+/* Toast über dem Notiz-Panel, sonst ist „Notiz gespeichert“ unsichtbar. */
+#toast{z-index:9200}

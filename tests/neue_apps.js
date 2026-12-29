@@ -8,7 +8,7 @@ const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'+
  'global.T={applyCfg,newLife,act,viewHome,CHANGES,APPVER,get p(){return p},set p(v){p=v}};';eval(src);
-ok('Version 7.39',T.APPVER==='7.39'&&T.CHANGES[0].v==='7.39');
+ok('Version 7.39.1',T.APPVER==='7.39.1'&&T.CHANGES[0].v==='7.39.1');
 T.newLife('Kim','Berger','w',34,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});
 const p=T.p;p.items=['handy3'];p.apps={casino:1,geschaefte:1,boerse:1,wohnen:1,garage:1,strasse:1,news:1,klick:1,wege:1};
 p.appSeen={};Object.keys(p.apps).forEach(k=>p.appSeen[k]=1);p.appSeen.casino=0;p.fs=true;
