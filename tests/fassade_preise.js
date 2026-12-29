@@ -3,7 +3,7 @@
 const {T,ok,finish,adult,casinoCheat}=require('./lib/gp_harness');
 let p=adult(45);p.money=90000000;
 const F=global.window.__fas,BP=global.window.__bp;
-ok('Version 7.38',F.ver==='7.38');
+ok('Version 7.38.1',F.ver==='7.38.1');
 ok('Modul geladen',!!F);
 ok('24 Orte',F.places.length===24);
 ok('Casino-Cheat unverändert im Code',casinoCheat()===true);
@@ -81,6 +81,21 @@ ok('Kurzer Name einzeilig',F.zeilen('Furz',z=>z.length).length===1);
 {const z=F.zeilen('Café Dennis Familienbetrieb',z=>z.length);
  ok('Langer Name zweizeilig ausgewogen',z.length===2&&
    Math.abs(z[0].length-z[1].length)<=8);}
+// Spiegel-Fix: Root spiegelt (sx=-1), Schild-Drehung kompensiert exakt
+{const nah=(a,b)=>Math.abs(Math.atan2(Math.sin(a-b),Math.cos(a-b)))<1e-9;
+ ok('Front bei Spiegelung nicht verdreht',nah(F.phi(0,-1,0,1),0));
+ ok('Rückseite gegenüber Front',nah(F.phi(0,-1,0,-1),Math.PI));
+ ok('Seite bei Spiegelung links statt rechts',nah(F.phi(0,-1,1,0),-Math.PI/2));
+ ok('Seite ohne Spiegelung rechts',nah(F.phi(0,1,1,0),Math.PI/2));
+ ok('Max. 2 Seiten: Front + Kamera-Seite',JSON.stringify(F.seiten())==='[[0,1],[1,0]]');
+ for(const th of [0,Math.PI/2,Math.PI,3*Math.PI/2])for(const sx of [1,-1])
+   for(const [nx,nz] of F.seiten()){
+     const phi=F.phi(th,sx,nx,nz);
+     // Welt-Normale der Fläche muss zur transformierten Wand zeigen
+     const wx=sx*nx*Math.cos(th)+nz*Math.sin(th),wz=-sx*nx*Math.sin(th)+nz*Math.cos(th);
+     if(Math.abs(Math.sin(phi)-wx)>1e-9||Math.abs(Math.cos(phi)-wz)>1e-9)
+       ok('Normale th='+th+' sx='+sx+' '+nx+','+nz,false)}
+ ok('Alle Drehungen/Spiegelungen: Normale korrekt',true);}
 // Animation nur sichtbar: nah am Ziel ja, fern bei Zoom nein
 ok('Anim sichtbar am Ziel',F.sichtbar({x:0,z:0},{x:0,z:0},40)===true);
 ok('Anim fern bei Zoom aus',F.sichtbar({x:90,z:90},{x:0,z:0},40)===false);

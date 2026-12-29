@@ -223,36 +223,53 @@ function fasTexture(name,cfg,stil){
   try{t.anisotropy=Math.min(8,G.r.capabilities.getMaxAnisotropy())}catch(e){t.anisotropy=4}
   const eintrag={tex:t,mat:keep(new THREE.MeshBasicMaterial({map:t}))};
   fasTexCache[key]=eintrag;return eintrag}
-function fasTafel(o,lot,cfg){
+/* Stadt-Root spiegelt je Seed (root.scale.x=sx, rotation.y=th in
+   16_stadt_3d.js): Text im Root wird bei sx=-1 spiegelverkehrt und eine
+   einseitige Dachtafel zeigt von hinten gar nichts (Dennis-Bilder Kotladen/
+   Furz). Schilder daher szenenfest: Position über L.W, Drehung aus der
+   transformierten Wand-Normalen — nie gespiegelt lesbar.
+   Dennis: max. 2 Seiten, nicht alle. Kamera steht lokal in Richtung
+   (1,1) (sdYawA), also Front [0,1] + die ihr zugewandte Seite [1,0] —
+   die Straßenecke, die man sieht. Rückseite/andere Seite: kein Schild. */
+function fasPhi(th,sx,nx,nz){
+  return Math.atan2(sx*nx*Math.cos(th)+nz*Math.sin(th),
+    -sx*nx*Math.sin(th)+nz*Math.cos(th))}
+function fasSeiten(){return[[0,1],[1,0]]}
+function fasTafel(o,lot,cfg,L){
   const name=fasNameClean(String(o.n||'').replace(/^🏗️ /,''),28);
   if(!name)return[];
   const S=fasShared(),eintrag=fasTexture(name,cfg,o.stil);
   const gr=fasFind(FAS_GROESSE,cfg.groesse).f;
-  const w=Math.max(2.4,lot.w*gr),h=w*224/1024;
+  const th=L?L.th||0:0,sx=L?L.sx||1:1,W=L&&L.W?L.W:(x,z)=>[x,z];
   const gruppe=new THREE.Group();let haupt=null;
-  const flaeche=(breite,hoehe)=>{const m=new THREE.Mesh(S.plane,eintrag.mat);
-    m.scale.set(breite,hoehe,1);m.renderOrder=4;fasStats.mesh++;return m};
+  const flaeche=(breite,hoehe,lx,y,lz,nx,nz)=>{
+    const m=new THREE.Mesh(S.plane,eintrag.mat);
+    m.scale.set(breite,hoehe,1);m.renderOrder=4;
+    const q=W(lx,lz);m.position.set(q[0],y,q[1]);
+    m.rotation.y=fasPhi(th,sx,nx,nz);fasStats.mesh++;gruppe.add(m);return m};
   if(cfg.art==='dach'){
-    /* Werbetafel auf dem Dach mit zwei Pfosten (wie auf Dennis' Bild) */
+    /* Dach-Werbetafel beidseitig lesbar (zwei Flächen Rücken an Rücken),
+       plus Fassaden-Zeile an max. 2 Wänden (Front + Kamera-Seite) */
     const bw=Math.max(4.8,lot.w*1.3*gr),bh=bw*224/1024,top=.44+lot.h;
-    haupt=flaeche(bw,bh);haupt.position.set(lot.x,top+bh/2+1.15,lot.z);
-    gruppe.add(haupt);
+    haupt=flaeche(bw,bh,lot.x,top+bh/2+1.15,lot.z+.04,0,1);
+    flaeche(bw,bh,lot.x,top+bh/2+1.15,lot.z-.04,0,-1);
     [-bw*.32,bw*.32].forEach(dx=>{const pf=new THREE.Mesh(S.post,S.postMat);
-      pf.position.set(lot.x+dx,top+.55,lot.z);gruppe.add(pf);fasStats.mesh++});
-    /* kleine Fassaden-Zeile darunter, damit man es auch nah erkennt */
-    const klein=flaeche(w*.78,h*.78);
-    klein.position.set(lot.x,.44+Math.min(lot.h*.8,lot.h-.7),lot.z+lot.d/2+.07);
-    gruppe.add(klein);
+      const q=W(lot.x+dx,lot.z);pf.position.set(q[0],top+.55,q[1]);
+      gruppe.add(pf);fasStats.mesh++});
+    const w=Math.max(2.4,lot.w*gr)*.78,h=w*224/1024;
+    const y=.44+Math.min(lot.h*.8,lot.h-.7);
+    fasSeiten().forEach(([nx,nz])=>{
+      const breit=(nz?lot.w:lot.d)*gr*.78;
+      flaeche(Math.max(2,breit),Math.max(2,breit)*224/1024,
+        lot.x+nx*(lot.w/2+.07),y,lot.z+nz*(lot.d/2+.07),nx,nz)});
   }else{
+    const w=Math.max(2.4,lot.w*gr),h=w*224/1024;
     const y=.44+Math.max(1.6,Math.min(lot.h*.82,lot.h-h/2-.25));
-    haupt=flaeche(w,h);
-    haupt.position.set(lot.x,y,lot.z+lot.d/2+.07);gruppe.add(haupt);
-    /* Seitenwand auch (blaue Markierungen auf beiden Fassaden) — nur wenn
-       sie breit genug zum Lesen ist, sonst Mesh sparen */
-    if(cfg.groesse!=='klein'&&lot.d>=3.2){
-      const sw=Math.max(2.2,lot.d*gr),sh=sw*224/1024;
-      const seite=flaeche(sw,sh);seite.rotation.y=Math.PI/2;
-      seite.position.set(lot.x+lot.w/2+.07,y,lot.z);gruppe.add(seite)}
+    fasSeiten().forEach(([nx,nz],k)=>{
+      const breit=Math.max(2.2,(nz?lot.w:lot.d)*gr);
+      const m=flaeche(breit,breit*224/1024,
+        lot.x+nx*(lot.w/2+.07),y,lot.z+nz*(lot.d/2+.07),nx,nz);
+      if(k===0)haupt=m});
   }
   if(cfg.licht!=='aus'&&haupt){
     const gl=new THREE.Mesh(S.plane,
@@ -260,7 +277,8 @@ function fasTafel(o,lot,cfg){
     gl.scale.set(haupt.scale.x*1.22,haupt.scale.y*1.9,1);
     gl.position.copy(haupt.position);gl.rotation.copy(haupt.rotation);
     gl.translateZ(-.03);gl.renderOrder=3;gruppe.add(gl);fasStats.mesh++}
-  gruppe.userData.fas={mat:eintrag.mat,tex:eintrag.tex,cfg,x:lot.x,z:lot.z};
+  const qw=W(lot.x,lot.z);
+  gruppe.userData.fas={mat:eintrag.mat,tex:eintrag.tex,cfg,x:qw[0],z:qw[1]};
   fasStats.gebaeude++;
   return[gruppe]}
 {const _bs=buildScene;buildScene=function(){const r=_bs.apply(this,arguments);try{
@@ -276,7 +294,7 @@ function fasTafel(o,lot,cfg){
     ownList().forEach(o=>{const treffer=index.get(o.id);if(!treffer)return;
       const lot=treffer.c.lots[treffer.e.li];if(!lot)return;
       const cfg=fasVonOwn(o);
-      fasTafel(o,lot,cfg).forEach(gr=>{G.root.add(gr);
+      fasTafel(o,lot,cfg,G.L).forEach(gr=>{(G.scene||G.root).add(gr);
         if(cfg.anim!=='keine')G.fasAnim.push(gr.userData.fas)})})}
  }catch(e){errLog(e,'fas-szene')}return r}}
 /* Animation nur für sichtbare Schilder (nahe am Kamera-Ziel), max. ~30 fps.
@@ -476,7 +494,7 @@ try{if(typeof window!=='undefined')window.__fas={
   nameClean:fasNameClean,grapheme:fasGrapheme,aktuell:fasAktuell,
   setzen:fasSetzen,infoVon:fasInfoVon,card:fasCard,btns:fasBtns,
   faktorTxt:fasFaktorTxt,preisTxt:fasPreisTxt,zeilen:fasZeilen,
-  sichtbar:fasSichtbar,stats:()=>Object.assign({},fasStats),
+  sichtbar:fasSichtbar,phi:fasPhi,seiten:fasSeiten,stats:()=>Object.assign({},fasStats),
   texturBild:(name,cfg,stil)=>fasTexture(name,fasNorm(cfg,stil),stil).tex.image.toDataURL(),
   next:()=>fasBauWahl,bpStart,bpPreis,bpOverlay:bpOverlayHtml,bpBestaetigen,ver:APPVER,places:PLACES,own:()=>ownList(),
   layout:(seed,opt)=>layout(seed,opt),opts:()=>cityOpts()}}catch(e){errLog(e)}
