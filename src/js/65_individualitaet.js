@@ -96,7 +96,7 @@ let indivInstallPrompt=null;
 try{if(window.addEventListener)window.addEventListener('beforeinstallprompt',e=>{
   e.preventDefault();indivInstallPrompt=e})}catch(e){}
 function indivInstallCard(){const standalone=typeof window!=='undefined'&&
-  ((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||window.navigator.standalone);
+  ((window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||(window.navigator&&window.navigator.standalone));
   if(standalone)return '<section class="card"><b>📱 App ist installiert</b><p class="note" style="margin:2px 0 0">Lebenslauf liegt schon auf deiner Handy-Startseite und startet im Vollbild.</p></section>';
   return '<section class="card"><b>📱 App auf Handy-Startseite laden</b>'+
    '<p class="note" style="margin:2px 0 8px">Android/Chrome: Knopf tippen, dann „Installieren“. Erscheint kein Knopf, im Chrome-Menü ⋮ auf „App installieren“ oder „Zum Startbildschirm hinzufügen“. iPhone/Safari: Teilen-Symbol, dann „Zum Home-Bildschirm“. Danach startet Lebenslauf wie eine echte App im Vollbild, Spielstand bleibt auf dem Gerät.</p>'+
@@ -174,5 +174,4 @@ try{if(document.addEventListener)document.addEventListener('scroll',e=>{
 },true)}catch(e){errLog(e,'indiv-wischen')}
 try{if(typeof window!=='undefined')window.__indiv={stile:BAU_STILE,plaetze:BAU_PLAETZE,
   frontName,ansehen:indivAnsehen,install:()=>!!indivInstallPrompt,dist:DIST,listings:()=>listings(),own:()=>ownList(),layout:(seed,opt)=>layout(seed,opt),opts:()=>cityOpts(),propName:pr=>propName(pr),ver:APPVER,places:PLACES}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks. */
-}
+/* Gesamt-Block-Klammer: jetzt Ende von 66_bauplatz_tippen.js. */
