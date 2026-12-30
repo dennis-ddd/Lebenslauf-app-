@@ -65,4 +65,4 @@
     return _pp.apply(this,arguments)};
   if(typeof window!=='undefined')window.__zoom={pinScale,panK};
 })();
-}
+

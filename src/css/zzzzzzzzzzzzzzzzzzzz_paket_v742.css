@@ -1,0 +1,13 @@
+/* v7.42 Paket, schwarzer Balken: Safe-Area statt abgeschnittener Leiste */
+body{padding-top:env(safe-area-inset-top,0px)}
+#hd,.appbar{padding-top:max(0px,env(safe-area-inset-top,0px))}
+.v742-chars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.v742-chars button{border:1px solid var(--line,#ddd);border-radius:16px;padding:8px;background:var(--card,#fff);color:inherit;display:grid;justify-items:center;gap:2px;min-width:0}
+.v742-chars svg{max-width:100%;height:auto}
+.v742-feed{margin-bottom:12px}
+.av2 .v742-hand{transform-box:fill-box;transform-origin:20% 90%;animation:v742wave 2.8s ease-in-out infinite}
+.av2 .v742-hand.cheer{animation:v742cheer 1.1s ease-in-out infinite}
+@keyframes v742wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg)}}
+@keyframes v742cheer{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-18deg)}}
+@media (prefers-reduced-motion:reduce){.av2 .v742-hand{animation:none}}
+@media (max-width:380px){.v742-chars{grid-template-columns:repeat(2,1fr)}}
