@@ -1,0 +1,17 @@
+/* Klick-Design: Suche, Mix-Karten, Profil-Geld, Reels-Wisch-Deck.
+   Handy zuerst: 44px Ziele, lange/Emoji-Namen brechen, Riesenschrift
+   darf scrollen statt zu sprengen, RTL-sicher über margin-inline. */
+.kld-feedhead{display:flex;align-items:center;gap:8px}.kld-feedhead>*{order:2}.kld-searchbtn{order:3}
+.kld-searchbtn{margin-inline-start:auto;min-width:44px;min-height:44px;border-radius:999px;
+  border:1px solid var(--line,#ddd);background:var(--card,#fff);font-size:18px;cursor:pointer}
+.kld-searchbtn:focus-visible,.kld-reelviewer .btn:focus-visible{outline:3px solid var(--accent,#7c3aed);outline-offset:2px}
+.kld-mix .kl-ph b,.kld-mix .kl-ph small,.kld-money .row{min-width:0;overflow-wrap:anywhere}
+.kld-money h2{overflow-wrap:anywhere}
+/* Reels: Vollbild-Karten, Wischen rastet ein (scroll-snap) */
+.kls-reels{scroll-snap-type:y mandatory;overflow-y:auto;max-height:calc(100dvh - 210px);
+  overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.kls-reelcard{scroll-snap-align:start;scroll-snap-stop:always}
+.kls-reelmedia{min-height:min(72dvh,640px)}
+@media (prefers-reduced-motion:reduce){.kls-reels{scroll-behavior:auto}}
+@media (max-width:480px){.kls-reels{max-height:calc(100dvh - 190px)}
+  .kls-reelmedia{min-height:min(68dvh,560px)}}

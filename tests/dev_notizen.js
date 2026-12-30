@@ -1,7 +1,7 @@
 const {T,ok,finish,adult,casinoCheat}=require('./lib/gp_harness');
 let p=adult(40);const before=JSON.stringify(p);
 const D=global.window.__devnotes;
-ok('Modul geladen',!!D);ok('Version 7.40.1.1',global.window.__fas.ver==='7.40.1');
+ok('Modul geladen',!!D);ok('Version 7.41.1',global.window.__fas.ver==='7.41');
 ok('Cheat unverändert',casinoCheat()===true);
 ok('Leer abgelehnt',!D.add('   ').ok&&D.list().length===0);
 const r1=D.add('Straßenschild größer 👨‍👩‍👧‍👦 <script>alert(1)</script>',1700000000000);

@@ -348,4 +348,4 @@ try{if(typeof window!=='undefined')window.__rathaus={ensure:rhEnsure,card:rhCard
  setFilter:v=>{rhJobFilter=v},setOpen:v=>{rhOpen=!!v}}}catch(e){errLog(e)}
 /* Gesamt-Block: schließende Klammer steht nach Integration am Ende des
    letzten neuen Moduls (siehe Integrations-Hooks im Bericht). */
-}
+/* Gesamt-Block-Klammer steht jetzt am Ende von 73_klick_design.js. */

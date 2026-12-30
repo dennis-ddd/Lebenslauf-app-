@@ -3,7 +3,7 @@
 const {T,ok,finish,adult,casinoCheat}=require('./lib/gp_harness');
 let p=adult(45);p.money=90000000;
 const F=global.window.__fas,BP=global.window.__bp;
-ok('Version 7.40.1.1',F.ver==='7.40.1');
+ok('Version 7.41.1',F.ver==='7.41');
 ok('Modul geladen',!!F);
 ok('24 Orte',F.places.length===24);
 ok('Casino-Cheat unverändert im Code',casinoCheat()===true);

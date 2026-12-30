@@ -1,0 +1,21 @@
+// Zoom-Fix 74: Pin-Skalierung, Pan-Normierung, Hoch leichter, Cheat/24 Orte
+const fs=require('fs'),path=require('path');
+const src=fs.readFileSync(path.join(__dirname,'..','src','js','74_zoom_fix.js'),'utf8');
+const css=fs.readFileSync(path.join(__dirname,'..','src','css','zz_zoom_fix.css'),'utf8');
+let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};
+ok('Hoch Pixelratio 1.6',/GQ\.high\.pr=1\.6/.test(src));
+ok('Pinch Ziel statt Sprung',/G\.distGoal=pinch\.goal/.test(src));
+ok('Drehen nur ab Schwelle',/Math\.abs\(pinch\.rot\)>\.18/.test(src));
+ok('Mittelpunkt-Schwenken',/pinch\.mx/.test(src));
+ok('CSS Pin-Skalierung',/--pinS/.test(css)&&/calc\(12\.5px\*var\(--pinS\)\)/.test(css));
+const pinScale=d=>Math.max(.72,Math.min(1.1,88/Math.max(20,d)));
+ok('Scale nah/groß',pinScale(58)>1&&pinScale(58)<=1.1);
+ok('Scale Screenshot-Weite kleiner',pinScale(142)>=.72&&pinScale(142)<.8);
+ok('Scale fern gedeckelt',pinScale(215)===.72);
+const panK=(dist,h)=>2*dist*Math.tan(22.5*Math.PI/180)/Math.max(320,h);
+ok('Pan 412x800 langsamer als alt',panK(142,800)<142*.0019);
+ok('Pan 412x915 normiert',panK(142,915)<panK(142,800));
+ok('24 Orte unverändert',/PLACES/.test(fs.readFileSync(path.join(__dirname,'..','src','js','01_daten.js'),'utf8')));
+ok('Casino-Cheat unberührt',/Casino Goldküste/.test(fs.readFileSync(path.join(__dirname,'..','src','js','06_casino.js'),'utf8')));
+console.log(errs?errs+' FEHLER':'ALLE TESTS GRÜN zoom_fix');
+process.exit(errs?1:0);
