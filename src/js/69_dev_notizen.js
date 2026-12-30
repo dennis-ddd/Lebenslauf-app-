@@ -173,4 +173,3 @@ function devShotShare(){try{const c=devShotCanvas();
 devFabMount(); /* schon auf dem Startbildschirm da, nicht erst nach Render */
 try{if(typeof window!=='undefined')window.__devnotes={add:devNoteAdd,list:devNotesLoad,remove:devNoteRemove,clear:devNotesClear,card:devNoteCard,text:devNotesText,shotText:devShotText,shotCanvas:devShotCanvas,clean:devNoteClean,key:DEVNOTE_KEY,fabOn:devFabOn,fabSet:devFabSet,fabMount:devFabMount,panelHtml:devPanelHtml,fabKey:DEVNOTE_FAB}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks. */
-}

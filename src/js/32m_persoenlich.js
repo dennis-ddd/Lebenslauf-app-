@@ -21,7 +21,7 @@ const VALACT={klau:[['e',-2],['r',1]],tasche:[['e',-2],['r',1]],einbruch:[['e',-
 function valWords(){const V=p.vals||{};return VALS.map(([k,n,pos,neg])=>[k,V[k]||0,pos,neg]).filter(x=>Math.abs(x[1])>=6).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3).map(x=>x[1]>0?x[2]:x[3])}
 function valCard(title){const V=p.vals||{},w=valWords();
   return '<section class="card vals"><h2 class="h">'+(title||'Was für ein Mensch du bist')+'</h2><p class="vsum">'+(w.length?w.map(x=>'<b>'+x+'</b>').join(' · '):'Noch nicht klar. Deine Entscheidungen formen deinen Charakter.')+'</p>'+
-    VALS.map(([k,n,pos,neg])=>{const v=V[k]||0,x=50+v;return '<div class="vrow"><span>'+neg+'</span><div class="vbar"><i style="left:'+x+'%"></i></div><span>'+pos+'</span></div>'}).join('')+'</section>'}
+    VALS.map(([k,n,pos,neg])=>{const v=V[k]||0,x=50+v;return '<div class="valrow"><span>'+neg+'</span><div class="vbar"><i style="left:'+x+'%"></i></div><span>'+pos+'</span></div>'}).join('')+'</section>'}
 {const _vd=viewDeath;viewDeath=function(){const h=_vd();try{const i=h.lastIndexOf('</section>');return i>0?h.slice(0,i+10)+valCard('Was für ein Mensch du warst')+h.slice(i+10):h+valCard('Was für ein Mensch du warst')}catch(e){return h}}}
 
 /* ---------- Ehrliche Lebensfragen ---------- */

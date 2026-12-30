@@ -1,0 +1,110 @@
+/* Klick Social (70_klick_social.js): Feed-Modi, Stories-Viewer, Reels,
+   Kommentar-/Teilen-Zähler pro Post, Profil-Highlights, App-Navigation.
+   Edge Cases: lange/Emoji-Namen (min-width:0 + Ellipsis + overflow-wrap),
+   große Schrift (em statt fester px-Schrift, flex-wrap, keine festen
+   Texthöhen), Drehung/Fold (minmax(min(…,100%),1fr)), RTL (logische
+   Eigenschaften), reduzierte Bewegung. Kein Gesamt-Like-Element. */
+.kls-wrap{min-width:0}
+.kls-wrap .kl-post header{min-width:0}
+.kls-wrap .kl-ph{min-width:0}
+.kls-wrap .kl-ph b,.kls-wrap .kl-ph small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kls-wrap .pbody p{overflow-wrap:anywhere}
+/* Feed-Auswahl Für dich / Gefolgt / Reels */
+.kls-modes{display:flex;flex-wrap:wrap;gap:8px;padding:6px 2px 10px}
+.kls-mode{flex:1 1 30%;min-width:min(96px,100%);min-height:44px;border:2px solid var(--line);
+  border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:800;
+  font-size:.95em;padding:8px 10px;cursor:pointer;overflow-wrap:anywhere}
+.kls-mode[aria-pressed="true"]{background:linear-gradient(90deg,#F08A24,#E5407A,#8E63D6);
+  border-color:transparent;color:#fff}
+.kls-mode:focus-visible,.kls-navbtn:focus-visible,.kls-storybtn:focus-visible,
+.kls-chip:focus-visible,.kls-high:focus-visible,.kls-playbtn:focus-visible{
+  outline:3px solid var(--focus,#E5407A);outline-offset:2px}
+/* Stories als echte Knöpfe, angesehen = grauer Ring */
+.kls-storybtn{background:none;border:0;font:inherit;color:inherit;cursor:pointer;
+  min-height:44px;padding:2px 0;min-width:0}
+.kls-storybtn small{max-width:76px}
+.kls-storybtn.kls-seen .kl-ring{background:var(--line);box-shadow:none}
+.kls-storybtn.kls-seen small{color:var(--muted)}
+/* Aktionszeile: Herz/Kommentar/Teilen/Speichern, Zähler nur pro Post */
+.kls-actions{flex-wrap:wrap;row-gap:2px}
+.kls-actions .kl-act{min-width:44px;min-height:44px;justify-content:center}
+.kls-actions .kl-save{margin-inline-start:auto}
+/* Story-/Reel-Viewer im Dialog */
+.kls-viewer{min-width:0}
+.kls-segs{display:flex;gap:4px;margin-bottom:10px}
+.kls-segs i{flex:1;height:4px;border-radius:999px;background:var(--line)}
+.kls-segs i.done{background:var(--muted)}
+.kls-segs i.now{background:linear-gradient(90deg,#F08A24,#E5407A)}
+.kls-vhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;min-width:0}
+.kls-vmedia{position:relative;border-radius:20px;overflow:hidden;min-width:0}
+.kls-vmedia .kls-vart{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:62vh;object-fit:cover}
+.kls-vmedia-tall .kls-vart{aspect-ratio:9/14}
+.kls-vcap{position:absolute;inset-inline:12px;bottom:12px;margin:0;color:#fff;font-weight:800;
+  font-size:1.05em;line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.65);overflow-wrap:anywhere}
+.kls-vplay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.kls-vplay .kl-ic{width:58px;height:58px;fill:rgba(255,255,255,.92);stroke:none;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+/* Reels: hohe Karten, Snap-Scrollen, Aktionen an der Seite */
+.kls-reels{display:grid;gap:14px}
+.kls-reelcard{padding:0;overflow:hidden;border-radius:24px}
+.kls-reelmedia{position:relative;min-width:0;background:#14101f}
+.kls-reelmedia .kls-reelart{display:block;width:100%;height:auto;aspect-ratio:9/13;
+  max-height:72vh;object-fit:cover}
+.kls-playbtn{position:absolute;inset:0;display:grid;place-items:center;background:none;
+  border:0;cursor:pointer;min-height:44px}
+.kls-playbtn .kl-ic{width:62px;height:62px;fill:rgba(255,255,255,.92);stroke:none;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+.kls-reelcap{position:absolute;inset-inline-start:12px;inset-inline-end:76px;bottom:12px;
+  color:#fff;display:flex;flex-direction:column;gap:2px;min-width:0;pointer-events:none}
+.kls-reelcap b,.kls-reelcap span,.kls-reelcap small{overflow-wrap:anywhere;
+  text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.kls-reelcap b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kls-reelside{position:absolute;inset-inline-end:8px;bottom:12px;color:#fff}
+.kls-reelside .kls-actions{flex-direction:column;align-items:center;gap:6px}
+.kls-reelside .kl-act{color:#fff;flex-direction:column;gap:1px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.kls-reelside .kl-act small{color:#fff}
+.kls-reelside .kl-save{margin-inline-start:0}
+@media (min-width:560px){.kls-reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Kommentare */
+.kls-comlist{display:grid;gap:10px;max-height:52vh;overflow-y:auto;padding-inline-end:2px}
+.kls-com{display:flex;gap:9px;align-items:flex-start;margin:0;min-width:0}
+.kls-com .kl-pava{flex:none}
+.kls-comt{min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.kls-comt b{overflow-wrap:anywhere}
+/* Profil: Highlights, Bio, Chips, Personen-Zeilen */
+.kls-highlights{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.kls-highlights::-webkit-scrollbar{display:none}
+.kls-high{flex:0 0 auto;width:72px;min-height:44px;background:none;border:0;font:inherit;
+  color:inherit;cursor:pointer;text-align:center;padding:0;min-width:0}
+.kls-high .kl-ring{margin:0 auto}
+.kls-high small{display:block;margin-top:4px;font-weight:700;font-size:.8em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kls-bio{font-weight:800;overflow-wrap:anywhere}
+.kls-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.kls-chip{min-height:44px;border:2px solid var(--line);border-radius:999px;
+  background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.9em;
+  padding:7px 12px;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:start}
+.kls-chip[aria-pressed="true"]{border-color:#E5407A;background:rgba(229,64,122,.12)}
+.kls-personrow{gap:10px;min-width:0}
+.kls-personrow .t{min-width:0;flex:1}
+.kls-personrow .t b,.kls-personrow .t small{display:block;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.kls-personrow .btn{flex:none;min-height:44px}
+/* App-Navigation unten: Feed / Reels / + / Live / Profil */
+.kls-nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:30;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:14px;
+  padding:6px;border-radius:24px;background:var(--card);color:var(--ink);
+  border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,12,40,.22)}
+.kls-navbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;min-height:52px;min-width:0;border:0;border-radius:18px;background:none;
+  color:var(--muted);font:inherit;cursor:pointer;padding:4px 2px}
+.kls-navbtn span{font-size:1.25em;line-height:1}
+.kls-navbtn small{font-size:.72em;font-weight:800;overflow-wrap:anywhere;text-align:center}
+.kls-navbtn.on{color:#E5407A;background:rgba(229,64,122,.10)}
+.kls-navbtn.kls-plus span{display:grid;place-items:center;width:38px;height:38px;
+  border-radius:13px;color:#fff;font-weight:900;
+  background:linear-gradient(135deg,#F08A24,#E5407A,#8E63D6);
+  box-shadow:0 6px 16px rgba(229,64,122,.35)}
+.kls-navbtn.kls-plus{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){
+  .kls-wrap *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

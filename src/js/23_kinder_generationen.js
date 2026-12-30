@@ -54,8 +54,8 @@ function viewFamilie(){if(!['kinder','eltern','baum','erbe'].includes(famTab))fa
   }
   if(famTab==='baum'){const node=(n,s,cls)=>'<div class="tn '+(cls||'')+'"><b>'+esc(n)+'</b><small>'+esc(s)+'</small></div>';
     h+='<section class="card tree">'+(p.tree.length?p.tree.map(t=>node(t.n,'Generation '+t.gen+' · '+t.age+' Jahre · '+t.job,'anc')+'<i class="tl"></i>').join(''):'')+
-      '<div class="trow">'+node(p.first+' '+p.last,'Du · Generation '+p.gen+' · '+p.age+' Jahre','me')+(p.partner?node(p.partner.name,p.partner.mar?'verheiratet':'Partner/in','pt'):'')+'</div>'+
-      (p.kids.length?'<i class="tl"></i><div class="trow wrap">'+p.kids.map(k=>node(k.n,(p.age-k.b)+' Jahre'+(k.kids?' · '+k.kids+' Enkel':''),'kd')).join('')+'</div>':'')+'</section><p class="note">Wenn du stirbst, kannst du als eines deiner Kinder weiterspielen. So wächst dein Stammbaum über Generationen.</p>';
+      '<div class="treerow">'+node(p.first+' '+p.last,'Du · Generation '+p.gen+' · '+p.age+' Jahre','me')+(p.partner?node(p.partner.name,p.partner.mar?'verheiratet':'Partner/in','pt'):'')+'</div>'+
+      (p.kids.length?'<i class="tl"></i><div class="treerow wrap">'+p.kids.map(k=>node(k.n,(p.age-k.b)+' Jahre'+(k.kids?' · '+k.kids+' Enkel':''),'kd')).join('')+'</div>':'')+'</section><p class="note">Wenn du stirbst, kannst du als eines deiner Kinder weiterspielen. So wächst dein Stammbaum über Generationen.</p>';
   }
   if(famTab==='erbe'){const opts=[['gleich','Gerecht aufteilen','Alle Kinder bekommen gleich viel.']].concat(p.kids.map((k,i)=>['kid'+i,'Alles an '+k.n,'Die anderen Kinder gehen leer aus.']),p.partner?[['partner','Alles an '+p.partner.name,'Die Kinder erben erst später.']]:[],[['stiftung','Stiftung für einen guten Zweck','Ruf +, die Familie erbt nichts.']]);
     h+='<section class="card"><h2 class="h">Dein Testament</h2><p class="note" style="margin-bottom:8px">Geschätztes Erbe heute: '+eur(Math.max(0,netWorth())*.9)+' (nach 10 % Erbschaftsteuer).</p>'+opts.map(([k,l,s])=>'<button class="opt wl" data-a="will" data-g="'+k+'" aria-pressed="'+(p.will===k)+'"><b>'+esc(l)+'</b><small>'+s+'</small></button>').join('')+

@@ -480,7 +480,7 @@ svg.neu{color:#3FD0A4}
 .tn{display:flex;flex-direction:column;align-items:center;background:var(--soft);border-radius:14px;padding:8px 12px;text-align:center;min-width:120px}.tn b{display:block;font-weight:900}.tn small{display:block;color:var(--muted);font-weight:600;font-size:12px}
 .tn.me{background:var(--blue);color:#fff}.tn.me small{color:#DCE6FF}.tn.anc{opacity:.85}
 .tl{display:block;width:3px;height:16px;background:var(--line)}
-.trow{display:flex;gap:8px;justify-content:center}.trow.wrap{flex-wrap:wrap}
+.treerow{display:flex;gap:8px;justify-content:center}.treerow.wrap{flex-wrap:wrap}
 .opt.wl{width:100%;margin-top:6px}.opt b{display:block}.opt small{display:block;color:var(--muted);font-weight:600}
 .opt[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
 .zgn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
@@ -599,18 +599,6 @@ small{font-size:max(12.5px,1em*.8)}
 .tutic .i{width:34px;height:34px}.tut small{font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.tut h2{margin:0}.tut p{margin:0;font-size:16px;line-height:1.5}
 .tdots{display:flex;gap:6px;margin-top:8px}.tdots i{width:8px;height:8px;border-radius:4px;background:var(--line)}.tdots i.on{width:22px;background:#FF7A3D}
 .tskip{border:0;background:none;color:var(--muted);font-weight:800;text-decoration:underline;min-height:40px}
-
-/* Geschäfte+ */
-.stars{display:inline-flex;align-items:center;gap:2px;margin-left:auto;flex:none}
-.stars i{width:13px;height:13px;background:var(--line);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-.stars i.on{background:#F2B33D}.stars i.half{background:linear-gradient(90deg,#F2B33D 50%,var(--line) 50%)}.stars b{margin-left:5px;font-size:13px;font-weight:900}
-.chain .fh,.comp .fh{align-items:center}
-.locs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.locs span{background:var(--soft);color:var(--blueText);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
-.cpg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.cpg .btn{min-height:46px;font-size:14px;padding:0 8px}
-.cpdark{margin-top:12px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#1B1A22,#2A1F2A);color:#F3F0F7}.cpdark small{font-weight:800;color:#FFB3B3}
-.cpdark .btn.g{color:#F3F0F7;border-color:#4A3A48}
-.prod .listseg>div b{display:block;font-weight:900;font-size:16px}.prod .listseg>div small{color:var(--muted);font-weight:600}
-.newprod{display:flex;flex-direction:column;gap:8px}.newprod input{min-height:46px;border-radius:14px;border:2px solid var(--line);padding:0 12px;font:inherit;font-weight:700;background:var(--card);color:var(--ink)}
 
 /* Geschäfte+ */
 .stars{display:inline-flex;align-items:center;gap:2px;margin-left:auto;flex:none}
@@ -886,14 +874,14 @@ p.note.clamp{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertica
 .fxconf{position:fixed;top:-10px;z-index:79;width:8px;height:14px;border-radius:2px;pointer-events:none}
 .fxyear{position:fixed;inset:0;z-index:78;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;pointer-events:none;background:radial-gradient(60% 40% at 50% 50%,rgba(123,75,224,.55),rgba(10,5,22,.25));color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .fxyear b{font-size:110px;line-height:1;font-weight:700;background:linear-gradient(90deg,#FFD2A8,#fff,#9FF2E6);-webkit-background-clip:text;background-clip:text;color:transparent}.fxyear span{font-size:20px;font-weight:800}
-#hd .m.pop b{animation:pop .35s}@keyframes pop{50%{transform:scale(1.18);color:#F6C453}}
+#hd .m.pop b{animation:moneypop .35s}@keyframes moneypop{50%{transform:scale(1.18);color:#F6C453}}
 /* Ladebildschirm */
 #splash{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:30px;background:radial-gradient(110% 60% at 0% 0%,#6E30AA,transparent 62%),radial-gradient(80% 45% at 100% 30%,rgba(15,163,163,.8),transparent 62%),radial-gradient(90% 50% at 25% 100%,rgba(242,153,74,.75),transparent 60%),#150C27;color:#fff;transition:opacity .45s}
 #splash.out{opacity:0}.spl{text-align:center;max-width:340px}.splt{font-size:44px;font-weight:700;background:linear-gradient(90deg,#FFD2A8,#fff 45%,#9FF2E6);-webkit-background-clip:text;background-clip:text;color:transparent;animation:float 4s ease-in-out infinite}
 .spl p{font-size:20px;line-height:1.45;font-weight:700;margin:22px 0 28px}.spl small{opacity:.7;font-weight:800;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
 /* Werte, Tagebuch, Stadtname */
 .vals .vsum{font-size:17px;margin:2px 0 10px}.vals .vsum b{color:#F6C453}
-.vrow{display:grid;grid-template-columns:96px 1fr 96px;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--muted);margin:7px 0}.vrow span:last-child{text-align:right}
+.valrow{display:grid;grid-template-columns:96px 1fr 96px;align-items:center;gap:8px;font-size:12.5px;font-weight:800;color:var(--muted);margin:7px 0}.valrow span:last-child{text-align:right}
 .vbar{position:relative;height:8px;border-radius:99px;background:linear-gradient(90deg,rgba(232,70,124,.5),rgba(255,255,255,.15) 50%,rgba(19,179,166,.6))}
 .vbar i{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 3px rgba(123,75,224,.6);transition:left .6s}
 .diary article{padding:12px 0;border-top:1px solid var(--line)}.diary article:first-of-type{border-top:0}
@@ -3470,6 +3458,278 @@ button{min-width:0}
 
 /* Toast über dem Notiz-Panel, sonst ist „Notiz gespeichert“ unsichtbar. */
 #toast{z-index:9200}
+/* Klick Social (70_klick_social.js): Feed-Modi, Stories-Viewer, Reels,
+   Kommentar-/Teilen-Zähler pro Post, Profil-Highlights, App-Navigation.
+   Edge Cases: lange/Emoji-Namen (min-width:0 + Ellipsis + overflow-wrap),
+   große Schrift (em statt fester px-Schrift, flex-wrap, keine festen
+   Texthöhen), Drehung/Fold (minmax(min(…,100%),1fr)), RTL (logische
+   Eigenschaften), reduzierte Bewegung. Kein Gesamt-Like-Element. */
+.kls-wrap{min-width:0}
+.kls-wrap .kl-post header{min-width:0}
+.kls-wrap .kl-ph{min-width:0}
+.kls-wrap .kl-ph b,.kls-wrap .kl-ph small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kls-wrap .pbody p{overflow-wrap:anywhere}
+/* Feed-Auswahl Für dich / Gefolgt / Reels */
+.kls-modes{display:flex;flex-wrap:wrap;gap:8px;padding:6px 2px 10px}
+.kls-mode{flex:1 1 30%;min-width:min(96px,100%);min-height:44px;border:2px solid var(--line);
+  border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-weight:800;
+  font-size:.95em;padding:8px 10px;cursor:pointer;overflow-wrap:anywhere}
+.kls-mode[aria-pressed="true"]{background:linear-gradient(90deg,#F08A24,#E5407A,#8E63D6);
+  border-color:transparent;color:#fff}
+.kls-mode:focus-visible,.kls-navbtn:focus-visible,.kls-storybtn:focus-visible,
+.kls-chip:focus-visible,.kls-high:focus-visible,.kls-playbtn:focus-visible{
+  outline:3px solid var(--focus,#E5407A);outline-offset:2px}
+/* Stories als echte Knöpfe, angesehen = grauer Ring */
+.kls-storybtn{background:none;border:0;font:inherit;color:inherit;cursor:pointer;
+  min-height:44px;padding:2px 0;min-width:0}
+.kls-storybtn small{max-width:76px}
+.kls-storybtn.kls-seen .kl-ring{background:var(--line);box-shadow:none}
+.kls-storybtn.kls-seen small{color:var(--muted)}
+/* Aktionszeile: Herz/Kommentar/Teilen/Speichern, Zähler nur pro Post */
+.kls-actions{flex-wrap:wrap;row-gap:2px}
+.kls-actions .kl-act{min-width:44px;min-height:44px;justify-content:center}
+.kls-actions .kl-save{margin-inline-start:auto}
+/* Story-/Reel-Viewer im Dialog */
+.kls-viewer{min-width:0}
+.kls-segs{display:flex;gap:4px;margin-bottom:10px}
+.kls-segs i{flex:1;height:4px;border-radius:999px;background:var(--line)}
+.kls-segs i.done{background:var(--muted)}
+.kls-segs i.now{background:linear-gradient(90deg,#F08A24,#E5407A)}
+.kls-vhead{display:flex;align-items:center;gap:10px;margin-bottom:10px;min-width:0}
+.kls-vmedia{position:relative;border-radius:20px;overflow:hidden;min-width:0}
+.kls-vmedia .kls-vart{display:block;width:100%;height:auto;aspect-ratio:4/5;max-height:62vh;object-fit:cover}
+.kls-vmedia-tall .kls-vart{aspect-ratio:9/14}
+.kls-vcap{position:absolute;inset-inline:12px;bottom:12px;margin:0;color:#fff;font-weight:800;
+  font-size:1.05em;line-height:1.35;text-shadow:0 2px 10px rgba(0,0,0,.65);overflow-wrap:anywhere}
+.kls-vplay{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.kls-vplay .kl-ic{width:58px;height:58px;fill:rgba(255,255,255,.92);stroke:none;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.4))}
+/* Reels: hohe Karten, Snap-Scrollen, Aktionen an der Seite */
+.kls-reels{display:grid;gap:14px}
+.kls-reelcard{padding:0;overflow:hidden;border-radius:24px}
+.kls-reelmedia{position:relative;min-width:0;background:#14101f}
+.kls-reelmedia .kls-reelart{display:block;width:100%;height:auto;aspect-ratio:9/13;
+  max-height:72vh;object-fit:cover}
+.kls-playbtn{position:absolute;inset:0;display:grid;place-items:center;background:none;
+  border:0;cursor:pointer;min-height:44px}
+.kls-playbtn .kl-ic{width:62px;height:62px;fill:rgba(255,255,255,.92);stroke:none;
+  filter:drop-shadow(0 4px 14px rgba(0,0,0,.45))}
+.kls-reelcap{position:absolute;inset-inline-start:12px;inset-inline-end:76px;bottom:12px;
+  color:#fff;display:flex;flex-direction:column;gap:2px;min-width:0;pointer-events:none}
+.kls-reelcap b,.kls-reelcap span,.kls-reelcap small{overflow-wrap:anywhere;
+  text-shadow:0 2px 10px rgba(0,0,0,.7)}
+.kls-reelcap b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kls-reelside{position:absolute;inset-inline-end:8px;bottom:12px;color:#fff}
+.kls-reelside .kls-actions{flex-direction:column;align-items:center;gap:6px}
+.kls-reelside .kl-act{color:#fff;flex-direction:column;gap:1px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.kls-reelside .kl-act small{color:#fff}
+.kls-reelside .kl-save{margin-inline-start:0}
+@media (min-width:560px){.kls-reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Kommentare */
+.kls-comlist{display:grid;gap:10px;max-height:52vh;overflow-y:auto;padding-inline-end:2px}
+.kls-com{display:flex;gap:9px;align-items:flex-start;margin:0;min-width:0}
+.kls-com .kl-pava{flex:none}
+.kls-comt{min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.kls-comt b{overflow-wrap:anywhere}
+/* Profil: Highlights, Bio, Chips, Personen-Zeilen */
+.kls-highlights{display:flex;gap:14px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:none}
+.kls-highlights::-webkit-scrollbar{display:none}
+.kls-high{flex:0 0 auto;width:72px;min-height:44px;background:none;border:0;font:inherit;
+  color:inherit;cursor:pointer;text-align:center;padding:0;min-width:0}
+.kls-high .kl-ring{margin:0 auto}
+.kls-high small{display:block;margin-top:4px;font-weight:700;font-size:.8em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kls-bio{font-weight:800;overflow-wrap:anywhere}
+.kls-chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.kls-chip{min-height:44px;border:2px solid var(--line);border-radius:999px;
+  background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:.9em;
+  padding:7px 12px;cursor:pointer;max-width:100%;overflow-wrap:anywhere;text-align:start}
+.kls-chip[aria-pressed="true"]{border-color:#E5407A;background:rgba(229,64,122,.12)}
+.kls-personrow{gap:10px;min-width:0}
+.kls-personrow .t{min-width:0;flex:1}
+.kls-personrow .t b,.kls-personrow .t small{display:block;overflow:hidden;
+  text-overflow:ellipsis;white-space:nowrap}
+.kls-personrow .btn{flex:none;min-height:44px}
+/* App-Navigation unten: Feed / Reels / + / Live / Profil */
+.kls-nav{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:30;
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;margin-top:14px;
+  padding:6px;border-radius:24px;background:var(--card);color:var(--ink);
+  border:1px solid var(--line);box-shadow:0 10px 30px rgba(20,12,40,.22)}
+.kls-navbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:1px;min-height:52px;min-width:0;border:0;border-radius:18px;background:none;
+  color:var(--muted);font:inherit;cursor:pointer;padding:4px 2px}
+.kls-navbtn span{font-size:1.25em;line-height:1}
+.kls-navbtn small{font-size:.72em;font-weight:800;overflow-wrap:anywhere;text-align:center}
+.kls-navbtn.on{color:#E5407A;background:rgba(229,64,122,.10)}
+.kls-navbtn.kls-plus span{display:grid;place-items:center;width:38px;height:38px;
+  border-radius:13px;color:#fff;font-weight:900;
+  background:linear-gradient(135deg,#F08A24,#E5407A,#8E63D6);
+  box-shadow:0 6px 16px rgba(229,64,122,.35)}
+.kls-navbtn.kls-plus{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){
+  .kls-wrap *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* Handy-Startseite selbst gestalten (71_handy_startseite.js).
+   Nur Erwachsenen-Smartphone (.hs-phone). Kompakt genug für
+   412×800 mit Browser-Leiste; Bearbeiten-Modus verkleinert Uhr/Suche,
+   damit Raster + Hinzufügen-Liste ohne Seiten-Scroll passen.
+   Große Schrift: Knöpfe umbrechen, Namen kürzen mit …, Liste scrollt
+   innen. Querformat/Fold über Media Queries. */
+.hs-phone .hi-clock{margin-top:20px}
+.hs-phone .hi-time{font-size:64px}
+.hs-phone .hi-search{margin:16px 4px 14px;padding:12px 18px}
+.hs-grid .hi-appname{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-bar{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:12px;position:relative;z-index:2}
+.hs-editbtn{border:1px solid rgba(255,255,255,.65);background:rgba(38,48,58,.78);color:#fff;border-radius:999px;padding:9px 16px;font-size:14px;font-weight:750;cursor:pointer;min-height:40px}
+.hs-hint{font-size:12.5px;font-weight:650;color:#4a3a44;text-shadow:0 1px 4px rgba(255,255,255,.8)}
+/* Bearbeiten-Modus */
+.hs-editing .hi-clock{margin-top:6px}
+.hs-editing .hi-time{font-size:38px;letter-spacing:-1px}
+.hs-editing .hi-date{font-size:14px;margin-top:2px}
+.hs-editing .hi-greet{display:none}
+.hs-editing .hi-search{display:none}
+.hs-bar-edit{justify-content:space-between;margin:2px 0 8px;color:#26303a}
+.hs-bar-edit b{font-size:16px}
+.hs-done{border:0;background:#e94f7a;color:#fff;border-radius:999px;padding:9px 18px;font-size:14.5px;font-weight:800;cursor:pointer;min-height:40px;box-shadow:0 6px 16px rgba(233,79,122,.35)}
+.hs-editgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 8px;position:relative;z-index:2}
+.hs-tile{background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.75);border-radius:18px;padding:7px 2px 5px;display:flex;flex-direction:column;align-items:center;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;min-width:0}
+.hs-drag{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:grab;min-width:0;max-width:100%}
+.hs-drag:active{cursor:grabbing}
+.hs-tile .ic{position:relative;width:50px;height:50px;border-radius:15px;display:grid;place-items:center;box-shadow:0 6px 14px rgba(0,0,0,.16)}
+.hs-tile .ic svg{width:26px;height:26px}
+.hs-name{font-size:12px;font-weight:700;color:#26303a;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-ctl{display:flex;align-items:center;gap:3px}
+.hs-ctl button{width:34px;height:32px;border:0;border-radius:10px;background:rgba(255,255,255,.92);color:#26303a;font-size:17px;font-weight:800;cursor:pointer;display:grid;place-items:center;padding:0}
+.hs-ctl button:disabled{opacity:.32;cursor:default}
+.hs-ctl .hs-del{background:#fde3e8;color:#b4233a}
+.hs-pin{width:34px;height:32px;display:grid;place-items:center;font-size:14px}
+@keyframes hsJig{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.hs-editgrid .hs-tile .ic{animation:hsJig .28s ease-in-out infinite alternate}
+.hs-editgrid .hs-tile:nth-child(2n) .ic{animation-delay:.14s}
+.hs-tile.hs-dragsrc{opacity:.28}
+.hs-ghost{position:fixed;z-index:60;pointer-events:none;transform:scale(1.08);filter:drop-shadow(0 14px 18px rgba(0,0,0,.45));animation:none!important}
+.hs-ghost .ic{animation:none!important}
+body.hs-dragging{touch-action:none;overflow:hidden}
+/* Hinzufügen-Liste */
+.hs-addwrap{margin-top:10px;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.85);border-radius:20px;padding:10px 12px;color:#26303a;position:relative;z-index:2}
+.hs-addwrap h3{margin:0 0 8px;font-size:14.5px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.hs-addwrap h3 span{color:#6a5560;font-weight:650}
+.hs-addlist{display:flex;flex-wrap:wrap;gap:6px;max-height:118px;overflow-y:auto;overscroll-behavior:contain;padding:2px}
+.hs-add{display:flex;align-items:center;gap:7px;border:1px solid rgba(38,48,58,.14);background:#fff;color:#26303a;border-radius:999px;padding:5px 11px 5px 6px;font-size:13.5px;font-weight:700;cursor:pointer;min-height:38px;max-width:100%}
+.hs-add:disabled{opacity:.45;cursor:default}
+.hs-add .ic{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;flex:0 0 auto;position:relative}
+.hs-add .ic svg{width:16px;height:16px}
+.hs-add>span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hs-new{background:#0b7a61;color:#fff;border-radius:99px;padding:1px 7px;font-size:11px}
+.hs-note{font-size:12.5px;line-height:1.4;color:#5a4a54;margin:4px 0}
+.hs-foot{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.hs-reset{border:1px solid rgba(38,48,58,.25);background:transparent;color:#26303a;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:750;cursor:pointer;min-height:38px}
+/* Kleine Höhe (Browser-Leiste) und Querformat */
+@media(max-height:820px){
+ .hs-phone .hi-clock{margin-top:12px}.hs-phone .hi-time{font-size:54px}
+ .hs-phone .hi-search{margin:11px 4px 10px;padding:10px 16px}
+ .hs-bar{margin-top:8px}
+ .hs-tile .ic{width:44px;height:44px}.hs-tile .ic svg{width:23px;height:23px}
+ .hs-addlist{max-height:92px}
+}
+@media(max-height:520px){
+ .hs-phone .hi-clock{margin-top:4px}.hs-phone .hi-time{font-size:36px}
+ .hs-phone .hi-date{font-size:13px}.hs-phone .hi-greet{display:none}
+ .hs-phone .hi-search{margin:7px 4px;padding:8px 14px}
+ .hs-grid{gap:8px}.hs-grid .app .ic{width:46px;height:46px}
+ .hs-editing .hi-time{font-size:28px}
+ .hs-addlist{max-height:64px}
+}
+/* Fold / sehr schmal */
+@media(max-width:360px){
+ .hs-grid .app .ic{width:52px;height:52px}
+ .hs-tile .ic{width:42px;height:42px}
+ .hs-ctl button,.hs-pin{width:29px;height:30px}
+ .hs-name{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){
+ .hs-editgrid .hs-tile .ic{animation:none}
+ .hs-ghost{transform:none}
+}
+/* Stadt-Namen, Rathaus & Jobs + Akzentfarben pro App.
+   Akzent kommt aus body[data-rhapp] (Render-Hook in 72_…), Farben sind
+   dunkel genug für Text auf hellem Grund und als Balken auf dunklem. */
+body[data-rhapp]{--rh-acc:#2B59C3}
+body[data-rhapp="leben"]{--rh-acc:#B97A0A}
+body[data-rhapp="chats"]{--rh-acc:#1E8A54}
+body[data-rhapp="klick"]{--rh-acc:#D12E6B}
+body[data-rhapp="geschaefte"]{--rh-acc:#4B3FD1}
+body[data-rhapp="casino"]{--rh-acc:#9A7600}
+body[data-rhapp="news"]{--rh-acc:#C22F2F}
+body[data-rhapp="kalender"]{--rh-acc:#D14D2E}
+body[data-rhapp="stadt"]{--rh-acc:#1D6FA8}
+body[data-rhapp="jobs"]{--rh-acc:#4356C9}
+body[data-rhapp="wege"]{--rh-acc:#176B45}
+body[data-rhapp="bildung"]{--rh-acc:#2470B8}
+body[data-rhapp="liebe"]{--rh-acc:#D12E6B}
+body[data-rhapp="familie"]{--rh-acc:#1B8A6E}
+body[data-rhapp="freizeit"]{--rh-acc:#2B8A4A}
+body[data-rhapp="sport"]{--rh-acc:#1E8A46}
+body[data-rhapp="strasse"]{--rh-acc:#C23A2A}
+body[data-rhapp="bank"]{--rh-acc:#147A4E}
+body[data-rhapp="boerse"]{--rh-acc:#0E7566}
+body[data-rhapp="wohnen"]{--rh-acc:#C96A0A}
+body[data-rhapp="garage"]{--rh-acc:#5A6474}
+body[data-rhapp="shop"]{--rh-acc:#B02A7C}
+body[data-rhapp="tagebuch"]{--rh-acc:#A85A2A}
+body[data-rhapp="erfolge"]{--rh-acc:#6D4AC9}
+body[data-rhapp="post"]{--rh-acc:#9A7600}
+body[data-rhapp="jva"]{--rh-acc:#4A505C}
+body[data-rhapp="store"]{--rh-acc:#0E7FA8}
+body[data-rhapp="einst"]{--rh-acc:#5A6474}
+body[data-rhapp] .appbar{border-bottom:3px solid var(--rh-acc);padding-bottom:6px}
+body[data-rhapp] .appbar h2{color:var(--rh-acc)}
+body[data-rhapp] .card{border-top:3px solid var(--rh-acc)}
+body[data-rhapp] .card .h{color:var(--rh-acc)}
+body[data-rhapp] .seg button[aria-pressed="true"]{background:var(--rh-acc);color:#fff}
+body[data-rhapp] .actchip{border:2px solid var(--rh-acc)}
+/* Rathaus + Bürgermeister kompakt */
+.rh-card,.rh-mayor,.rh-jobs,.rh-mini{overflow-wrap:anywhere}
+.rh-mayor .row,.rh-mini .row{align-items:center;gap:10px}
+.rh-star{flex:none;min-width:44px;min-height:44px;font-size:20px;line-height:1;
+  border-radius:999px;color:#8A5A00}
+.rh-star[aria-expanded="true"]{background:#FFF3C4;border-color:#E0B04A;color:#6B4A00}
+.rh-chain .btn,.rh-themes .btn{flex:1 1 44%;min-height:44px;white-space:normal}
+.rh-card .btns .btn{min-height:44px}
+/* Jobs geordnet */
+.rh-jobfilter{overflow-x:auto;scrollbar-width:none}
+.rh-jobfilter button{flex:1 0 auto;min-height:44px;white-space:nowrap}
+.rh-group{margin:14px 0 4px;font-size:15px;color:var(--rh-acc,#4356C9)}
+.rh-job{align-items:center;gap:8px}
+.rh-job .t{min-width:0}
+.rh-job .btn{min-height:44px}
+.rh-locked{opacity:.78}
+.rh-detail{border:2px solid var(--rh-acc,#4356C9);border-radius:14px;
+  padding:4px 12px;margin:4px 0 10px;background:rgba(67,86,201,.06)}
+.rh-lockedbox{margin-top:12px}
+.rh-lockedbox summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}
+/* Stadt-Namen: Stufen + Rathaus immer klar */
+.pinm.rh-t1 .plb{font-size:13px;padding:4px 10px}
+.pinm.rh-t2 .plb{font-size:12px}
+.pinm.rh-t3 .plb{font-size:11.5px;opacity:.94}
+.pinm.rh-t1:not(.rathaus):not(.home):not(.plot) .plb{background:rgba(255,251,242,.97);color:#2A2118}
+.pinm[data-g="bank"] .plb{background:#FFF3C4;color:#5C4300;border-color:#E0B04A}
+.pinm.rathaus{z-index:5;pointer-events:auto}
+.pinm.rathaus .plb{background:#7A2E1D;color:#FFF6E8;border:2px solid #FFD9A0;
+  font-size:13.5px;padding:5px 12px;box-shadow:0 6px 18px rgba(90,30,10,.45)}
+.pinm.rathaus .pinsv{width:32px;height:42px;left:-16px;top:-42px}
+.pinm.rathaus .pinsv path{fill:#B33A1F;stroke:#FFF6E8;stroke-width:1.8}
+.pinm.rathaus:focus-visible .plb{outline:3px solid #FFD166;outline-offset:2px}
+.cflt .rh-find{background:#7A2E1D!important;color:#FFF6E8!important;
+  border-color:#FFD9A0!important;font-weight:900}
+/* Große Schrift / schmal / Fold: Knöpfe stapeln statt quetschen */
+@media (max-width:380px){
+  .rh-chain .btn,.rh-themes .btn{flex-basis:100%}
+  .rh-job{flex-wrap:wrap}
+  .pinm.rh-t1 .plb{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pinm.rathaus .plb{box-shadow:none}
+}
 </style>
 </head>
 <body>
@@ -6745,8 +7005,8 @@ function viewFamilie(){if(!['kinder','eltern','baum','erbe'].includes(famTab))fa
   }
   if(famTab==='baum'){const node=(n,s,cls)=>'<div class="tn '+(cls||'')+'"><b>'+esc(n)+'</b><small>'+esc(s)+'</small></div>';
     h+='<section class="card tree">'+(p.tree.length?p.tree.map(t=>node(t.n,'Generation '+t.gen+' · '+t.age+' Jahre · '+t.job,'anc')+'<i class="tl"></i>').join(''):'')+
-      '<div class="trow">'+node(p.first+' '+p.last,'Du · Generation '+p.gen+' · '+p.age+' Jahre','me')+(p.partner?node(p.partner.name,p.partner.mar?'verheiratet':'Partner/in','pt'):'')+'</div>'+
-      (p.kids.length?'<i class="tl"></i><div class="trow wrap">'+p.kids.map(k=>node(k.n,(p.age-k.b)+' Jahre'+(k.kids?' · '+k.kids+' Enkel':''),'kd')).join('')+'</div>':'')+'</section><p class="note">Wenn du stirbst, kannst du als eines deiner Kinder weiterspielen. So wächst dein Stammbaum über Generationen.</p>';
+      '<div class="treerow">'+node(p.first+' '+p.last,'Du · Generation '+p.gen+' · '+p.age+' Jahre','me')+(p.partner?node(p.partner.name,p.partner.mar?'verheiratet':'Partner/in','pt'):'')+'</div>'+
+      (p.kids.length?'<i class="tl"></i><div class="treerow wrap">'+p.kids.map(k=>node(k.n,(p.age-k.b)+' Jahre'+(k.kids?' · '+k.kids+' Enkel':''),'kd')).join('')+'</div>':'')+'</section><p class="note">Wenn du stirbst, kannst du als eines deiner Kinder weiterspielen. So wächst dein Stammbaum über Generationen.</p>';
   }
   if(famTab==='erbe'){const opts=[['gleich','Gerecht aufteilen','Alle Kinder bekommen gleich viel.']].concat(p.kids.map((k,i)=>['kid'+i,'Alles an '+k.n,'Die anderen Kinder gehen leer aus.']),p.partner?[['partner','Alles an '+p.partner.name,'Die Kinder erben erst später.']]:[],[['stiftung','Stiftung für einen guten Zweck','Ruf +, die Familie erbt nichts.']]);
     h+='<section class="card"><h2 class="h">Dein Testament</h2><p class="note" style="margin-bottom:8px">Geschätztes Erbe heute: '+eur(Math.max(0,netWorth())*.9)+' (nach 10 % Erbschaftsteuer).</p>'+opts.map(([k,l,s])=>'<button class="opt wl" data-a="will" data-g="'+k+'" aria-pressed="'+(p.will===k)+'"><b>'+esc(l)+'</b><small>'+s+'</small></button>').join('')+
@@ -7059,6 +7319,8 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.40.1',t:'CSS-Fehler behoben',neu:['Werte-Zeilen, Stammbaum und Geld-Animation kollidieren nicht mehr mit Video-Liste, Mieter-Liste und Dialogen; doppelter Geschäfte-Block entfernt']},
+{v:'7.40',big:true,t:'Deine Notizen: Klick, Startseite, Rathaus, Jobs',neu:['Klick wie Social Media: Für dich/Gefolgt/Reels, Stories, Herz/Kommentar/Teilen pro Post, Profil mit Highlights — kein Gesamt-Like, posten freiwillig, Freunde/Familie nur wenn gefolgt','Handy-Startseite selbst gestalten: App-Laden auf Seite 1, Apps hinzufügen/entfernen und per Ziehen oder Knöpfen anordnen, neue Apps erscheinen von selbst','Stadt-Namen lesbar statt überladen, Rathaus klar findbar mit Heiraten, Bürgermeister kandidieren, Protest anmelden und hingehen','Jobs geordnet mit Filtern und Stern-Detail zu jedem Job, Bürgermeister/Stadtplanung kompakt mit Stern statt riesig zu Beginn. Alte Spielstände laden wie bisher']},
 {v:'7.39.1',t:'Entwickler-Notizen',neu:['Kleines Notizfeld in den Einstellungen: Verbesserungen und Anmerkungen direkt eintragen, Liste mit Datum, einzeln oder alle löschen, alle kopieren. Notizen bleiben auf dem Handy und getrennt vom Spielstand — alte Spielstände laden wie bisher','Kleiner ✎-Knopf am rechten Rand, solange an der App gearbeitet wird: öffnet Notizen und Screenshot-Teilen von überall, in den Einstellungen unter Entwickler-Notizen abschaltbar']},
 {v:'7.39',big:true,t:'Bürgermeister & Jobbahnen intensiv',neu:['Bürgermeister vertieft: Stadtbudget, Gesetze gegen Kriminalität/für Nachtleben/Steuern/Grün/Mietbremse, Bauen und Abreißen sichtbar in der Stadt, Straßen umbenennen mit Schild, näher zoomen bis Straßennamen lesbar sind','Jobbahnen intensiv: Bürgermeister, Influencer, Sport, Krimi, Business, Handwerk und Medizin bekommen je ein großes Erlebnis pro Jahr mit Entscheidung und Folgen in Zeitung, Stadt und Familie','Klick verbunden: Live aus der Stadt, Umfrage, Gerücht, Skandal, Kollabo und Baustellen-Story freiwillig, ohne Gesamt-Like-Zähler. Alte Spielstände laden wie bisher']},
 {v:'7.38.1',t:'Schild lesbar, nicht spiegelverkehrt',neu:['Repariert: Der Name auf der Fassade war in manchen Städten spiegelverkehrt und die Dach-Werbetafel von hinten leer. Jetzt steht jedes Schild richtig herum und ist von allen Seiten lesbar']},
@@ -8251,7 +8513,7 @@ const VALACT={klau:[['e',-2],['r',1]],tasche:[['e',-2],['r',1]],einbruch:[['e',-
 function valWords(){const V=p.vals||{};return VALS.map(([k,n,pos,neg])=>[k,V[k]||0,pos,neg]).filter(x=>Math.abs(x[1])>=6).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,3).map(x=>x[1]>0?x[2]:x[3])}
 function valCard(title){const V=p.vals||{},w=valWords();
   return '<section class="card vals"><h2 class="h">'+(title||'Was für ein Mensch du bist')+'</h2><p class="vsum">'+(w.length?w.map(x=>'<b>'+x+'</b>').join(' · '):'Noch nicht klar. Deine Entscheidungen formen deinen Charakter.')+'</p>'+
-    VALS.map(([k,n,pos,neg])=>{const v=V[k]||0,x=50+v;return '<div class="vrow"><span>'+neg+'</span><div class="vbar"><i style="left:'+x+'%"></i></div><span>'+pos+'</span></div>'}).join('')+'</section>'}
+    VALS.map(([k,n,pos,neg])=>{const v=V[k]||0,x=50+v;return '<div class="valrow"><span>'+neg+'</span><div class="vbar"><i style="left:'+x+'%"></i></div><span>'+pos+'</span></div>'}).join('')+'</section>'}
 {const _vd=viewDeath;viewDeath=function(){const h=_vd();try{const i=h.lastIndexOf('</section>');return i>0?h.slice(0,i+10)+valCard('Was für ein Mensch du warst')+h.slice(i+10):h+valCard('Was für ein Mensch du warst')}catch(e){return h}}}
 
 /* ---------- Ehrliche Lebensfragen ---------- */
@@ -21859,6 +22121,1138 @@ function devShotShare(){try{const c=devShotCanvas();
 devFabMount(); /* schon auf dem Startbildschirm da, nicht erst nach Render */
 try{if(typeof window!=='undefined')window.__devnotes={add:devNoteAdd,list:devNotesLoad,remove:devNoteRemove,clear:devNotesClear,card:devNoteCard,text:devNotesText,shotText:devShotText,shotCanvas:devShotCanvas,clean:devNoteClean,key:DEVNOTE_KEY,fabOn:devFabOn,fabSet:devFabSet,fabMount:devFabMount,panelHtml:devPanelHtml,fabKey:DEVNOTE_FAB}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks. */
+/* ================= Klick Social: wie eine echte Social-Media-App =================
+   Additive Schicht über der vorhandenen Klick-App (12_klick.js), Klick 2.0
+   (42_klick2.js: Live/Kooperationen/Shitstorm) und dem verbundenen Klick aus
+   68_grosses_paket2.js. Nichts davon wird ersetzt oder umgebaut:
+   - Feed mit Für-dich / Gefolgt / Reels, tippbare Stories mit Viewer,
+     eigene Story erstellen (freiwillig, max. 3 pro Jahr, kein Zwang),
+   - Herz / Kommentar / Teilen / Speichern an JEDEM Post und Reel.
+     Kommentar- und Teilen-Zahlen stehen nur pro Post an der Karte —
+     es gibt bewusst KEINEN Gesamt-Like-Zähler und keine Like-Summe.
+   - Freunde/Familie erscheinen in Stories, Gefolgt-Feed und Reels nur,
+     wenn man ihnen folgt (vorhandenes p.sm.priv.follow). Creator aus
+     Klick 2.0 kann man zusätzlich folgen; ihre Posts/Reels kommen dann
+     ebenfalls nur bei „Gefolgt“ bzw. im Für-dich-Feed.
+   - Profil: Highlights, Bio-Status, angehefteter Post, Gespeichert,
+     Gefolgt verwalten, Creator entdecken. Unten eine App-Navigation
+     (Feed / Reels / + Posten / Live / Profil) wie in bekannten Apps.
+   - Posten bleibt freiwillig: Der +-Knopf öffnet nur eine Auswahl
+     (Story, Moment aus dem Leben über klPostEvent, neuer Post, Reel,
+     Live). Kein Auto-Post, kein Post-Slot wird hier verbraucht.
+   Zustand additiv in p.kls, alte Saves bekommen Defaults, kaputte Werte
+   werden normalisiert und gedeckelt (Save bleibt klein). Casino-Cheat,
+   die 24 Orte und alle bestehenden Systeme bleiben unberührt.
+   Einbau: in build.py JS_REIHENFOLGE VOR '69_dev_notizen.js' eintragen
+   (dort steht die schließende Klammer des Gesamt-Blocks), CSS ans Ende
+   von CSS_REIHENFOLGE. */
+const KLS_STORY_TY=[['selfie','Selfie','Neuer Tag, neue Story ✨'],['food','Essen','Das musste ich zeigen 🍽️'],
+  ['reise','Unterwegs','Grüße von unterwegs 🌍'],['workout','Training','Training erledigt 💪'],
+  ['party','Party','Was für eine Nacht 🎉'],['meme','Meme','Musste laut lachen 😂']];
+const KLS_BIO=['','✨ Einfach ich','📸 Mein Leben in Bildern','🎬 Creator aus Leidenschaft',
+  '🌍 Unterwegs & glücklich','💪 Dranbleiben lohnt sich','❤️ Familie & Freunde zuerst'];
+const KLS_COMMENTS=['Stark! 🔥','Wie schön! ❤️','Mehr davon!','Das feier ich 😄','Grüße gehen raus! 👋','Genau mein Ding!'];
+const KLS_CREATOR_TY={Fitness:'workout',Tech:'gaming',Comedy:'meme',Kochen:'food',Beauty:'style',Gaming:'gaming'};
+const KLS_CREATOR_CAP={Fitness:'Neuer Trainingsplan ist da. Wer macht mit? 💪',Tech:'Dieses Gadget hat mich umgehauen 📱',
+  Comedy:'Ich kann nicht mehr 😂 Teil 2 kommt morgen',Kochen:'15 Minuten, ein Topf, null Ausreden 🍝',
+  Beauty:'Mein ehrlicher Favorit der Woche ✨',Gaming:'Der Moment, in dem alles kippte 🎮'};
+let klsStoryIdx=0;
+/* --- Text sicher kürzen: Graphem-genau (Emoji/ZWJ bleiben ganz),
+       Steuer- und Bidi-Zeichen raus, lange Namen sprengen kein Layout --- */
+function klsGraphemes(s){s=String(s==null?'':s);
+  try{if(typeof fasGrapheme==='function')return fasGrapheme(s)}catch(e){}
+  try{if(typeof Intl!=='undefined'&&Intl.Segmenter)
+    return[...new Intl.Segmenter('de',{granularity:'grapheme'}).segment(s)].map(x=>x.segment)}catch(e){}
+  return Array.from(s)}
+function klsClean(s,max){const t=String(s==null?'':s)
+    .replace(/[\u0000-\u001f\u007f\u202a-\u202e\u2066-\u2069]/g,' ')
+    .replace(/\s+/g,' ').trim();
+  const g=klsGraphemes(t);return g.length>(max||60)?g.slice(0,max||60).join('').trim()+'…':t}
+function klsName(s,max){return klsClean(s,max||28)||'Klick'}
+function klsFirst(s){return klsName(String(s||'').trim().split(/\s+/)[0]||'',18)}
+function klsInitials2(n){const w=klsClean(n,40).split(/\s+/).filter(Boolean);
+  const ini=w.slice(0,2).map(x=>klsGraphemes(x)[0]||'').join('');
+  return ini?ini.toUpperCase():'K'}
+function klsKey(k){return klsClean(k,80).replace(/["'<>]/g,'')||'post'}
+/* Vorhandene Helfer edge-case-sicher umhüllen (Emoji-Namen, Riesen-Namen):
+   Initialen graphem-genau statt Code-Unit, Handle gedeckelt mit Fallback. */
+{const _klInitials=klInitials;
+ klInitials=function(n){try{return klsInitials2(n)}catch(e){return _klInitials(n)}};
+ const _klHandle=klHandle;
+ klHandle=function(x){try{const h=_klHandle(x);
+   const clean='@'+klsGraphemes(h.replace(/^@/,'')).slice(0,24).join('').replace(/\.+$/,'');
+   return clean.length>1?clean:'@klick'}catch(e){return '@klick'}}}
+/* --- Zustand: additiv, normalisiert, gedeckelt --- */
+function klsMap(o,max){const out={};if(!o||typeof o!=='object'||Array.isArray(o))return out;
+  Object.keys(o).slice(-(max||48)).forEach(k=>{out[klsKey(k)]=o[k]});return out}
+function klsEnsure(){if(!p)return null;
+  if(!p.kls||typeof p.kls!=='object'||Array.isArray(p.kls))p.kls={};
+  const S=p.kls;
+  if(!['fuerdich','gefolgt','reels'].includes(S.mode))S.mode='fuerdich';
+  S.seen=klsMap(S.seen);S.shares=klsMap(S.shares);S.sharedY=klsMap(S.sharedY,64);
+  S.liked=klsMap(S.liked);S.creators=klsMap(S.creators,12);
+  const com={};const rawCom=(S.comments&&typeof S.comments==='object'&&!Array.isArray(S.comments))?S.comments:{};
+  Object.keys(rawCom).slice(-40).forEach(k=>{if(Array.isArray(rawCom[k]))
+    com[klsKey(k)]=rawCom[k].slice(-8).filter(c=>c&&typeof c==='object')
+      .map(c=>({h:klsName(c.h,32),t:klsClean(c.t,90),a:+c.a||p.age})).filter(c=>c.t)});
+  S.comments=com;
+  if(!Array.isArray(S.highlights))S.highlights=[];
+  S.highlights=S.highlights.slice(-6).filter(x=>x&&typeof x==='object')
+    .map(x=>({ty:KLS_STORY_TY.some(t=>t[0]===x.ty)?x.ty:'selfie',txt:klsClean(x.txt,70),a:+x.a||p.age}));
+  if(!Array.isArray(S.hist))S.hist=[];
+  S.hist=S.hist.slice(0,10).filter(x=>x&&typeof x==='object')
+    .map(x=>({a:+x.a||p.age,t:klsClean(x.t,90)}));
+  S.bio=klsClean(S.bio,60);
+  S.pinned=(S.pinned==null||S.pinned==='')?null:klsKey(S.pinned);
+  if(S.story&&typeof S.story==='object'&&!Array.isArray(S.story)&&isFinite(+S.story.a)){
+    S.story={ty:KLS_STORY_TY.some(t=>t[0]===S.story.ty)?S.story.ty:'selfie',
+      txt:klsClean(S.story.txt,70),a:Math.round(+S.story.a),
+      views:Math.max(0,Math.round(+S.story.views||0)),hearts:Math.max(0,Math.round(+S.story.hearts||0))};
+    if(S.story.a!==p.age)S.story=null; /* Story läuft nach dem Jahr ab, Highlight bleibt */
+  }else S.story=null;
+  if(S.storyY!==p.age){S.storyY=p.age;S.storyN=0}
+  if(S.comY!==p.age){S.comY=p.age;S.comN=0;S.comTrust=0}
+  S.storyN=clamp(Math.round(+S.storyN||0),0,3);
+  S.comN=clamp(Math.round(+S.comN||0),0,12);
+  S.comTrust=clamp(Math.round(+S.comTrust||0),0,2);
+  return S}
+function klsHist(t){const S=klsEnsure();if(S){S.hist.unshift({a:p.age,t:klsClean(t,90)});S.hist=S.hist.slice(0,10)}}
+function klsGate(posten){ /* null = ok, sonst Grund */
+  if(!p||!p.sm)return 'Erst ein Klick-Konto erstellen (ab 13).';
+  if(p.age<13)return 'Klick gibt es ab 13 Jahren.';
+  if(posten&&p.prison)return 'Im Gefängnis geht das nicht.';
+  return null}
+function klsOwnComments(key){const S=klsEnsure();return (S&&S.comments[klsKey(key)])||[]}
+function klsShareCount(key){const S=klsEnsure();return Math.max(0,Math.round(+(S&&S.shares[klsKey(key)])||0))}
+/* --- Leute & Creator: Freunde/Familie nur, wenn gefolgt --- */
+function klsFollowedPeople(){if(!p.sm)return[];
+  try{return klPeople().filter(x=>klFollowed(x))}catch(e){return[]}}
+function klsCreators(){if(!p.sm||p.age<14||typeof k2Koops!=='function')return[];
+  try{return k2Koops()||[]}catch(e){return[]}}
+function klsCreatorFollowed(x){const S=klsEnsure();return !!(S&&x&&S.creators[x.h])}
+function klsFollowedCreators(){return klsCreators().filter(klsCreatorFollowed)}
+function klsCreatorPost(x){const ty=KLS_CREATOR_TY[x.niche]||'selfie';
+  const hh=klHash(x.h+':'+p.age+':'+(p.seed||0));
+  return {x,ty,key:'creator:'+x.h+':'+p.age,
+    cap:KLS_CREATOR_CAP[x.niche]||'Neuer Post ist da ✨',
+    likes:Math.max(8,Math.round((x.fol||1000)*(.04+(hh%50)/1000))),
+    comments:3+hh%60,when:'diese Woche'}}
+function klsCreatorCard(x){const pp=klsCreatorPost(x),S=klsEnsure();
+  const liked=!!(S&&S.liked[pp.key]===p.age);
+  return '<article class="post kl-post kls-creatorpost"><header>'+
+    '<span class="kl-ring sm"><i>'+esc(klsInitials2(x.n))+'</i></span>'+
+    '<span class="kl-ph"><b>'+esc(klsName(x.h,32))+'</b><small>'+esc(klsName(x.n))+' · '+esc(klsName(x.niche,20))+' · '+pp.when+'</small></span>'+
+    '<span class="kl-dots" aria-hidden="true">•••</span></header>'+
+    klSvg(pp.ty,x.h+':'+p.age,'ksc'+klHash(pp.key),'art')+
+    '<div class="pbody">'+klActions({key:pp.key,heartAct:'kls_like',heartArg:pp.key,liked,comments:pp.comments})+
+    '<div class="likes"><b>'+kfmt(pp.likes+(liked?1:0))+' Likes</b></div>'+
+    '<p><b>'+esc(klsName(x.h,32))+'</b> '+esc(pp.cap)+'</p>'+
+    '<p class="com"><b>'+esc(FANS[klHash(pp.key)%FANS.length])+'</b> '+esc(COMS[klHash(pp.key+'c')%COMS.length])+'</p>'+
+    '</div></article>'}
+function klsCreatorFeed(){return klsFollowedCreators().map(klsCreatorCard).join('')}
+/* --- Aktionszeile umhüllen: Kommentar wird echter Knopf mit Zähler pro
+       Post, Teilen zeigt seine Zahl pro Post. Herz/Speichern wie bisher. --- */
+function klsActions(o){const key=klsKey(o.key),saved=klSaved(key);
+  const comments=Math.max(0,Math.round(+o.comments||0))+klsOwnComments(key).length;
+  const shares=klsShareCount(key);
+  const heart=o.heartAct
+    ?'<button type="button" class="kl-act" data-a="'+esc(o.heartAct)+'" data-g="'+esc(o.heartArg)+'" aria-label="Herz geben" aria-pressed="'+!!o.liked+'"'+(o.liked&&o.heartAct==='klreact'||p.prison&&o.heartAct==='klreact'?' disabled':'')+'>'+klIc('heart',o.liked)+'</button>'
+    :'<span class="kl-act" role="img" aria-label="Fans haben ein Herz gegeben">'+klIc('heart',o.liked)+'</span>';
+  return '<div class="kl-actions kls-actions">'+heart+
+    '<button type="button" class="kl-act" data-a="kls_comments" data-g="'+esc(key)+'" aria-label="'+comments+' Kommentare ansehen und kommentieren">'+klIc('comment')+'<small>'+kfmt(comments)+'</small></button>'+
+    '<button type="button" class="kl-act" data-a="klshare" data-g="'+esc(key)+'" aria-label="Teilen'+(shares?', bisher '+shares+'-mal geteilt':'')+'">'+klIc('share')+(shares?'<small>'+kfmt(shares)+'</small>':'')+'</button>'+
+    '<button type="button" class="kl-act kl-save" data-a="klsave" data-g="'+esc(key)+'" aria-label="'+(saved?'Gespeichert':'Speichern')+'" aria-pressed="'+saved+'">'+klIc('save',saved)+'</button></div>'}
+{const _klActions=klActions;
+ klActions=function(o){try{return klsActions(o)}catch(e){errLog(e,'kls-actions');return _klActions(o)}}}
+/* --- Stories: eigene zuerst, dann nur Gefolgte (+ öffentliche Stadt-Accounts) --- */
+function klsStoryList(){const S=klsEnsure(),L=[];
+  const hl=S&&S.highlights.length?S.highlights[S.highlights.length-1]:null;
+  L.push({key:'own',own:true,n:p.first+' '+p.last,handle:p.sm?p.sm.h:'@ich',
+    ty:S&&S.story?S.story.ty:hl?hl.ty:'selfie',
+    cap:S&&S.story?S.story.txt:hl?hl.txt:'Tippe auf +, um freiwillig eine Story zu erstellen.',
+    fresh:!!(S&&S.story),plus:!S||S.storyN<3,views:S&&S.story?S.story.views:0,
+    hearts:S&&S.story?S.story.hearts:0});
+  klsFollowedPeople().forEach(x=>{const pp=klPersonPost(x);
+    L.push({key:'person:'+x.id,person:x,n:x.n,handle:klHandle(x),ty:pp.ty,cap:pp.cap,fresh:pp.fresh})});
+  klsFollowedCreators().forEach(x=>{const pp=klsCreatorPost(x);
+    L.push({key:'creator:'+x.h,creator:x,n:x.n,handle:x.h,ty:pp.ty,cap:pp.cap,fresh:true})});
+  try{(klConnects()||[]).filter(c=>c.ext).slice(0,2).forEach(c=>
+    L.push({key:'connect:'+c.key,n:c.ext.name,handle:c.ext.handle,ty:c.ty,cap:c.ext.cap,fresh:true}))}catch(e){}
+  return L}
+function klsStories(){const S=klsEnsure();
+  return '<div class="kl-stories kls-stories" role="list" aria-label="Stories">'+
+    klsStoryList().map((s,i)=>{const seen=S&&S.seen[s.key]===p.age;
+      const label=s.own?'Deine Story':klsFirst(s.n);
+      return '<button type="button" role="listitem" class="kl-story kls-storybtn'+(s.fresh&&!seen?' fresh':'')+(seen?' kls-seen':'')+'" data-a="kls_story" data-g="'+esc(s.key)+'" aria-label="Story von '+esc(klsName(s.n))+(seen?', angesehen':'')+'">'+
+      '<span class="kl-ring'+(s.own&&!s.fresh?' own':'')+'"><i>'+(s.own?avatarSvg(p.age,48):esc(klsInitials2(s.n)))+'</i></span>'+
+      '<small title="'+esc(klsName(s.n,40))+'">'+esc(label)+'</small>'+
+      (s.own&&s.plus?'<em class="plus" aria-hidden="true">+</em>':s.fresh&&!seen?'<em>neu</em>':'')+
+      '</button>'}).join('')+'</div>'}
+{const _klStories=klStories;
+ klStories=function(){try{return klsStories()}catch(e){errLog(e,'kls-stories');return _klStories()}}}
+function klsStoryCreate(ty){const S=klsEnsure(),gate=klsGate(true);
+  if(gate||!S)return{ok:false,txt:gate||'Geht gerade nicht.'};
+  const T=KLS_STORY_TY.find(t=>t[0]===ty);if(!T)return{ok:false,txt:'Unbekannte Story.'};
+  if(S.storyN>=3)return{ok:false,txt:'Drei Stories pro Jahr reichen — sonst wird es Spam.'};
+  S.storyN++;
+  const views=Math.max(3,Math.round((p.sm.fol||0)*(.08+Math.random()*.1))+R(2,9));
+  const hearts=Math.max(0,Math.round(views*(.05+Math.random()*.12)));
+  S.story={ty:T[0],txt:T[2],a:p.age,views,hearts};
+  S.highlights.push({ty:T[0],txt:T[2],a:p.age});S.highlights=S.highlights.slice(-6);
+  delete S.seen.own;
+  const gain=S.storyN===1?Math.min(40,Math.round((p.sm.fol||0)*.004)):0;
+  if(gain>0)smGain(gain);
+  klsHist('Story gepostet: '+T[1]);
+  log('Klick-Story: '+T[1]+' — '+kfmt(views)+' Aufrufe, '+kfmt(hearts)+' Herzen an dieser Story.');
+  save();render();
+  return{ok:true,txt:'Story ist online: '+kfmt(views)+' Aufrufe, '+kfmt(hearts)+' Herzen.',views,hearts,gain}}
+function klsStoryHeart(s){const S=klsEnsure();if(!S||!s)return{ok:false,txt:'Keine Story.'};
+  const k='story:'+s.key;
+  if(S.liked[k]===p.age)return{ok:false,txt:'Herz hast du schon gegeben.'};
+  if(klsGate(true))return{ok:false,txt:klsGate(true)};
+  S.liked[k]=p.age;
+  if(s.person){try{if(typeof bzRel==='function')bzRel(s.person.id,1)}catch(e){}
+    try{if(typeof bzRemember==='function')bzRemember(s.person.id,'Du hast auf meine Klick-Story mit einem Herz reagiert',1)}catch(e){}
+    save();render();return{ok:true,txt:klsFirst(s.n)+' freut sich über dein Herz. Beziehung +1.'}}
+  if(s.creator){try{if(typeof k2KoopMem==='function')k2KoopMem(s.creator,'Herz auf die Story')}catch(e){}}
+  save();render();return{ok:true,txt:'Herz ist raus ❤️'}}
+function klsStoryOpen(key){const L=klsStoryList(),S=klsEnsure();
+  let i=L.findIndex(s=>s.key===key);if(i<0)i=0;
+  const s=L[i];if(!s)return{ok:false,txt:'Keine Story.'};
+  klsStoryIdx=i;
+  if(S)S.seen[s.key]=p.age;
+  save();
+  const segs=L.map((x,k)=>'<i class="'+(k<i?'done':k===i?'now':'')+'"></i>').join('');
+  const liked=S&&S.liked['story:'+s.key]===p.age;
+  htmlDialog('<div class="kls-viewer"><div class="kls-segs" aria-hidden="true">'+segs+'</div>'+
+    '<div class="kls-vhead"><span class="kl-ring sm"><i>'+(s.own?avatarSvg(p.age,34):esc(klsInitials2(s.n)))+'</i></span>'+
+    '<span class="kl-ph"><b title="'+esc(klsName(s.n,40))+'">'+esc(klsName(s.handle,32))+'</b><small>'+esc(klsName(s.n,40))+'</small></span></div>'+
+    '<div class="kls-vmedia">'+klSvg(s.ty,s.key+':'+p.age,'ksv'+klHash(s.key+p.age),'art kls-vart')+
+    '<p class="kls-vcap">'+esc(klsClean(s.cap,120))+'</p></div>'+
+    (s.own&&s.fresh?'<p class="note">'+kfmt(s.views)+' Aufrufe · '+kfmt(s.hearts)+' Herzen an dieser Story</p>':'')+
+    '</div>',
+    s.own?(S&&S.storyN<3?'Neue Story':'Schließen'):liked?'Weiter':'Herz geben ❤️',
+    ()=>{if(s.own){if(S&&S.storyN<3)klsStoryComposer();else render()}
+      else{const r=klsStoryHeart(s);toast(r.txt);render()}});
+  return{ok:true,story:s}}
+function klsStoryComposer(){const S=klsEnsure(),gate=klsGate(true);
+  if(gate){toast(gate);return}
+  if(S.storyN>=3){toast('Drei Stories pro Jahr reichen.');return}
+  dialog('Story erstellen','Freiwillig und ohne Aktion: Was zeigst du heute? ('+S.storyN+'/3 Stories dieses Jahr)',
+    KLS_STORY_TY.map(t=>[t[1]+' — '+t[2],()=>{const r=klsStoryCreate(t[0]);toast(r.txt)}])
+      .concat([['Doch nicht',null]]))}
+/* --- Kommentare pro Post: ansehen, selbst kommentieren (Auswahl statt
+       Freitext — kein Spam, keine kaputten Eingaben), Herz am Kommentar --- */
+function klsBaseComments(key){key=klsKey(key);const hh=klHash(key+':'+p.age);
+  if(key.startsWith('post:')&&p.sm){const id=key.slice(5);
+    const po=(p.sm.posts||[]).find(x=>String(x.id)===id||x.cap===id);
+    if(po&&Array.isArray(po.com)&&po.com.length)
+      return po.com.slice(0,4).map(c=>({h:klsName(c[0],32),t:klsClean(c[1],90)}))}
+  return [0,1].map(i=>({h:FANS[(hh+i*3)%FANS.length],t:COMS[(hh>>>(i*3))%COMS.length]}))}
+function klsCommentAdd(key,txt){const S=klsEnsure(),gate=klsGate(true);
+  if(gate||!S)return{ok:false,txt:gate||'Geht gerade nicht.'};
+  key=klsKey(key);txt=klsClean(txt,90);
+  if(!txt)return{ok:false,txt:'Leerer Kommentar.'};
+  if(S.comN>=12)return{ok:false,txt:'Genug kommentiert für dieses Jahr — Handy weg, Leben an.'};
+  const own=S.comments[key]=S.comments[key]||[];
+  if(own.filter(c=>c.a===p.age).length>=3)return{ok:false,txt:'Drei Kommentare an diesem Post reichen.'};
+  own.push({h:p.sm.h,t:txt,a:p.age});S.comments[key]=own.slice(-8);S.comN++;
+  let extra='';
+  if(key.startsWith('person:')){const id=key.slice(7);
+    const x=klsFollowedPeople().find(y=>y.id===id);
+    if(x&&own.filter(c=>c.a===p.age).length===1){
+      try{if(typeof bzRel==='function')bzRel(id,1)}catch(e){}
+      extra=' '+klsFirst(x.n)+' freut sich. Beziehung +1.'}}
+  else if(key.startsWith('post:')&&S.comTrust<2&&p.sm.trust<100){
+    S.comTrust++;p.sm.trust=clamp(p.sm.trust+1,10,100);extra=' Deine Community mag die Antwort.'}
+  else if(key.startsWith('creator:')){
+    const x=klsCreators().find(c=>key.startsWith('creator:'+c.h));
+    if(x)try{if(typeof k2KoopMem==='function')k2KoopMem(x,'Du hast kommentiert')}catch(e){}}
+  save();render();
+  return{ok:true,txt:'Kommentar ist online.'+extra}}
+function klsCommentsOpen(key){key=klsKey(key);
+  const base=klsBaseComments(key),own=klsOwnComments(key);
+  const rowC=c=>'<p class="kls-com"><span class="kl-pava" aria-hidden="true">'+esc(klsInitials2(c.h.replace(/^@/,'')))+'</span>'+
+    '<span class="kls-comt"><b title="'+esc(klsName(c.h,40))+'">'+esc(klsName(c.h,32))+'</b> '+esc(c.t)+'</span></p>';
+  htmlDialog('<h2>Kommentare</h2><div class="kls-comlist">'+
+    base.map(rowC).join('')+own.map(rowC).join('')+'</div>'+
+    '<p class="note">Nur an diesem Post — keine Gesamtzahl, kein Zwang.</p>',
+    klsGate(true)?'Schließen':'Kommentieren',
+    ()=>{if(klsGate(true))return;
+      dialog('Dein Kommentar','Was schreibst du darunter?',
+        KLS_COMMENTS.map(t=>[t,()=>{const r=klsCommentAdd(key,t);toast(r.txt);
+          if(r.ok)klsCommentsOpen(key)}]).concat([['Doch nicht',null]]))});
+  return{ok:true,base:base.length,own:own.length}}
+/* --- Teilen pro Post: Link kopieren oder an gefolgte Person schicken.
+       Zähler nur an diesem Post, Wirkung einmal pro Post und Jahr. --- */
+function klsShare(key,target){const S=klsEnsure(),gate=klsGate(true);
+  if(gate||!S)return{ok:false,txt:gate||'Geht gerade nicht.'};
+  key=klsKey(key);
+  const person=target?klsFollowedPeople().find(y=>y.id===target):null;
+  if(target&&!person)return{ok:false,txt:'Nur an Leute, denen du folgst.'};
+  const onceKey=key+'|'+(target||'link');
+  if(S.sharedY[onceKey]===p.age)
+    return{ok:false,txt:target?'Das hast du dieser Person dieses Jahr schon geschickt.':'Link hast du dieses Jahr schon geteilt.'};
+  S.sharedY[onceKey]=p.age;
+  const shareN=klsShareCount(key)+1; /* erst zählen: klsEnsure ersetzt die Map */
+  S.shares[key]=shareN;
+  let txt=key==='profil'?'Link zu deinem Profil kopiert — schick ihn deinen Leuten.'
+    :'Link zum Post kopiert — schick ihn deinen Leuten.';
+  if(target){const x=person;
+    try{if(typeof bzRel==='function')bzRel(target,1)}catch(e){}
+    try{if(typeof bzRemember==='function')bzRemember(target,'Du hast mir einen Klick-Post geschickt, der mich gefreut hat',1)}catch(e){}
+    txt='An '+klsFirst(x.n)+' geschickt. Beziehung +1.'}
+  else if(key.startsWith('post:')){
+    const gain=Math.min(30,Math.round((p.sm.fol||0)*.002));
+    if(gain>0){smGain(gain);txt+=' +'+gain+' Follower durchs Teilen.'}}
+  save();render();return{ok:true,txt,shares:shareN}}
+function klsShareSheet(key){key=klsKey(key);
+  if(klsGate(true)){toast(klsGate(true));return}
+  const people=klsFollowedPeople().slice(0,4);
+  dialog(key==='profil'?'Profil teilen':'Post teilen',
+    'Teilen zählt nur an diesem Post — es gibt keine Gesamt-Like-Zahl.',
+    [['Link kopieren',()=>toast(klsShare(key).txt)]]
+    .concat(people.map(x=>['An '+klsName(x.n,32)+' schicken',()=>toast(klsShare(key,x.id).txt)]))
+    .concat(people.length?[]:[['Folge erst jemandem, um direkt zu schicken',null]])
+    .concat([['Abbrechen',null]]))}
+/* --- Herz für Creator-Posts/Reels (toggle, ohne Farm) --- */
+function klsLike(key){const S=klsEnsure(),gate=klsGate(true);
+  if(gate||!S)return{ok:false,txt:gate||'Geht gerade nicht.'};
+  key=klsKey(key);
+  if(S.liked[key]===p.age){delete S.liked[key];save();render();return{ok:true,liked:false,txt:'Herz zurückgenommen.'}}
+  S.liked[key]=p.age;
+  if(key.startsWith('creator:')){
+    const x=klsCreators().find(c=>key.startsWith('creator:'+c.h));
+    if(x)try{if(typeof k2KoopMem==='function')k2KoopMem(x,'Herz auf deinen Post')}catch(e){}}
+  save();render();return{ok:true,liked:true,txt:'Herz ist raus ❤️'}}
+/* --- Creator folgen/entfolgen: erst dann erscheinen ihre Posts --- */
+function klsCreatorFollow(handle){const S=klsEnsure(),gate=klsGate(true);
+  if(gate||!S)return{ok:false,txt:gate||'Geht gerade nicht.'};
+  const x=klsCreators().find(c=>c.h===handle);
+  if(!x)return{ok:false,txt:'Creator nicht gefunden (ab 14).'};
+  if(S.creators[x.h]){delete S.creators[x.h];
+    if(p.sm.follows)p.sm.follows=Math.max(0,p.sm.follows-1);
+    save();render();return{ok:true,followed:false,txt:'Du folgst '+x.h+' nicht mehr. Posts verschwinden aus deinem Feed.'}}
+  S.creators[x.h]=1;if(p.sm)p.sm.follows=(p.sm.follows||0)+1;
+  klsHist('Folgt jetzt '+x.h);
+  save();render();return{ok:true,followed:true,txt:'Du folgst jetzt '+x.h+'. Posts und Reels erscheinen in deinem Feed.'}}
+/* --- Reels: eigene + nur gefolgte Leute/Creator, hohe Karten, Viewer --- */
+function klsReelList(){const L=[],S=klsEnsure();
+  (p.sm&&p.sm.vids||[]).slice(0,4).forEach((v,i)=>{
+    L.push({key:'klsreel:own:'+i,own:true,n:p.first+' '+p.last,handle:p.sm.h,ty:v.g,
+      cap:v.t,views:v.views||0,comments:3+klHash(v.t)%48,seed:v.g+'|'+v.t+'|'+v.a})});
+  klsFollowedCreators().forEach(x=>{const pp=klsCreatorPost(x);
+    L.push({key:'klsreel:creator:'+x.h,creator:x,n:x.n,handle:x.h,ty:pp.ty,
+      cap:pp.cap,views:Math.round((x.fol||1000)*.22),comments:pp.comments,seed:x.h+':reel:'+p.age})});
+  klsFollowedPeople().slice(0,3).forEach(x=>{const pp=klPersonPost(x);
+    L.push({key:'klsreel:person:'+x.id,person:x,n:x.n,handle:klHandle(x),ty:pp.ty,
+      cap:pp.cap,views:40+klHash(x.id+p.age)%400,comments:2+klHash(x.id)%24,seed:x.id+':reel:'+p.age})});
+  return L}
+function klsReelCard(r){const S=klsEnsure(),liked=!!(S&&S.liked[r.key]===p.age);
+  const heartAct=r.person?'klreact':r.own?null:'kls_like';
+  const heartArg=r.person?r.person.id:r.key;
+  const personLiked=r.person&&p.sm.priv&&p.sm.priv.react[r.person.id]===p.age;
+  return '<article class="post kl-post kls-reelcard"><div class="kls-reelmedia">'+
+    klSvg(r.ty,r.seed,'ksr'+klHash(r.key),'art kls-reelart')+
+    '<button type="button" class="kls-playbtn" data-a="kls_reel" data-g="'+esc(r.key)+'" aria-label="Reel von '+esc(klsName(r.n))+' ansehen">'+klIc('play',true)+'</button>'+
+    '<div class="kls-reelcap"><b title="'+esc(klsName(r.n,40))+'">'+esc(klsName(r.handle,32))+'</b>'+
+    '<span>'+esc(klsClean(r.cap,110))+'</span><small>▶ '+kfmt(r.views)+' Aufrufe an diesem Reel</small></div>'+
+    '<div class="kls-reelside">'+klActions({key:r.key,heartAct,heartArg,
+      liked:r.own?true:personLiked||liked,comments:r.comments})+'</div>'+
+    '</div></article>'}
+function klsReelsDeck(){const L=klsReelList();
+  if(!L.length)return card('Reels','<p class="note">Noch keine Reels. Lade im Kanal ein Video hoch oder folge Leuten und Creatorn — ihre Reels landen dann hier. Alles freiwillig.</p>'+
+    '<div class="btns">'+btn('smtab','kanal','Zum Kanal','o')+btn('kls_mode','gefolgt','Leute finden','g')+'</div>');
+  return '<div class="kls-reels" aria-label="Reels">'+L.map(klsReelCard).join('')+'</div>'}
+function klsReelOpen(key){const r=klsReelList().find(x=>x.key===key);
+  if(!r)return{ok:false,txt:'Reel nicht gefunden.'};
+  const S=klsEnsure();if(S)S.seen[r.key]=p.age;save();
+  htmlDialog('<div class="kls-viewer"><div class="kls-segs" aria-hidden="true"><i class="now"></i></div>'+
+    '<div class="kls-vhead"><span class="kl-ring sm"><i>'+(r.own?avatarSvg(p.age,34):esc(klsInitials2(r.n)))+'</i></span>'+
+    '<span class="kl-ph"><b>'+esc(klsName(r.handle,32))+'</b><small>'+esc(klsName(r.n,40))+'</small></span></div>'+
+    '<div class="kls-vmedia kls-vmedia-tall">'+klSvg(r.ty,r.seed,'ksrv'+klHash(r.key),'art kls-vart')+
+    '<span class="kls-vplay" aria-hidden="true">'+klIc('play',true)+'</span>'+
+    '<p class="kls-vcap">'+esc(klsClean(r.cap,120))+'</p></div>'+
+    '<p class="note">▶ '+kfmt(r.views)+' Aufrufe an diesem Reel · Herz, Kommentar und Teilen stehen an der Karte.</p></div>',
+    'Kommentare',()=>klsCommentsOpen(r.key));
+  return{ok:true,reel:r}}
+/* --- Composer: freiwillig posten, vorhandene Wege verbinden --- */
+function klsComposer(){const gate=klsGate(true);
+  if(gate){toast(gate);return}
+  const S=klsEnsure();
+  let moments=[];try{moments=(klConnects()||[]).filter(c=>!c.posted)}catch(e){}
+  const opts=[['Story erstellen ('+S.storyN+'/3 dieses Jahr)',()=>klsStoryComposer()]];
+  if(moments.length)opts.push(['Moment aus deinem Leben posten',()=>{
+    dialog('Aus deinem Leben — posten?','Freiwillig: Erst dein Tipp macht daraus deinen Post.',
+      moments.slice(0,5).map(c=>[klsClean(c.label,60),()=>{
+        const r=klPostEvent(c.key);if(!r.ok)toast(r.txt||'Geht gerade nicht.')}])
+      .concat([['Doch nicht',null]]))}]);
+  opts.push(['Neuer Post im Profil',()=>{smTab='profil';render();
+    try{const el=document.querySelector('.pgrid');
+      if(el&&el.scrollIntoView)el.scrollIntoView({behavior:'smooth',block:'start'})}catch(e){}}]);
+  opts.push(['Reel / Video im Kanal',()=>{smTab='kanal';render()}]);
+  if(p.age>=14)opts.push(['Live gehen',()=>{smTab='profil';try{act('k2_open')}catch(e){render()}}]);
+  opts.push(['Abbrechen',null]);
+  dialog('Posten','Alles freiwillig — nichts wird automatisch gepostet. Likes und Kommentare zählen nur pro Post.',opts)}
+/* --- Profil-Extras: Highlights, Bio, Pin, Gespeichert, Gefolgt, Entdecken --- */
+function klsPin(key){const S=klsEnsure();if(!S)return{ok:false};
+  S.pinned=key?klsKey(key):null;save();render();
+  return{ok:true,pinned:S.pinned,txt:S.pinned?'Post angeheftet 📌':'Pin entfernt.'}}
+function klsBio(i){const S=klsEnsure();if(!S||KLS_BIO[i]==null)return{ok:false};
+  S.bio=KLS_BIO[i];save();render();return{ok:true,bio:S.bio}}
+function klsProfileExtras(){const S=klsEnsure();if(!S||!p.sm)return'';
+  let h='';
+  const highs=S.highlights.slice().reverse();
+  const people=klsFollowedPeople();
+  if(highs.length||people.length){
+    h+='<div class="kls-highlights" aria-label="Highlights">'+
+      highs.map(x=>'<button type="button" class="kls-high" data-a="kls_story" data-g="own" aria-label="Highlight '+esc(x.txt)+'">'+
+        '<span class="kl-ring sm"><i>'+esc(klsInitials2(x.txt))+'</i></span><small>'+esc(klsClean(x.txt,18))+'</small></button>').join('')+
+      people.map(x=>'<button type="button" class="kls-high" data-a="kls_story" data-g="person:'+esc(x.id)+'" aria-label="Story von '+esc(klsName(x.n))+'">'+
+        '<span class="kl-ring sm"><i>'+esc(klsInitials2(x.n))+'</i></span><small>'+esc(klsFirst(x.n))+'</small></button>').join('')+
+      '</div>'}
+  h+='<section class="card kls-profcard"><h2 class="h">Profil wie in der App</h2>'+
+    (S.bio?'<p class="kls-bio">'+esc(S.bio)+'</p>':'<p class="note">Noch kein Bio-Status. Wähle einen — jederzeit änderbar.</p>')+
+    '<div class="kls-chips" role="group" aria-label="Bio-Status wählen">'+
+    KLS_BIO.map((b,i)=>'<button type="button" class="kls-chip" data-a="kls_bio" data-g="'+i+'" aria-pressed="'+(S.bio===b)+'">'+esc(b||'Kein Status')+'</button>').join('')+'</div>';
+  const posts=(p.sm.posts||[]).slice(0,5);
+  if(posts.length){
+    const pinned=posts.find(po=>S.pinned===klsKey('post:'+(po.id!=null?po.id:po.cap)));
+    h+='<h3 class="sec">📌 Angehefteter Post</h3>'+
+      (pinned?postCard(pinned):'<p class="note">Heft einen Post oben ans Profil, wie bei Instagram.</p>')+
+      '<div class="kls-chips">'+posts.map(po=>{const k=klsKey('post:'+(po.id!=null?po.id:po.cap));
+        return '<button type="button" class="kls-chip" data-a="kls_pin" data-g="'+esc(S.pinned===k?'':k)+'" aria-pressed="'+(S.pinned===k)+'">'+
+        (S.pinned===k?'📌 ':'')+esc(klsClean(po.cap,34))+'</button>'}).join('')+'</div>'}
+  const saved=Object.keys((p.sm.priv&&p.sm.priv.saved)||{});
+  h+=row('🔖 Gespeichert',saved.length?saved.length+' Post(s) über das Lesezeichen gespeichert':'Tippe aufs Lesezeichen an einem Post, dann steht er hier',
+    saved.length?'<span class="chip">'+saved.length+'</span>':'');
+  h+='</section>';
+  const creators=klsCreators();
+  if(people.length||creators.length){
+    h+='<section class="card kls-peoplecard"><h2 class="h">Deine Leute & Creator</h2>'+
+      '<p class="note">Nur wem du folgst, erscheint in Stories, Gefolgt-Feed und Reels.</p>'+
+      people.map(x=>'<div class="row kls-personrow"><span class="kl-pava" aria-hidden="true">'+esc(klsInitials2(x.n))+'</span>'+
+        '<div class="t"><b title="'+esc(klsName(x.n,40))+'">'+esc(klsName(x.n,32))+'</b><small>'+esc(klHandle(x))+' · '+esc(klsClean(x.role,40))+'</small></div>'+
+        btn('klfollow',x.id,'Gefolgt ✓','g')+'</div>').join('')+
+      creators.map(x=>{const f=klsCreatorFollowed(x);
+        return '<div class="row kls-personrow"><span class="kl-pava" aria-hidden="true">'+esc(klsInitials2(x.n))+'</span>'+
+        '<div class="t"><b title="'+esc(klsName(x.n,40))+'">'+esc(klsName(x.n,32))+'</b><small>'+esc(klsName(x.h,32))+' · '+esc(klsName(x.niche,20))+' · '+kfmt(x.fol)+' Follower</small></div>'+
+        btn('kls_creator',x.h,f?'Gefolgt ✓':'Folgen',f?'g':'o')+'</div>'}).join('')+
+      '</section>'}
+  return h}
+/* --- Feed-Modi + App-Navigation unten --- */
+function klsModeChips(){const S=klsEnsure(),mode=S?S.mode:'fuerdich';
+  return '<div class="kls-modes" role="group" aria-label="Feed-Auswahl">'+
+    [['fuerdich','Für dich'],['gefolgt','Gefolgt'],['reels','Reels']].map(m=>
+      '<button type="button" class="kls-mode" data-a="kls_mode" data-g="'+m[0]+'" aria-pressed="'+(mode===m[0])+'">'+m[1]+'</button>').join('')+
+    '</div>'}
+function klsBottomNav(){const S=klsEnsure(),mode=S?S.mode:'fuerdich';
+  const live=typeof k2Open!=='undefined'&&k2Open;
+  const item=(arg,label,icon,on)=>'<button type="button" class="kls-navbtn'+(on?' on':'')+'" data-a="kls_nav" data-g="'+arg+'" aria-pressed="'+!!on+'" aria-label="'+label+'">'+
+    '<span aria-hidden="true">'+icon+'</span><small>'+label+'</small></button>';
+  return '<nav class="kls-nav" aria-label="Klick-Navigation">'+
+    item('feed','Feed','⌂',smTab==='feed'&&mode!=='reels'&&!live)+
+    item('reels','Reels','▶',smTab==='feed'&&mode==='reels'&&!live)+
+    '<button type="button" class="kls-navbtn kls-plus" data-a="kls_compose" aria-label="Posten, freiwillig"><span aria-hidden="true">+</span><small>Posten</small></button>'+
+    item('live','Live','●',!!live)+
+    item('profil','Profil','◎',smTab==='profil'&&!live)+
+    '</nav>'}
+function klsFeedBody(mode){
+  if(mode==='reels')return klsModeChips()+klsReelsDeck();
+  if(mode==='gefolgt'){
+    const people=klsFollowedPeople(),creators=klsFollowedCreators();
+    let h=klsModeChips()+klsStories();
+    if(!people.length&&!creators.length)
+      h+=card('Noch leer hier','<p class="note">Du folgst noch niemandem. Folge Freunden, Familie oder Creatorn — erst dann erscheinen ihre Posts, Stories und Reels hier.</p>');
+    else h+=klPeopleFeed()+klsCreatorFeed();
+    try{h+=klSuggest()}catch(e){}
+    return h}
+  return null /* Für dich: vorhandener Feed bleibt, nur ergänzt */}
+HOOK.on('view:app',(h,id)=>{if(id!=='klick'||!p||!p.sm)return undefined;
+  try{const S=klsEnsure();if(!S)return undefined;
+    const live=typeof k2Open!=='undefined'&&k2Open;
+    if(smTab==='feed'&&!live){
+      const body=klsFeedBody(S.mode);
+      if(body!=null){const i=h.indexOf('<div class="kl-feedhead">');
+        const head=i>=0?h.slice(0,i):h;
+        return '<div class="kls-wrap kls-mode-'+S.mode+'">'+head+body+klsBottomNav()+'</div>'}
+      /* Für dich: Chips vor den Feed-Kopf, Creator-Posts (nur gefolgte)
+         vor die Leute-Vorschläge ans Feed-Ende einhängen. */
+      let out=h;const i=out.indexOf('<div class="kl-feedhead">');
+      if(i>=0)out=out.slice(0,i)+klsModeChips()+out.slice(i);
+      const cf=klsCreatorFeed();
+      if(cf){const j=out.indexOf('<h3 class="sec">Deine Leute finden</h3>');
+        out=j>=0?out.slice(0,j)+cf+out.slice(j):out+cf}
+      return '<div class="kls-wrap kls-mode-fuerdich">'+out+klsBottomNav()+'</div>'}
+    if(smTab==='profil'&&!live){
+      const extras=klsProfileExtras();let out=h;
+      const i=out.indexOf('<div class="kl-gridhead">');
+      if(extras&&i>=0)out=out.slice(0,i)+extras+out.slice(i);
+      else if(extras)out=out+extras;
+      return '<div class="kls-wrap">'+out+klsBottomNav()+'</div>'}
+    return '<div class="kls-wrap">'+h+klsBottomNav()+'</div>';
+  }catch(e){errLog(e,'kls-view')}
+  return undefined},72,'klick-social');
+HOOK.on('act',(id,arg)=>{try{
+  if(id==='klshare'){klsShareSheet(arg);return 1} /* Teilen-Sheet statt nur Toast */
+  if(!String(id).startsWith('kls_'))return undefined;
+  const S=klsEnsure();if(!S)return 1;
+  switch(id){
+    case 'kls_mode':if(['fuerdich','gefolgt','reels'].includes(arg)){S.mode=arg;smTab='feed';save();render()}return 1;
+    case 'kls_nav':{
+      if(arg==='feed'){S.mode='fuerdich';smTab='feed';try{k2Open=false}catch(e){}save();render()}
+      else if(arg==='reels'){S.mode='reels';smTab='feed';try{k2Open=false}catch(e){}save();render()}
+      else if(arg==='profil'){smTab='profil';try{k2Open=false}catch(e){}render()}
+      else if(arg==='live'){smTab='profil';try{act('k2_open')}catch(e){render()}}
+      return 1}
+    case 'kls_compose':klsComposer();return 1;
+    case 'kls_story':{const r=klsStoryOpen(arg);if(!r.ok)toast(r.txt);return 1}
+    case 'kls_reel':{const r=klsReelOpen(arg);if(!r.ok)toast(r.txt);return 1}
+    case 'kls_comments':klsCommentsOpen(arg);return 1;
+    case 'kls_like':{const r=klsLike(arg);if(!r.ok)toast(r.txt);return 1}
+    case 'kls_creator':{const r=klsCreatorFollow(arg);toast(r.txt);return 1}
+    case 'kls_pin':{const r=klsPin(arg);toast(r.txt);return 1}
+    case 'kls_bio':klsBio(+arg);return 1;
+  }
+ }catch(e){errLog(e,'kls-act')}
+ return 1},20,'klick-social');
+HOOK.on('prerender',()=>{try{if(p)klsEnsure()}catch(e){errLog(e,'kls-ensure')}},72,'klick-social');
+HOOK.on('year',()=>{try{const S=klsEnsure();if(!S)return;
+  /* Stories laufen ab, Highlights bleiben. Kein Auto-Post zum Jahreswechsel. */
+  if(S.story&&S.story.a<p.age)S.story=null;
+  Object.keys(S.seen).forEach(k=>{if(S.seen[k]<p.age-1)delete S.seen[k]});
+ }catch(e){errLog(e,'kls-year')}},72,'klick-social');
+try{if(typeof window!=='undefined')window.__kls={ensure:klsEnsure,gate:klsGate,
+  clean:klsClean,initials:klsInitials2,stories:klsStories,storyList:klsStoryList,
+  storyCreate:klsStoryCreate,storyOpen:klsStoryOpen,storyHeart:klsStoryHeart,
+  commentsOpen:klsCommentsOpen,commentAdd:klsCommentAdd,ownComments:klsOwnComments,
+  share:klsShare,shareSheet:klsShareSheet,shareCount:klsShareCount,like:klsLike,
+  creatorFollow:klsCreatorFollow,creatorFeed:klsCreatorFeed,followedPeople:klsFollowedPeople,
+  followedCreators:klsFollowedCreators,reelList:klsReelList,reelsDeck:klsReelsDeck,
+  reelOpen:klsReelOpen,composer:klsComposer,profileExtras:klsProfileExtras,
+  modeChips:klsModeChips,bottomNav:klsBottomNav,pin:klsPin,bio:klsBio,actions:klsActions}}catch(e){errLog(e,'kls-export')}
+/* ================= Handy-Startseite selbst gestalten =================
+   Nur Erwachsenen-Smartphone (Stufe phone, hiHome aus
+   53_handy_interface.js wird umhüllt, nicht geändert): Seite 1 zeigt
+   die Apps, die der Spieler selbst gewählt hat, in seiner Reihenfolge
+   — wie Android/Apple. App-Laden (store, bestehender Appstore aus
+   32c_appstore.js) steht fest auf Seite 1 und kann nicht entfernt
+   werden, damit neue Apps immer erreichbar bleiben. Bearbeiten-Modus
+   per Knopf oder langem Druck auf ein Icon: Ziehen (Touch/Maus),
+   ‹ ›-Knöpfe als Fallback, Entfernen per −, Hinzufügen aus der Liste
+   aller sichtbaren Apps, Standard wiederherstellbar. Neue Apps
+   (frisch installiert oder altersbedingt neu sichtbar) erscheinen
+   automatisch auf der Startseite, solange Platz ist (max. 12 = 3
+   Reihen); ist sie voll, stehen sie mit „Neu“ in der Hinzufügen-Liste.
+   Dock (untere Leiste Familie/Chats/Stadt aus 41_vollbild.js), Seite 2
+   (Alle Apps/Ordner/Suche) und Seite 3 bleiben unverändert; Dock-Apps
+   stehen deshalb nicht doppelt im Raster. Spielzeugkiste, Schulranzen,
+   Kinderhandy, Zukunft und klassisches Design bleiben unberührt.
+   Save nur additiv: p.hs.start={apps:[…],known:[…]} neben p.hs.wall
+   (vfEnsure), alte Saves bekommen die bisherige feste Belegung plus
+   App-Laden. Kein neuer Spielwert, keine Aktion kostet etwas. */
+const HS_MAX=12;
+const HS_DOCK=['familie','chats','stadt']; /* stehen fest im Dock */
+const HS_PIN='store'; /* App-Laden: immer auf Seite 1 */
+const HS_DEFAULT=['inbox','bildung','jobs','liebe','klick','sport','bank','einst',
+  'store','post','leben','kalender'];
+const HS_FILL=['freizeit','shop','tagebuch','erfolge','news'];
+let hsEdit=false,hsDrag=null,hsPress=null,hsSkipClick=0;
+/* Alle Apps, die auf die Startseite dürfen: sichtbar (Alter/installiert),
+   ohne Dock-Apps und ohne Kinderwelt-Sparschwein. */
+function hsPool(){
+  if(!p||!p.alive)return[];
+  try{return Object.keys(APP).filter(id=>id!=='spar'&&!HS_DOCK.includes(id)&&visA(id))}
+  catch(e){errLog(e,'hs-pool');return[]}}
+function hsDefaultApps(pool){
+  const out=[];
+  const add=id=>{if(pool.includes(id)&&!out.includes(id)&&out.length<HS_MAX)out.push(id)};
+  HS_DEFAULT.forEach(add);
+  /* Frisch geladene/neue App sichtbar auf Seite 1, ersetzt letzten Standard-Platz */
+  pool.filter(id=>p&&p.appSeen&&p.appSeen[id]===0&&!out.includes(id)).forEach(id=>{if(out.length>=HS_MAX)out.pop();out.splice(Math.min(9,out.length),0,id)});
+  if(p&&p.homeApp)add(p.homeApp); /* bisheriger Neu-Slot bleibt erhalten */
+  HS_FILL.forEach(add);
+  pool.forEach(add);
+  return out}
+/* Zustand lesen/reparieren. Läuft bei jedem Zeichnen von Seite 1 und
+   fängt kaputte Saves ab (falsche Typen, Dopplungen, Riesen-Listen,
+   unbekannte/gelöschte Apps, Emoji-IDs). Gelöschte Laden-Apps fallen
+   raus und gelten beim Neu-Laden wieder als neu. */
+function hsEnsure(){
+  if(!p||!p.alive)return null;
+  const H=typeof vfEnsure==='function'?vfEnsure():(p.hs=p.hs&&typeof p.hs==='object'?p.hs:{});
+  if(!H)return null;
+  const pool=hsPool();
+  let S=H.start;
+  if(!S||typeof S!=='object'||Array.isArray(S)||!Array.isArray(S.apps)){
+    /* Alter Save / erstes Mal: bisherige Belegung + App-Laden, alles
+       Sichtbare gilt als bekannt (kein Neu-Schwall). */
+    S=H.start={apps:hsDefaultApps(pool),known:pool.slice()};
+    return S}
+  const clean=L=>{const out=[];(Array.isArray(L)?L:[]).slice(0,200).forEach(id=>{
+    if(typeof id==='string'&&pool.includes(id)&&!out.includes(id))out.push(id)});return out};
+  S.apps=clean(S.apps).slice(0,HS_MAX);
+  S.known=clean(S.known);
+  S.apps.forEach(id=>{if(!S.known.includes(id))S.known.push(id)});
+  /* Neue Apps erscheinen von selbst, solange Platz ist. */
+  pool.forEach(id=>{
+    if(S.known.includes(id))return;
+    S.known.push(id);
+    if(S.apps.length<HS_MAX&&!S.apps.includes(id))S.apps.push(id)});
+  /* App-Laden fest auf Seite 1 (Platz 9 wie im Standard). */
+  if(pool.includes(HS_PIN)&&!S.apps.includes(HS_PIN)){
+    if(S.apps.length>=HS_MAX)S.apps.pop();
+    S.apps.splice(Math.min(8,S.apps.length),0,HS_PIN)}
+  return S}
+function hsApps(){const S=hsEnsure();return S?S.apps.slice():[]}
+function hsSave(){try{save()}catch(e){errLog(e,'hs-save')}}
+function hsAdd(id){
+  const S=hsEnsure();if(!S)return false;
+  if(!hsPool().includes(id)){toast('Diese App ist gerade nicht verfügbar.');return false}
+  if(S.apps.includes(id))return true; /* Doppel-Tipp: nichts doppelt */
+  if(S.apps.length>=HS_MAX){toast('Startseite voll ('+HS_MAX+' Apps). Entferne erst eine App.');return false}
+  S.apps.push(id);
+  if(!S.known.includes(id))S.known.push(id);
+  hsSave();render();return true}
+function hsRemove(id){
+  const S=hsEnsure();if(!S)return false;
+  if(id===HS_PIN){toast('Der App-Laden bleibt auf der Startseite, damit du neue Apps laden kannst.');return false}
+  const i=S.apps.indexOf(id);if(i<0)return false;
+  S.apps.splice(i,1); /* known bleibt: kommt nicht von selbst zurück */
+  hsSave();render();return true}
+function hsMove(id,dir){
+  const S=hsEnsure();if(!S)return false;
+  const i=S.apps.indexOf(id),j=i+(dir<0?-1:1);
+  if(i<0||j<0||j>=S.apps.length)return false; /* Rand: still nichts tun */
+  const t=S.apps[i];S.apps[i]=S.apps[j];S.apps[j]=t;
+  hsSave();render();return true}
+/* Reihenfolge nach dem Ziehen übernehmen: nur vorhandene Apps, fehlende
+   behalten ihre alte relative Reihenfolge hinten. */
+function hsSetOrder(ids){
+  const S=hsEnsure();if(!S)return false;
+  const out=[];
+  (Array.isArray(ids)?ids:[]).forEach(id=>{
+    if(S.apps.includes(id)&&!out.includes(id))out.push(id)});
+  S.apps.forEach(id=>{if(!out.includes(id))out.push(id)});
+  S.apps=out.slice(0,HS_MAX);
+  hsSave();return true}
+function hsReset(){
+  const S=hsEnsure();if(!S)return false;
+  S.apps=hsDefaultApps(hsPool());
+  hsSave();render();return true}
+function hsTileEdit(id,i,n){
+  const name=esc(APP[id][1]);
+  return '<div class="hs-tile" data-hsid="'+id+'">'+
+    '<div class="hs-drag" aria-label="'+name+' ziehen zum Anordnen">'+uiIc(id)+
+    '<span class="hs-name">'+name+'</span></div>'+
+    '<div class="hs-ctl">'+
+    '<button data-a="hs_move" data-g="'+id+':-1" '+(i===0?'disabled ':'')+
+      'aria-label="'+name+' einen Platz nach vorn">‹</button>'+
+    (id===HS_PIN
+      ?'<span class="hs-pin" title="App-Laden bleibt auf der Startseite" aria-label="App-Laden bleibt auf der Startseite">🔒</span>'
+      :'<button class="hs-del" data-a="hs_remove" data-g="'+id+'" aria-label="'+name+' von der Startseite entfernen">−</button>')+
+    '<button data-a="hs_move" data-g="'+id+':1" '+(i===n-1?'disabled ':'')+
+      'aria-label="'+name+' einen Platz nach hinten">›</button>'+
+    '</div></div>'}
+function hsGridHtml(){
+  const S=hsEnsure();if(!S)return '';
+  const apps=S.apps;
+  if(!hsEdit){
+    return '<div class="apps hi-grid hs-grid" aria-label="Apps auf der Startseite, selbst gewählt">'+
+      apps.map(id=>hiAppBtn(id,'hs-app')).join('')+'</div>'+
+      '<div class="hs-bar"><button class="hs-editbtn" data-a="hs_edit">✎ Startseite bearbeiten</button>'+
+      '<span class="hs-hint">oder App lange drücken</span></div>'}
+  const pool=hsPool(),rest=pool.filter(id=>!apps.includes(id));
+  const full=apps.length>=HS_MAX;
+  const addList=rest.length
+    ?'<div class="hs-addlist">'+rest.map(id=>{
+        const nw=p.appSeen&&p.appSeen[id]===0;
+        return '<button class="hs-add" data-a="hs_add" data-g="'+id+'"'+(full?' disabled':'')+
+          ' aria-label="'+esc(APP[id][1])+' zur Startseite hinzufügen">'+uiIc(id,'sm')+
+          '<span>'+esc(APP[id][1])+(nw?' <b class="hs-new">Neu</b>':'')+'</span><b aria-hidden="true">＋</b></button>'}).join('')+'</div>'
+    :'<p class="hs-note">Alle Apps sind schon auf der Startseite.</p>';
+  return '<div class="hs-bar hs-bar-edit"><b>Startseite bearbeiten</b>'+
+    '<span class="hs-hint">Ziehen oder ‹ › tippen · − entfernt</span>'+
+    '<button class="hs-done" data-a="hs_done">Fertig</button></div>'+
+    '<div class="hs-grid hs-editgrid" aria-label="Startseite anordnen">'+
+    apps.map((id,i)=>hsTileEdit(id,i,apps.length)).join('')+'</div>'+
+    '<section class="hs-addwrap" aria-label="Apps zur Startseite hinzufügen">'+
+    '<h3>Apps hinzufügen <span>'+apps.length+' von '+HS_MAX+'</span></h3>'+
+    (full?'<p class="hs-note">Startseite voll. Entferne erst eine App mit −.</p>':'')+addList+
+    '<div class="hs-foot"><button class="hs-reset" data-a="hs_reset">Standard wiederherstellen</button>'+
+    '<span class="hs-note">Dock unten und App-Laden bleiben fest. Entfernte Apps findest du weiter auf Seite „Alle Apps“.</span></div>'+
+    '</section>'}
+/* Nur das Raster auf Seite 1 ersetzen; Uhr, Suche, Panel, Seiten 2/3
+   und Dock kommen unverändert aus hiHome. Findet sich das Raster
+   nicht (anderes Design), bleibt das Original stehen. */
+function hsPatch(h){
+  if(!p||!p.alive||typeof vfStage!=='function'||vfStage()!=='phone')return h;
+  if(typeof h!=='string'||!h.includes('hi-grid'))return h;
+  const grid=hsGridHtml();if(!grid)return h;
+  const out=h.replace(/<div class="apps hi-grid" aria-label="Apps auf dem Homescreen">[\s\S]*?<\/div>/,
+    ()=>grid);
+  if(out===h)return h;
+  return out.replace('hi-phone','hi-phone hs-phone'+(hsEdit?' hs-editing':''))}
+{const _hsHome=hiHome;hiHome=function(){
+  const h=_hsHome.apply(this,arguments);
+  try{return hsPatch(h)}catch(e){errLog(e,'hs-patch');return h}}}
+HOOK.on('act',(id,arg)=>{
+  if(id==='goto'||id==='appedit')hsEdit=false; /* Weggehen beendet Bearbeiten */
+  if(!id||id.indexOf('hs_')!==0)return undefined;
+  try{
+    if(!p||!p.alive||typeof vfStage!=='function'||vfStage()!=='phone')return 1;
+    if(id==='hs_edit'){hsEdit=true;render()}
+    else if(id==='hs_done'){hsEdit=false;hsSave();render()}
+    else if(id==='hs_add')hsAdd(arg);
+    else if(id==='hs_remove')hsRemove(arg);
+    else if(id==='hs_reset')hsReset();
+    else if(id==='hs_move'){const m=/^(.+):(-?1)$/.exec(String(arg||''));
+      if(m)hsMove(m[1],+m[2])}
+  }catch(e){errLog(e,'hs-act')}
+  return 1},25,'handy-startseite');
+/* Langer Druck auf ein Startseiten-Icon öffnet Bearbeiten (wie
+   Android/Apple). Capture + stopPropagation, damit das alte Ziehen
+   aus 32j_app_ziehen.js (O.order, Seite „Alle Apps“) hier nicht
+   dazwischenfunkt; dort bleibt es unverändert aktiv. Wischen zum
+   Seitenwechsel bricht den langen Druck ab. */
+function hsPressCancel(){if(hsPress){clearTimeout(hsPress.tm);hsPress=null}}
+try{if(document.addEventListener){
+  document.addEventListener('pointerdown',e=>{
+    try{
+      if(!p||!p.alive||tab!=='home'||e.button>0)return;
+      const t=e.target;if(!t||!t.closest)return;
+      if(hsEdit){
+        const tile=t.closest('.hs-tile');
+        if(!tile||t.closest('button'))return;
+        if(hsDrag)return; /* zweiter Finger: ignorieren */
+        hsDrag={el:tile,box:tile.parentNode,x:e.clientX,y:e.clientY,
+          id:e.pointerId,on:false,gh:null,dx:0,dy:0};
+        return}
+      const a=t.closest('.hs-grid .app');
+      if(!a||a.disabled)return;
+      e.stopPropagation();
+      if(hsPress){hsPressCancel();return} /* zweiter Finger bricht ab */
+      const d=hsPress={x:e.clientX,y:e.clientY,id:e.pointerId,tm:null};
+      d.tm=setTimeout(()=>{if(hsPress!==d)return;hsPress=null;
+        hsEdit=true;hsSkipClick=Date.now();
+        try{vib(25)}catch(x){}
+        render()},450);
+    }catch(err){errLog(err,'hs-press')}},true);
+  document.addEventListener('pointermove',e=>{
+    try{
+      if(hsPress&&e.pointerId===hsPress.id){
+        if(Math.hypot(e.clientX-hsPress.x,e.clientY-hsPress.y)>10)hsPressCancel();
+        return}
+      const d=hsDrag;if(!d||e.pointerId!==d.id)return;
+      if(!d.on){
+        if(Math.hypot(e.clientX-d.x,e.clientY-d.y)<=6)return;
+        d.on=true;
+        const r=d.el.getBoundingClientRect();
+        d.dx=d.x-r.left;d.dy=d.y-r.top;
+        const gh=d.gh=d.el.cloneNode(true);
+        gh.classList.add('hs-ghost');gh.removeAttribute('data-hsid');
+        gh.style.width=r.width+'px';
+        gh.style.left=(e.clientX-d.dx)+'px';gh.style.top=(e.clientY-d.dy)+'px';
+        document.body.appendChild(gh);
+        d.el.classList.add('hs-dragsrc');
+        document.body.classList.add('hs-dragging');
+        try{vib(15)}catch(x){}}
+      e.preventDefault();
+      d.gh.style.left=(e.clientX-d.dx)+'px';
+      d.gh.style.top=(e.clientY-d.dy)+'px';
+      const under=document.elementFromPoint(e.clientX,e.clientY);
+      const o=under&&under.closest?under.closest('.hs-tile'):null;
+      if(o&&o!==d.el&&o.parentNode===d.box){
+        const L=[...d.box.children],i=L.indexOf(d.el),j=L.indexOf(o);
+        d.box.insertBefore(d.el,j>i?o.nextSibling:o)}
+    }catch(err){errLog(err,'hs-drag')}}, {passive:false,capture:true});
+  const hsDragEnd=e=>{
+    try{
+      if(hsPress&&e.pointerId===hsPress.id)hsPressCancel();
+      const d=hsDrag;if(!d||e.pointerId!==d.id)return;
+      hsDrag=null;
+      if(!d.on)return;
+      if(d.gh&&d.gh.remove)d.gh.remove();
+      d.el.classList.remove('hs-dragsrc');
+      if(document.body)document.body.classList.remove('hs-dragging');
+      hsSkipClick=Date.now();
+      const ids=[...d.box.querySelectorAll('.hs-tile')].map(x=>x.dataset.hsid);
+      hsSetOrder(ids);render();
+    }catch(err){errLog(err,'hs-dragend')}};
+  document.addEventListener('pointerup',hsDragEnd,true);
+  document.addEventListener('pointercancel',hsDragEnd,true);
+  document.addEventListener('touchmove',e=>{
+    if(hsDrag&&hsDrag.on)e.preventDefault()},{passive:false});
+  /* Klick nach langem Druck/Ziehen nicht als App-Öffnen werten. */
+  document.addEventListener('click',e=>{
+    if(Date.now()-hsSkipClick<450&&e.target&&e.target.closest&&
+       e.target.closest('.hs-grid,.hs-editgrid,.hs-tile')){
+      e.stopPropagation();e.preventDefault()}},true);
+  document.addEventListener('contextmenu',e=>{
+    if(e.target&&e.target.closest&&e.target.closest('.hs-grid,.hs-editgrid'))
+      e.preventDefault()});
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&hsEdit){hsEdit=false;render()}});
+}}catch(e){errLog(e,'hs-gesture')}
+try{if(typeof window!=='undefined')window.__hsStart={
+  ensure:hsEnsure,apps:hsApps,add:hsAdd,remove:hsRemove,move:hsMove,
+  setOrder:hsSetOrder,reset:hsReset,grid:hsGridHtml,patch:hsPatch,
+  pool:hsPool,max:HS_MAX,edit:()=>hsEdit,
+  setEdit:v=>{hsEdit=!!v;render()}}}catch(e){errLog(e)}
+/* Gesamt-Block-Klammer: schließt hier (Ende von 71_handy_startseite.js).
+   Beim Einhängen die schließende Klammer am Ende von 69_dev_notizen.js
+   entfernen und '71_handy_startseite.js' ans Ende von JS_REIHENFOLGE
+   in build.py setzen (nach 70_…, falls vorhanden). */
+/* ================= Stadt-Namen, Rathaus & Jobs (v7.40-Scheibe) =================
+   Additiv, Zustand nur in p.rh. Bestehendes wird umhüllt, nicht ersetzt:
+   - Pins (16/32i/32x/49): Namensschilder zoomabhängig in 3 Stufen, Rathaus
+     wird vom Deko-Span zum klickbaren, immer findbaren Schild.
+   - Rathaus: heiraten (bestehendes 'propose'), Bürgermeister kandidieren
+     (bestehende po_cand/nk_po_ort-Wege), Protest anmelden mit Chain zu
+     Freunde/Familie/Klick/Zeitung, zu Protesten gehen.
+   - Bürgermeister/Stadtplanung (68): kompakte Auswahl, ☆ öffnet die volle
+     Karte erst auf Wunsch. Alle Jobs (61/43/33) geordnet mit ☆-Detail.
+   - Apps bekommen Akzentfarben (body[data-rhapp], CSS-Datei daneben).
+   Cheat und die 24 Orte (PLACES) bleiben unangetastet. */
+const RH_TIER1=['home','bank','boerse','klinik','makler','casino','park','jobcenter'];
+const RH_TIER2=['schule','uni','bschule','buero','mall','polizei','autohaus','fitness','club','reise'];
+const RH_MUST=['home','bank','jobcenter'];
+const RH_THEMES=['Bezahlbare Mieten','Sichere Radwege','Mehr Grün in der Stadt','Faire Löhne','Gute Busse & Bahnen'];
+const RH_JOBORT={zeitung:'Stadtpark & Viertel',baby:'Wohnviertel',cafe:'Einkaufszentrum',kellner:'Club Nachtfalter & Lokale',
+ kasse:'Einkaufszentrum',lager:'Hafen & Gewerbegebiet',paket:'Ganze Stadt',bus:'Bahnhof & Linien',friseur:'Geschäftsviertel',
+ koch:'Einkaufszentrum',buero:'Büropark',mecha:'Autohaus',pflege:'Klinikum',bankkfm:'Hansebank',polizei:'Polizei & Gericht',
+ pilot:'Flughafen (außerhalb)',lehrer:'Schule',architekt:'Büropark',info:'Büropark',jura:'Polizei & Gericht',
+ arzt:'Klinikum',influ:'Klick & Ganze Stadt',profi:'Stadion & Verein'};
+let rhOpen=false,rhMayorDetail=false,rhJobOpenId=null,rhJobFilter='alle';
+function rhEnsure(){if(!p)return null;if(!p.rh||typeof p.rh!=='object')p.rh={};
+ const S=p.rh;if(!Array.isArray(S.hist))S.hist=[];if(S.demoY==null)S.demoY=-99;
+ if(S.protest&&typeof S.protest!=='object')S.protest=null;
+ if(S.protest&&(!S.protest.steps||typeof S.protest.steps!=='object'))S.protest.steps={};
+ return S}
+function rhHist(t){const S=rhEnsure();if(S){S.hist.unshift({a:p.age,t:String(t).slice(0,140)});S.hist=S.hist.slice(0,12)}}
+function rhHead(t,x){try{srHeadline(t,x||'','stadt')}catch(e){try{news(t,'lokal',x||'')}catch(e2){}}}
+function rhMayor(){try{return gp8Mayor()}catch(e){return !!(p.pol&&p.pol.lvl===2&&p.job&&p.job.id==='pol')}}
+function rhMayorName(){try{return nkMayorName()}catch(e){return null}}
+function rhStar(open,actId,arg,label){return '<button class="btn sm g rh-star" data-a="'+actId+'"'+
+ (arg!=null?' data-g="'+esc(arg)+'"':'')+' aria-expanded="'+(!!open)+'" aria-label="'+esc(label||'Nähere Informationen')+
+ '" title="Nähere Informationen">'+(open?'★':'☆')+'</button>'}
+/* ---------- Bürgermeister: kompakt statt riesig, ☆ = Detail ---------- */
+function rhMayorStatus(){const S=rhEnsure();if(!S)return'';
+ if(p.age<18)return'Ab 18 geht es los: Ortsbeirat → Stadtrat → Bürgermeister/in.';
+ if(rhMayor()){const G=typeof gp8Ensure==='function'?gp8Ensure():null;
+  return'Du bist Bürgermeister/in · Bürger '+(p.pol?p.pol.pop:50)+' %'+(G?' · Stadtbudget '+eur(G.budget):'')}
+ const amt=rhMayorName();
+ if(p.pol&&p.pol.next)return'Wahl läuft: '+POLO[Math.min(POLO.length-1,p.pol.lvl+1)][0]+' — gewählt wird nächstes Jahr.';
+ if(p.pol&&p.pol.lvl>=2)return'Du bist '+POLO[p.pol.lvl][0]+'. '+(amt?esc(amt)+' ist Bürgermeister/in.':'');
+ if(p.pol&&p.pol.lvl===1)return'Du bist Stadtrat. Bürgermeister-Kandidatur ab 25 Jahren'+(amt?' gegen '+esc(amt):'')+'.';
+ if(p.pol){const ort=typeof nkPo==='function'&&nkPo()&&nkPo().ort;
+  return ort?'Du sitzt im Ortsbeirat — Stadtrat geht schon ab 18.':'Partei-Mitglied. Erster Schritt: Ortsbeirat (ab 18).'}
+ return'Weg ins Rathaus: Partei → Ortsbeirat → Stadtrat → Bürgermeister/in.'+(amt?' Aktuell im Amt: '+esc(amt)+'.':'')}
+function rhCompactMayor(){if(!p||p.age<16)return'';
+ return '<section class="card rh-mayor"><div class="row" style="border:0;padding:0"><div class="t">'+
+  '<b>🏛️ Bürgermeister/in &amp; Stadtplanung</b><small>'+rhMayorStatus()+'</small></div>'+
+  rhStar(rhMayorDetail,'rh_star_mayor',null,'Bürgermeister und Stadtplanung: nähere Informationen')+'</div>'+
+  (rhMayorDetail?'<p class="note">☆ zeigt alles: Gesetze, Bauen, Straßen und dein Stadtbudget. '+
+   'Ohne ☆ bleibt es bei dieser einen Zeile.</p>':'')+'</section>'}
+function rhCand(){if(!p||p.prison)return{ok:false,txt:'Im Gefängnis geht das nicht.'};
+ if(p.age<18)return{ok:false,txt:'Ämter gibt es ab 18 Jahren.'};
+ if(rhMayor())return{ok:false,txt:'Du bist schon Bürgermeister/in.'};
+ if(!p.pol){karTab='politik';tab='wege';render();
+  return{ok:true,txt:'Erst einer Partei beitreten — du bist jetzt in der Karriere-App, Reiter Politik.'}}
+ if(p.pol.next)return{ok:false,txt:'Die Wahl läuft schon. Mach Wahlkampf statt neu zu kandidieren.'};
+ if(p.pol.lvl===0){const ort=typeof nkPo==='function'&&nkPo()&&nkPo().ort;
+  if(ort||p.age>=21){act('po_cand');return{ok:true,txt:'Kandidatur für den Stadtrat läuft.'}}
+  act('nk_po_ort');return{ok:true,txt:'Kandidatur für den Ortsbeirat läuft.'}}
+ if(p.pol.lvl===1){if(p.age<25)return{ok:false,txt:'Bürgermeister-Kandidatur ab 25 Jahren — du bist '+p.age+'.'};
+  act('po_cand');return{ok:true,txt:'Du kandidierst als Bürgermeister/in! Gewählt wird nächstes Jahr.'}}
+ return{ok:false,txt:'Du bist schon weiter: '+POLO[p.pol.lvl][0]+'.'}}
+function rhCandBtn(){if(!p||p.age<18||rhMayor())return'';
+ const lock=!!p.prison;
+ if(!p.pol)return btn('rh_cand',null,'Weg ins Rathaus starten','o',lock);
+ if(p.pol.next)return'<span class="chip">Wahl läuft</span>';
+ if(p.pol.lvl===0){const ort=typeof nkPo==='function'&&nkPo()&&nkPo().ort;
+  return btn('rh_cand',null,ort||p.age>=21?'Für Stadtrat kandidieren':'Für Ortsbeirat kandidieren','o',lock)}
+ if(p.pol.lvl===1)return btn('rh_cand',null,'Als Bürgermeister/in kandidieren','o',lock||p.age<25);
+ return''}
+/* ---------- Heiraten im Rathaus (bestehender Antrag, kein Doppel-System) ---------- */
+function rhMarry(){if(!p.partner)return{ok:false,txt:'Erst brauchst du eine/n Partner/in.'};
+ if(p.partner.mar)return{ok:false,txt:'Ihr seid schon verheiratet.'};
+ if(p.age<18)return{ok:false,txt:'Heiraten geht ab 18 Jahren.'};
+ if(p.prison)return{ok:false,txt:'Im Gefängnis geht das nicht.'};
+ act('propose'); /* Kosten, Chance, Erfolg und Nachricht wie bisher */
+ if(p.partner&&p.partner.mar){rhHist('Im Rathaus geheiratet: '+p.partner.name);
+  rhHead('Hochzeit im Rathaus: '+p.first+' '+p.last+' & '+p.partner.name,'Ja-Wort unterm Rathausturm. Die ganze Stadt gratuliert.');save()}
+ return{ok:true,txt:p.partner&&p.partner.mar?'Verheiratet!':'Der Antrag ist raus.'}}
+/* ---------- Protest: anmelden, Leute sammeln, hingehen ---------- */
+function rhProtestStart(thema){const S=rhEnsure();if(!S)return{ok:false};
+ if(!RH_THEMES.includes(thema))return{ok:false,txt:'Unbekanntes Thema.'};
+ if(p.age<16)return{ok:false,txt:'Protest anmelden geht ab 16 Jahren.'};
+ if(p.prison)return{ok:false,txt:'Im Gefängnis geht das nicht.'};
+ if(S.protest)return{ok:false,txt:'Es läuft schon ein Protest: '+S.protest.thema+'. Erst den zu Ende bringen.'};
+ if(!useAct())return{ok:false,txt:'Keine Aktion mehr übrig.'};
+ S.protest={thema,y:p.age,leute:Math.round(20+(p.sk.charme||0)/2),steps:{}};
+ rhHist('Protest angemeldet: '+thema);log('Du meldest im Rathaus einen Protest an: '+thema+'.');
+ save();render();return{ok:true,txt:'Protest angemeldet: '+thema+'. Jetzt Leute sammeln — Freunde, Familie, Klick, Zeitung.'}}
+function rhProtestStep(kind){const S=rhEnsure(),P=S&&S.protest;
+ if(!P)return{ok:false,txt:'Kein Protest angemeldet.'};
+ if(P.steps[kind])return{ok:false,txt:'Das hast du für diesen Protest schon gemacht.'};
+ let txt='',plus=0;
+ if(kind==='freunde'){const cs=typeof contacts==='function'?contacts():[];
+  if(cs.some(c=>c.id==='freund'))msg('freund','Ich hab einen Protest angemeldet: '+P.thema+'. Kommst du mit zum Rathausplatz? ✊');
+  if(p.partner)msg('partner','Protest am Rathausplatz: '+P.thema+'. Bist du dabei? ✊');
+  try{bzRemember('freund','Du hast ihn/sie zu deinem Protest eingeladen: '+P.thema,2)}catch(e){}
+  plus=Math.round(15+((p.rel&&p.rel.freund)||0)/4);txt='Freunde eingeladen — Nachrichten sind raus.'}
+ else if(kind==='familie'){let wen=[];
+  if(!p.parentsGone){msg('mama','Mama, ich organisiere einen Protest: '+P.thema+'. Kommst du?');wen.push('Mama');
+   msg('papa','Papa, Protest am Rathausplatz: '+P.thema+'. Bist du dabei?');wen.push('Papa');
+   try{bzRel('mama',3)}catch(e){}}
+  else if((p.kids||[]).length&&p.age-p.kids[0].b>=14){msg('kid0','Protest am Rathausplatz: '+P.thema+'. Kommst du mit?');wen.push(p.kids[0].n)}
+  if(!wen.length)return{ok:false,txt:'Gerade ist keine Familie erreichbar.'};
+  plus=14;txt='Familie eingeladen: '+wen.join(' und ')+'.'}
+ else if(kind==='klick'){if(!p.sm)return{ok:false,txt:'Dafür brauchst du ein Klick-Konto (ab 13, in der Klick-App).'};
+  if(p.age<14)return{ok:false,txt:'Klick geht ab 14.'};
+  ensureSm();const likes=Math.round((p.sm.fol||0)*.06)+R(12,42),nf=Math.round(likes*.02);
+  p.sm.posts.unshift({ty:'reise',cap:'✊ Protest: '+P.thema+' — wir treffen uns am Rathausplatz. Kommt alle! #'+
+   P.thema.split(' ').slice(-1)[0].toLowerCase(),likes,nf,a:p.age,viral:false,id:R(1,1e9),
+   com:shuffle(FANS.slice()).slice(0,2).map(f=>[f,pick(COMS)])});
+  p.sm.posts=p.sm.posts.slice(0,15);p.sm.nposts++;p.sm.likes+=likes;p.sm.active=true;smGain(nf);
+  plus=Math.min(140,Math.round((p.sm.fol||0)/400)+12);
+  txt='Auf Klick gepostet: '+kfmt(likes)+' Likes, +'+kfmt(nf)+' Follower.'}
+ else if(kind==='zeitung'){rhHead('Protest angemeldet: '+P.thema,
+   p.first+' '+p.last+' ruft zum Protest am Rathausplatz auf. Das Rathaus beobachtet die Lage.');
+  plus=28;txt='Die Stadtzeitung berichtet — jetzt weiß es die ganze Stadt.'}
+ else return{ok:false,txt:'Unbekannter Schritt.'};
+ P.steps[kind]=1;P.leute+=plus;rhHist('Protest '+P.thema+': '+kind+' (+'+plus+' Leute)');
+ save();render();return{ok:true,txt:txt+' Jetzt ca. '+P.leute+' Leute.'}}
+function rhProtestGo(){const S=rhEnsure(),P=S&&S.protest;
+ if(!P)return{ok:false,txt:'Kein eigener Protest angemeldet.'};
+ if(p.prison)return{ok:false,txt:'Im Gefängnis geht das nicht.'};
+ if(!useAct())return{ok:false,txt:'Keine Aktion mehr übrig.'};
+ const leute=P.leute,thema=P.thema,win=ch(clamp(.32+leute/320,.1,.92));
+ S.protest=null;S.demoY=p.age;add('gl',win?8:4);addRuf(win?6:3);
+ if(p.pol)p.pol.pop=clamp((p.pol.pop||50)+(rhMayor()?(win?2:-4):(win?4:1)),0,100);
+ const txt=leute+' Leute am Rathausplatz für „'+thema+'“. '+(win?
+  'Das Rathaus lenkt ein: Es gibt einen runden Tisch und erste Zusagen. Dein Name steht in der Zeitung.':
+  'Friedlich, laut, aber das Rathaus bleibt stur. Trotzdem: Die Stadt hat dich gehört.');
+ rhHead((win?'Protest wirkt: ':'Protest am Rathausplatz: ')+thema,txt);
+ rhHist('Protest durchgeführt: '+thema+' ('+leute+' Leute)');log('Protest: '+txt);
+ save();render();return{ok:true,txt,leute,win}}
+function rhDemoTheme(){const r=rng((p.seed||7)*131+p.age*17);return RH_THEMES[Math.floor(r()*RH_THEMES.length)]}
+function rhDemoGo(){const S=rhEnsure();if(!S)return{ok:false};
+ if(p.age<14)return{ok:false,txt:'Zu Protesten gehen geht ab 14 Jahren.'};
+ if(p.prison)return{ok:false,txt:'Im Gefängnis geht das nicht.'};
+ if(S.protest)return{ok:false,txt:'Dein eigener Protest läuft — geh zu dem.'};
+ if(S.demoY===p.age)return{ok:false,txt:'Dieses Jahr warst du schon auf einem Protest.'};
+ if(!useAct())return{ok:false,txt:'Keine Aktion mehr übrig.'};
+ S.demoY=p.age;const thema=rhDemoTheme();add('gl',4);addRuf(2);
+ if(p.pol)p.pol.pop=clamp((p.pol.pop||50)+1,0,100);
+ let extra='';if(p.age>=6&&ch(.6)){msg('freund','War stark heute am Rathausplatz, oder? ✊');
+  extra=' Dein/e Freund/in war auch da.';try{bzRemember('freund','Gemeinsam auf dem Protest: '+thema,1)}catch(e){}}
+ const txt='Du gehst zum Protest „'+thema+'“ am Rathausplatz. Schilder, Reden, gute Leute.'+extra;
+ rhHist('Auf Protest gewesen: '+thema);log(txt);save();render();return{ok:true,txt,thema}}
+/* ---------- Rathaus-Karte ---------- */
+function rhCard(){const S=rhEnsure();if(!S||!p.alive)return'';
+ const lock=!!p.prison;let h='';
+ h+='<section class="card rh-card"><div class="listseg"><h2 class="h" style="margin:0">🏛️ Rathaus · '+
+  esc(cityName(p.seed))+'</h2><button class="xbtn" data-a="rh_close" aria-label="Rathaus schließen">×</button></div>'+
+  '<p class="note">'+rhMayorStatus()+'</p>';
+ /* Heiraten */
+ if(p.partner&&p.partner.mar)h+=row('💍 Verheiratet','mit '+esc(p.partner.name),' <span class="chip">✓</span>');
+ else if(p.partner)h+=row('💍 Im Rathaus heiraten','Antrag an '+esc(p.partner.name)+
+   ' · bei Ja kostet die Hochzeit 8.000 € · 1 Aktion',
+   btn('rh_marry',null,'Heiraten','o',lock||p.age<18||p.act<=0));
+ else h+=row('💍 Heiraten','Erst eine/n Partner/in finden, dann hier das Ja-Wort',
+   btn('goto','liebe','Liebe öffnen','g',lock));
+ /* Kandidieren */
+ const cb=rhCandBtn();
+ if(cb||rhMayor())h+=row('🗳️ Bürgermeister/in werden',
+   rhMayor()?'Du hast das Amt. Stadtplanung steht unten bei ☆.':'Kandidatur über den echten Weg: Partei, Ortsbeirat, Stadtrat.',cb);
+ h+='</section>';
+ h+=rhCompactMayor();
+ if(rhMayorDetail&&typeof gp8MayorCard==='function'&&p.age>=18)h+=gp8MayorCard();
+ /* Protest */
+ let ph='';
+ if(S.protest){const P=S.protest,st=P.steps;
+  ph+=row('✊ Dein Protest: '+esc(P.thema),'Angemeldet · ca. '+P.leute+' Leute · Chain: Freunde → Familie → Klick → Zeitung → hingehen',
+   '<span class="chip">'+Object.keys(st).length+'/4</span>');
+  ph+='<div class="btns rh-chain">'+
+   btn('rh_pstep','freunde',(st.freunde?'✓ ':'')+'Freunde einladen','o',!!st.freunde||lock)+
+   btn('rh_pstep','familie',(st.familie?'✓ ':'')+'Familie einladen','o',!!st.familie||lock)+
+   btn('rh_pstep','klick',(st.klick?'✓ ':'')+'Auf Klick posten','o',!!st.klick||lock||!p.sm)+
+   btn('rh_pstep','zeitung',(st.zeitung?'✓ ':'')+'Zeitung informieren','o',!!st.zeitung||lock)+'</div>';
+  ph+='<div class="btns">'+btn('rh_pgo',null,'✊ Zum Protest gehen (1 Aktion)','o',lock||p.act<=0)+'</div>'}
+ else{ph+='<p class="note">Protest anmelden (ab 16, 1 Aktion), dann Freunde, Familie, Klick und Zeitung in die Chain holen — mehr Leute, mehr Wirkung.</p>'+
+   '<div class="btns rh-themes">'+RH_THEMES.map(t=>btn('rh_pstart',t,t,'g',lock||p.age<16||p.act<=0)).join('')+'</div>'}
+ ph+=row('✊ Zu einem Protest gehen','Dieses Jahr: „'+rhDemoTheme()+'“ am Rathausplatz · 1 Aktion',
+   S.demoY===p.age?'<span class="chip">✓ dieses Jahr</span>':
+   btn('rh_demo',null,'Hingehen','o',lock||p.age<14||p.act<=0||!!S.protest));
+ if(S.hist.length)ph+='<p class="note">Zuletzt: '+S.hist.slice(0,3).map(x=>esc(x.t)).join(' · ')+'</p>';
+ h+=card('✊ Proteste',ph);
+ return h}
+function rhOpenRathaus(){rhOpen=true;tab='stadt';sel=null;
+ if(typeof cityMode!=='undefined'&&cityMode==='list'&&typeof G!=='undefined'&&G)cityMode='3d';
+ render();
+ try{if(typeof G!=='undefined'&&G&&G.L){const c=G.L.cells.find(x=>x.sd==='rathaus');
+  if(c){G.goal=new THREE.Vector3(c.x,0,c.z);G.distGoal=58;G.elGoal=.68}}}catch(e){errLog(e,'rh-fly')}
+ return{ok:true,txt:'Rathaus'}}
+/* ---------- Jobs: geordnet, ☆-Detail für jeden Job ---------- */
+function rhJobCat(j){if(j.part)return'Teilzeit & Einstieg';if(j.deg)return'Studium & Spitze';
+ if(j.id==='influ'||j.id==='profi')return'Spezial';if(j.aus)return'Ausbildung & Fachkräfte';return'Einstieg & Alltag'}
+function rhJobReq(j){const L=['ab '+j.min+' Jahren'+(j.max?' bis '+j.max:'')];
+ if(j.edu)L.push(j.edu===2?'Abitur':'Schulabschluss');if(j.aus)L.push('Ausbildung');
+ if(j.deg)L.push('Studium '+j.deg);if(j.fol)L.push(kfmt(j.fol)+' Follower auf Klick');
+ for(const k of['ge','in','au'])if(j[k])L.push(STAT[k]+' '+j[k]+' %');
+ if(!j.part)L.push('nicht neben Schule/Studium/Ausbildung');return L}
+function rhJobDetail(j){const why=canJob(j),cur=p.job&&p.job.id===j.id;
+ return '<div class="rh-detail" role="region" aria-label="Details: '+esc(j.t)+'">'+
+  row('Gehalt',j.id==='influ'?'Einkommen aus Klick, 1,5× Reichweite':eur(j.pay)+' pro Jahr'+(j.part?' (Teilzeit)':' (Vollzeit)'),' ')+
+  row('Arbeitsplatz',RH_JOBORT[j.id]||'Büropark',' ')+
+  row('Voraussetzungen',rhJobReq(j).join(' · '),why?'<span class="chip">'+esc(why)+'</span>':'<span class="chip">✓ möglich</span>')+
+  row('Aufstieg','Rang 1–4: '+RANKN.join(' → ')+' · gute Leistung bringt Beförderung mit +20 % Gehalt',' ')+
+  (cur?row('Dein Job','Du arbeitest hier · Rang '+(p.job.rank||1)+' von 4 · Leistung '+(p.job.perf==null?50:p.job.perf)+' %',' '):'')+
+  '<p class="note">Bewerbung kostet 1 Aktion und läuft über ein kurzes Gespräch. '+
+  (j.id==='arzt'||j.id==='pflege'?'Medizin-Bahn: Notfallnächte als großes Erlebnis.':
+   j.id==='influ'?'Influencer-Bahn: Touren, Sponsoren, Klick verbunden.':
+   j.id==='profi'?'Sport-Bahn: Derby-Tage, Fans, Zeitung.':
+   'Kollegen, Mentor und Arbeitsplatz-Ziel stehen oben in der Jobs-App.')+'</p></div>'}
+function rhJobRow(j){const why=canJob(j),cur=p.job&&p.job.id===j.id,open=rhJobOpenId===j.id;
+ let h='<div class="row rh-job'+(why?' rh-locked':'')+'"><div class="t"><b>'+esc(j.t)+(j.part?' (Teilzeit)':'')+
+  (cur?' · dein Job':'')+'</b><small>'+(j.id==='influ'?'Einkommen aus Klick':eur(j.pay)+' pro Jahr')+
+  ' · '+esc(RH_JOBORT[j.id]||'')+(why?' · '+esc(why):'')+'</small></div>'+
+  rhStar(open,'rh_job_info',j.id,'Details zu '+j.t)+
+  (cur?'<span class="chip">aktiv</span>':why?'<span class="chip">später</span>':
+   btn('apply',j.id,'Bewerben','o',p.act<=0||!!p.prison))+'</div>';
+ if(open)h+=rhJobDetail(j);return h}
+function rhJobsBoard(){const S=rhEnsure();if(!S)return'';
+ const F=[['alle','Alle'],['moeglich','Für mich möglich'],['teilzeit','Teilzeit'],
+  ['ausbildung','Ausbildung'],['studium','Studium'],['top','Top-Gehalt']];
+ let h='<section class="card rh-jobs"><h2 class="h">💼 Jobs — geordnet</h2>'+
+  '<p class="note">☆ bei jedem Job zeigt Gehalt, Arbeitsplatz, Voraussetzungen und Aufstieg. '+
+  'Handwerk, Sport, Politik und Musik laufen über die Karriere-App.</p>'+
+  '<div class="seg full rh-jobfilter" role="group" aria-label="Jobs filtern">'+
+  F.map(([k,l])=>'<button data-a="rh_job_filter" data-g="'+k+'" aria-pressed="'+(rhJobFilter===k)+'">'+l+'</button>').join('')+'</div>';
+ h+=rhCompactMayor();
+ if(rhMayorDetail&&typeof gp8MayorCard==='function'&&p.age>=18)h+=gp8MayorCard();
+ const all=JOBS.slice().sort((a,b)=>b.pay-a.pay);
+ const match=j=>rhJobFilter==='alle'?true:rhJobFilter==='moeglich'?!canJob(j):
+  rhJobFilter==='teilzeit'?!!j.part:rhJobFilter==='ausbildung'?!!j.aus:
+  rhJobFilter==='studium'?!!j.deg:rhJobFilter==='top'?j.pay>=55000:true;
+ if(rhJobFilter!=='alle'){const L=all.filter(match);
+  h+='<h3 class="rh-group">'+esc(F.find(x=>x[0]===rhJobFilter)[1])+' ('+L.length+')</h3>'+
+   (L.length?L.map(rhJobRow).join(''):'<p class="note">Keine Jobs in dieser Auswahl.</p>')}
+ else{const cats=['Teilzeit & Einstieg','Einstieg & Alltag','Ausbildung & Fachkräfte','Studium & Spitze','Spezial'];
+  cats.forEach(c=>{const L=all.filter(j=>rhJobCat(j)===c&&!canJob(j));
+   if(L.length)h+='<h3 class="rh-group">'+c+' — für dich möglich ('+L.length+')</h3>'+L.map(rhJobRow).join('')});
+  const locked=all.filter(j=>canJob(j)&&!(p.job&&p.job.id===j.id));
+  if(locked.length)h+='<details class="rh-lockedbox"><summary><b>Noch nicht möglich</b> <span class="chip">'+
+   locked.length+'</span> <small>☆ zeigt, was fehlt</small></summary>'+locked.map(rhJobRow).join('')+'</details>'}
+ h+='<div class="btns">'+btn('goto','wege','Karriere-App: Handwerk, Sport, Politik','g')+
+  btn('rh_open',null,'🏛️ Rathaus öffnen','g')+'</div></section>';
+ return h}
+function rhTransformJobs(h){try{
+  const mc=typeof gp8MayorCard==='function'&&p.age>=18?gp8MayorCard():'';
+  if(mc)h=h.split(mc).join(''); /* kompakt kommt im Board, ☆ öffnet sie dort */
+  let board=rhJobsBoard(),placed=false;
+  h=h.replace(/<section class="card fdj">[\s\S]*?<\/section>/,()=>{placed=true;return board});
+  h=h.replace(/<details class="card fold2[^"]*">[\s\S]*?<\/details>/g,'');
+  if(!placed)h+=board;
+ }catch(e){errLog(e,'rh-jobs')}return h}
+function rhTransformWege(h){try{
+  const nc=typeof nkPolCard==='function'?nkPolCard():'';
+  if(nc&&h.includes(nc)){const det=rhMayorDetail?
+    ((typeof gp8MayorCard==='function'&&p.age>=18?gp8MayorCard():'')+nc):'';
+   h=h.split(nc).join(rhCompactMayor()+det)}
+ }catch(e){errLog(e,'rh-wege')}return h}
+/* ---------- Stadt-Namen: Zoom-Stufen + Rathaus-Schild ---------- */
+function rhTierOf(b){const g=b.dataset.g;
+ if(b.classList.contains('rathaus')||RH_TIER1.includes(g))return 1;
+ if(b.classList.contains('plot'))return 3;
+ if(b.classList.contains('own')&&!b.dataset.rhown)return 1;
+ if(RH_TIER2.includes(g))return 2;return 3}
+{const _pb=pinsBuild;pinsBuild=function(){const r=_pb.apply(this,arguments);
+ try{const el=document.getElementById('pins');if(!el)return r;
+  el.querySelectorAll('.pinm.lm').forEach(b=>{if(b.classList.contains('rathaus'))return;
+   if((b.textContent||'').trim()!=='Rathaus')return;
+   const nb=document.createElement('button');
+   nb.className='pinm lm own rathaus rh-t1';nb.dataset.a='rh_open';nb.dataset.g='rathaus';
+   nb.dataset.ci=b.dataset.ci;nb.dataset.rhtier='1';nb.dataset.rhown='1';
+   nb.setAttribute('aria-label','Rathaus öffnen');
+   nb.innerHTML='<span class="plb">🏛 Rathaus</span>'+PINSVG;
+   if(b.parentNode)b.parentNode.replaceChild(nb,b)});
+  el.querySelectorAll('.pinm').forEach(b=>{if(b.classList.contains('dl'))return;
+   const t=rhTierOf(b);b.dataset.rhtier=String(t);b.classList.add('rh-t'+t);
+   if(t===1&&!b.classList.contains('own')){b.classList.add('own');b.dataset.rhown='1'}
+   if(RH_MUST.includes(b.dataset.g))b.dataset.rhmust='1'});
+ }catch(e){errLog(e,'rh-pins')}return r}}
+{const _pp=pinsProject;pinsProject=function(){
+ const dist=(typeof G!=='undefined'&&G)?G.dist:999;let fake=false;
+ /* Mittlerer Zoom: Platzierung wie nah rechnen (Kollisionsschutz des
+    Originals), danach Stufe 3 ausblenden. So kommen Stufe-2-Namen wie
+    Schule/Polizei früher, ohne dass alles übereinander liegt. */
+ if(typeof G!=='undefined'&&G&&dist>95&&dist<=155){G.dist=100;fake=true}
+ try{_pp.apply(this,arguments)}finally{if(fake)G.dist=dist}
+ try{const el=document.getElementById('pins');if(!el)return;
+  const w=el.clientWidth||412,hh=el.clientHeight||600;
+  el.querySelectorAll('.pinm').forEach(b=>{if(b.classList.contains('dl'))return;
+   const t=+(b.dataset.rhtier||3);
+   if(b.classList.contains('rathaus')){b.classList.remove('fh');
+    const m=/translate\(([-\d.]+)px,([-\d.]+)px\)/.exec(b.style.transform||'');
+    if(m&&+m[1]>-30&&+m[1]<w+30&&+m[2]>-10&&+m[2]<hh+50)b.style.display='';
+    if(dist>95)b.classList.remove('nolbl');return}
+   if(dist>155&&t>1)b.classList.add('nolbl');
+   else if(dist>95&&t>2)b.classList.add('nolbl');
+   if(dist>155&&b.dataset.rhmust&&!b.classList.contains('fh'))b.classList.remove('nolbl')});
+ }catch(e){errLog(e,'rh-pins-project')}}}
+/* ---------- Hooks: Ansicht, Aktionen, Render (Akzente), Jahr ---------- */
+HOOK.on('view:app',(h,id)=>{try{
+  if(id==='jobs')return rhTransformJobs(h);
+  if(id==='wege')return rhTransformWege(h);
+  if(id==='stadt'){const cardHtml=rhOpen?rhCard():
+    '<section class="card rh-mini"><div class="row" style="border:0;padding:0"><div class="t">'+
+    '<b>🏛️ Rathaus</b><small>Heiraten, kandidieren, Protest anmelden</small></div>'+
+    btn('rh_open',null,'Öffnen','o',!!p.prison)+'</div></section>';
+   const i=h.indexOf('</div>');return i>=0?h.slice(0,i+6)+cardHtml+h.slice(i+6):cardHtml+h}
+ }catch(e){errLog(e,'rh-view')}return undefined},47,'stadt-rathaus-jobs');
+HOOK.on('act',(id,arg)=>{if(!p||!String(id).startsWith('rh_'))return undefined;
+ try{let r=null;
+  if(id==='rh_open')r=rhOpenRathaus();
+  else if(id==='rh_close'){rhOpen=false;render();r={ok:true}}
+  else if(id==='rh_marry')r=rhMarry();
+  else if(id==='rh_cand')r=rhCand();
+  else if(id==='rh_star_mayor'){rhMayorDetail=!rhMayorDetail;render();r={ok:true}}
+  else if(id==='rh_job_info'){rhJobOpenId=rhJobOpenId===arg?null:arg;render();r={ok:true}}
+  else if(id==='rh_job_filter'){rhJobFilter=['alle','moeglich','teilzeit','ausbildung','studium','top'].includes(arg)?arg:'alle';render();r={ok:true}}
+  else if(id==='rh_pstart')r=rhProtestStart(arg);
+  else if(id==='rh_pstep')r=rhProtestStep(arg);
+  else if(id==='rh_pgo')r=rhProtestGo();
+  else if(id==='rh_demo')r=rhDemoGo();
+  else return undefined;
+  if(r&&r.txt&&(id==='rh_pgo'||id==='rh_demo'))
+   htmlDialog('<h2>✊ Protest</h2><p>'+esc(r.txt)+'</p>','Weiter');
+  else if(r&&r.txt&&id!=='rh_open')toast(r.txt);
+  return 1}catch(e){errLog(e,'rh-act');return 1}},24,'stadt-rathaus-jobs');
+HOOK.on('render',()=>{try{
+  if(document.body&&document.body.dataset)
+   document.body.dataset.rhapp=p&&p.alive?tab:'';
+  if(tab==='stadt'&&p&&p.alive){const f=document.getElementById('cflt');
+   if(f&&!f.querySelector('.rh-find')){const b=document.createElement('button');
+    b.className='rh-find';b.dataset.a='rh_open';b.textContent='🏛 Rathaus';
+    b.setAttribute('aria-label','Rathaus finden und öffnen');f.appendChild(b)}}
+ }catch(e){errLog(e,'rh-render')}},90,'stadt-rathaus-jobs');
+HOOK.on('year',()=>{try{const S=rhEnsure();if(!S)return;
+  if(S.protest&&p.age>S.protest.y+1){log('Dein Protest „'+S.protest.thema+'“ hat sich verlaufen — zu lange her.');
+   rhHist('Protest verlaufen: '+S.protest.thema);S.protest=null}
+ }catch(e){errLog(e,'rh-year')}},76,'stadt-rathaus-jobs');
+try{if(typeof window!=='undefined')window.__rathaus={ensure:rhEnsure,card:rhCard,
+ compactMayor:rhCompactMayor,mayorStatus:rhMayorStatus,cand:rhCand,marry:rhMarry,
+ protestStart:rhProtestStart,protestStep:rhProtestStep,protestGo:rhProtestGo,
+ demoGo:rhDemoGo,demoTheme:rhDemoTheme,jobsBoard:rhJobsBoard,jobDetail:rhJobDetail,
+ jobRow:rhJobRow,open:rhOpenRathaus,tier1:RH_TIER1,themes:RH_THEMES,
+ state:()=>({open:rhOpen,mayorDetail:rhMayorDetail,jobDetail:rhJobOpenId,filter:rhJobFilter}),
+ setMayorDetail:v=>{rhMayorDetail=!!v},setJobDetail:v=>{rhJobOpenId=v},
+ setFilter:v=>{rhJobFilter=v},setOpen:v=>{rhOpen=!!v}}}catch(e){errLog(e)}
+/* Gesamt-Block: schließende Klammer steht nach Integration am Ende des
+   letzten neuen Moduls (siehe Integrations-Hooks im Bericht). */
 }
 </script>
 <script>

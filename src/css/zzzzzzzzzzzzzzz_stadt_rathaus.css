@@ -1,0 +1,80 @@
+/* Stadt-Namen, Rathaus & Jobs + Akzentfarben pro App.
+   Akzent kommt aus body[data-rhapp] (Render-Hook in 72_…), Farben sind
+   dunkel genug für Text auf hellem Grund und als Balken auf dunklem. */
+body[data-rhapp]{--rh-acc:#2B59C3}
+body[data-rhapp="leben"]{--rh-acc:#B97A0A}
+body[data-rhapp="chats"]{--rh-acc:#1E8A54}
+body[data-rhapp="klick"]{--rh-acc:#D12E6B}
+body[data-rhapp="geschaefte"]{--rh-acc:#4B3FD1}
+body[data-rhapp="casino"]{--rh-acc:#9A7600}
+body[data-rhapp="news"]{--rh-acc:#C22F2F}
+body[data-rhapp="kalender"]{--rh-acc:#D14D2E}
+body[data-rhapp="stadt"]{--rh-acc:#1D6FA8}
+body[data-rhapp="jobs"]{--rh-acc:#4356C9}
+body[data-rhapp="wege"]{--rh-acc:#176B45}
+body[data-rhapp="bildung"]{--rh-acc:#2470B8}
+body[data-rhapp="liebe"]{--rh-acc:#D12E6B}
+body[data-rhapp="familie"]{--rh-acc:#1B8A6E}
+body[data-rhapp="freizeit"]{--rh-acc:#2B8A4A}
+body[data-rhapp="sport"]{--rh-acc:#1E8A46}
+body[data-rhapp="strasse"]{--rh-acc:#C23A2A}
+body[data-rhapp="bank"]{--rh-acc:#147A4E}
+body[data-rhapp="boerse"]{--rh-acc:#0E7566}
+body[data-rhapp="wohnen"]{--rh-acc:#C96A0A}
+body[data-rhapp="garage"]{--rh-acc:#5A6474}
+body[data-rhapp="shop"]{--rh-acc:#B02A7C}
+body[data-rhapp="tagebuch"]{--rh-acc:#A85A2A}
+body[data-rhapp="erfolge"]{--rh-acc:#6D4AC9}
+body[data-rhapp="post"]{--rh-acc:#9A7600}
+body[data-rhapp="jva"]{--rh-acc:#4A505C}
+body[data-rhapp="store"]{--rh-acc:#0E7FA8}
+body[data-rhapp="einst"]{--rh-acc:#5A6474}
+body[data-rhapp] .appbar{border-bottom:3px solid var(--rh-acc);padding-bottom:6px}
+body[data-rhapp] .appbar h2{color:var(--rh-acc)}
+body[data-rhapp] .card{border-top:3px solid var(--rh-acc)}
+body[data-rhapp] .card .h{color:var(--rh-acc)}
+body[data-rhapp] .seg button[aria-pressed="true"]{background:var(--rh-acc);color:#fff}
+body[data-rhapp] .actchip{border:2px solid var(--rh-acc)}
+/* Rathaus + Bürgermeister kompakt */
+.rh-card,.rh-mayor,.rh-jobs,.rh-mini{overflow-wrap:anywhere}
+.rh-mayor .row,.rh-mini .row{align-items:center;gap:10px}
+.rh-star{flex:none;min-width:44px;min-height:44px;font-size:20px;line-height:1;
+  border-radius:999px;color:#8A5A00}
+.rh-star[aria-expanded="true"]{background:#FFF3C4;border-color:#E0B04A;color:#6B4A00}
+.rh-chain .btn,.rh-themes .btn{flex:1 1 44%;min-height:44px;white-space:normal}
+.rh-card .btns .btn{min-height:44px}
+/* Jobs geordnet */
+.rh-jobfilter{overflow-x:auto;scrollbar-width:none}
+.rh-jobfilter button{flex:1 0 auto;min-height:44px;white-space:nowrap}
+.rh-group{margin:14px 0 4px;font-size:15px;color:var(--rh-acc,#4356C9)}
+.rh-job{align-items:center;gap:8px}
+.rh-job .t{min-width:0}
+.rh-job .btn{min-height:44px}
+.rh-locked{opacity:.78}
+.rh-detail{border:2px solid var(--rh-acc,#4356C9);border-radius:14px;
+  padding:4px 12px;margin:4px 0 10px;background:rgba(67,86,201,.06)}
+.rh-lockedbox{margin-top:12px}
+.rh-lockedbox summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer}
+/* Stadt-Namen: Stufen + Rathaus immer klar */
+.pinm.rh-t1 .plb{font-size:13px;padding:4px 10px}
+.pinm.rh-t2 .plb{font-size:12px}
+.pinm.rh-t3 .plb{font-size:11.5px;opacity:.94}
+.pinm.rh-t1:not(.rathaus):not(.home):not(.plot) .plb{background:rgba(255,251,242,.97);color:#2A2118}
+.pinm[data-g="bank"] .plb{background:#FFF3C4;color:#5C4300;border-color:#E0B04A}
+.pinm.rathaus{z-index:5;pointer-events:auto}
+.pinm.rathaus .plb{background:#7A2E1D;color:#FFF6E8;border:2px solid #FFD9A0;
+  font-size:13.5px;padding:5px 12px;box-shadow:0 6px 18px rgba(90,30,10,.45)}
+.pinm.rathaus .pinsv{width:32px;height:42px;left:-16px;top:-42px}
+.pinm.rathaus .pinsv path{fill:#B33A1F;stroke:#FFF6E8;stroke-width:1.8}
+.pinm.rathaus:focus-visible .plb{outline:3px solid #FFD166;outline-offset:2px}
+.cflt .rh-find{background:#7A2E1D!important;color:#FFF6E8!important;
+  border-color:#FFD9A0!important;font-weight:900}
+/* Große Schrift / schmal / Fold: Knöpfe stapeln statt quetschen */
+@media (max-width:380px){
+  .rh-chain .btn,.rh-themes .btn{flex-basis:100%}
+  .rh-job{flex-wrap:wrap}
+  .pinm.rh-t1 .plb{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .pinm.rathaus .plb{box-shadow:none}
+}

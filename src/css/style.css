@@ -455,7 +455,7 @@ svg.neu{color:#3FD0A4}
 .tn{display:flex;flex-direction:column;align-items:center;background:var(--soft);border-radius:14px;padding:8px 12px;text-align:center;min-width:120px}.tn b{display:block;font-weight:900}.tn small{display:block;color:var(--muted);font-weight:600;font-size:12px}
 .tn.me{background:var(--blue);color:#fff}.tn.me small{color:#DCE6FF}.tn.anc{opacity:.85}
 .tl{display:block;width:3px;height:16px;background:var(--line)}
-.trow{display:flex;gap:8px;justify-content:center}.trow.wrap{flex-wrap:wrap}
+.treerow{display:flex;gap:8px;justify-content:center}.treerow.wrap{flex-wrap:wrap}
 .opt.wl{width:100%;margin-top:6px}.opt b{display:block}.opt small{display:block;color:var(--muted);font-weight:600}
 .opt[aria-pressed=true]{border-color:var(--blue);background:var(--soft)}
 .zgn{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;text-align:center}
@@ -574,18 +574,6 @@ small{font-size:max(12.5px,1em*.8)}
 .tutic .i{width:34px;height:34px}.tut small{font-weight:900;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}.tut h2{margin:0}.tut p{margin:0;font-size:16px;line-height:1.5}
 .tdots{display:flex;gap:6px;margin-top:8px}.tdots i{width:8px;height:8px;border-radius:4px;background:var(--line)}.tdots i.on{width:22px;background:#FF7A3D}
 .tskip{border:0;background:none;color:var(--muted);font-weight:800;text-decoration:underline;min-height:40px}
-
-/* Geschäfte+ */
-.stars{display:inline-flex;align-items:center;gap:2px;margin-left:auto;flex:none}
-.stars i{width:13px;height:13px;background:var(--line);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-.stars i.on{background:#F2B33D}.stars i.half{background:linear-gradient(90deg,#F2B33D 50%,var(--line) 50%)}.stars b{margin-left:5px;font-size:13px;font-weight:900}
-.chain .fh,.comp .fh{align-items:center}
-.locs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.locs span{background:var(--soft);color:var(--blueText);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:800}
-.cpg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.cpg .btn{min-height:46px;font-size:14px;padding:0 8px}
-.cpdark{margin-top:12px;padding:10px 12px;border-radius:16px;background:linear-gradient(135deg,#1B1A22,#2A1F2A);color:#F3F0F7}.cpdark small{font-weight:800;color:#FFB3B3}
-.cpdark .btn.g{color:#F3F0F7;border-color:#4A3A48}
-.prod .listseg>div b{display:block;font-weight:900;font-size:16px}.prod .listseg>div small{color:var(--muted);font-weight:600}
-.newprod{display:flex;flex-direction:column;gap:8px}.newprod input{min-height:46px;border-radius:14px;border:2px solid var(--line);padding:0 12px;font:inherit;font-weight:700;background:var(--card);color:var(--ink)}
 
 /* Geschäfte+ */
 .stars{display:inline-flex;align-items:center;gap:2px;margin-left:auto;flex:none}
