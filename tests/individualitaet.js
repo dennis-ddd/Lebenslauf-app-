@@ -1,7 +1,7 @@
 // Individualität: Bauart, Namen, Südufer, Ansehen, Install
 const {T,ok,finish,adult,casinoCheat}=require('./lib/gp_harness');
 let p=adult(45);p.money=80000000;
-ok('Version 7.44',global.window.__indiv.ver==='7.44');
+ok('Version 7.44.1.1',global.window.__indiv.ver==='7.44.1');
 ok('Modul geladen',!!global.window.__indiv);
 ok('6 Bauarten',global.window.__indiv.stile.length===6);
 ok('5 Bauplätze',global.window.__indiv.plaetze.length===5);

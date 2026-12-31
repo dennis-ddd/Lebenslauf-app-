@@ -3325,8 +3325,11 @@ body[data-rhapp] .actchip{border:2px solid var(--rh-acc)}
 .pinm.rathaus .pinsv{width:calc(32px*var(--pinS));height:calc(42px*var(--pinS));left:calc(-16px*var(--pinS));top:calc(-42px*var(--pinS))}
 .pinm .ppl i{width:calc(26px*var(--pinS));height:calc(26px*var(--pinS))}
 @media (prefers-reduced-motion:reduce){.pinm{transition:none}}
-body{padding-top:env(safe-area-inset-top,0px)}
-#hd,.appbar{padding-top:max(0px,env(safe-area-inset-top,0px))}
+body{padding-top:0}
+.hi-phone .dayb{background:rgba(38,48,58,.82);margin:4px 14px 0;padding:5px 12px;border-radius:999px;color:#fff}
+.devnote-fab{width:28px;min-height:56px;font-size:17px;opacity:.78}
+.hs-citybtn{border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;background:#2b59c3;color:#fff;cursor:pointer;box-shadow:0 8px 18px rgba(43,89,195,.35)}
+@media (max-height:850px){.hs-phone .hi-clock{margin-top:8px}.hs-phone .hi-time{font-size:48px}.hi-grid{gap:10px 12px}.hi-grid .app .ic{width:54px;height:54px}}
 .v742-chars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .v742-chars button{border:1px solid var(--line,#ddd);border-radius:16px;padding:8px;background:var(--card,#fff);color:inherit;display:grid;justify-items:center;gap:2px;min-width:0}
 .v742-chars svg{max-width:100%;height:auto}
@@ -6941,6 +6944,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.44.1',t:'Overlay repariert: Stadt wieder erreichbar',neu:['Schwarzer Balken oben weg: die Safe-Area wurde doppelt gerechnet und schob das Dock mit der Stadt unten aus dem Bild','Zeitbalken 07:00–03:00 ist jetzt eine schmale Pille statt schwarzem Streifen, Stadt-Knopf steht fest auf der Startseite','Notiz-Tab am Rand schmaler, Startseite kompakter mit Browser-Leiste. Alte Spielstände laden wie bisher']},
 {v:'7.44',t:'Technik: sicherer Spielstand, schlanker Start',neu:['Spielstände haben jetzt eine klare Schema-Version mit Migration: alte Stände laden wie bisher, zu neue oder kaputte Dateien werden klar abgelehnt statt halb geladen','Ladereihenfolge steht in einer Manifest-Datei statt nur in Dateinamen, die App-Datei hat ein Größen-Budget und ist durch CSS-Kommentar-Diät kleiner','Stadt-Grafik räumt beim Wechsel sauber auf und stuft bei Ruckeln weiter automatisch herunter. Cheat und alle 24 Orte unverändert']},
 {v:'7.43',t:'Notizen: Diktat & Sprachnachrichten',neu:['Entwickler-Notizen können jetzt sprechen: 🎙 Diktat schreibt ins Notizfeld, ● Sprachnachricht nimmt bis 2 Minuten auf','Sprachnachrichten bleiben nur auf diesem Handy (offline abspielbar, löschen und per Teilen in den Chat schicken), getrennt vom Spielstand','Mikrofon verweigert oder Diktat ohne Netz: klare Meldung statt Absturz, Tippen geht immer. Alte Spielstände laden wie bisher']},
 {v:'7.42',t:'Avatar, Klick individuell, Hater-Karriere',neu:['Avatar winkt und jubelt leicht, Charakterauswahl und Kleidung wirken automatisch im passenden Moment — keine Jobkleidung an- und ausziehen','Klick startet im Feed, Karten kommen aus deinem Leben und wiederholen sich nicht ständig, alte Klick-verbunden-Karte ist weg','Hater-Karriere: miese Kommentare, Attacken und E-Mail-Fluten bis Anzeige und Gefahr im echten Leben, Knöpfe erst mit Grad','Funktionen werden nach Alter freigeschaltet, Tutorial-Infos kommen bei Ereignissen, Shop zeigt das neueste Handy klar','Stadt verschieben repariert, schwarzer Balken oben über Safe-Area geprüft. Alte Spielstände laden wie bisher']},
@@ -22390,7 +22394,8 @@ function hsGridHtml(){
   if(!hsEdit){
     return '<div class="apps hi-grid hs-grid" aria-label="Apps auf der Startseite, selbst gewählt">'+
       apps.map(id=>hiAppBtn(id,'hs-app')).join('')+'</div>'+
-      '<div class="hs-bar"><button class="hs-editbtn" data-a="hs_edit">✎ Startseite bearbeiten</button>'+
+      '<div class="hs-bar"><button class="hs-citybtn" data-a="goto" data-g="stadt" aria-label="In die Stadt">🏙 Stadt</button>'+
+      '<button class="hs-editbtn" data-a="hs_edit">✎ Startseite bearbeiten</button>'+
       '<span class="hs-hint">oder App lange drücken</span></div>'}
   const pool=hsPool(),rest=pool.filter(id=>!apps.includes(id));
   const full=apps.length>=HS_MAX;

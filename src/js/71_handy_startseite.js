@@ -127,7 +127,8 @@ function hsGridHtml(){
   if(!hsEdit){
     return '<div class="apps hi-grid hs-grid" aria-label="Apps auf der Startseite, selbst gewählt">'+
       apps.map(id=>hiAppBtn(id,'hs-app')).join('')+'</div>'+
-      '<div class="hs-bar"><button class="hs-editbtn" data-a="hs_edit">✎ Startseite bearbeiten</button>'+
+      '<div class="hs-bar"><button class="hs-citybtn" data-a="goto" data-g="stadt" aria-label="In die Stadt">🏙 Stadt</button>'+
+      '<button class="hs-editbtn" data-a="hs_edit">✎ Startseite bearbeiten</button>'+
       '<span class="hs-hint">oder App lange drücken</span></div>'}
   const pool=hsPool(),rest=pool.filter(id=>!apps.includes(id));
   const full=apps.length>=HS_MAX;

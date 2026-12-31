@@ -1,6 +1,11 @@
-/* v7.42 Paket, schwarzer Balken: Safe-Area statt abgeschnittener Leiste */
-body{padding-top:env(safe-area-inset-top,0px)}
-#hd,.appbar{padding-top:max(0px,env(safe-area-inset-top,0px))}
+/* v7.44.1 Overlay-Fix: Safe-Area NICHT doppelt. .vfstatus/.top rechnen
+   env(safe-area-inset-top) schon selbst ein; body-Padding schob #app
+   (100dvh) nach unten: schwarzer Balken oben, Dock/Stadt unten weg. */
+body{padding-top:0}
+.hi-phone .dayb{background:rgba(38,48,58,.82);margin:4px 14px 0;padding:5px 12px;border-radius:999px;color:#fff}
+.devnote-fab{width:28px;min-height:56px;font-size:17px;opacity:.78}
+.hs-citybtn{border:0;border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;background:#2b59c3;color:#fff;cursor:pointer;box-shadow:0 8px 18px rgba(43,89,195,.35)}
+@media (max-height:850px){.hs-phone .hi-clock{margin-top:8px}.hs-phone .hi-time{font-size:48px}.hi-grid{gap:10px 12px}.hi-grid .app .ic{width:54px;height:54px}}
 .v742-chars{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .v742-chars button{border:1px solid var(--line,#ddd);border-radius:16px;padding:8px;background:var(--card,#fff);color:inherit;display:grid;justify-items:center;gap:2px;min-width:0}
 .v742-chars svg{max-width:100%;height:auto}
