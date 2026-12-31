@@ -3,7 +3,7 @@
    als Datei sichern (einzeln oder alle) und mit Vorschau wiederherstellen.
 
    Speicher-Aufbau (localStorage):
-     KEY                    -> aktiver Spielstand wie bisher ({v:3,app,t,p});
+     KEY                    -> aktiver Spielstand wie bisher ({v:4,schemaVersion:4,app,t,p});
                                bleibt maßgeblich, damit alte Versionen und die
                                Rettung über KEY-bak unverändert funktionieren.
      KEY+'-slots'           -> Index {v:1,active:id,list:[{id,name,created,played}]}
@@ -115,10 +115,10 @@ function slNewLifeStart(){const idx=slIndex();
 function slExportData(id){const idx=slIndex();const meta=idx.list.find(s=>s.id===id);
   if(!meta)return null;if(id===idx.active&&p)save();
   const o=saveUnpack(slRaw(slKey(id)));if(!o)return null;
-  return{kind:'lebenslauf-spielstand',v:SAVEV,app:APPVER,t:Date.now(),
+  return{kind:'lebenslauf-spielstand',v:SAVEV,schemaVersion:SAVE_SCHEMA,app:APPVER,t:Date.now(),
     slot:{name:meta.name,created:meta.created,played:meta.played},p:o}}
 function slExportAllData(){if(p)save();const idx=slIndex();
-  return{kind:'lebenslauf-alle',v:SAVEV,app:APPVER,t:Date.now(),active:idx.active,
+  return{kind:'lebenslauf-alle',v:SAVEV,schemaVersion:SAVE_SCHEMA,app:APPVER,t:Date.now(),active:idx.active,
     slots:idx.list.map(m=>({name:m.name,created:m.created,played:m.played,p:saveUnpack(slRaw(slKey(m.id)))}))
       .filter(s=>s.p)}}
 function slDownload(data,fn){let txt;try{txt=JSON.stringify(data,null,1)}catch(e){errLog(e,'sl-export');toast('Export hat nicht geklappt.');return}
@@ -163,6 +163,7 @@ function slParseImport(text){if(typeof text!=='string'||!text.trim())return{ok:f
   if(text.length>SLMAXBYTES)return{ok:false,error:'Die Datei ist zu groß (über 2,5 MB). Das ist kein Spielstand aus diesem Spiel.'};
   let env=null;try{env=JSON.parse(text)}catch(e){return{ok:false,error:'Die Datei ist kein Spielstand (kein lesbares JSON).'}}
   if(!env||typeof env!=='object'||Array.isArray(env))return{ok:false,error:'Die Datei ist kein gültiger Spielstand.'};
+  if(saveSchemaOf(env,env.p)>SAVE_SCHEMA)return{ok:false,error:'Die Datei ist aus einer neueren App-Version (Schema '+saveSchemaOf(env,env.p)+'). Aktualisiere die App, dann geht der Import.'};
   const items=[];
   if(env.kind==='lebenslauf-alle'||Array.isArray(env.slots)){
     if(!Array.isArray(env.slots)||!env.slots.length)return{ok:false,error:'In der Datei ist kein Leben enthalten.'};
@@ -187,7 +188,7 @@ function slMergeAlbum(album){if(!album||typeof album!=='object'||typeof ALB==='u
    (einzeln: aktives Leben ersetzen; alle: alle Leben ersetzen). */
 function slApplyImport(parsed,mode,opts){opts=opts||{};
   if(!parsed||!parsed.ok||!parsed.items.length)return{ok:false,error:'Nichts zu importieren.'};
-  const pack=o=>JSON.stringify({v:SAVEV,app:APPVER,t:Date.now(),p:o});
+  const pack=o=>JSON.stringify(saveEnvelope(o));
   if(mode==='replace'&&!parsed.all){const idx=slIndex();const meta=idx.list.find(s=>s.id===idx.active);
     if(!meta){const r=slCreateSlot(parsed.items[0].name,pack(parsed.items[0].p),parsed.items[0].played);
       if(!r.ok)return r;return slSwitch(r.id,opts)}

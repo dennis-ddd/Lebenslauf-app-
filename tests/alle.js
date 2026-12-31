@@ -8,7 +8,7 @@
 const {spawn}=require('child_process'),fs=require('fs'),path=require('path'),os=require('os');
 // Vorab: Namenskollisionen. Bei einem Treffer laufen die Tests gar nicht erst los.
 {const K=require('./lib/kollision')();if(K.length){console.log('Namenskollisionen gefunden:\n'+K.map(x=>'  '+x).join('\n'));process.exit(1)}console.log('ok   Namenskollisionen: keine')}
-const dir=__dirname,alle=fs.readdirSync(dir).filter(f=>f.endsWith('.js')&&f!=='alle.js').sort();
+const dir=__dirname,alle=fs.readdirSync(dir).filter(f=>f.endsWith('.js')&&f!=='alle.js'&&f!=='schnell.js').sort();
 // Längste Tests zuerst starten, sonst hängt am Ende ein einzelner langer Test
 // (simulation.js braucht allein länger als alle anderen zusammen).
 const LANG=['simulation.js','immobilien.js','kindheit.js','kriminalitaet.js','politik.js','schicksal.js','geschaefte.js','zusammen_alter.js','fehlerprotokoll.js','leben.js','wiederkehr.js','zufallsklicks.js'];

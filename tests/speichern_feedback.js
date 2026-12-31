@@ -8,7 +8,7 @@ src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';global.T={save,load,saveUnpack,
 eval(src);let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};
 const frsh=a=>{T.newLife('Kim','Berger','w',a,false);T.applyCfg({act:6,clock:false,ev:'aus',big:false,wealth:'normal'});return T.p};
 // Neues Format mit Hülle
-frsh(30);T.save();const env=JSON.parse(store[T.KEY]);ok('Hülle mit Version',env.v===3&&env.p&&env.p.first==='Kim'&&typeof env.t==='number');
+frsh(30);T.save();const env=JSON.parse(store[T.KEY]);ok('Hülle mit Version',env.v===4&&env.schemaVersion===4&&env.p&&env.p.first==='Kim'&&typeof env.t==='number');
 ok('Laden',T.load()&&T.load().first==='Kim'&&T.load().age===30);
 // Altes Format (reines p) wird gelesen
 store[T.KEY]=JSON.stringify(T.p);ok('Altes Format',T.load()&&T.load().age===30);

@@ -55,7 +55,7 @@ let glOKCache=null,threeLoading=false,threeFailed=false;
 function glOK(){if(glOKCache!=null)return glOKCache;try{const c=document.createElement('canvas');glOKCache=!!(window.THREE&&(c.getContext('webgl')||c.getContext('experimental-webgl')))}catch(e){glOKCache=false}return glOKCache}
 function loadThree(){if(window.THREE||threeLoading||threeFailed||typeof document==='undefined'||!document.head||!document.head.appendChild)return;threeLoading=true;const s=document.createElement('script');s.src='vendor/three.min.js';s.onload=()=>{threeLoading=false;glOKCache=null;if(p&&tab==='stadt'){cityMode='3d';render()}};s.onerror=()=>{threeLoading=false;threeFailed=true;if(p&&tab==='stadt')render()};document.head.appendChild(s)}
 /* Grafikqualität: auto erkennt das Gerät und stuft bei Ruckeln herunter */
-const GQ={low:{pr:1,aa:false,sh:0,ao:0,far:320,fog:[130,290],cars:8,ped:0,det:0,fps:30},mid:{pr:1.35,aa:true,sh:1,ao:1,far:480,fog:[180,400],cars:14,ped:40,det:1,fps:60},high:{pr:2,aa:true,sh:1,ao:1,far:560,fog:[220,500],cars:18,ped:56,det:1,fps:60}};
+const GQ={low:{pr:1,aa:false,sh:0,ao:0,far:320,fog:[130,290],cars:8,ped:0,det:0,fps:30},mid:{pr:1.35,aa:true,sh:1,ao:1,far:480,fog:[180,400],cars:14,ped:40,det:1,fps:60},high:{pr:1.6,aa:true,sh:1,ao:1,far:560,fog:[220,500],cars:16,ped:44,det:1,fps:60}};
 function gfxQ(){const o=O.gfx||'auto';if(GQ[o])return o;if(GQ[O.gfxA])return O.gfxA;const N=typeof navigator!=='undefined'?navigator:{},S=typeof screen!=='undefined'?screen:{},m=N.deviceMemory||4,c=N.hardwareConcurrency||4,small=Math.min(S.width||800,S.height||800)<500;return (m<=2||c<=2)?'low':(m>=8&&c>=8&&!small)?'high':'mid'}
 function label(t,col){
   const c=document.createElement('canvas'),x=c.getContext('2d'),F='800 34px Nunito, system-ui, sans-serif';x.font=F;
@@ -71,8 +71,13 @@ function initThree(){
     bindPointers(r.domElement);G.ro=new ResizeObserver(sizeThree);return true}catch(e){G=null;return false}
 }
 /* Qualität geändert: Renderer neu anlegen */
-function cityReinit(){if(!G)return;G.run=false;try{G.ro.disconnect();cityDispose();G.r.dispose();G.r.forceContextLoss&&G.r.forceContextLoss();G.r.domElement.remove()}catch(e){errLog(e)}G=null;if(p&&tab==='stadt')render()}
-function cityDispose(){G.pickGeo=G.pickMat=null;(G.disp||[]).forEach(o=>{try{o.dispose()}catch(e){errLog(e)}});G.disp=[];if(G.scene)G.scene.clear&&G.scene.clear()}
+function cityReinit(){if(!G)return;G.run=false;try{G.ro&&G.ro.disconnect();cityDispose();G.r.dispose();G.r.forceContextLoss&&G.r.forceContextLoss();G.r.domElement.remove()}catch(e){errLog(e)}G=null;if(p&&tab==='stadt')render()}
+function cityDispose(){if(!G)return;const seen=new Set(),kill=o=>{if(!o||seen.has(o))return;seen.add(o);try{o.dispose&&o.dispose()}catch(e){errLog(e)}};
+  /* Szene vollständig durchlaufen: Geometrie, Material (auch Arrays) und Texturen,
+     nicht nur die keep()-Liste. Doppelte Ressourcen nur einmal freigeben. */
+  if(G.scene&&G.scene.traverse)G.scene.traverse(o=>{kill(o.geometry);const ms=Array.isArray(o.material)?o.material:[o.material];ms.forEach(m=>{if(!m)return;Object.values(m).forEach(v=>{if(v&&v.isTexture)kill(v)});kill(m)});if(o.isInstancedMesh)kill(o.instanceMatrix&&o.instanceMatrix.isBufferAttribute?null:o)});
+  (G.disp||[]).forEach(kill);G.disp=[];G.mats={};G.im={};G.pick=[];G.pm={};G.cars=[];G.peds=[];G.boats=[];G.ptr&&G.ptr.clear();G.down=null;G.pickGeo=G.pickMat=null;
+  if(G.scene){G.scene.clear&&G.scene.clear();G.scene=null}G.root=G.sky=G.stars=G.sun=G.hemi=G.water=G.pin=G.selR=G.tram=null}
 function mat(col){const k='c'+col;return G.mats[k]||(G.mats[k]=keep(new THREE.MeshLambertMaterial({color:col})))}
 function keep(o){G.disp.push(o);return o}
 /* Fassaden-Shader: Fenster, beleuchtete Fenster bei Nacht und dunklere Bodenzone (Umgebungsverdeckung) ohne Texturen */
@@ -309,4 +314,5 @@ function showCity(on){
   if(G.seed!==p.seed||G.key!==cityKey())buildScene();
   if(!G.run){G.run=true;G.lt=0;requestAnimationFrame(loop)}
 }
+window.addEventListener&&window.addEventListener('pagehide',()=>{if(G)G.run=false});
 document.addEventListener('visibilitychange',()=>{if(!G)return;if(document.hidden)G.run=false;else if(tab==='stadt'&&document.getElementById('city')&&document.getElementById('city').style.display==='block'&&!G.run){G.run=true;G.lt=0;requestAnimationFrame(loop)}});
