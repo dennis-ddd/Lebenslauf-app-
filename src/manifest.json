@@ -39,7 +39,8 @@
   "zzzzzzzzzzzzzzzzzzzzz_klick_design.css",
   "zz_zoom_fix.css",
   "zzzzzzzzzzzzzzzzzzzz_paket_v742.css",
-  "zzzzzzzzzzzzzzzzzzzzz_dev_sprache.css"
+  "zzzzzzzzzzzzzzzzzzzzz_dev_sprache.css",
+  "zz_stadt_v745.css"
  ],
  "js": [
   "00_basis.js",
@@ -179,6 +180,7 @@
   "73_klick_design.js",
   "74_zoom_fix.js",
   "75_paket_v742.js",
-  "76_dev_sprache.js"
+  "76_dev_sprache.js",
+  "77_stadt_karte_v745.js"
  ]
 }

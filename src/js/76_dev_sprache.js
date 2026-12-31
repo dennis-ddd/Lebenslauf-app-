@@ -194,5 +194,4 @@ try{if(typeof window!=='undefined')window.__devvoice={
   metaKey:DEVVOICE_META,section:devVoiceSection,listHtml:devVoiceListHtml,
   dictOk:()=>!!devVoiceDictCtor(),recOk:devVoiceRecOk,
   recording:()=>!!devVoiceRec,maxSek:DEVVOICE_MAXSEK}}catch(e){errLog(e)}
-/* Die schließende Klammer des Gesamt-Blocks. */
-}
+/* Gesamt-Block-Klammer steht am Ende von 77_stadt_karte_v745.js. */

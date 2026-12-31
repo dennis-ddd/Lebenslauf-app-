@@ -1,0 +1,16 @@
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};
+const js=fs.readFileSync(path.join(root,'src/js/77_stadt_karte_v745.js'),'utf8');
+const css=fs.readFileSync(path.join(root,'src/css/zz_stadt_v745.css'),'utf8');
+const man=JSON.parse(fs.readFileSync(path.join(root,'src/manifest.json'),'utf8'));
+ok('Manifest JS',man.js.includes('77_stadt_karte_v745.js'));ok('Manifest CSS',man.css.includes('zz_stadt_v745.css'));
+ok('LOD Stufen',/d>155\?1:d>95\?2:3/.test(js));ok('Kollision',/getBoundingClientRect/.test(js)&&/nolbl/.test(js));
+ok('Zonen',/Hafen & Goldküste/.test(js)&&/Altstadt/.test(js)&&/Villenviertel/.test(js)&&/Büropark/.test(js));
+ok('Bojen Stege',/Bojen/.test(js)&&/Stege/.test(js));ok('Instancing',/InstancedMesh/.test(js));
+ok('HUD Dock Safe',/stadt-dock/.test(js)&&/safe-area-inset-bottom/.test(css));
+ok('Controls',/Übersicht/.test(js)&&/Drehen/.test(js)&&/Zentrieren/.test(js));
+const upd=fs.readFileSync(path.join(root,'src/js/29_updates.js'),'utf8');
+ok('Version 7.45 oben',/CHANGES=\[\s*\{v:'7\.45'/.test(upd));
+const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ok('index v745',idx.includes('stadt-dock')&&idx.includes('7.45'));
+console.log('stadt_v745 errors',errs);process.exit(errs?1:0);
