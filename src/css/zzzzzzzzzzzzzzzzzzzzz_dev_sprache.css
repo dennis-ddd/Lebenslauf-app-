@@ -1,0 +1,10 @@
+/* Entwickler-Notizen Sprache: große Touch-Ziele, Aufnahme klar sichtbar. */
+.devvoice{margin-top:10px}
+.devvoice .btns{flex-wrap:wrap}
+.devvoice .btn{min-height:44px}
+.devvoice .btn[disabled]{opacity:.55}
+.devvoice-stop{background:#b3261e!important;color:#fff!important;border-color:#b3261e!important}
+.devvoice-status{min-height:1.4em;margin:8px 0 0;line-height:1.4;overflow-wrap:anywhere}
+.devvoice-item audio{width:100%;margin-top:8px;min-height:44px}
+.devvoice-item .devnote-meta{flex-wrap:wrap}
+.devvoice-item .devnote-meta .btn{min-height:40px}

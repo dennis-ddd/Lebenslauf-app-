@@ -108,4 +108,4 @@ if(typeof bindPointers==='function'){bindPointers=function(el){el.style.touchAct
  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('lostpointercapture',up);
  el.addEventListener('wheel',e=>{e.preventDefault();const base=G.distGoal!=null?G.distGoal:G.dist;G.distGoal=clamp(base*Math.exp(Math.sign(e.deltaY)*.12),14,205)},{passive:false})}}
 if(typeof window!=='undefined')window.__v742={ensure:v742Ensure,bonus:v742Bonus,outfits:V742_OUTFITS,hater:v742Hater,klick:V742_KLICK};
-}
+/* Gesamt-Block-Klammer steht am Ende von 76_dev_sprache.js. */

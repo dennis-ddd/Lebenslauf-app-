@@ -43,7 +43,7 @@ CSS_REIHENFOLGE = [
     'zzzz_ux.css', 'zzzz_vermaechtnis.css', 'zzzzz_handy.css',
     'zzzzz_vollbild.css', 'zzzzzz_klick2.css', 'zzzzzzz_karrieren.css',
     'zzzzzzzz_spielstaende.css', 'zzzzzzzzz_alter.css', 'zzzzzzzzz_stadt_lebendig.css',
-    'zzzzzzzzzz_marke.css', 'zzzzzzzzzzz_start.css', 'zzzzzzzzzzzz_stadt_design.css', 'zzzzzzzzzzzzz_leute_stadt.css', 'zzzzzzzzzzzzzz_start_tutorial.css', 'zzzzzzzzzzzzzzz_spotlight_tutorial.css', 'zzzzzzzzzzzzzz_handy_interface.css', 'zzzzzzzzzzzzz_app_design.css', 'zzzzzzzzzzzzzzzz_optimierung.css', 'zzzzzzzzzzzzzzzzz_dev_notizen.css', 'zzzzzzzzzzzzzzzz_klick_social.css', 'zzzzzzzzzzzzzzzz_handy_start.css', 'zzzzzzzzzzzzzzz_stadt_rathaus.css', 'zzzzzzzzzzzzzzzzzzzzz_klick_design.css', 'zz_zoom_fix.css', 'zzzzzzzzzzzzzzzzzzzz_paket_v742.css',
+    'zzzzzzzzzz_marke.css', 'zzzzzzzzzzz_start.css', 'zzzzzzzzzzzz_stadt_design.css', 'zzzzzzzzzzzzz_leute_stadt.css', 'zzzzzzzzzzzzzz_start_tutorial.css', 'zzzzzzzzzzzzzzz_spotlight_tutorial.css', 'zzzzzzzzzzzzzz_handy_interface.css', 'zzzzzzzzzzzzz_app_design.css', 'zzzzzzzzzzzzzzzz_optimierung.css', 'zzzzzzzzzzzzzzzzz_dev_notizen.css', 'zzzzzzzzzzzzzzzz_klick_social.css', 'zzzzzzzzzzzzzzzz_handy_start.css', 'zzzzzzzzzzzzzzz_stadt_rathaus.css', 'zzzzzzzzzzzzzzzzzzzzz_klick_design.css', 'zz_zoom_fix.css', 'zzzzzzzzzzzzzzzzzzzz_paket_v742.css', 'zzzzzzzzzzzzzzzzzzzzz_dev_sprache.css',
 ]
 
 # Feste Lade-Reihenfolge der Spielmodule. Spätere Module dürfen frühere
@@ -90,7 +90,7 @@ JS_REIHENFOLGE = [
     # von 62_… (vorher Ende von 55_optimierung.js).
     '56_gp1_handy_apps.js', '57_gp2_stadtfest.js', '58_gp3_leute_kalender.js',
     '59_gp4_stadt_zeitung.js', '60_gp5_sport_leute.js', '61_gp6_berufe.js',
-    '62_gp7_geld_vermaechtnis.js', '63_bauprojekte_lage.js', '64_punkte_6_5_4.js', '65_individualitaet.js', '66_bauplatz_tippen.js', '66b_stadtrand.js', '67_fassade_preise.js', '68_grosses_paket2.js', '69_dev_notizen.js', '70_klick_social.js', '71_handy_startseite.js', '72_stadt_rathaus_jobs.js', '73_klick_design.js', '74_zoom_fix.js', '75_paket_v742.js',
+    '62_gp7_geld_vermaechtnis.js', '63_bauprojekte_lage.js', '64_punkte_6_5_4.js', '65_individualitaet.js', '66_bauplatz_tippen.js', '66b_stadtrand.js', '67_fassade_preise.js', '68_grosses_paket2.js', '69_dev_notizen.js', '70_klick_social.js', '71_handy_startseite.js', '72_stadt_rathaus_jobs.js', '73_klick_design.js', '74_zoom_fix.js', '75_paket_v742.js', '76_dev_sprache.js',
 ]
 
 
