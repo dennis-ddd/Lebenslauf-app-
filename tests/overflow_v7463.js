@@ -1,4 +1,4 @@
-// v7.46.3: Overflow-Fix (fb/btn wrap) + Ladenname erste Frage beim Kauf,
+// v7.46.4: Overflow-Fix (fb/btn wrap) + Ladenname erste Frage beim Kauf,
 // spaeter aendern, grapheme-sicher (Emoji/Familie), Schild-Name in Ansicht.
 require('./lib/zufall').seed();
 global.setInterval=()=>({});global.clearInterval=()=>{};global.setTimeout=f=>{try{f()}catch(e){}return 0};global.clearTimeout=()=>{};global.console.warn=()=>{};

@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ff7aa8">
+<meta name="theme-color" content="#ff7aa8"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#ff7aa8"><meta name="color-scheme" content="light dark">
 <meta name="description" content="Eine Familiengeschichte über Generationen: Deine Leute vergessen nichts. Menschen mit Gedächtnis, eigene Stadtzeitung und Gegenstände, die mit deinem Alter wachsen – von der Spielzeugkiste bis zum Smartphone.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Lebenslauf">
 <title>Lebenslauf – Eine Familiengeschichte</title>
 <!-- Schriften + Three.js liegen lokal in vendor/ (kein CDN, offlinefaehig) -->
@@ -3405,6 +3405,12 @@ input,select,textarea{max-width:100%;box-sizing:border-box}
 .btn.sm{padding-left:10px;padding-right:10px}
 .row{flex-wrap:wrap}
 .row .btn{flex:1 1 110px}
+html,body{background:#fff5f7!important}
+body.stadt-map,body.vf-stage-phone{background:linear-gradient(180deg,#ffd7e6,#fff5f7 40%,#bdeaff)!important}
+body.stadt-map #app,body.vf-stage-phone #app{background:transparent!important}
+.vfnotch{display:none!important}
+body.stadt-map #city{margin-top:0!important;border-radius:0!important}
+body.vf-stage-phone .vfstatus{padding-top:max(10px,env(safe-area-inset-top))!important}
 </style>
 </head>
 <body>
@@ -7000,6 +7006,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.46.4',t:'Schwarzer Balken oben weg',neu:['Kein schwarzer Balken mehr über Stadt und Handy: Fake-Notch entfernt, Statuszone rosa statt schwarz, App startet als Standalone statt Fullscreen, Cache erneuert. Falls die installierte App die alte Farbe behält: einmal neu installieren.']},
 {v:'7.46.3',t:'Ladenname beim Kauf, Schrift bleibt im Bild',neu:['Erste Frage beim Ladenkauf: Wie soll dein Laden heißen? Name steht auf dem Schild an der Fassade, später jederzeit über ✎ Name ändern an der Ladenkarte änderbar','Schrift geht nicht mehr aus dem Bildschirm: Verkaufen, Platz auf Karte und Gehört dir passen jetzt nebeneinander oder untereinander, alle Apps auf Handy-Breite geprüft. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.2',t:'Klick: alte Karte weg, Handy-Zurück oben',neu:['Alte Sammel-Karte weg: Live, Umfrage, Gerücht, Skandal, Kollabo, Baustelle als einzelne Feed-Karten','Handy-Zurück oben fest sichtbar, kein schwarzer Balken oben. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.1',t:'Stadt-Blatt ohne Flackern',neu:['Swipe runter und hoch läuft bildschirm-synchron mit weichem Auslauf statt Flackern','Windpark-Pin öffnet ein eigenes Event mit Beteiligungs-Info statt leerer Geschäfte-App. Save, Cheat, 24 Orte unveraendert']},

@@ -1,0 +1,7 @@
+/* v7.46.4 schwarzer Balken oben wirklich weg: kein Fake-Notch, Safe-Area hell */
+html,body{background:#fff5f7!important}
+body.stadt-map,body.vf-stage-phone{background:linear-gradient(180deg,#ffd7e6,#fff5f7 40%,#bdeaff)!important}
+body.stadt-map #app,body.vf-stage-phone #app{background:transparent!important}
+.vfnotch{display:none!important}
+body.stadt-map #city{margin-top:0!important;border-radius:0!important}
+body.vf-stage-phone .vfstatus{padding-top:max(10px,env(safe-area-inset-top))!important}

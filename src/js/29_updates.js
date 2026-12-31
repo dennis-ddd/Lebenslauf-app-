@@ -1,6 +1,7 @@
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.46.4',t:'Schwarzer Balken oben weg',neu:['Kein schwarzer Balken mehr über Stadt und Handy: Fake-Notch entfernt, Statuszone rosa statt schwarz, App startet als Standalone statt Fullscreen, Cache erneuert. Falls die installierte App die alte Farbe behält: einmal neu installieren.']},
 {v:'7.46.3',t:'Ladenname beim Kauf, Schrift bleibt im Bild',neu:['Erste Frage beim Ladenkauf: Wie soll dein Laden heißen? Name steht auf dem Schild an der Fassade, später jederzeit über ✎ Name ändern an der Ladenkarte änderbar','Schrift geht nicht mehr aus dem Bildschirm: Verkaufen, Platz auf Karte und Gehört dir passen jetzt nebeneinander oder untereinander, alle Apps auf Handy-Breite geprüft. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.2',t:'Klick: alte Karte weg, Handy-Zurück oben',neu:['Alte Sammel-Karte weg: Live, Umfrage, Gerücht, Skandal, Kollabo, Baustelle als einzelne Feed-Karten','Handy-Zurück oben fest sichtbar, kein schwarzer Balken oben. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.1',t:'Stadt-Blatt ohne Flackern',neu:['Swipe runter und hoch läuft bildschirm-synchron mit weichem Auslauf statt Flackern','Windpark-Pin öffnet ein eigenes Event mit Beteiligungs-Info statt leerer Geschäfte-App. Save, Cheat, 24 Orte unveraendert']},
