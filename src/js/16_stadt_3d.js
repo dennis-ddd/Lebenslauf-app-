@@ -234,7 +234,7 @@ function buildScene(){
   if(G.q.sh)G.r.shadowMap.needsUpdate=true;
   highlight();pinsBuild();
 }
-function sizeThree(){if(!G)return;const cv=document.getElementById('cv');if(!cv)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;G.r.setSize(w,h);G.cam.aspect=w/h;G.cam.updateProjectionMatrix();G.ck=null}
+function sizeThree(){if(!G)return;const cv=document.getElementById('cv');if(!cv)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||(w===G._sw&&h===G._sh))return;G._sw=w;G._sh=h;G.r.setSize(w,h);G.cam.aspect=w/h;G.cam.updateProjectionMatrix();G.ck=null;/* setSize leert Puffer: sofort zeichnen, sonst Flackern. */if(G.run&&G.scene){updCam();G.r.render(G.scene,G.cam)}}
 function updCam(){const c=Math.cos(G.el);G.cam.position.set(G.tgt.x+Math.sin(G.yaw)*c*G.dist,Math.sin(G.el)*G.dist,G.tgt.z+Math.cos(G.yaw)*c*G.dist);G.cam.lookAt(G.tgt)}
 const SKYK=[[0x7FA8C9,0xF6C98F,0xFFD9A8,.92,.72],[0x4A3A7E,0xF79B63,0xFFAB6B,.58,.58],[0x070B24,0x2B2566,0x7A6FD0,.15,.5]];
 const _sc={a:null,b:null};
@@ -285,7 +285,7 @@ function loop(t){
   G.r.render(G.scene,G.cam);
   // Pins nur neu setzen, wenn sich die Kamera bewegt hat (spart DOM-Arbeit)
   const P=G.cam.position,ck=P.x.toFixed(2)+','+P.y.toFixed(2)+','+P.z.toFixed(2)+','+G.tgt.x.toFixed(2)+','+G.tgt.z.toFixed(2);
-  if(ck!==G.ck||t-(G.pt||0)>600){G.ck=ck;G.pt=t;cevProject();pinsProject()}
+  if(!document.body.classList.contains('sheet-anim')&&(ck!==G.ck||t-(G.pt||0)>600)){G.ck=ck;G.pt=t;cevProject();pinsProject()}
 }
 function bindPointers(el){
   el.style.touchAction='none';

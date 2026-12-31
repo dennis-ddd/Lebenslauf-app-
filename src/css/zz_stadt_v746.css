@@ -11,3 +11,4 @@ body.tb.placeopen.sheet-zu #view2{transform:translate(-50%,115%)!important}
 .randpin .ric{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 3px 10px rgba(0,0,0,.25);font-size:15px}
 .randpin{opacity:.92}
 @media(prefers-reduced-motion:reduce){body.stadt-map #view2,body.stadt-map .age{transition:none}}
+#modal{z-index:95}

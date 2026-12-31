@@ -3369,6 +3369,7 @@ body.tb.placeopen.sheet-zu #view2{transform:translate(-50%,115%)!important}
 .randpin .ric{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 3px 10px rgba(0,0,0,.25);font-size:15px}
 .randpin{opacity:.92}
 @media(prefers-reduced-motion:reduce){body.stadt-map #view2,body.stadt-map .age{transition:none}}
+#modal{z-index:95}
 </style>
 </head>
 <body>
@@ -5711,7 +5712,7 @@ function buildScene(){
   if(G.q.sh)G.r.shadowMap.needsUpdate=true;
   highlight();pinsBuild();
 }
-function sizeThree(){if(!G)return;const cv=document.getElementById('cv');if(!cv)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;G.r.setSize(w,h);G.cam.aspect=w/h;G.cam.updateProjectionMatrix();G.ck=null}
+function sizeThree(){if(!G)return;const cv=document.getElementById('cv');if(!cv)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||(w===G._sw&&h===G._sh))return;G._sw=w;G._sh=h;G.r.setSize(w,h);G.cam.aspect=w/h;G.cam.updateProjectionMatrix();G.ck=null;/* setSize leert Puffer: sofort zeichnen, sonst Flackern. */if(G.run&&G.scene){updCam();G.r.render(G.scene,G.cam)}}
 function updCam(){const c=Math.cos(G.el);G.cam.position.set(G.tgt.x+Math.sin(G.yaw)*c*G.dist,Math.sin(G.el)*G.dist,G.tgt.z+Math.cos(G.yaw)*c*G.dist);G.cam.lookAt(G.tgt)}
 const SKYK=[[0x7FA8C9,0xF6C98F,0xFFD9A8,.92,.72],[0x4A3A7E,0xF79B63,0xFFAB6B,.58,.58],[0x070B24,0x2B2566,0x7A6FD0,.15,.5]];
 const _sc={a:null,b:null};
@@ -5762,7 +5763,7 @@ function loop(t){
   G.r.render(G.scene,G.cam);
   // Pins nur neu setzen, wenn sich die Kamera bewegt hat (spart DOM-Arbeit)
   const P=G.cam.position,ck=P.x.toFixed(2)+','+P.y.toFixed(2)+','+P.z.toFixed(2)+','+G.tgt.x.toFixed(2)+','+G.tgt.z.toFixed(2);
-  if(ck!==G.ck||t-(G.pt||0)>600){G.ck=ck;G.pt=t;cevProject();pinsProject()}
+  if(!document.body.classList.contains('sheet-anim')&&(ck!==G.ck||t-(G.pt||0)>600)){G.ck=ck;G.pt=t;cevProject();pinsProject()}
 }
 function bindPointers(el){
   el.style.touchAction='none';
@@ -6964,6 +6965,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.46.1',t:'Stadt-Blatt ohne Flackern',neu:['Swipe runter und hoch läuft bildschirm-synchron mit weichem Auslauf statt Flackern','Windpark-Pin öffnet ein eigenes Event mit Beteiligungs-Info statt leerer Geschäfte-App. Save, Cheat, 24 Orte unveraendert']},
 {v:'7.46',t:'Stadt: Blatt einziehen, Außenrand',neu:['Obere Leiste in der Stadt-Karte entfernt, Karte nutzt die Höhe','Unteres Blatt mit Rathaus, Gerade in der Stadt und +1 Jahr per Swipe nach unten einziehen und wieder hochziehen','Außenrand weicher: Feldwege, Baumgruppen, Brückenabschlüsse, Horizont-Nebel und Rand-Pins Windpark, Raststätte, Anleger, Grundstück ohne Dauerlabel. 24 Orte, Save, Cheat unverändert']},
 {v:'7.45',t:'Stadt & Karte optimiert',neu:['Namen nach Zoom gestaffelt und ohne Überlappung: weit nur Wichtiges, nah alle Details','Zonen klarer: Hafen/Goldküste mit Bojen und Stegen, Altstadt-Markt, Villen, Büro/Neubau, Hügelrand mit Bäumen statt kahler Flächen','Handy-Knopf im eigenen Dock, Übersicht/Drehen/Zentrieren einheitlich, Props instanziert fürs Handy. Alle 24 Orte, Bauplatz, Rathaus, Cheat unverändert']},
 {v:'7.44.1',t:'Overlay repariert: Stadt wieder erreichbar',neu:['Schwarzer Balken oben weg: die Safe-Area wurde doppelt gerechnet und schob das Dock mit der Stadt unten aus dem Bild','Zeitbalken 07:00–03:00 ist jetzt eine schmale Pille statt schwarzem Streifen, Stadt-Knopf steht fest auf der Startseite','Notiz-Tab am Rand schmaler, Startseite kompakter mit Browser-Leiste. Alte Spielstände laden wie bisher']},
@@ -23587,19 +23589,29 @@ function stadtHud(){const cw=document.getElementById('city');if(!cw||tab!=='stad
 try{if(typeof window!=='undefined')window.__stadt745={lod:stadtLodStufe,erlaubt:stadtLabelErlaubt,zonen:STADT_ZONEN,props:()=>G?G._v745props||0:0}}catch(e){}
 /* Gesamt-Block schließt in 78. */
 /* v7.46 Stadt-Blatt + Außenrand */
-let sheetZu=false;
-const RAND=[['wind','🌬 Windpark',-86,-64,'goto','geschaefte'],['rast','🛣 Raststätte',88,-58,'goto','shop'],['anleger','⚓ Außen-Anleger',-72,84,'sel','hafen'],['grund','🌱 Rand-Grundstück',84,66,'sel','makler']];
+let sheetZu=false,sheetAnim=0;
+const RAND=[['wind','🌬 Windpark',-86,-64,'windpark',''],['rast','🛣 Raststätte',88,-58,'goto','shop'],['anleger','⚓ Außen-Anleger',-72,84,'sel','hafen'],['grund','🌱 Rand-Grundstück',84,66,'sel','makler']];
 function sheetSet(zu){zu=!!zu;const h=document.getElementById('sheet-handle');
  if(h){h.setAttribute('aria-expanded',String(!zu));
   h.querySelector('span').textContent=zu?'⌃ Stadt & Rathaus':'⌄ Mehr Karte'}
  if(sheetZu===zu)return;sheetZu=zu;document.body.classList.toggle('sheet-zu',zu);
- [document.getElementById('view2'),document.querySelector('.age')].forEach(el=>{if(!el)return;
-  const from=el.getBoundingClientRect().height,to=zu?0:(el._sheetH||from);if(!zu&&!el._sheetH)return;
-  if(zu)el._sheetH=from;el.style.display='flex';el.style.overflow='hidden';let t=0;
-  clearInterval(el._sheetT);el._sheetT=setInterval(()=>{t+=16;const k=Math.min(1,t/360);
-   el.style.maxHeight=(from+(to-from)*k)+'px';el.style.opacity=String(zu?1-k:k);
-   if(k>=1){clearInterval(el._sheetT);el.style.maxHeight=zu?'0px':'34dvh';
-    if(el.id!=='view2')el.style.maxHeight=zu?'0px':'140px'}},16)})}
+ const els=[document.getElementById('view2'),document.querySelector('.age')].filter(Boolean)
+  .map(el=>{const from=el.getBoundingClientRect().height;
+   if(zu&&from>2)el._sheetH=from;
+   return{el,from,to:zu?0:(el._sheetH||from)}});
+ /* rAF: synchron zum Bildaufbau, sonst Flackern. */
+ cancelAnimationFrame(sheetAnim);document.body.classList.add('sheet-anim');
+ els.forEach(({el})=>{el.style.display='flex';el.style.overflow='hidden'});
+ const D=matchMedia('(prefers-reduced-motion: reduce)').matches?0:340,t0=performance.now();
+ const step=t=>{const k=D?Math.min(1,Math.max(0,(t-t0)/D)):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  els.forEach(({el,from,to})=>{el.style.maxHeight=(from+(to-from)*e)+'px';
+   el.style.opacity=String(zu?1-e:e)});
+  if(k<1){sheetAnim=requestAnimationFrame(step);return}
+  sheetAnim=0;document.body.classList.remove('sheet-anim');
+  els.forEach(({el})=>{el.style.maxHeight=zu?'0px':(el.id==='view2'?'34dvh':'140px');
+   el.style.opacity=''});
+  if(typeof G!=='undefined'&&G)G.ck=null};
+ sheetAnim=requestAnimationFrame(step)}
 function sheetSwipe(el,istBlatt){if(!el||el._sw)return;el._sw=1;let y0=null,dy=0;
  el.addEventListener('pointerdown',e=>{if(istBlatt&&(el.scrollTop>2||e.target.closest('button,input,select,textarea,a')))return;
   y0=e.clientY;dy=0},{passive:true});
@@ -23656,6 +23668,32 @@ function randProps(){if(!G||!G.root||!G.L||G._v746)return;G._v746=1;
  G._v746props=total}
 {const _b=buildScene;buildScene=function(){const r=_b.apply(this,arguments);
  try{randProps()}catch(e){errLog(e,'rand')}return r}}
+/* Windpark-Event statt Geschaefte-Platzhalter. */
+function windpark(){if(!p)return;if(p.prison)return toast('Im Gefängnis geht das nicht.');
+ const fuehrung=p.windY===p.age,foto=p.windFotoY===p.age;
+ const fin=t=>{log('Windpark: '+t);save();render();dialog('🌬 Windpark',t,[['Weiter',null]])};
+ const opts=[['Führung ansehen'+(fuehrung?' (dieses Jahr erledigt)':''),()=>{
+   if(fuehrung||!spendTime(30))return;p.windY=p.age;add('in',2);add('gl',3);
+   fin('Oben auf der Anlage pfeift der Wind. Drei Rotoren liefern Strom für ganz Niederberg.')} ]];
+ if(p.sm)opts.push(['Foto für Klick'+(foto?' (dieses Jahr erledigt)':''),()=>{
+   if(foto||!spendTime(15))return;p.windFotoY=p.age;smGain(R(50,400));add('gl',2);
+   fin('Die Rotoren vor dem Abendhimmel kommen auf Klick gut an.')}]);
+ opts.push(['Beteiligung / Geschäft gründen',windBeteiligung]);
+ opts.push(['Nur schauen',null]);
+ dialog('🌬 Windpark','Drei Anlagen drehen sich über Niederberg und liefern Strom für die Stadt. Betreiber ist NordWind Energie.',opts)}
+
+function windBeteiligung(){const B=p.biz,co=B&&B.co,firm=B&&B.firm;
+ let t;
+ if(p.age<18)t='Ein eigenes Geschäft geht ab 18 Jahren, NordWind-Aktien ab 16. Führung und Foto gehen schon jetzt.';
+ else if(!co)t='Du besitzt noch kein Geschäft und direkt am Windpark gibt es keinen Anteil: Gründe in der Geschäfte-App ein Unternehmen ('+eur(CO_COST)+') und kaufe danach eine Firma wie die Solarfirma ('+eur(FI.solar.cost)+'), oder nimm NordWind-Aktien an der Börse.';
+ else if(!firm)t='Dein Unternehmen '+co.name+' steht. Für eine Beteiligung kaufst du eine Firma, zum Beispiel die Solarfirma ('+eur(FI.solar.cost)+'), oder NordWind-Aktien an der Börse.';
+ else t='Deine Firma '+firm.name+' läuft schon. Mehr geht über NordWind-Aktien oder eine weitere Firma.';
+ const opts=[];
+ if(p.age>=18)opts.push([co?'Geschäfte öffnen':'Geschäfte öffnen: Unternehmen gründen',()=>act('goto','geschaefte')]);
+ if(p.age>=16)opts.push(['NordWind an der Börse ansehen',()=>act('goto','boerse')]);
+ opts.push(['Zurück zum Windpark',windpark],['Schließen',null]);
+ dialog('🌬 Windpark-Beteiligung',t,opts)}
+{const _a=act;act=function(id,arg){if(id==='windpark'){windpark();return}return _a(id,arg)}}
 /* Rand-Pins: Label erst nah/Fokus */
 {const _pb=pinsBuild;pinsBuild=function(){const r=_pb.apply(this,arguments);
  try{const el=document.getElementById('pins');if(el&&!el.querySelector('.randpin'))

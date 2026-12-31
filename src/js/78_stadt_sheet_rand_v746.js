@@ -1,17 +1,27 @@
 /* v7.46 Stadt-Blatt + Außenrand */
-let sheetZu=false;
-const RAND=[['wind','🌬 Windpark',-86,-64,'goto','geschaefte'],['rast','🛣 Raststätte',88,-58,'goto','shop'],['anleger','⚓ Außen-Anleger',-72,84,'sel','hafen'],['grund','🌱 Rand-Grundstück',84,66,'sel','makler']];
+let sheetZu=false,sheetAnim=0;
+const RAND=[['wind','🌬 Windpark',-86,-64,'windpark',''],['rast','🛣 Raststätte',88,-58,'goto','shop'],['anleger','⚓ Außen-Anleger',-72,84,'sel','hafen'],['grund','🌱 Rand-Grundstück',84,66,'sel','makler']];
 function sheetSet(zu){zu=!!zu;const h=document.getElementById('sheet-handle');
  if(h){h.setAttribute('aria-expanded',String(!zu));
   h.querySelector('span').textContent=zu?'⌃ Stadt & Rathaus':'⌄ Mehr Karte'}
  if(sheetZu===zu)return;sheetZu=zu;document.body.classList.toggle('sheet-zu',zu);
- [document.getElementById('view2'),document.querySelector('.age')].forEach(el=>{if(!el)return;
-  const from=el.getBoundingClientRect().height,to=zu?0:(el._sheetH||from);if(!zu&&!el._sheetH)return;
-  if(zu)el._sheetH=from;el.style.display='flex';el.style.overflow='hidden';let t=0;
-  clearInterval(el._sheetT);el._sheetT=setInterval(()=>{t+=16;const k=Math.min(1,t/360);
-   el.style.maxHeight=(from+(to-from)*k)+'px';el.style.opacity=String(zu?1-k:k);
-   if(k>=1){clearInterval(el._sheetT);el.style.maxHeight=zu?'0px':'34dvh';
-    if(el.id!=='view2')el.style.maxHeight=zu?'0px':'140px'}},16)})}
+ const els=[document.getElementById('view2'),document.querySelector('.age')].filter(Boolean)
+  .map(el=>{const from=el.getBoundingClientRect().height;
+   if(zu&&from>2)el._sheetH=from;
+   return{el,from,to:zu?0:(el._sheetH||from)}});
+ /* rAF: synchron zum Bildaufbau, sonst Flackern. */
+ cancelAnimationFrame(sheetAnim);document.body.classList.add('sheet-anim');
+ els.forEach(({el})=>{el.style.display='flex';el.style.overflow='hidden'});
+ const D=matchMedia('(prefers-reduced-motion: reduce)').matches?0:340,t0=performance.now();
+ const step=t=>{const k=D?Math.min(1,Math.max(0,(t-t0)/D)):1,e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  els.forEach(({el,from,to})=>{el.style.maxHeight=(from+(to-from)*e)+'px';
+   el.style.opacity=String(zu?1-e:e)});
+  if(k<1){sheetAnim=requestAnimationFrame(step);return}
+  sheetAnim=0;document.body.classList.remove('sheet-anim');
+  els.forEach(({el})=>{el.style.maxHeight=zu?'0px':(el.id==='view2'?'34dvh':'140px');
+   el.style.opacity=''});
+  if(typeof G!=='undefined'&&G)G.ck=null};
+ sheetAnim=requestAnimationFrame(step)}
 function sheetSwipe(el,istBlatt){if(!el||el._sw)return;el._sw=1;let y0=null,dy=0;
  el.addEventListener('pointerdown',e=>{if(istBlatt&&(el.scrollTop>2||e.target.closest('button,input,select,textarea,a')))return;
   y0=e.clientY;dy=0},{passive:true});
@@ -68,6 +78,32 @@ function randProps(){if(!G||!G.root||!G.L||G._v746)return;G._v746=1;
  G._v746props=total}
 {const _b=buildScene;buildScene=function(){const r=_b.apply(this,arguments);
  try{randProps()}catch(e){errLog(e,'rand')}return r}}
+/* Windpark-Event statt Geschaefte-Platzhalter. */
+function windpark(){if(!p)return;if(p.prison)return toast('Im Gefängnis geht das nicht.');
+ const fuehrung=p.windY===p.age,foto=p.windFotoY===p.age;
+ const fin=t=>{log('Windpark: '+t);save();render();dialog('🌬 Windpark',t,[['Weiter',null]])};
+ const opts=[['Führung ansehen'+(fuehrung?' (dieses Jahr erledigt)':''),()=>{
+   if(fuehrung||!spendTime(30))return;p.windY=p.age;add('in',2);add('gl',3);
+   fin('Oben auf der Anlage pfeift der Wind. Drei Rotoren liefern Strom für ganz Niederberg.')} ]];
+ if(p.sm)opts.push(['Foto für Klick'+(foto?' (dieses Jahr erledigt)':''),()=>{
+   if(foto||!spendTime(15))return;p.windFotoY=p.age;smGain(R(50,400));add('gl',2);
+   fin('Die Rotoren vor dem Abendhimmel kommen auf Klick gut an.')}]);
+ opts.push(['Beteiligung / Geschäft gründen',windBeteiligung]);
+ opts.push(['Nur schauen',null]);
+ dialog('🌬 Windpark','Drei Anlagen drehen sich über Niederberg und liefern Strom für die Stadt. Betreiber ist NordWind Energie.',opts)}
+
+function windBeteiligung(){const B=p.biz,co=B&&B.co,firm=B&&B.firm;
+ let t;
+ if(p.age<18)t='Ein eigenes Geschäft geht ab 18 Jahren, NordWind-Aktien ab 16. Führung und Foto gehen schon jetzt.';
+ else if(!co)t='Du besitzt noch kein Geschäft und direkt am Windpark gibt es keinen Anteil: Gründe in der Geschäfte-App ein Unternehmen ('+eur(CO_COST)+') und kaufe danach eine Firma wie die Solarfirma ('+eur(FI.solar.cost)+'), oder nimm NordWind-Aktien an der Börse.';
+ else if(!firm)t='Dein Unternehmen '+co.name+' steht. Für eine Beteiligung kaufst du eine Firma, zum Beispiel die Solarfirma ('+eur(FI.solar.cost)+'), oder NordWind-Aktien an der Börse.';
+ else t='Deine Firma '+firm.name+' läuft schon. Mehr geht über NordWind-Aktien oder eine weitere Firma.';
+ const opts=[];
+ if(p.age>=18)opts.push([co?'Geschäfte öffnen':'Geschäfte öffnen: Unternehmen gründen',()=>act('goto','geschaefte')]);
+ if(p.age>=16)opts.push(['NordWind an der Börse ansehen',()=>act('goto','boerse')]);
+ opts.push(['Zurück zum Windpark',windpark],['Schließen',null]);
+ dialog('🌬 Windpark-Beteiligung',t,opts)}
+{const _a=act;act=function(id,arg){if(id==='windpark'){windpark();return}return _a(id,arg)}}
 /* Rand-Pins: Label erst nah/Fokus */
 {const _pb=pinsBuild;pinsBuild=function(){const r=_pb.apply(this,arguments);
  try{const el=document.getElementById('pins');if(el&&!el.querySelector('.randpin'))
