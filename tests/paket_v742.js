@@ -7,7 +7,7 @@ ok('keine Jobkleidung',/keine Jobkleidung/.test(src));
 ok('Avatar wave cheer',/v742-hand/.test(src)&&/v742wave/.test(css)&&/v742cheer/.test(css));
 ok('Hater Eskalation',/E-Mails fluten/.test(src)&&/Selbstjustiz/.test(src)&&/lvl>H\.lvl\+1/.test(src));
 ok('Klick Feed Start',/smTab='feed'/.test(src));
-ok('Klick verbunden entfernt',/Klick verbunden/.test(src)&&/replace/.test(src));
+ok('Klick Feed-Karten statt Sammel-Karte',/v7462ActionCards/.test(src)&&!/Klick verbunden/.test(src));
 ok('Wiederholung gesperrt',/S\.seen\.includes/.test(src));
 ok('Tutorial Ereignis',/V742_TUT/.test(src)&&/tutY/.test(src));
 ok('Freischalten',/Bald freigeschaltet/.test(src));

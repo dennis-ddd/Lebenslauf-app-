@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#16141C">
+<meta name="theme-color" content="#ff7aa8">
 <meta name="description" content="Eine Familiengeschichte über Generationen: Deine Leute vergessen nichts. Menschen mit Gedächtnis, eigene Stadtzeitung und Gegenstände, die mit deinem Alter wachsen – von der Spielzeugkiste bis zum Smartphone.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -3340,6 +3340,13 @@ body{padding-top:0}
 @keyframes v742cheer{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-18deg)}}
 @media (prefers-reduced-motion:reduce){.av2 .v742-hand{animation:none}}
 @media (max-width:380px){.v742-chars{grid-template-columns:repeat(2,1fr)}}
+html{background:#fff5f7}
+.appbar.klick-appbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:45}
+.appbar.klick-appbar .back{min-height:44px}
+.appbar.klick-appbar .back span{display:inline!important}
+.v7462-action{margin-bottom:12px}
+body.vf-stage-phone .phone.vf{background:linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%)}
+body.vf-stage-phone .vfstatus{background:linear-gradient(90deg,#ff7aa8,#ff9a5c 58%,#64c4ff);color:#fff;border-radius:0 0 24px 24px}
 .devvoice{margin-top:10px}
 .devvoice .btns{flex-wrap:wrap}
 .devvoice .btn{min-height:44px}
@@ -3370,6 +3377,34 @@ body.tb.placeopen.sheet-zu #view2{transform:translate(-50%,115%)!important}
 .randpin{opacity:.92}
 @media(prefers-reduced-motion:reduce){body.stadt-map #view2,body.stadt-map .age{transition:none}}
 #modal{z-index:95}
+html,body{overflow-x:clip;max-width:100%}
+.card,.row,.fb,.btns,.listseg,.fh,.burow,.svc,.lvl,.dem,.appbar,.top{max-width:100%}
+p,small,b,h1,h2,h3,.note,.t,.but,.ct{min-width:0;overflow-wrap:anywhere}
+.btn{white-space:normal;overflow-wrap:anywhere;line-height:1.2;height:auto;padding-top:8px;padding-bottom:8px;max-width:100%}
+.btn.sm{min-width:0}
+.btns{flex-wrap:wrap}
+.btns .btn{flex:1 1 140px}
+.fb{flex-wrap:wrap}
+.fb>b{flex:1 1 110px;overflow-wrap:anywhere}
+.fb .btn{flex:1 1 150px}
+.row .t{flex:1 1 auto;min-width:0}
+.row .btn{flex:0 1 auto}
+.me>div{min-width:0}
+.me b{overflow-wrap:anywhere}
+.sch{flex:1 1 72px}
+.sch b{font-size:13.5px;overflow-wrap:anywhere;line-height:1.15}
+.tag,.chip{white-space:normal;overflow-wrap:anywhere;text-align:center}
+.kv b,.bigv b,.bigv span,.bizsum b,.bignum,.top .m b{white-space:normal;overflow-wrap:anywhere}
+.burow .but{min-width:0}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+.dlg{max-width:calc(100vw - 24px);overflow-x:hidden}
+.appbar{flex-wrap:wrap}
+.fname-in{width:100%;font-size:17px;font-weight:800;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.fname-sign{margin:10px 0;padding:14px 10px;border-radius:14px;background:linear-gradient(135deg,#2B2140,#4B3FD1);color:#FFF6E8;text-align:center;font-weight:900;font-size:20px;overflow-wrap:anywhere;line-height:1.25}
+.fname-sign small{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:4px}
+.btn.sm{padding-left:10px;padding-right:10px}
+.row{flex-wrap:wrap}
+.row .btn{flex:1 1 110px}
 </style>
 </head>
 <body>
@@ -3864,7 +3899,7 @@ function bizRaw(){ensureBiz();const B=p.biz,minor=p.age<18,lock=!!p.prison;
   h+='<!--S:mk-->'+plusTop(lock)+'<!--S:fr-->';
   // Geschäfte
   h+='<h3 class="sec">Geschäfte</h3>'+FRONTS.map(F=>{const own=B.fronts.includes(F.id),lv=flvl(F.id),dm=(B.dem&&B.dem[F.id])||[1],dl=dm[dm.length-1];
-    return '<!--F:'+F.id+'--><section class="card front'+(own?' own':'')+'"><div class="fh"><span class="fic sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg></span><div><b>'+F.n+'</b><small>'+F.d+'</small></div></div>'+
+    return '<!--F:'+F.id+'--><section class="card front'+(own?' own':'')+'"><div class="fh"><span class="fic sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg></span><div><b>'+esc(typeof frontName==='function'?frontName(F.id):F.n)+'</b><small>'+esc(F.n)+' · '+F.d+'</small></div></div>'+
       '<div class="tags"><span class="tag g">+'+eur(F.profit*(1+.5*(lv-1)))+' im Jahr</span><span class="tag">wäscht '+eur(F.wash*(1+.4*(lv-1)))+'</span><span class="tag w">Razzia '+(p.staff&&p.staff.guard?F.raid/2:F.raid)+' %</span></div>'+
       (own?'<div class="dem"><div><small>NACHFRAGE</small><b class="'+(dl>=1?'up':'down')+'">'+(dl>=1.15?'hoch':dl>=.9?'normal':'schwach')+'</b></div>'+bars(dm)+'</div><div class="lvl"><span>Ausbau '+lv+'/3</span><div class="segs">'+[1,2,3].map(i=>'<i class="'+(i<=lv?'on':'')+'"></i>').join('')+'</div>'+(lv<3?btn('upfront',F.id,'Ausbauen · '+eur(F.cost*.5*lv),'o',p.money<F.cost*.5*lv||lock):'')+'</div>':'')+
       '<div class="fb"><b>'+(own?'Gehört dir':eur(F.cost))+'</b>'+(own?btn('sellfront',F.id,'Verkaufen · '+eur(F.cost*.7),'g',lock):btn('front',F.id,'Kaufen','o',p.money<F.cost||lock))+'</div></section><!--/F-->'}).join('');
@@ -6965,6 +7000,8 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.46.3',t:'Ladenname beim Kauf, Schrift bleibt im Bild',neu:['Erste Frage beim Ladenkauf: Wie soll dein Laden heißen? Name steht auf dem Schild an der Fassade, später jederzeit über ✎ Name ändern an der Ladenkarte änderbar','Schrift geht nicht mehr aus dem Bildschirm: Verkaufen, Platz auf Karte und Gehört dir passen jetzt nebeneinander oder untereinander, alle Apps auf Handy-Breite geprüft. Save, Cheat, 24 Orte unverändert']},
+{v:'7.46.2',t:'Klick: alte Karte weg, Handy-Zurück oben',neu:['Alte Sammel-Karte weg: Live, Umfrage, Gerücht, Skandal, Kollabo, Baustelle als einzelne Feed-Karten','Handy-Zurück oben fest sichtbar, kein schwarzer Balken oben. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.1',t:'Stadt-Blatt ohne Flackern',neu:['Swipe runter und hoch läuft bildschirm-synchron mit weichem Auslauf statt Flackern','Windpark-Pin öffnet ein eigenes Event mit Beteiligungs-Info statt leerer Geschäfte-App. Save, Cheat, 24 Orte unveraendert']},
 {v:'7.46',t:'Stadt: Blatt einziehen, Außenrand',neu:['Obere Leiste in der Stadt-Karte entfernt, Karte nutzt die Höhe','Unteres Blatt mit Rathaus, Gerade in der Stadt und +1 Jahr per Swipe nach unten einziehen und wieder hochziehen','Außenrand weicher: Feldwege, Baumgruppen, Brückenabschlüsse, Horizont-Nebel und Rand-Pins Windpark, Raststätte, Anleger, Grundstück ohne Dauerlabel. 24 Orte, Save, Cheat unverändert']},
 {v:'7.45',t:'Stadt & Karte optimiert',neu:['Namen nach Zoom gestaffelt und ohne Überlappung: weit nur Wichtiges, nah alle Details','Zonen klarer: Hafen/Goldküste mit Bojen und Stegen, Altstadt-Markt, Villen, Büro/Neubau, Hügelrand mit Bäumen statt kahler Flächen','Handy-Knopf im eigenen Dock, Übersicht/Drehen/Zentrieren einheitlich, Props instanziert fürs Handy. Alle 24 Orte, Bauplatz, Rathaus, Cheat unverändert']},
@@ -7237,7 +7274,7 @@ function plusTop(lock){const B=p.biz;ensurePlus();const m=mktOn();let h='';
   return h}
 function plusFronts(lock){const B=p.biz;ensurePlus();if(!B.fronts.length)return '';
   return '<h3 class="sec">Filialen und Ketten</h3>'+B.fronts.map(k=>{const F=FR[k],fil=B.fil[k]||0,fr=franchise(k),sell=Math.round(F.cost*(1+.3*(flvl(k)-1))*(1+.6*fil)*(.8+.1*bstars(k)));
-    return '<!--C:'+k+'--><section class="card chain"><div class="fh"><span class="fic sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg></span><div><b>'+F.n+(fil?' · Kette':'')+'</b><small>'+(1+fil)+' Standort(e)'+(fr?' · Franchise':'')+'</small></div>'+starHtml(bstars(k))+'</div>'+
+    return '<!--C:'+k+'--><section class="card chain"><div class="fh"><span class="fic sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg></span><div><b>'+esc(typeof frontName==='function'?frontName(k):F.n)+(fil?' · Kette':'')+'</b><small>'+(1+fil)+' Standort(e)'+(fr?' · Franchise':'')+'</small></div>'+starHtml(bstars(k))+'</div>'+
       '<div class="locs">'+Array.from({length:1+fil},(_,i)=>'<span>'+esc(i?cityName(p.seed+i*7919):cityName(p.seed))+'</span>').join('')+'</div>'+
       '<div class="kv"><div><small>Gewinn pro Jahr (geschätzt)</small><b class="up">'+eur(F.profit*(1+.5*(flvl(k)-1))*bizMul(k))+'</b></div><div><small>'+(fr?'Franchise-Gebühren':'Ab 5 Standorten')+'</small><b>'+(fr?eur(F.profit*.45*fr):'Franchise')+'</b></div></div>'+
       '<div class="btns">'+(fil<9?btn('fil',k,'Filiale eröffnen · '+eur(filCost(k)),'o',lock||p.money<filCost(k)):'<span class="chip">Maximal 10 Standorte</span>')+btn('frqual',k,B.qy[k]===p.age?'Qualität verbessert':'Qualität · '+eur(Math.round(F.profit*.5)),'',lock||B.qy[k]===p.age||p.money<F.profit*.5)+btn('frsell',k,'Alles verkaufen · '+eur(sell),'g',lock)+'</div></section><!--/C-->'}).join('')}
@@ -7562,7 +7599,7 @@ function viewBiz(){const raw=bizRaw(),B=p.biz,lock=!!p.prison;if(p.age<18||!B.co
   h+='<div class="seg full btabs">'+BTABS.map(([k,l])=>'<button data-a="biztab" data-g="'+k+'" aria-pressed="'+(bizTab===k)+'">'+l+'</button>').join('')+'</div>';
   if(bizTab==='uebersicht'){
     if(p.dirty>0||B.fronts.length)h+='<section class="card dirty slim"><div class="listseg"><div><div class="lbl">SCHWARZGELD</div><b class="bigd">'+eur(p.dirty)+'</b><small>Wäsche bis '+eur(washCap())+' pro Jahr</small></div><button class="ibtn" data-a="bizhelp" aria-label="So funktioniert Schwarzgeld">i</button></div></section>';
-    const rows=B.fronts.map(k=>['bizself',k,FR[k].ic,FR[k].n,(1+((B.fil||{})[k]||0))+' Standort(e)',Math.round(FR[k].profit*(1+.5*(flvl(k)-1))*bizMul(k)),bstars(k)]);
+    const rows=B.fronts.map(k=>['bizself',k,FR[k].ic,(typeof frontName==='function'?frontName(k):FR[k].n),(1+((B.fil||{})[k]||0))+' Standort(e)',Math.round(FR[k].profit*(1+.5*(flvl(k)-1))*bizMul(k)),bstars(k)]);
     if(B.firm)rows.push(['biztab','firma',FI[B.firm.t].ic,B.firm.name,FI[B.firm.t].n+(B.firm.ipo?' · an der Börse':''),B.firm.ipo?0:firmProfit(),null]);
     if(B.shop)rows.push(['biztab','shop',SHOPCAT[B.shop.cat][2],B.shop.name,'Onlineshop · '+(B.shop.prods||[]).length+' Produkte',shopProfit(),bstars('shop')]);
     if(B.bank)rows.push(['biztab','bank','<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',B.bank.name,(1+(B.bank.fil||0))+' Standort(e)',Math.round(B.bank.dep*.01*(1+.05*(B.bank.fil||0))),null]);
@@ -7572,7 +7609,7 @@ function viewBiz(){const raw=bizRaw(),B=p.biz,lock=!!p.prison;if(p.age<18||!B.co
     h+=mkt}
   if(bizTab==='laeden'){const own=B.fronts.slice();
     if(own.length){h+='<h3 class="sec">Deine Läden</h3>'+own.map(k=>{const F=FR[k];if(bizSelF===k)return '<div class="fsel">'+(fronts[k]||'')+(comps[k]||'')+(chains[k]||'')+'<button class="btn g" data-a="bizself" data-g="">Einklappen</button></div>';
-      return '<section class="card burows"><button class="burow" data-a="bizself" data-g="'+k+'"><span class="fic sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg></span><span class="but"><b>'+F.n+'</b><small>Ausbau '+flvl(k)+'/3 · '+(1+((B.fil||{})[k]||0))+' Standort(e)'+(compOf(k)?' · Konkurrenz!':'')+'</small>'+starHtml(bstars(k))+'</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></section>'}).join('')}
+      return '<section class="card burows"><button class="burow" data-a="bizself" data-g="'+k+'"><span class="fic sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg></span><span class="but"><b>'+esc(typeof frontName==='function'?frontName(k):F.n)+'</b><small>'+esc(F.n)+' · Ausbau '+flvl(k)+'/3 · '+(1+((B.fil||{})[k]||0))+' Standort(e)'+(compOf(k)?' · Konkurrenz!':'')+'</small>'+starHtml(bstars(k))+'</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></section>'}).join('')}
     const rest=FRONTS.filter(F=>!B.fronts.includes(F.id));
     if(rest.length){if(own.length)h+='<button class="btn g newl" data-a="bizbuy">'+(bizBuy?'Angebote ausblenden':'Neuen Laden kaufen ('+rest.length+' Angebote)')+'</button>';else h+='<h3 class="sec">Laden kaufen</h3>';
       if(bizBuy||!own.length)h+=rest.map(F=>fronts[F.id]||'').join('')}}
@@ -20175,7 +20212,7 @@ HOOK.on('act',(id,arg)=>{
     p.biz.frontStile=p.biz.frontStile||{};p.biz.frontStile[k]=arg;render();return 1}
   if(id==='indiv_front_save'){const el=document.getElementById('frontName-'+arg);
     p.biz.frontNames=p.biz.frontNames||{};
-    if(el)p.biz.frontNames[arg]=el.value.trim().slice(0,28)||null;
+    if(el)p.biz.frontNames[arg]=(typeof v7463Clean==='function'?v7463Clean(el.value):el.value.trim().slice(0,28))||null;
     toast('Ladenname steht jetzt auf dem Geschäft.');render();return 1}
   return undefined},42,'individualitaet');
 /* Handy-Seiten per Wischen: vf-pages ist Scroll-Snap; Dots folgen Wischen */
@@ -21410,7 +21447,7 @@ try{if(typeof window!=='undefined')window.__fas={
   next:()=>fasBauWahl,bpStart,bpPreis,bpOverlay:bpOverlayHtml,bpBestaetigen,ver:APPVER,places:PLACES,own:()=>ownList(),
   layout:(seed,opt)=>layout(seed,opt),opts:()=>cityOpts()}}catch(e){errLog(e)}
 /* Gesamt-Block schließt in 68_grosses_paket2.js */
-/* Großes Paket 2 v7.39: Bürgermeister vertieft, Jobbahnen intensiv, Klick verbunden.
+/* Großes Paket 2 v7.39: Bürgermeister vertieft, Jobbahnen intensiv, Klick-Aktionen.
    Additiv p.gp8. Bestehende Wahl/Karrieren/Klick bleiben; hier nur neue Schicht. */
 const GP8_LAWS=[
  {id:'polizei',n:'Mehr Polizei',cost:180000,d:'Kriminalität sinkt, Bande wird sauer',pop:3},
@@ -21493,7 +21530,7 @@ function gp8Event(){const S=gp8Ensure(),path=gp8Path();
  if(path==='medizin'){addRuf(6);add('gl',5);txt+=' Du rettest die Nacht. Ruf steigt.'}
  gp8Head(E[0]+': '+p.first+' '+p.last,txt);gp8Hist(E[0]);log(E[0]+': '+txt);
  dialog('★ '+E[0],txt,[['Weiter',null]]);save();render();return{ok:true,txt,path}}
-/* Klick verbunden, freiwillig, kein Gesamt-Like */
+/* Klick-Aktionen, freiwillig, kein Gesamt-Like */
 function gp8Klick(art){const S=gp8Ensure();
  if(!p.sm)return{ok:false,txt:'Erst Klick-Konto.'};if(p.age<14)return{ok:false,txt:'Ab 14.'};
  if(S.klickY[art]===p.age)return{ok:false,txt:'Dieses Jahr schon gemacht.'};
@@ -21524,13 +21561,9 @@ function gp8MayorCard(){const S=gp8Ensure();if(!S||p.age<18)return'';
 function gp8JobCard(){const S=gp8Ensure(),path=gp8Path();if(!path)return'';
  const E=GP8_EVENTS[path];
  return card('★ Jobbahn intensiv',row(E[0],E[1],'')+'<div class="btns">'+btn('gp8_event',null,S.eventY===p.age?'Erlebnis ✓ dieses Jahr':'Großes Erlebnis starten','o',S.eventY===p.age||!!p.prison)+'</div><p class="note">Max. 1 großes Erlebnis pro Jahr, mit Zeitung/Klick/Familie verbunden.</p>')}
-function gp8KlickCard(){if(!p.sm||p.age<14)return'';const S=gp8Ensure();
- const A=[['live','Live aus der Stadt'],['umfrage','Bürger/Fan-Umfrage'],['geruecht','Gerücht richtigstellen'],['skandal','Skandal reagieren'],['kollabo','Kollabo Freund/Familie'],['baustelle','Baustellen-Story']];
- return card('📱 Klick verbunden','<p class="note">Freiwillig posten, kein Gesamt-Like-Zähler. Wirkt auf Wahl, Ruf und Vertrauen.</p><div class="btns">'+
-  A.map(a=>btn('gp8_klick',a[0],(S.klickY[a[0]]===p.age?'✓ ':'')+a[1],'o',S.klickY[a[0]]===p.age)).join('')+'</div>')}
+/* v7.46.2: Sammel-Karte entfernt, Aktionen als Feed-Karten in 75 */
 HOOK.on('view:app',(h,id)=>{try{
  if(id==='jobs'){const c=gp8MayorCard()+gp8JobCard();if(c)return c+h}
- if(id==='klick'){const c=gp8KlickCard();if(c)return c+h}
  }catch(e){errLog(e,'gp8-view')}return undefined},45,'gp8');
 HOOK.on('act',(id,arg)=>{try{let r=null;
  if(id==='gp8_law')r=gp8Law(arg);else if(id==='gp8_build')r=gp8Build(arg);
@@ -23250,6 +23283,29 @@ function v742KlickCards(){const S=v742Ensure();if(!p.sm)return'';
  const fresh=V742_KLICK.filter(x=>!S.seen.includes(x[0]+':'+p.age));
  const pick=fresh.slice(0,2);if(!pick.length)return'';
  return pick.map(x=>'<article class="post kl-post v742-feed"><header><span class="kl-ring sm"><i>'+esc((p.first||'D')[0])+'</i></span><span class="kl-ph"><b>@'+esc(String(p.first||'du').toLowerCase())+'</b><small>Für dich · aus deinem Leben</small></span></header><div class="pbody"><b>'+esc(x[1])+'</b><p>'+esc(x[2])+'</p><div class="btns">'+btn('v742_post',x[0],'Freiwillig posten','o')+btn('v742_skip',x[0],'Nicht zeigen','g')+'</div></div></article>').join('')}
+/* v7.46.2: sechs Aktionen als Feed-Karten, max. 2 rotierend */
+const V7462_ACTIONS=[
+ ['live','Live aus der Stadt','Bürger und Fans schauen zu — freiwillig live gehen?'],
+ ['umfrage','Bürger/Fan-Umfrage','Frag deine Leute direkt, wie sie zu dir stehen.'],
+ ['geruecht','Gerücht richtigstellen','Ein Gerücht geht rum. Stell es klar, bevor es groß wird.'],
+ ['skandal','Skandal reagieren','Ein Clip sorgt für Wirbel. Ruhig reagieren hilft dem Vertrauen.'],
+ ['kollabo','Kollabo Freund/Familie','Gemeinsam mit deinen Leuten — nur für Follower sichtbar.'],
+ ['baustelle','Baustellen-Story','Zeig, was in deiner Stadt gerade wächst.']];
+function v7462ActionCards(){const S=v742Ensure();if(!p.sm||p.age<14)return'';
+ const done=(p.gp8&&p.gp8.klickY)||{};
+ const open=V7462_ACTIONS.filter(a=>done[a[0]]!==p.age&&!S.seen.includes('gp8-'+a[0]+':'+p.age));
+ if(!open.length)return'';
+ const off=((p.age%3)+3)%3*2;
+ const pick=open.slice(off,off+2).concat(open.slice(0,Math.max(0,off+2-open.length))).slice(0,2);
+ return pick.map(a=>'<article class="post kl-post v742-feed v7462-action"><header><span class="kl-ring sm"><i>'+esc((p.first||'D')[0])+'</i></span><span class="kl-ph"><b>@'+esc(String(p.first||'du').toLowerCase())+'</b><small>Für dich · freiwillig</small></span></header><div class="pbody"><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p><div class="btns">'+btn('gp8_klick',a[0],a[1],'o')+btn('v742_skip','gp8-'+a[0],'Nicht zeigen','g')+'</div></div></article>').join('')}
+/* Karten nie vor die App-Leiste (Handy-Zurück sonst begraben) */
+function v7462AfterAppbar(h,insert){
+ const i=h.indexOf('<div class="appbar">');
+ if(i<0)return insert+h;
+ const j=h.indexOf('</div>',i);
+ if(j<0)return insert+h;
+ const bar=h.slice(i,j+6).replace('class="appbar"','class="appbar klick-appbar"');
+ return h.slice(0,i)+bar+insert+h.slice(j+6)}
 const V742_HATER=[['Miese Kommentare','Kommentare unter fremden Posts'],['Antworten & Ignorieren','Streit in den Kommentaren'],['Hater-Attacken','E-Mails fluten, Gerüchte streuen'],['Live-Konfrontation','Öffentlich eskalieren'],['Anzeige & echtes Leben','Polizei, Zeitung, Selbstjustiz-Gefahr']];
 function v742HaterCard(){const S=v742Ensure();if(!p.sm||p.age<14)return'';const H=S.hater;
  let h=row('Grad '+H.lvl+' von 5','Hitze '+H.heat+' % · '+H.n+'/2 Aktionen dieses Jahr','');
@@ -23277,12 +23333,11 @@ function v742NamesCard(){const places=(typeof PLACES!=='undefined'?PLACES:[]).ma
  const apps=(typeof APPS!=='undefined'?APPS:[]).map(x=>x[1]).join(', ');
  return card('🏷️ Namen-Liste zum Ändern','<p class="note"><b>Gebäude:</b> '+esc(places)+', Rathaus</p><p class="note"><b>Apps:</b> '+esc(apps)+'</p><p class="note"><b>Titel:</b> Für dich, Gefolgt, Reels, Superfans, Hater, Stadtplanung, Vermächtnis, Kleine Momente, Hanse-Index</p>')}
 HOOK.on('view:app',(h,id)=>{try{v742Ensure();
- if(id==='klick'){h=h.replace(/<section class="card"><h2 class="h">📱 Klick verbunden<\/h2>[\s\S]*?<\/section>/,'');
-   return v742KlickCards()+v742HaterCard()+h}
- if(id==='freizeit')return v742CharCard()+h;
- if(id==='shop')return v742ShopCard()+h;
+ if(id==='klick'){return v7462AfterAppbar(h,v742KlickCards()+v7462ActionCards()+v742HaterCard())}
+ if(id==='freizeit')return v7462AfterAppbar(h,v742CharCard());
+ if(id==='shop')return v7462AfterAppbar(h,v742ShopCard());
  if(id==='einst')return h+v742NamesCard();
- if(id==='leben')return v742TutCard()+v742UnlockCard()+h;
+ if(id==='leben')return v7462AfterAppbar(h,v742TutCard()+v742UnlockCard());
  }catch(e){errLog(e,'v742-view')}return undefined},20,'v742');
 HOOK.on('act',(id,arg)=>{try{const S=v742Ensure();if(!S)return undefined;
  if(id==='goto'&&arg==='klick'&&typeof smTab!=='undefined')smTab='feed';
@@ -23711,6 +23766,93 @@ function windBeteiligung(){const B=p.biz,co=B&&B.co,firm=B&&B.firm;
    b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
    b.classList.toggle('nolbl',!nah&&document.activeElement!==b)})}catch(e){}}}
 try{window.__stadt746={rand:RAND.map(r=>r[1]),props:()=>G?G._v746props||0:0,sheet:()=>sheetZu}}catch(e){}
+/* v7.46.3: Ladenname als erste Frage beim Kauf + später ändern.
+   Dennis: Kiosk gekauft, Name einstellen/ändern, erste Frage beim Kauf.
+   Bestand: frontNames + Schild/Fassade (v7.36/7.38), Rename-Karte war in
+   der Reiter-Ansicht (viewBiz Segmente) unsichtbar. Jetzt: Kauf-Dialog
+   zuerst, Rename-Knopf direkt an der aufgeklappten Ladenkarte, Name in
+   Liste/Übersicht/Karte. Grapheme-sicher (Emoji/Familien), max 28. */
+function v7463Clean(s){
+  s=String(s||'').replace(/\s+/g,' ').trim();
+  try{if(typeof Intl!=='undefined'&&Intl.Segmenter)
+    return [...new Intl.Segmenter('de',{granularity:'grapheme'}).segment(s)]
+      .slice(0,28).map(x=>x.segment).join('').trim()}catch(e){}
+  return [...s].slice(0,28).join('').trim();
+}
+function v7463SetName(k,name){
+  p.biz.frontNames=p.biz.frontNames||{};
+  const n=v7463Clean(name);
+  p.biz.frontNames[k]=n||null;
+  return n;
+}
+function v7463NameDialog(k,mode){
+  const F=FR[k];if(!F)return;
+  const cur=(p.biz.frontNames||{})[k]||'';
+  const d=document.getElementById('dlg'),m=document.getElementById('modal');
+  if(!d||!m)return;
+  d.className='dlg fname-dlg';
+  d.innerHTML='<h2>'+(mode==='buy'?'Wie soll dein Laden heißen?':'Ladenname ändern')+'</h2>'+
+    '<p>'+esc(F.n)+' · '+eur(F.cost)+'. Der Name steht auf dem Schild an der Fassade in der Stadt. Leer lassen = '+esc(F.n)+'.</p>'+
+    '<div class="fname-sign"><span id="fnamePrev">'+esc(cur||F.n)+'</span><small>So steht es auf dem Geschäft</small></div>'+
+    '<input class="fname-in" id="fnameIn" type="text" autocomplete="off" '+
+    'placeholder="z. B. '+esc(p.last)+'s Kiosk" value="'+esc(cur)+'" aria-label="Ladenname">'+
+    '<div class="ch">'+
+    '<button class="btn o" data-fname="ok">'+(mode==='buy'?'Kaufen & Name übernehmen':'Name übernehmen')+'</button>'+
+    (mode==='buy'?'<button class="btn g" data-fname="skip">Ohne eigenen Namen kaufen</button>':'')+
+    '<button class="btn g" data-fname="cancel">Abbrechen</button></div>';
+  m.classList.add('on');d.scrollTop=0;
+  const inp=d.querySelector('#fnameIn'),prev=d.querySelector('#fnamePrev');
+  if(inp){inp.addEventListener('input',()=>{
+      const n=v7463Clean(inp.value);
+      if(prev)prev.textContent=n||F.n;
+    });
+    try{inp.focus()}catch(e){}}
+  d.querySelectorAll('[data-fname]').forEach(b=>b.onclick=()=>{
+    const what=b.dataset.fname;
+    m.classList.remove('on');d.className='dlg';
+    if(what==='cancel'){render();return}
+    if(mode==='buy'){
+      if(p.biz.fronts.includes(k)||p.prison)return;
+      if(p.money<F.cost){toast(F.n+' kostet '+eur(F.cost)+'.');render();return}
+      p.money-=F.cost;p.biz.fronts.push(k);
+      const n=what==='ok'?v7463SetName(k,inp?inp.value:''):null;
+      done((n||F.n)+' gehört jetzt dir.'+(n?' Der Name steht auf dem Schild.':''),'buy');
+    }else{
+      const n=v7463SetName(k,inp?inp.value:'');
+      done(n?'Laden heißt jetzt: '+n+'. Schild in der Stadt aktualisiert.'
+            :'Eigener Name entfernt. Schild zeigt wieder: '+F.n+'.');
+    }
+  });
+}
+/* Kauf abfangen: erste Frage ist der Name, Kauf erst danach.
+   Bauplatz-Weg (bp_start_front) hat sein Namensfeld im Overlay. */
+HOOK.on('act',(id,arg)=>{
+  if(id==='front'){
+    const F=FR[arg];
+    if(!F||!p.biz||!p.biz.co||p.biz.fronts.includes(arg)||p.prison)return undefined;
+    if(p.money<F.cost){toast(F.n+' kostet '+eur(F.cost)+'.');return 1}
+    v7463NameDialog(arg,'buy');return 1;
+  }
+  if(id==='front_rename'){
+    if(!p.biz||!p.biz.fronts.includes(arg))return 1;
+    v7463NameDialog(arg,'rename');return 1;
+  }
+  if(id==='sellfront'&&p.biz&&p.biz.fronts.includes(arg)){
+    const nm=typeof frontName==='function'?frontName(arg):FR[arg].n;
+    p.biz.fronts=p.biz.fronts.filter(k=>k!==arg);
+    const v=Math.round(FR[arg].cost*.7);p.money+=v;
+    if(p.biz.frontNames)delete p.biz.frontNames[arg];
+    done(nm+' für '+eur(v)+' verkauft.','sell');return 1;
+  }
+  return undefined;
+},5,'name-v7463');
+/* Rename-Knopf direkt an der aufgeklappten Ladenkarte (fb-Zeile) */
+{const _br=bizRaw;bizRaw=function(){let h=_br();try{
+  h=h.replace(/(<button class="btn sm g" data-a="sellfront" data-g="(\w+)"[^>]*>[\s\S]*?<\/button>)/g,
+    (m,btnHtml,k)=>btnHtml+btn('front_rename',k,'✎ Name ändern','g'));
+ }catch(e){errLog(e,'v7463-biz')}return h}}
+try{if(typeof window!=='undefined')window.__v7463={clean:v7463Clean,
+  dialog:v7463NameDialog,setName:v7463SetName}}catch(e){errLog(e)}
 /* Die schließende Klammer des Gesamt-Blocks. */
 }
 </script>

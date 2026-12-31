@@ -1,4 +1,4 @@
-/* Großes Paket 2 v7.39: Bürgermeister vertieft, Jobbahnen intensiv, Klick verbunden.
+/* Großes Paket 2 v7.39: Bürgermeister vertieft, Jobbahnen intensiv, Klick-Aktionen.
    Additiv p.gp8. Bestehende Wahl/Karrieren/Klick bleiben; hier nur neue Schicht. */
 const GP8_LAWS=[
  {id:'polizei',n:'Mehr Polizei',cost:180000,d:'Kriminalität sinkt, Bande wird sauer',pop:3},
@@ -81,7 +81,7 @@ function gp8Event(){const S=gp8Ensure(),path=gp8Path();
  if(path==='medizin'){addRuf(6);add('gl',5);txt+=' Du rettest die Nacht. Ruf steigt.'}
  gp8Head(E[0]+': '+p.first+' '+p.last,txt);gp8Hist(E[0]);log(E[0]+': '+txt);
  dialog('★ '+E[0],txt,[['Weiter',null]]);save();render();return{ok:true,txt,path}}
-/* Klick verbunden, freiwillig, kein Gesamt-Like */
+/* Klick-Aktionen, freiwillig, kein Gesamt-Like */
 function gp8Klick(art){const S=gp8Ensure();
  if(!p.sm)return{ok:false,txt:'Erst Klick-Konto.'};if(p.age<14)return{ok:false,txt:'Ab 14.'};
  if(S.klickY[art]===p.age)return{ok:false,txt:'Dieses Jahr schon gemacht.'};
@@ -112,13 +112,9 @@ function gp8MayorCard(){const S=gp8Ensure();if(!S||p.age<18)return'';
 function gp8JobCard(){const S=gp8Ensure(),path=gp8Path();if(!path)return'';
  const E=GP8_EVENTS[path];
  return card('★ Jobbahn intensiv',row(E[0],E[1],'')+'<div class="btns">'+btn('gp8_event',null,S.eventY===p.age?'Erlebnis ✓ dieses Jahr':'Großes Erlebnis starten','o',S.eventY===p.age||!!p.prison)+'</div><p class="note">Max. 1 großes Erlebnis pro Jahr, mit Zeitung/Klick/Familie verbunden.</p>')}
-function gp8KlickCard(){if(!p.sm||p.age<14)return'';const S=gp8Ensure();
- const A=[['live','Live aus der Stadt'],['umfrage','Bürger/Fan-Umfrage'],['geruecht','Gerücht richtigstellen'],['skandal','Skandal reagieren'],['kollabo','Kollabo Freund/Familie'],['baustelle','Baustellen-Story']];
- return card('📱 Klick verbunden','<p class="note">Freiwillig posten, kein Gesamt-Like-Zähler. Wirkt auf Wahl, Ruf und Vertrauen.</p><div class="btns">'+
-  A.map(a=>btn('gp8_klick',a[0],(S.klickY[a[0]]===p.age?'✓ ':'')+a[1],'o',S.klickY[a[0]]===p.age)).join('')+'</div>')}
+/* v7.46.2: Sammel-Karte entfernt, Aktionen als Feed-Karten in 75 */
 HOOK.on('view:app',(h,id)=>{try{
  if(id==='jobs'){const c=gp8MayorCard()+gp8JobCard();if(c)return c+h}
- if(id==='klick'){const c=gp8KlickCard();if(c)return c+h}
  }catch(e){errLog(e,'gp8-view')}return undefined},45,'gp8');
 HOOK.on('act',(id,arg)=>{try{let r=null;
  if(id==='gp8_law')r=gp8Law(arg);else if(id==='gp8_build')r=gp8Build(arg);

@@ -163,7 +163,7 @@ HOOK.on('act',(id,arg)=>{
     p.biz.frontStile=p.biz.frontStile||{};p.biz.frontStile[k]=arg;render();return 1}
   if(id==='indiv_front_save'){const el=document.getElementById('frontName-'+arg);
     p.biz.frontNames=p.biz.frontNames||{};
-    if(el)p.biz.frontNames[arg]=el.value.trim().slice(0,28)||null;
+    if(el)p.biz.frontNames[arg]=(typeof v7463Clean==='function'?v7463Clean(el.value):el.value.trim().slice(0,28))||null;
     toast('Ladenname steht jetzt auf dem Geschäft.');render();return 1}
   return undefined},42,'individualitaet');
 /* Handy-Seiten per Wischen: vf-pages ist Scroll-Snap; Dots folgen Wischen */

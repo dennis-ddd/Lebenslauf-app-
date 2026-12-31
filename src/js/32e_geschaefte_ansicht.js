@@ -17,7 +17,7 @@ function viewBiz(){const raw=bizRaw(),B=p.biz,lock=!!p.prison;if(p.age<18||!B.co
   h+='<div class="seg full btabs">'+BTABS.map(([k,l])=>'<button data-a="biztab" data-g="'+k+'" aria-pressed="'+(bizTab===k)+'">'+l+'</button>').join('')+'</div>';
   if(bizTab==='uebersicht'){
     if(p.dirty>0||B.fronts.length)h+='<section class="card dirty slim"><div class="listseg"><div><div class="lbl">SCHWARZGELD</div><b class="bigd">'+eur(p.dirty)+'</b><small>Wäsche bis '+eur(washCap())+' pro Jahr</small></div><button class="ibtn" data-a="bizhelp" aria-label="So funktioniert Schwarzgeld">i</button></div></section>';
-    const rows=B.fronts.map(k=>['bizself',k,FR[k].ic,FR[k].n,(1+((B.fil||{})[k]||0))+' Standort(e)',Math.round(FR[k].profit*(1+.5*(flvl(k)-1))*bizMul(k)),bstars(k)]);
+    const rows=B.fronts.map(k=>['bizself',k,FR[k].ic,(typeof frontName==='function'?frontName(k):FR[k].n),(1+((B.fil||{})[k]||0))+' Standort(e)',Math.round(FR[k].profit*(1+.5*(flvl(k)-1))*bizMul(k)),bstars(k)]);
     if(B.firm)rows.push(['biztab','firma',FI[B.firm.t].ic,B.firm.name,FI[B.firm.t].n+(B.firm.ipo?' · an der Börse':''),B.firm.ipo?0:firmProfit(),null]);
     if(B.shop)rows.push(['biztab','shop',SHOPCAT[B.shop.cat][2],B.shop.name,'Onlineshop · '+(B.shop.prods||[]).length+' Produkte',shopProfit(),bstars('shop')]);
     if(B.bank)rows.push(['biztab','bank','<path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/>',B.bank.name,(1+(B.bank.fil||0))+' Standort(e)',Math.round(B.bank.dep*.01*(1+.05*(B.bank.fil||0))),null]);
@@ -27,7 +27,7 @@ function viewBiz(){const raw=bizRaw(),B=p.biz,lock=!!p.prison;if(p.age<18||!B.co
     h+=mkt}
   if(bizTab==='laeden'){const own=B.fronts.slice();
     if(own.length){h+='<h3 class="sec">Deine Läden</h3>'+own.map(k=>{const F=FR[k];if(bizSelF===k)return '<div class="fsel">'+(fronts[k]||'')+(comps[k]||'')+(chains[k]||'')+'<button class="btn g" data-a="bizself" data-g="">Einklappen</button></div>';
-      return '<section class="card burows"><button class="burow" data-a="bizself" data-g="'+k+'"><span class="fic sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg></span><span class="but"><b>'+F.n+'</b><small>Ausbau '+flvl(k)+'/3 · '+(1+((B.fil||{})[k]||0))+' Standort(e)'+(compOf(k)?' · Konkurrenz!':'')+'</small>'+starHtml(bstars(k))+'</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></section>'}).join('')}
+      return '<section class="card burows"><button class="burow" data-a="bizself" data-g="'+k+'"><span class="fic sm"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+F.ic+'</svg></span><span class="but"><b>'+esc(typeof frontName==='function'?frontName(k):F.n)+'</b><small>'+esc(F.n)+' · Ausbau '+flvl(k)+'/3 · '+(1+((B.fil||{})[k]||0))+' Standort(e)'+(compOf(k)?' · Konkurrenz!':'')+'</small>'+starHtml(bstars(k))+'</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></section>'}).join('')}
     const rest=FRONTS.filter(F=>!B.fronts.includes(F.id));
     if(rest.length){if(own.length)h+='<button class="btn g newl" data-a="bizbuy">'+(bizBuy?'Angebote ausblenden':'Neuen Laden kaufen ('+rest.length+' Angebote)')+'</button>';else h+='<h3 class="sec">Laden kaufen</h3>';
       if(bizBuy||!own.length)h+=rest.map(F=>fronts[F.id]||'').join('')}}

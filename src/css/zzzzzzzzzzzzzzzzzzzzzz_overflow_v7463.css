@@ -1,0 +1,31 @@
+/* v7.46.3 Overflow: Schrift/Knöpfe bleiben im Bildschirm (412px).
+   Ursache Screenshot: .fb war flex ohne wrap, Verkaufen + Platz-Button
+   nebeneinander zu breit, Platz-Button ragte rechts raus (448px). */
+html,body{overflow-x:clip;max-width:100%}
+.card,.row,.fb,.btns,.listseg,.fh,.burow,.svc,.lvl,.dem,.appbar,.top{max-width:100%}
+p,small,b,h1,h2,h3,.note,.t,.but,.ct{min-width:0;overflow-wrap:anywhere}
+.btn{white-space:normal;overflow-wrap:anywhere;line-height:1.2;height:auto;padding-top:8px;padding-bottom:8px;max-width:100%}
+.btn.sm{min-width:0}
+.btns{flex-wrap:wrap}
+.btns .btn{flex:1 1 140px}
+.fb{flex-wrap:wrap}
+.fb>b{flex:1 1 110px;overflow-wrap:anywhere}
+.fb .btn{flex:1 1 150px}
+.row .t{flex:1 1 auto;min-width:0}
+.row .btn{flex:0 1 auto}
+.me>div{min-width:0}
+.me b{overflow-wrap:anywhere}
+.sch{flex:1 1 72px}
+.sch b{font-size:13.5px;overflow-wrap:anywhere;line-height:1.15}
+.tag,.chip{white-space:normal;overflow-wrap:anywhere;text-align:center}
+.kv b,.bigv b,.bigv span,.bizsum b,.bignum,.top .m b{white-space:normal;overflow-wrap:anywhere}
+.burow .but{min-width:0}
+input,select,textarea{max-width:100%;box-sizing:border-box}
+.dlg{max-width:calc(100vw - 24px);overflow-x:hidden}
+.appbar{flex-wrap:wrap}
+.fname-in{width:100%;font-size:17px;font-weight:800;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.fname-sign{margin:10px 0;padding:14px 10px;border-radius:14px;background:linear-gradient(135deg,#2B2140,#4B3FD1);color:#FFF6E8;text-align:center;font-weight:900;font-size:20px;overflow-wrap:anywhere;line-height:1.25}
+.fname-sign small{display:block;font-size:12px;font-weight:700;opacity:.85;margin-top:4px}
+.btn.sm{padding-left:10px;padding-right:10px}
+.row{flex-wrap:wrap}
+.row .btn{flex:1 1 110px}

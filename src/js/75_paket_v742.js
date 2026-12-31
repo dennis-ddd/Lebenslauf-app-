@@ -35,6 +35,29 @@ function v742KlickCards(){const S=v742Ensure();if(!p.sm)return'';
  const fresh=V742_KLICK.filter(x=>!S.seen.includes(x[0]+':'+p.age));
  const pick=fresh.slice(0,2);if(!pick.length)return'';
  return pick.map(x=>'<article class="post kl-post v742-feed"><header><span class="kl-ring sm"><i>'+esc((p.first||'D')[0])+'</i></span><span class="kl-ph"><b>@'+esc(String(p.first||'du').toLowerCase())+'</b><small>Für dich · aus deinem Leben</small></span></header><div class="pbody"><b>'+esc(x[1])+'</b><p>'+esc(x[2])+'</p><div class="btns">'+btn('v742_post',x[0],'Freiwillig posten','o')+btn('v742_skip',x[0],'Nicht zeigen','g')+'</div></div></article>').join('')}
+/* v7.46.2: sechs Aktionen als Feed-Karten, max. 2 rotierend */
+const V7462_ACTIONS=[
+ ['live','Live aus der Stadt','Bürger und Fans schauen zu — freiwillig live gehen?'],
+ ['umfrage','Bürger/Fan-Umfrage','Frag deine Leute direkt, wie sie zu dir stehen.'],
+ ['geruecht','Gerücht richtigstellen','Ein Gerücht geht rum. Stell es klar, bevor es groß wird.'],
+ ['skandal','Skandal reagieren','Ein Clip sorgt für Wirbel. Ruhig reagieren hilft dem Vertrauen.'],
+ ['kollabo','Kollabo Freund/Familie','Gemeinsam mit deinen Leuten — nur für Follower sichtbar.'],
+ ['baustelle','Baustellen-Story','Zeig, was in deiner Stadt gerade wächst.']];
+function v7462ActionCards(){const S=v742Ensure();if(!p.sm||p.age<14)return'';
+ const done=(p.gp8&&p.gp8.klickY)||{};
+ const open=V7462_ACTIONS.filter(a=>done[a[0]]!==p.age&&!S.seen.includes('gp8-'+a[0]+':'+p.age));
+ if(!open.length)return'';
+ const off=((p.age%3)+3)%3*2;
+ const pick=open.slice(off,off+2).concat(open.slice(0,Math.max(0,off+2-open.length))).slice(0,2);
+ return pick.map(a=>'<article class="post kl-post v742-feed v7462-action"><header><span class="kl-ring sm"><i>'+esc((p.first||'D')[0])+'</i></span><span class="kl-ph"><b>@'+esc(String(p.first||'du').toLowerCase())+'</b><small>Für dich · freiwillig</small></span></header><div class="pbody"><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p><div class="btns">'+btn('gp8_klick',a[0],a[1],'o')+btn('v742_skip','gp8-'+a[0],'Nicht zeigen','g')+'</div></div></article>').join('')}
+/* Karten nie vor die App-Leiste (Handy-Zurück sonst begraben) */
+function v7462AfterAppbar(h,insert){
+ const i=h.indexOf('<div class="appbar">');
+ if(i<0)return insert+h;
+ const j=h.indexOf('</div>',i);
+ if(j<0)return insert+h;
+ const bar=h.slice(i,j+6).replace('class="appbar"','class="appbar klick-appbar"');
+ return h.slice(0,i)+bar+insert+h.slice(j+6)}
 const V742_HATER=[['Miese Kommentare','Kommentare unter fremden Posts'],['Antworten & Ignorieren','Streit in den Kommentaren'],['Hater-Attacken','E-Mails fluten, Gerüchte streuen'],['Live-Konfrontation','Öffentlich eskalieren'],['Anzeige & echtes Leben','Polizei, Zeitung, Selbstjustiz-Gefahr']];
 function v742HaterCard(){const S=v742Ensure();if(!p.sm||p.age<14)return'';const H=S.hater;
  let h=row('Grad '+H.lvl+' von 5','Hitze '+H.heat+' % · '+H.n+'/2 Aktionen dieses Jahr','');
@@ -62,12 +85,11 @@ function v742NamesCard(){const places=(typeof PLACES!=='undefined'?PLACES:[]).ma
  const apps=(typeof APPS!=='undefined'?APPS:[]).map(x=>x[1]).join(', ');
  return card('🏷️ Namen-Liste zum Ändern','<p class="note"><b>Gebäude:</b> '+esc(places)+', Rathaus</p><p class="note"><b>Apps:</b> '+esc(apps)+'</p><p class="note"><b>Titel:</b> Für dich, Gefolgt, Reels, Superfans, Hater, Stadtplanung, Vermächtnis, Kleine Momente, Hanse-Index</p>')}
 HOOK.on('view:app',(h,id)=>{try{v742Ensure();
- if(id==='klick'){h=h.replace(/<section class="card"><h2 class="h">📱 Klick verbunden<\/h2>[\s\S]*?<\/section>/,'');
-   return v742KlickCards()+v742HaterCard()+h}
- if(id==='freizeit')return v742CharCard()+h;
- if(id==='shop')return v742ShopCard()+h;
+ if(id==='klick'){return v7462AfterAppbar(h,v742KlickCards()+v7462ActionCards()+v742HaterCard())}
+ if(id==='freizeit')return v7462AfterAppbar(h,v742CharCard());
+ if(id==='shop')return v7462AfterAppbar(h,v742ShopCard());
  if(id==='einst')return h+v742NamesCard();
- if(id==='leben')return v742TutCard()+v742UnlockCard()+h;
+ if(id==='leben')return v7462AfterAppbar(h,v742TutCard()+v742UnlockCard());
  }catch(e){errLog(e,'v742-view')}return undefined},20,'v742');
 HOOK.on('act',(id,arg)=>{try{const S=v742Ensure();if(!S)return undefined;
  if(id==='goto'&&arg==='klick'&&typeof smTab!=='undefined')smTab='feed';

@@ -121,5 +121,3 @@ function windBeteiligung(){const B=p.biz,co=B&&B.co,firm=B&&B.firm;
    b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';
    b.classList.toggle('nolbl',!nah&&document.activeElement!==b)})}catch(e){}}}
 try{window.__stadt746={rand:RAND.map(r=>r[1]),props:()=>G?G._v746props||0:0,sheet:()=>sheetZu}}catch(e){}
-/* Die schließende Klammer des Gesamt-Blocks. */
-}

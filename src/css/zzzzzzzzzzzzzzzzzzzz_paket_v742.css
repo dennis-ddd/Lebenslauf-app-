@@ -16,3 +16,11 @@ body{padding-top:0}
 @keyframes v742cheer{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-18deg)}}
 @media (prefers-reduced-motion:reduce){.av2 .v742-hand{animation:none}}
 @media (max-width:380px){.v742-chars{grid-template-columns:repeat(2,1fr)}}
+/* v7.46.2 Handy-Zurück sticky, oben hell */
+html{background:#fff5f7}
+.appbar.klick-appbar{position:sticky;top:calc(env(safe-area-inset-top,0px) + 6px);z-index:45}
+.appbar.klick-appbar .back{min-height:44px}
+.appbar.klick-appbar .back span{display:inline!important}
+.v7462-action{margin-bottom:12px}
+body.vf-stage-phone .phone.vf{background:linear-gradient(180deg,#fffaf5 0,#ffd7e6 55%,#bdeaff 100%)}
+body.vf-stage-phone .vfstatus{background:linear-gradient(90deg,#ff7aa8,#ff9a5c 58%,#64c4ff);color:#fff;border-radius:0 0 24px 24px}
