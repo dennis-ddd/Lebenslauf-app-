@@ -64,5 +64,4 @@ function stadtHud(){const cw=document.getElementById('city');if(!cw||tab!=='stad
 }
 {const _r=render;render=function(){_r();try{stadtHud()}catch(e){errLog(e,'stadt-hud')}}}
 try{if(typeof window!=='undefined')window.__stadt745={lod:stadtLodStufe,erlaubt:stadtLabelErlaubt,zonen:STADT_ZONEN,props:()=>G?G._v745props||0:0}}catch(e){}
-/* Die schließende Klammer des Gesamt-Blocks. */
-}
+/* Gesamt-Block schließt in 78. */

@@ -40,7 +40,8 @@
   "zz_zoom_fix.css",
   "zzzzzzzzzzzzzzzzzzzz_paket_v742.css",
   "zzzzzzzzzzzzzzzzzzzzz_dev_sprache.css",
-  "zz_stadt_v745.css"
+  "zz_stadt_v745.css",
+  "zz_stadt_v746.css"
  ],
  "js": [
   "00_basis.js",
@@ -181,6 +182,7 @@
   "74_zoom_fix.js",
   "75_paket_v742.js",
   "76_dev_sprache.js",
-  "77_stadt_karte_v745.js"
+  "77_stadt_karte_v745.js",
+  "78_stadt_sheet_rand_v746.js"
  ]
 }

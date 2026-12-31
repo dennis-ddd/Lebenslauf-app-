@@ -1,0 +1,17 @@
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');let e=0;
+const ok=(n,c)=>{if(!c){e++;console.log('FEHLER',n)}};
+const js=fs.readFileSync(path.join(root,'src/js/78_stadt_sheet_rand_v746.js'),'utf8');
+const css=fs.readFileSync(path.join(root,'src/css/zz_stadt_v746.css'),'utf8');
+const man=JSON.parse(fs.readFileSync(path.join(root,'src/manifest.json'),'utf8'));
+ok('Manifest',man.js.includes('78_stadt_sheet_rand_v746.js')&&man.css.includes('zz_stadt_v746.css'));
+ok('Obere Leiste weg nur Karte',/body\.stadt-map #hd,body\.stadt-map #view\{display:none/.test(css)&&/stadt-map/.test(js));
+ok('Swipe Blatt',/sheetSwipe/.test(js)&&/dy>42/.test(js)&&/dy<-42/.test(js)&&/sheet-zu/.test(css));
+ok('Animation',/setInterval/.test(js)&&/t.360/.test(js));
+ok('Rand Aktionen',/Windpark/.test(js)&&/Raststätte/.test(js)&&/Außen-Anleger/.test(js)&&/Rand-Grundstück/.test(js));
+ok('Label LOD nah',/G\.dist<125/.test(js)&&/nolbl/.test(js));
+ok('Ring Fog Instancing',/Feldwege/.test(js)&&/fog\.near\*=\.8/.test(js)&&/InstancedMesh/.test(js));
+const upd=fs.readFileSync(path.join(root,'src/js/29_updates.js'),'utf8');
+ok('Version 7.46',/CHANGES=\[\s*\{v:'7\.46'/.test(upd));
+const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ok('index v746',idx.includes('sheet-handle')&&idx.includes('7.46'));
+console.log('stadt_v746 errors',e);process.exit(e?1:0);
