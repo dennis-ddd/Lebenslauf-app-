@@ -47,7 +47,10 @@ function layout(seed,opt){
   if(opt.tower){const c=cells.filter(c=>!c.place&&!c.sd&&c.zone==='C').sort((a,b)=>Math.hypot(a.cx,a.cz)-Math.hypot(b.cx,b.cz))[0];if(c){c.lots=[{x:c.cx,z:c.cz,w:7.8,d:7.8,h:48,col:0x8FB3D1,kind:2,roof:'flat',tower:1}];c.top=48.6;c.lm='Stadtturm'}}
   // Eigene Firmen und Immobilien bekommen einen Bauplatz in einem passenden Viertel
   (opt.own||[]).forEach(o=>{const zs=o.z||'BCR',hs=hsh(o.id);let C=cells.filter(c=>!c.place&&c.lots.length&&zs.includes(c.zone)&&(o.dist==null||c.dist===o.dist||o.dist===c.dist));if(!C.length)C=cells.filter(c=>!c.place&&c.lots.length&&zs.includes(c.zone));if(!C.length)return;
-    const c=C[hs%C.length],li=(hs>>>4)%c.lots.length,l=c.lots[li];if(l.own)return;l.own=o.kind;c.own.push({id:o.id,n:o.n,app:o.app,li,kind:o.kind})});
+    /* Kollision auf dem Wunsch-Lot: naechsten freien Lot suchen statt Gebaeude verlieren */
+    for(let k=0;k<C.length;k++){const c=C[(hs+k)%C.length];
+      for(let j=0;j<c.lots.length;j++){const li=((hs>>>4)+j)%c.lots.length,l=c.lots[li];
+        if(!l.own){l.own=o.kind;c.own.push({id:o.id,n:o.n,app:o.app,li,kind:o.kind});return}}}});
   return {cells,ext:NB*PIT+RD,rot,sx,th,W};
 }
 let G=null;

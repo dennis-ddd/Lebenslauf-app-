@@ -27,8 +27,8 @@ let p=mk(34);
 delete p.stadtL;delete p.cityR;delete p.bz;
 let S=T.lebEnsure();
 ok('Alter Save: p.stadtL additiv',!!S&&Array.isArray(S.proj)&&Array.isArray(S.done));
-ok('Alter Save: 6 Nachbarn mit Namen',S.nachbarn.length===6&&S.nachbarn.every(n=>n.n.includes(' ')&&n.rolle&&n.trait));
-ok('Nachbarn je ein Viertel',new Set(S.nachbarn.map(n=>n.dist)).size===6);
+ok('Alter Save: 7 Nachbarn mit Namen',S.nachbarn.length===7&&S.nachbarn.every(n=>n.n.includes(' ')&&n.rolle&&n.trait));
+ok('Nachbarn je ein Viertel',new Set(S.nachbarn.map(n=>n.dist)).size===7);
 const nbName=S.nachbarn[0].n;
 T.save();T.load();p=T.p;
 ok('Save/Load erhält Nachbarn',p.stadtL&&p.stadtL.nachbarn[0].n===nbName);
@@ -57,7 +57,7 @@ ok('Viertel-Karte mit Charakter + neuem Viertel',!bad(h)&&h.includes('Viertel mi
 ok('Fertig-gebaut-Karte',h.includes('Fertig gebaut')&&h.includes('Wohnquartier'));
 
 // ---------- Viertel-Charakter vollständig ----------
-ok('6 Viertel mit Charakter/Stimmung/Preis/Orten',T.LEB_DIST.length===6&&
+ok('7 Viertel mit Charakter/Stimmung/Preis/Orten',T.LEB_DIST.length===7&&
   T.LEB_DIST.every(d=>d.char&&d.stimmung&&d.preis&&d.orte.length>=3));
 ok('3 neue Viertel definiert',T.LEB_NEU.length===3);
 

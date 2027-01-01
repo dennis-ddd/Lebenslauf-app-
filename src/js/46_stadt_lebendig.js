@@ -15,7 +15,8 @@ const LEB_DIST=[
  {char:'Junge Familien, Spielplätze und Häuser, die noch nach Neubau riechen.',stimmung:'aufgeweckt und kinderreich',preis:'fair, mit Luft nach oben',orte:['Familienzentrum','Spielplatz','Kita']},
  {char:'Bunte Häuser, kleine Läden und der beste Döner der Stadt.',stimmung:'lebendig und herzlich',preis:'günstig und ehrlich',orte:['Wochenmarkt','Jugendzentrum','Kiezcafé']},
  {char:'Kräne, Lagerhallen, Möwen — und immer mehr Ateliers in alten Speichern.',stimmung:'rau, kreativ, im Wandel',preis:'schwankend, Chancen für Mutige',orte:['Hafenbecken','Speicherstadt','Fischmarkt']},
- {char:'Gärten, ruhige Straßen und Nachbarn, die sich beim Namen kennen.',stimmung:'beschaulich und grün',preis:'solide und familienfreundlich',orte:['Kleingärten','Sportplatz','Dorfladen']}];
+ {char:'Gärten, ruhige Straßen und Nachbarn, die sich beim Namen kennen.',stimmung:'beschaulich und grün',preis:'solide und familienfreundlich',orte:['Kleingärten','Sportplatz','Dorfladen']},
+ {char:'Neues Südufer hinterm Fluss: junge Häuser, Uferwiesen und viel Platz zum Wachsen.',stimmung:'ruhig, günstig und im Kommen',preis:'günstigste Lage, Wert steigt',orte:['Uferwiese','Fähranleger','Neubaugasse']}];
 const LEB_NEU=[
  {id:'gartenstadt',n:'Gartenstadt',dist:5,proj:'wohnblock',char:'Neues Viertel am Stadtrand: Holzhäuser, Gemeinschaftsgärten und ein Dorfplatz mit Linde.',orte:['Dorfplatz','Gemeinschaftsgarten','Hofladen']},
  {id:'seeterrassen',n:'Seeterrassen',dist:1,proj:'uferweg',char:'Neues Viertel am Wasser: Terrassenhäuser, Holzstege und ein kleiner Badestrand.',orte:['Badestrand','Holzsteg','Seecafé']},
@@ -48,7 +49,7 @@ function lebCellFor(dist,salt){try{const L=layout(p.seed,{hz:typeof HZ!=='undefi
     if(!C.length)return null;
     return C[Math.floor(lebHash(salt||7)*C.length)][1]}catch(e){errLog(e,'leb-cell');return null}}
 function lebMakeNachbarn(){const L=[];
-  for(let d=0;d<6;d++){const h=Math.floor(lebHash(900+d*131)*1000000);
+  for(let d=0;d<DIST.length;d++){const h=Math.floor(lebHash(900+d*131)*1000000);
     const g=h%2?'w':'m',list=g==='w'?FN:MN;
     const first=list[h%list.length];
     const last=(typeof LN!=='undefined'?LN[Math.floor(h/7)%LN.length]:'Sommer');
@@ -84,6 +85,8 @@ function lebEnsure(){if(!p)return null;
     x.trait=LEB_TRAITS.includes(x.trait)?x.trait:'hilfsbereit';
     x.rolle=String(x.rolle||'Nachbar/in');
     x.mem=Array.isArray(x.mem)?x.mem.slice(-5):[]});
+  /* Alt-Save mit 6 Nachbarn: fehlendes Viertel (Hinterm Fluss) ergänzen */
+  DIST.forEach((d,i)=>{if(!S.nachbarn.some(x=>x.dist===i))S.nachbarn.push(lebMakeNachbarn()[i])});
   /* Kran in der 3D-Stadt zeigt die erste laufende Baustelle */
   try{const s=cityS(),first=S.proj[0];
     if(first&&first.cell!=null&&s.bau==null){s.bau=first.cell;s.bauY=p.age}
@@ -283,7 +286,7 @@ function lebProjCard(){const S=lebEnsure();if(!S)return '';
 function lebDistCard(){const S=lebEnsure();if(!S)return '';const s=cityS();
   const tr=v=>v>=.5?'<span class="chip up">beliebt</span>':v<=-.5?'<span class="chip down">Leerstand</span>':v>.15?'<span class="chip up">im Kommen</span>':v<-.15?'<span class="chip down">schwächelt</span>':'<span class="chip">stabil</span>';
   let h='<section class="card lebstadt"><h2 class="h">🧭 Viertel mit Charakter</h2>'+
-    DIST.map((d,i)=>{const L=LEB_DIST[i],v=s.dw[i]||0;
+    DIST.map((d,i)=>{const L=LEB_DIST[i]||{char:'Ein Viertel deiner Stadt.',stimmung:'ruhig',preis:'fair',orte:[]},v=s.dw[i]||0;
       const bau=S.proj.filter(x=>x.dist===i),nb=S.nachbarn.find(x=>x.dist===i);
       return '<div class="lebdist"><div class="lebprow"><b><i class="lebdot" style="background:'+DISTC[i]+'"></i>'+esc(d[0])+'</b>'+tr(v)+'</div>'+
       '<p class="note">'+esc(L.char)+' Stimmung: '+esc(L.stimmung)+'. Preise: '+esc(L.preis)+'.</p>'+

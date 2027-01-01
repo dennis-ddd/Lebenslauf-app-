@@ -127,7 +127,7 @@ const avMood=P=>{const st=P.st||{},gl=st.gl==null?70:st.gl,ge=st.ge==null?80:st.
 /* avOutfit: was die Figur gerade trägt (Frisur, Oberteil, Jacke, Kopf, Brille, Schmuck). Genutzt vom Porträt und von den Szenen. */
 function avOutfit(age,size,P,look){look=look||P.look||{};const st=avStage(age),acc=look.acc||[];
   const o={age,size,skin:(P.skin||0)%5,mood:avMood(P),g:P.g};
-  o.hair=look.hs&&st>=1?look.hs:defHair(P,st);if(o.hair==='glatze'&&P.g!=='m'&&!look.hs)o.hair='kurz';
+  o.hair=look.hs&&st>=1&&HAIRS[look.hs]?look.hs:defHair(P,st);if(o.hair==='glatze'&&P.g!=='m'&&!look.hs)o.hair='kurz';
   o.hairCol=look.hc&&HAIRC[look.hc]?look.hc:null;o.dye=!!(look.hc&&!String(look.hc).startsWith('alt'));
   let top=null,jk=null;
   if(look.o&&st>=2){const m=OFMAP[look.o];if(m){top=m[0];jk=m[1]||null;if(!m[1]&&typeof OF!=='undefined'&&OF[look.o]&&m[0]==='tshirt')o.topCol=OF[look.o][4]}else if(typeof OF!=='undefined'&&OF[look.o]){top='tshirt';o.topCol=OF[look.o][4]}}

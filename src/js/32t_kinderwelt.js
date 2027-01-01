@@ -47,7 +47,7 @@ function act21(id,arg){switch(id){
 /* Erstes Handy */
 QEV.k_handy=()=>E('Dein erstes Handy?',parentN()+' legt eine kleine Schachtel auf den Tisch: „Du bist jetzt alt genug für ein eigenes Handy. Aber erst mal ein Kinderhandy, okay?“',()=>!p.kph&&phoneTier()===0&&p.age>=10&&p.age<13,[
   ['Kinderhandy, super!',()=>{p.kph=1;p.phoneY=p.age;add('gl',4);mile('Erstes Handy','star');if(typeof kmem==='function')kmem('Ich habe mein erstes Handy bekommen');return 'Dein erstes Handy! Ab jetzt findest du alles als Apps auf dem Handy. Der Ranzen bleibt für die Schule.'}],
-  ['Ich will ein richtiges Smartphone',()=>{p.kph=1;p.phoneY=p.age;mile('Erstes Handy','star');if(ch(.4)){p.items.push('handy');add('gl',6);return parentN()+' gibt nach: Du bekommst ein echtes Smartphone. Pass gut darauf auf!'}add('gl',-2);return parentN()+' bleibt hart: „Erst mal das Kinderhandy, dann sehen wir weiter.“ Besser als nichts.'}],
+  ['Ich will ein richtiges Smartphone',()=>{p.kph=1;p.phoneY=p.age;mile('Erstes Handy','star');if(ch(.4)&&(typeof yearNow!=='function'||yearNow()>=2009)){p.items.push('handy');add('gl',6);return parentN()+' gibt nach: Du bekommst ein echtes Smartphone. Pass gut darauf auf!'}add('gl',-2);return parentN()+' bleibt hart: „Erst mal das Kinderhandy, dann sehen wir weiter.“ Besser als nichts.'}],
   ['Brauche ich noch nicht',()=>{p.kphNo=p.age;add('in',1);return 'Okay. '+parentN()+' fragt nächstes Jahr noch mal. Bis dahin bleibt alles im Schulranzen.'}]]);
 {const _py=perkYear;perkYear=function(R0){_py(R0);try{
   if(!p||p.prison)return;p.kseen=p.kseen||{};

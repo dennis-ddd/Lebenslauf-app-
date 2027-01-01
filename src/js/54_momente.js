@@ -23,6 +23,7 @@ function momGap(){return momFreq()==='oefter'?2:3}
 function momCan(id){if(!p||!p.alive||p.prison)return false;
   if(momFreq()==='aus')return false;
   const M=momEnsure();if(!M)return false;
+  if(M.seen[id])return false;                    // jeder Moment nur einmal
   if(M.lastY===p.age)return false;              // höchstens 1 pro Jahr
   const gap=momGap()+(p.age-M.skipY<6?2:0);      // Überspringen = seltener
   if(p.age-M.lastY>=gap)return true;
@@ -71,7 +72,12 @@ function momShow(e,id){const M=momEnsure(),meta=MOM_META[id]||MOM_META.wiederseh
 /* Szene ersetzt die Dialog-Darstellung, kommt nie obendrauf. */
 {const _se=showEvent0;showEvent0=function(e){
   try{const id=momClassify(e);
-    if(id&&momCan(id)){momShow(e,id);return}}catch(err){errLog(err,'momente')}
+    if(id&&momCan(id)){momShow(e,id);return}
+    if(id&&momFreq()!=='aus'&&e.o&&e.o.length){
+      /* Normaler Dialog: beim Beantworten als gesehen markieren,
+         sonst kommt derselbe Moment später als Szene wieder. */
+      const M=momEnsure();
+      e=Object.assign({},e,{o:e.o.map(o=>[o[0],function(){M.seen[id]=(M.seen[id]||0)+1;return o[1].apply(this,arguments)}])})}}catch(err){errLog(err,'momente')}
   return _se(e)}}
 /* Eigene einmalige Trigger über die vorhandene Warteschlange p.q */
 QEV.mom_job=()=>{const M=momEnsure();

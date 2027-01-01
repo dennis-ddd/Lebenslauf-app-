@@ -16,7 +16,7 @@ const css=fs.readFileSync(path.join(root,'src/css/zzzzzzzzzzz_start.css'),'utf8'
 ok('Start-CSS Overlay + Auswahl',css.includes('.st-ov{')&&css.includes('.st1-wegs')&&css.includes('.st1-sheet')&&html.includes('.st-rbi'));
 ok('Spielablauf-Sheet deckend + Scroll-Hinweis',html.includes('.st1-sheet{background:light-dark(#FFF9F2,#211638)')&&html.includes('st1-scrollhint')&&js.includes('stScrollHint')&&html.includes('touch-action:pan-y'));
 ok('Casino-Cheat erhalten',fs.readFileSync(path.join(root,'src/js/06_casino.js'),'utf8').includes('data-a="cheat"')&&html.includes('Casino Goldküste'));
-ok('Build-Listen enthalten neues Modul',fs.readFileSync(path.join(root,'build.py'),'utf8').includes("'48_start.js'"));
+ok('Build-Listen enthalten neues Modul',fs.readFileSync(path.join(root,'src/manifest.json'),'utf8').includes('"48_start.js"'));
 
 let src=(s=>s.split('<script>')[1].split('</script>')[0])(html).trim();
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';htmlDialog=function(h,l,then){if(then)then()};dialog=function(t,x,opts){if(opts&&opts.length&&opts[0][1])opts[0][1]()};toast=function(){};'
@@ -66,8 +66,8 @@ T.newLife('Mia','Berger','w',0,false);T.applyCfg({act:6,clock:true,ev:'normal',b
 p=T.p;
 ok('Kindheit: Weg + keine Vergangenheit geseedet',p.start.weg==='kindheit'&&!p.start.past);
 ok('Kindheit: noch keine Meilensteine',Object.keys(p.start.ms).length===0);
-p.age=16;T.stCheck();
-ok('Kindheit: Smartphone-Meilenstein mit 16',p.start.ms.smartphone===16&&!p.start.ms.achtzehn);
+p.cy0=1993;p.age=16;T.stCheck();
+ok('Kindheit: Smartphone-Meilenstein mit 16 (2009)',p.start.ms.smartphone===16&&!p.start.ms.achtzehn&&p.items.includes('handy'));
 p.job={id:'cafe',t:'Café-Aushilfe',pay:4800,part:true};p.age=17;T.stCheck();
 ok('Kindheit: Job-Meilenstein beim ersten Job',p.start.ms.job===17);
 p.age=18;T.stCheck();
@@ -75,17 +75,17 @@ ok('Kindheit: Volljährig-Meilenstein mit 18',p.start.ms.achtzehn===18);
 
 // --- Altes Save: kein Rückwärts-Dialog, Zukunft bleibt aktiv ---
 T.newLife('Kim','Berger','w',40,false);T.applyCfg({act:6,clock:true,ev:'normal',big:true,wealth:'normal'});
-p=T.p;delete p.start;p.home='einzimmer';p.partner={name:'Paul Sommer',rel:70};
+p=T.p;p.items=['handy'];delete p.start;p.home='einzimmer';p.partner={name:'Paul Sommer',rel:70};
 p.cityR={head:[{a:39,y:2029,t:'Alt',x:'',k:'stadt'}]};
 T.stEnsure();
 ok('Alt-Save: Erreichtes still erledigt',p.start.ms.smartphone&&p.start.ms.achtzehn
   &&p.start.ms.wohnung&&p.start.ms.liebe&&p.start.ms.zeitung);
 const altMs=JSON.stringify(p.start.ms);T.stCheck();
 ok('Alt-Save: Check löst nichts rückwärts aus',JSON.stringify(p.start.ms)===altMs);
-T.newLife('Lea','Berger','w',15,false);p=T.p;delete p.start;T.stEnsure();
+T.newLife('Lea','Berger','w',15,false);p=T.p;p.cy0=1994;delete p.start;T.stEnsure();
 ok('Alt-Save jung: künftige Meilensteine aktiv',!p.start.ms.smartphone&&!p.start.ms.achtzehn);
 p.age=16;T.stCheck();
-ok('Alt-Save jung: Smartphone feuert mit 16',p.start.ms.smartphone===16);
+ok('Alt-Save jung: Smartphone feuert mit 16 und gibt Handy',p.start.ms.smartphone===16&&p.items.includes('handy'));
 
 // --- Save-Roundtrip ---
 const kopie=JSON.parse(JSON.stringify(p));

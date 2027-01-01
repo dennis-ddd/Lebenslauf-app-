@@ -1,6 +1,6 @@
 {
  "_hinweis": "Explizite Ladereihenfolge. Spaetere Dateien duerfen fruehere umhuellen/ueberschreiben. Neues Modul: Datei anlegen UND hier an gewuenschter Stelle eintragen. Dateinamen (auch z-Praefixe) sind nur noch Namen, nicht die Ordnung.",
- "bundleBudgetBytes": 2833000,
+ "bundleBudgetBytes": 2836000,
  "css": [
   "00_fonts.css",
   "style.css",

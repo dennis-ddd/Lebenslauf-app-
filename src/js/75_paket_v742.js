@@ -18,7 +18,7 @@ function v742Bonus(ctx){const s=v742Style(),L=p&&p.look||{};let b=0;
 {const _av=avatarSvg;avatarSvg=function(age,size,P,look){let h=_av(age,size,P,look);if(!h||!h.includes('av2'))return h;
  const cheer=P&&P.st&&P.st.gl>=75;const hand='<g class="v742-hand '+(cheer?'cheer':'wave')+'"><path d="M92 78 Q104 66 102 50" fill="none" stroke="#C98E62" stroke-width="7" stroke-linecap="round"/><circle cx="102" cy="47" r="6" fill="#EBC09A"/></g>';
  return h.replace('</svg>',hand+'</svg>')}}
-const V742_CHARS=[['Mia',2,'locken','braun','designer'],['Jonas',0,'kurz','blond','sport'],['Sara',3,'zopf','schwarz','designer'],['Karl',1,'kurz','grau','anzug'],['Lena',0,'lang','rot','abendkleid'],['Deniz',4,'kurz','schwarz','hoodie']];
+const V742_CHARS=[['Mia',2,'locken','braun','designer'],['Jonas',0,'kurz','blond','sport'],['Sara',3,'zoepfe','schwarz','designer'],['Karl',1,'kurz','grau','anzug'],['Lena',0,'lang','rot','abendkleid'],['Deniz',4,'kurz','schwarz','hoodie']];
 function v742CharCard(){const S=v742Ensure();let h='<div class="v742-chars">'+V742_CHARS.map((c,i)=>'<button data-a="v742_char" data-g="'+i+'">'+avatarSvg(S.charAge,76,Object.assign({},p,{skin:c[1]}),{top:c[4],hs:c[2],hc:c[3],acc:[]})+'<b>'+c[0]+'</b><small>'+c[4]+'</small></button>').join('')+'</div>';
  h+='<div class="btns">'+[8,16,30,55].map(a=>btn('v742_age',a,'Alter '+a,S.charAge===a?'o':'g')).join('')+'</div>';
  h+='<p class="note">Kleidung wirkt automatisch im passenden Moment — keine Jobkleidung an- und ausziehen. Anzug hilft bei Bewerbung/Wahl, Creator bei Klick, Sport beim Derby.</p>';

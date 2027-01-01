@@ -5566,7 +5566,10 @@ function layout(seed,opt){
   if(opt.tower){const c=cells.filter(c=>!c.place&&!c.sd&&c.zone==='C').sort((a,b)=>Math.hypot(a.cx,a.cz)-Math.hypot(b.cx,b.cz))[0];if(c){c.lots=[{x:c.cx,z:c.cz,w:7.8,d:7.8,h:48,col:0x8FB3D1,kind:2,roof:'flat',tower:1}];c.top=48.6;c.lm='Stadtturm'}}
   // Eigene Firmen und Immobilien bekommen einen Bauplatz in einem passenden Viertel
   (opt.own||[]).forEach(o=>{const zs=o.z||'BCR',hs=hsh(o.id);let C=cells.filter(c=>!c.place&&c.lots.length&&zs.includes(c.zone)&&(o.dist==null||c.dist===o.dist||o.dist===c.dist));if(!C.length)C=cells.filter(c=>!c.place&&c.lots.length&&zs.includes(c.zone));if(!C.length)return;
-    const c=C[hs%C.length],li=(hs>>>4)%c.lots.length,l=c.lots[li];if(l.own)return;l.own=o.kind;c.own.push({id:o.id,n:o.n,app:o.app,li,kind:o.kind})});
+    /* Kollision auf dem Wunsch-Lot: naechsten freien Lot suchen statt Gebaeude verlieren */
+    for(let k=0;k<C.length;k++){const c=C[(hs+k)%C.length];
+      for(let j=0;j<c.lots.length;j++){const li=((hs>>>4)+j)%c.lots.length,l=c.lots[li];
+        if(!l.own){l.own=o.kind;c.own.push({id:o.id,n:o.n,app:o.app,li,kind:o.kind});return}}}});
   return {cells,ext:NB*PIT+RD,rot,sx,th,W};
 }
 let G=null;
@@ -7006,6 +7009,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.46.5',t:'Fehler aus dem Prüfbericht behoben',neu:['Stadt zeigt wieder Baustellen, Viertel, Nachbarn und Feste — Hinterm Fluss hat jetzt Charakter und Nachbar/in, eigene Gebäude verschwinden bei Bauplatz-Kollision nicht mehr von der Karte','Charakter & Kleidung erscheint wieder (Sara trägt Zöpfe), Sponsor-Angebote öffnen direkt Klick → Business statt Feed','Erstes Smartphone ist ein Moment zur passenden Zeit und gibt dir das Handy wirklich — Livestream und Kollabo nicht mehr gesperrt','Kleine Momente kommen nicht doppelt, auch wenn sie als normaler Dialog liefen. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.4',t:'Schwarzer Balken oben weg',neu:['Kein schwarzer Balken mehr über Stadt und Handy: Fake-Notch entfernt, Statuszone rosa statt schwarz, App startet als Standalone statt Fullscreen, Cache erneuert. Falls die installierte App die alte Farbe behält: einmal neu installieren.']},
 {v:'7.46.3',t:'Ladenname beim Kauf, Schrift bleibt im Bild',neu:['Erste Frage beim Ladenkauf: Wie soll dein Laden heißen? Name steht auf dem Schild an der Fassade, später jederzeit über ✎ Name ändern an der Ladenkarte änderbar','Schrift geht nicht mehr aus dem Bildschirm: Verkaufen, Platz auf Karte und Gehört dir passen jetzt nebeneinander oder untereinander, alle Apps auf Handy-Breite geprüft. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.2',t:'Klick: alte Karte weg, Handy-Zurück oben',neu:['Alte Sammel-Karte weg: Live, Umfrage, Gerücht, Skandal, Kollabo, Baustelle als einzelne Feed-Karten','Handy-Zurück oben fest sichtbar, kein schwarzer Balken oben. Save, Cheat, 24 Orte unverändert']},
@@ -8805,7 +8809,7 @@ function act21(id,arg){switch(id){
 /* Erstes Handy */
 QEV.k_handy=()=>E('Dein erstes Handy?',parentN()+' legt eine kleine Schachtel auf den Tisch: „Du bist jetzt alt genug für ein eigenes Handy. Aber erst mal ein Kinderhandy, okay?“',()=>!p.kph&&phoneTier()===0&&p.age>=10&&p.age<13,[
   ['Kinderhandy, super!',()=>{p.kph=1;p.phoneY=p.age;add('gl',4);mile('Erstes Handy','star');if(typeof kmem==='function')kmem('Ich habe mein erstes Handy bekommen');return 'Dein erstes Handy! Ab jetzt findest du alles als Apps auf dem Handy. Der Ranzen bleibt für die Schule.'}],
-  ['Ich will ein richtiges Smartphone',()=>{p.kph=1;p.phoneY=p.age;mile('Erstes Handy','star');if(ch(.4)){p.items.push('handy');add('gl',6);return parentN()+' gibt nach: Du bekommst ein echtes Smartphone. Pass gut darauf auf!'}add('gl',-2);return parentN()+' bleibt hart: „Erst mal das Kinderhandy, dann sehen wir weiter.“ Besser als nichts.'}],
+  ['Ich will ein richtiges Smartphone',()=>{p.kph=1;p.phoneY=p.age;mile('Erstes Handy','star');if(ch(.4)&&(typeof yearNow!=='function'||yearNow()>=2009)){p.items.push('handy');add('gl',6);return parentN()+' gibt nach: Du bekommst ein echtes Smartphone. Pass gut darauf auf!'}add('gl',-2);return parentN()+' bleibt hart: „Erst mal das Kinderhandy, dann sehen wir weiter.“ Besser als nichts.'}],
   ['Brauche ich noch nicht',()=>{p.kphNo=p.age;add('in',1);return 'Okay. '+parentN()+' fragt nächstes Jahr noch mal. Bis dahin bleibt alles im Schulranzen.'}]]);
 {const _py=perkYear;perkYear=function(R0){_py(R0);try{
   if(!p||p.prison)return;p.kseen=p.kseen||{};
@@ -10016,7 +10020,7 @@ const avMood=P=>{const st=P.st||{},gl=st.gl==null?70:st.gl,ge=st.ge==null?80:st.
 /* avOutfit: was die Figur gerade trägt (Frisur, Oberteil, Jacke, Kopf, Brille, Schmuck). Genutzt vom Porträt und von den Szenen. */
 function avOutfit(age,size,P,look){look=look||P.look||{};const st=avStage(age),acc=look.acc||[];
   const o={age,size,skin:(P.skin||0)%5,mood:avMood(P),g:P.g};
-  o.hair=look.hs&&st>=1?look.hs:defHair(P,st);if(o.hair==='glatze'&&P.g!=='m'&&!look.hs)o.hair='kurz';
+  o.hair=look.hs&&st>=1&&HAIRS[look.hs]?look.hs:defHair(P,st);if(o.hair==='glatze'&&P.g!=='m'&&!look.hs)o.hair='kurz';
   o.hairCol=look.hc&&HAIRC[look.hc]?look.hc:null;o.dye=!!(look.hc&&!String(look.hc).startsWith('alt'));
   let top=null,jk=null;
   if(look.o&&st>=2){const m=OFMAP[look.o];if(m){top=m[0];jk=m[1]||null;if(!m[1]&&typeof OF!=='undefined'&&OF[look.o]&&m[0]==='tshirt')o.topCol=OF[look.o][4]}else if(typeof OF!=='undefined'&&OF[look.o]){top='tshirt';o.topCol=OF[look.o][4]}}
@@ -10756,9 +10760,9 @@ function eraOf(){if(!p)return 'smart';if(O.era&&ERAS[O.era])return O.era;const y
 {const _ca=continueAs;continueAs=function(i){const prev=p,k=prev&&prev.kids&&prev.kids[i];let y0=null;try{if(prev){const c0=prev.cy0!=null?prev.cy0:1990+Math.max(0,(prev.gen||1)-1)*30;y0=c0+(k?k.b:30)}}catch(e){errLog(e,'cal')}
   const r=_ca.apply(this,arguments);try{if(p!==prev&&y0!=null){p.cy0=y0;p.eraSeen=eraOf()}}catch(e){errLog(e,'cal')}return r}}
 /* Übergänge als Ereignis */
-QEV.era_smart=()=>EC('Stadt','Dein erstes Smartphone','Es ist '+yearNow()+'. Alle reden nur noch vom Touchscreen. Heute hältst du dein erstes Smartphone in der Hand: Apps, Farben, Wischen statt Tippen.',[['Ausprobieren',()=>{add('gl',3);return 'Du wischst stundenlang durch die neuen Apps. Die Tasten vermisst du keine Sekunde. Fast.'}]]);
+QEV.era_smart=()=>EC('Stadt','Dein erstes Smartphone','Es ist '+yearNow()+'. Alle reden nur noch vom Touchscreen. Heute hältst du dein erstes Smartphone in der Hand: Apps, Farben, Wischen statt Tippen.',[['Ausprobieren',()=>{add('gl',3);p.items=p.items||[];if(typeof phoneTier==='function'&&phoneTier()===0){p.items.push('handy');p.phoneY=p.age;p.kph=1}if(p.start&&p.start.ms&&!p.start.ms.smartphone)p.start.ms.smartphone=p.age;return 'Du wischst stundenlang durch die neuen Apps. Die Tasten vermisst du keine Sekunde. Fast.'}]]);
 QEV.era_glass=()=>EC('Stadt','Die Zukunft ist da','Es ist '+yearNow()+'. Dein neues Handy ist eine hauchdünne Glasscheibe. Die Bilder schweben, die Apps leuchten wie Licht.',[['Staunen',()=>{add('gl',3);return 'Du zeigst es '+(p.kids&&p.kids.length?'deinen Kindern':'allen')+'. Sie finden es völlig normal.'}]]);
-{const _py=perkYear;perkYear=function(R0){_py(R0);try{if(!p||O.era)return;const e=eraOf();if(p.eraSeen&&e!==p.eraSeen){p.q.push({id:e==='glass'?'era_glass':'era_smart'});mile(e==='glass'?'Die Glas-Handys kommen':'Das erste Smartphone','star')}p.eraSeen=e}catch(x){errLog(x,'era')}}}
+{const _py=perkYear;perkYear=function(R0){_py(R0);try{if(!p||O.era)return;const e=eraOf();if(p.eraSeen&&e!==p.eraSeen&&e==='glass'){p.q.push({id:'era_glass'});mile('Die Glas-Handys kommen','star')}p.eraSeen=e}catch(x){errLog(x,'era')}}}
 /* Design und Jahreszahl anwenden */
 function eraApply(){if(noDom())return;const r=document.documentElement;const e=p&&p.alive?eraOf():(O.era||'smart');if(r.dataset.era!==e)r.dataset.era=e;
   if(!p||!p.alive)return;const y=yearNow();document.querySelectorAll('.pstat').forEach(s=>{let x=s.querySelector('.pyear');if(!x){x=document.createElement('span');x.className='pyear';s.insertBefore(x,s.children[1]||null)}x.textContent=y})}
@@ -16958,7 +16962,8 @@ const LEB_DIST=[
  {char:'Junge Familien, Spielplätze und Häuser, die noch nach Neubau riechen.',stimmung:'aufgeweckt und kinderreich',preis:'fair, mit Luft nach oben',orte:['Familienzentrum','Spielplatz','Kita']},
  {char:'Bunte Häuser, kleine Läden und der beste Döner der Stadt.',stimmung:'lebendig und herzlich',preis:'günstig und ehrlich',orte:['Wochenmarkt','Jugendzentrum','Kiezcafé']},
  {char:'Kräne, Lagerhallen, Möwen — und immer mehr Ateliers in alten Speichern.',stimmung:'rau, kreativ, im Wandel',preis:'schwankend, Chancen für Mutige',orte:['Hafenbecken','Speicherstadt','Fischmarkt']},
- {char:'Gärten, ruhige Straßen und Nachbarn, die sich beim Namen kennen.',stimmung:'beschaulich und grün',preis:'solide und familienfreundlich',orte:['Kleingärten','Sportplatz','Dorfladen']}];
+ {char:'Gärten, ruhige Straßen und Nachbarn, die sich beim Namen kennen.',stimmung:'beschaulich und grün',preis:'solide und familienfreundlich',orte:['Kleingärten','Sportplatz','Dorfladen']},
+ {char:'Neues Südufer hinterm Fluss: junge Häuser, Uferwiesen und viel Platz zum Wachsen.',stimmung:'ruhig, günstig und im Kommen',preis:'günstigste Lage, Wert steigt',orte:['Uferwiese','Fähranleger','Neubaugasse']}];
 const LEB_NEU=[
  {id:'gartenstadt',n:'Gartenstadt',dist:5,proj:'wohnblock',char:'Neues Viertel am Stadtrand: Holzhäuser, Gemeinschaftsgärten und ein Dorfplatz mit Linde.',orte:['Dorfplatz','Gemeinschaftsgarten','Hofladen']},
  {id:'seeterrassen',n:'Seeterrassen',dist:1,proj:'uferweg',char:'Neues Viertel am Wasser: Terrassenhäuser, Holzstege und ein kleiner Badestrand.',orte:['Badestrand','Holzsteg','Seecafé']},
@@ -16991,7 +16996,7 @@ function lebCellFor(dist,salt){try{const L=layout(p.seed,{hz:typeof HZ!=='undefi
     if(!C.length)return null;
     return C[Math.floor(lebHash(salt||7)*C.length)][1]}catch(e){errLog(e,'leb-cell');return null}}
 function lebMakeNachbarn(){const L=[];
-  for(let d=0;d<6;d++){const h=Math.floor(lebHash(900+d*131)*1000000);
+  for(let d=0;d<DIST.length;d++){const h=Math.floor(lebHash(900+d*131)*1000000);
     const g=h%2?'w':'m',list=g==='w'?FN:MN;
     const first=list[h%list.length];
     const last=(typeof LN!=='undefined'?LN[Math.floor(h/7)%LN.length]:'Sommer');
@@ -17027,6 +17032,8 @@ function lebEnsure(){if(!p)return null;
     x.trait=LEB_TRAITS.includes(x.trait)?x.trait:'hilfsbereit';
     x.rolle=String(x.rolle||'Nachbar/in');
     x.mem=Array.isArray(x.mem)?x.mem.slice(-5):[]});
+  /* Alt-Save mit 6 Nachbarn: fehlendes Viertel (Hinterm Fluss) ergänzen */
+  DIST.forEach((d,i)=>{if(!S.nachbarn.some(x=>x.dist===i))S.nachbarn.push(lebMakeNachbarn()[i])});
   /* Kran in der 3D-Stadt zeigt die erste laufende Baustelle */
   try{const s=cityS(),first=S.proj[0];
     if(first&&first.cell!=null&&s.bau==null){s.bau=first.cell;s.bauY=p.age}
@@ -17226,7 +17233,7 @@ function lebProjCard(){const S=lebEnsure();if(!S)return '';
 function lebDistCard(){const S=lebEnsure();if(!S)return '';const s=cityS();
   const tr=v=>v>=.5?'<span class="chip up">beliebt</span>':v<=-.5?'<span class="chip down">Leerstand</span>':v>.15?'<span class="chip up">im Kommen</span>':v<-.15?'<span class="chip down">schwächelt</span>':'<span class="chip">stabil</span>';
   let h='<section class="card lebstadt"><h2 class="h">🧭 Viertel mit Charakter</h2>'+
-    DIST.map((d,i)=>{const L=LEB_DIST[i],v=s.dw[i]||0;
+    DIST.map((d,i)=>{const L=LEB_DIST[i]||{char:'Ein Viertel deiner Stadt.',stimmung:'ruhig',preis:'fair',orte:[]},v=s.dw[i]||0;
       const bau=S.proj.filter(x=>x.dist===i),nb=S.nachbarn.find(x=>x.dist===i);
       return '<div class="lebdist"><div class="lebprow"><b><i class="lebdot" style="background:'+DISTC[i]+'"></i>'+esc(d[0])+'</b>'+tr(v)+'</div>'+
       '<p class="note">'+esc(L.char)+' Stimmung: '+esc(L.stimmung)+'. Preise: '+esc(L.preis)+'.</p>'+
@@ -17405,7 +17412,7 @@ function stPastMem(id,alter,t,v,q){try{const o=typeof bzPerson==='function'?bzPe
 function stMsDone(id){return !!(p&&p.start&&p.start.ms&&p.start.ms[id])}
 function stCond(id){if(!p)return false;
   switch(id){
-   case 'smartphone':return p.age>=16;
+   case 'smartphone':return p.age>=16&&(typeof yearNow!=='function'||yearNow()>=2009)&&(typeof phoneTier!=='function'||phoneTier()===0);
    case 'job':return p.age>=14&&!!(p.job||p.azubi);
    case 'achtzehn':return p.age>=18;
    case 'wohnung':return !!(p.home&&p.home!=='eltern');
@@ -17418,7 +17425,7 @@ function stEnsure(){if(!p)return null;
   /* Altes Save / schon Erreichtes: still als erledigt markieren, kein Dialog rückwärts.
      Ausnahme: Alters-Meilensteine in der Zukunft bleiben aktiv. */
   if(!S.init){S.init=true;
-    if(p.age>16)S.ms.smartphone=S.ms.smartphone||16;
+    if(p.age>16&&(typeof phoneTier!=='function'||phoneTier()>0))S.ms.smartphone=S.ms.smartphone||16;
     if(p.age>18)S.ms.achtzehn=S.ms.achtzehn||18;
     if(p.job||p.azubi)S.ms.job=S.ms.job||p.age;
     if(p.home&&p.home!=='eltern')S.ms.wohnung=S.ms.wohnung||p.age;
@@ -17504,6 +17511,7 @@ function stFirstDecision(){const S=stEnsure();if(!S||S.firstChoice||p.age!==18)r
  setTimeout(stNext,80);return true}
 function stMilestone(id){const m=ST_MS.find(x=>x.id===id);if(!m||stMsDone(id))return false;
   p.start.ms[id]=p.age;
+  if(id==='smartphone'){p.items=p.items||[];if(typeof phoneTier==='function'&&phoneTier()===0){p.items.push('handy');p.phoneY=p.age;p.kph=1}}
   if(id==='zeitung'&&!(p.cityR&&p.cityR.head&&p.cityR.head.length)){
     try{if(typeof srHeadline==='function')srHeadline('Jung, mutig, von hier: '+p.first+' '+p.last+' nimmt sein Leben in die Hand',
       'Die Stadtzeitung stellt einen jungen Menschen vor, den man sich merken sollte.','leute')}catch(e){errLog(e,'start-zeitung')}}
@@ -17520,6 +17528,8 @@ function stMilestone(id){const m=ST_MS.find(x=>x.id===id);if(!m||stMsDone(id))re
     try{sfx('big');vib([30,50,30])}catch(e){}});
   setTimeout(stNext,450);return true}
 function stCheck(){if(!p||!p.alive||p.prison)return;stEnsure();
+  /* Handy schon da (Shop/Kinderhandy): kein zweiter Smartphone-Moment */
+  if(!stMsDone('smartphone')&&typeof phoneTier==='function'&&phoneTier()>0)p.start.ms.smartphone=p.age;
   for(const m of ST_MS){if(!stMsDone(m.id)&&stCond(m.id))stMilestone(m.id)}}
 /* ---------- Start: ein Bildschirm (Optimierung Runde 2, A1–A4) ----------
    Weg nebeneinander, Alterszeile nur unter „Von Anfang an“ (Baby/Kind/
@@ -18917,6 +18927,7 @@ function momGap(){return momFreq()==='oefter'?2:3}
 function momCan(id){if(!p||!p.alive||p.prison)return false;
   if(momFreq()==='aus')return false;
   const M=momEnsure();if(!M)return false;
+  if(M.seen[id])return false;                    // jeder Moment nur einmal
   if(M.lastY===p.age)return false;              // höchstens 1 pro Jahr
   const gap=momGap()+(p.age-M.skipY<6?2:0);      // Überspringen = seltener
   if(p.age-M.lastY>=gap)return true;
@@ -18965,7 +18976,12 @@ function momShow(e,id){const M=momEnsure(),meta=MOM_META[id]||MOM_META.wiederseh
 /* Szene ersetzt die Dialog-Darstellung, kommt nie obendrauf. */
 {const _se=showEvent0;showEvent0=function(e){
   try{const id=momClassify(e);
-    if(id&&momCan(id)){momShow(e,id);return}}catch(err){errLog(err,'momente')}
+    if(id&&momCan(id)){momShow(e,id);return}
+    if(id&&momFreq()!=='aus'&&e.o&&e.o.length){
+      /* Normaler Dialog: beim Beantworten als gesehen markieren,
+         sonst kommt derselbe Moment später als Szene wieder. */
+      const M=momEnsure();
+      e=Object.assign({},e,{o:e.o.map(o=>[o[0],function(){M.seen[id]=(M.seen[id]||0)+1;return o[1].apply(this,arguments)}])})}}catch(err){errLog(err,'momente')}
   return _se(e)}}
 /* Eigene einmalige Trigger über die vorhandene Warteschlange p.q */
 QEV.mom_job=()=>{const M=momEnsure();
@@ -19173,7 +19189,7 @@ function gp1Open(deep){const S=gp1Ensure();if(!S)return{ok:false};
     return{ok:true,app:'kalender',mark:deep}}
   if(kind==='bank'){act('goto','bank');render();
     return{ok:true,app:'bank',grund:parts[1]||'minus'}}
-  if(kind==='klick'){smTab=parts[1]==='deals'?'biz':'feed';act('goto','klick');render();
+  if(kind==='klick'){act('goto','klick');smTab=parts[1]==='deals'?'biz':'feed';render();
     return{ok:true,app:'klick',tab:smTab}}
   return{ok:false}}
 HOOK.on('act',(id,arg)=>{if(id!=='gp1_open')return undefined;
@@ -23273,7 +23289,7 @@ function v742Bonus(ctx){const s=v742Style(),L=p&&p.look||{};let b=0;
 {const _av=avatarSvg;avatarSvg=function(age,size,P,look){let h=_av(age,size,P,look);if(!h||!h.includes('av2'))return h;
  const cheer=P&&P.st&&P.st.gl>=75;const hand='<g class="v742-hand '+(cheer?'cheer':'wave')+'"><path d="M92 78 Q104 66 102 50" fill="none" stroke="#C98E62" stroke-width="7" stroke-linecap="round"/><circle cx="102" cy="47" r="6" fill="#EBC09A"/></g>';
  return h.replace('</svg>',hand+'</svg>')}}
-const V742_CHARS=[['Mia',2,'locken','braun','designer'],['Jonas',0,'kurz','blond','sport'],['Sara',3,'zopf','schwarz','designer'],['Karl',1,'kurz','grau','anzug'],['Lena',0,'lang','rot','abendkleid'],['Deniz',4,'kurz','schwarz','hoodie']];
+const V742_CHARS=[['Mia',2,'locken','braun','designer'],['Jonas',0,'kurz','blond','sport'],['Sara',3,'zoepfe','schwarz','designer'],['Karl',1,'kurz','grau','anzug'],['Lena',0,'lang','rot','abendkleid'],['Deniz',4,'kurz','schwarz','hoodie']];
 function v742CharCard(){const S=v742Ensure();let h='<div class="v742-chars">'+V742_CHARS.map((c,i)=>'<button data-a="v742_char" data-g="'+i+'">'+avatarSvg(S.charAge,76,Object.assign({},p,{skin:c[1]}),{top:c[4],hs:c[2],hc:c[3],acc:[]})+'<b>'+c[0]+'</b><small>'+c[4]+'</small></button>').join('')+'</div>';
  h+='<div class="btns">'+[8,16,30,55].map(a=>btn('v742_age',a,'Alter '+a,S.charAge===a?'o':'g')).join('')+'</div>';
  h+='<p class="note">Kleidung wirkt automatisch im passenden Moment — keine Jobkleidung an- und ausziehen. Anzug hilft bei Bewerbung/Wahl, Creator bei Klick, Sport beim Derby.</p>';

@@ -64,7 +64,7 @@ function gp1Open(deep){const S=gp1Ensure();if(!S)return{ok:false};
     return{ok:true,app:'kalender',mark:deep}}
   if(kind==='bank'){act('goto','bank');render();
     return{ok:true,app:'bank',grund:parts[1]||'minus'}}
-  if(kind==='klick'){smTab=parts[1]==='deals'?'biz':'feed';act('goto','klick');render();
+  if(kind==='klick'){act('goto','klick');smTab=parts[1]==='deals'?'biz':'feed';render();
     return{ok:true,app:'klick',tab:smTab}}
   return{ok:false}}
 HOOK.on('act',(id,arg)=>{if(id!=='gp1_open')return undefined;

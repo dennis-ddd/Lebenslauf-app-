@@ -43,7 +43,7 @@ function stPastMem(id,alter,t,v,q){try{const o=typeof bzPerson==='function'?bzPe
 function stMsDone(id){return !!(p&&p.start&&p.start.ms&&p.start.ms[id])}
 function stCond(id){if(!p)return false;
   switch(id){
-   case 'smartphone':return p.age>=16;
+   case 'smartphone':return p.age>=16&&(typeof yearNow!=='function'||yearNow()>=2009)&&(typeof phoneTier!=='function'||phoneTier()===0);
    case 'job':return p.age>=14&&!!(p.job||p.azubi);
    case 'achtzehn':return p.age>=18;
    case 'wohnung':return !!(p.home&&p.home!=='eltern');
@@ -56,7 +56,7 @@ function stEnsure(){if(!p)return null;
   /* Altes Save / schon Erreichtes: still als erledigt markieren, kein Dialog rückwärts.
      Ausnahme: Alters-Meilensteine in der Zukunft bleiben aktiv. */
   if(!S.init){S.init=true;
-    if(p.age>16)S.ms.smartphone=S.ms.smartphone||16;
+    if(p.age>16&&(typeof phoneTier!=='function'||phoneTier()>0))S.ms.smartphone=S.ms.smartphone||16;
     if(p.age>18)S.ms.achtzehn=S.ms.achtzehn||18;
     if(p.job||p.azubi)S.ms.job=S.ms.job||p.age;
     if(p.home&&p.home!=='eltern')S.ms.wohnung=S.ms.wohnung||p.age;
@@ -142,6 +142,7 @@ function stFirstDecision(){const S=stEnsure();if(!S||S.firstChoice||p.age!==18)r
  setTimeout(stNext,80);return true}
 function stMilestone(id){const m=ST_MS.find(x=>x.id===id);if(!m||stMsDone(id))return false;
   p.start.ms[id]=p.age;
+  if(id==='smartphone'){p.items=p.items||[];if(typeof phoneTier==='function'&&phoneTier()===0){p.items.push('handy');p.phoneY=p.age;p.kph=1}}
   if(id==='zeitung'&&!(p.cityR&&p.cityR.head&&p.cityR.head.length)){
     try{if(typeof srHeadline==='function')srHeadline('Jung, mutig, von hier: '+p.first+' '+p.last+' nimmt sein Leben in die Hand',
       'Die Stadtzeitung stellt einen jungen Menschen vor, den man sich merken sollte.','leute')}catch(e){errLog(e,'start-zeitung')}}
@@ -158,6 +159,8 @@ function stMilestone(id){const m=ST_MS.find(x=>x.id===id);if(!m||stMsDone(id))re
     try{sfx('big');vib([30,50,30])}catch(e){}});
   setTimeout(stNext,450);return true}
 function stCheck(){if(!p||!p.alive||p.prison)return;stEnsure();
+  /* Handy schon da (Shop/Kinderhandy): kein zweiter Smartphone-Moment */
+  if(!stMsDone('smartphone')&&typeof phoneTier==='function'&&phoneTier()>0)p.start.ms.smartphone=p.age;
   for(const m of ST_MS){if(!stMsDone(m.id)&&stCond(m.id))stMilestone(m.id)}}
 /* ---------- Start: ein Bildschirm (Optimierung Runde 2, A1–A4) ----------
    Weg nebeneinander, Alterszeile nur unter „Von Anfang an“ (Baby/Kind/
