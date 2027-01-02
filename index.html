@@ -3411,6 +3411,10 @@ body.stadt-map #app,body.vf-stage-phone #app{background:transparent!important}
 .vfnotch{display:none!important}
 body.stadt-map #city{margin-top:0!important;border-radius:0!important}
 body.vf-stage-phone .vfstatus{padding-top:max(10px,env(safe-area-inset-top))!important}
+.kls-nav{background:#fff!important;box-shadow:0 -6px 24px rgba(20,12,40,.28)}
+.kls-wrap{padding-bottom:10px}.kls-wrap .card{scroll-margin-bottom:96px}
+#city .cflt{bottom:calc(56px + env(safe-area-inset-bottom));max-width:calc(100% - 170px);z-index:89}
+@media(max-width:380px){#stadt-ctl button{padding:8px 7px;font-size:11px}#stadt-dock button{padding:8px 9px}}
 </style>
 </head>
 <body>
@@ -7009,6 +7013,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.46.6',t:'UI-Überlappungen weg',neu:['Klick-Leiste unten ist jetzt deckend statt durchsichtig, Karten scrollen klar darunter durch','Stadt: Ortsnamen weichen Handy-Knopf und Steuerung unten aus statt dahinter zu verschwinden. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.5',t:'Fehler aus dem Prüfbericht behoben',neu:['Stadt zeigt wieder Baustellen, Viertel, Nachbarn und Feste — Hinterm Fluss hat jetzt Charakter und Nachbar/in, eigene Gebäude verschwinden bei Bauplatz-Kollision nicht mehr von der Karte','Charakter & Kleidung erscheint wieder (Sara trägt Zöpfe), Sponsor-Angebote öffnen direkt Klick → Business statt Feed','Erstes Smartphone ist ein Moment zur passenden Zeit und gibt dir das Handy wirklich — Livestream und Kollabo nicht mehr gesperrt','Kleine Momente kommen nicht doppelt, auch wenn sie als normaler Dialog liefen. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.4',t:'Schwarzer Balken oben weg',neu:['Kein schwarzer Balken mehr über Stadt und Handy: Fake-Notch entfernt, Statuszone rosa statt schwarz, App startet als Standalone statt Fullscreen, Cache erneuert. Falls die installierte App die alte Farbe behält: einmal neu installieren.']},
 {v:'7.46.3',t:'Ladenname beim Kauf, Schrift bleibt im Bild',neu:['Erste Frage beim Ladenkauf: Wie soll dein Laden heißen? Name steht auf dem Schild an der Fassade, später jederzeit über ✎ Name ändern an der Ladenkarte änderbar','Schrift geht nicht mehr aus dem Bildschirm: Verkaufen, Platz auf Karte und Gehört dir passen jetzt nebeneinander oder untereinander, alle Apps auf Handy-Breite geprüft. Save, Cheat, 24 Orte unverändert']},
@@ -23607,13 +23612,15 @@ function stadtLabelErlaubt(tier,dist,must){const s=stadtLodStufe(dist);return !!
 /* Nach pinsProject: harte LOD + Bildschirm-Kollision (keine Überlappung) */
 {const _pp=pinsProject;pinsProject=function(){_pp.apply(this,arguments);
  try{const el=document.getElementById('pins');if(!el||!G)return;
-  const seen=[...document.querySelectorAll('#stadt-dock,#stadt-ctl,.rot')].map(e=>e.getBoundingClientRect()).filter(r=>r.width);
+  try{stadtHud()}catch(e){}
+  const seen=[...document.querySelectorAll('#stadt-dock,#stadt-ctl,.rot,.cflt')].map(e=>e.getBoundingClientRect()).filter(r=>r.width);
+  const cw=document.getElementById('city');if(cw){const cr=cw.getBoundingClientRect();if(cr.width)seen.push({left:cr.left,right:cr.right,top:cr.bottom-64,bottom:cr.bottom})}
   const pins=[...el.querySelectorAll('.pinm')].filter(b=>b.style.display!=='none'&&!b.classList.contains('nolbl'));
   pins.sort((a,b)=>(+(a.dataset.rhtier||3))-(+(b.dataset.rhtier||3)));
   pins.forEach(b=>{const tier=+(b.dataset.rhtier||3),must=b.dataset.rhmust||b.classList.contains('rathaus')||b.classList.contains('home')||b.classList.contains('on');
    if(!stadtLabelErlaubt(tier,G.dist,must)){b.classList.add('nolbl');return}
    const lb=b.querySelector('.plb');if(!lb)return;const r=lb.getBoundingClientRect();
-   if(r.width&&seen.some(q=>r.left<q.right+4&&r.right>q.left-4&&r.top<q.bottom+3&&r.bottom>q.top-3))b.classList.add('nolbl');
+   if(r.width&&seen.some(q=>r.left<q.right+8&&r.right>q.left-8&&r.top<q.bottom+6&&r.bottom>q.top-6))b.classList.add('nolbl');
    else if(r.width)seen.push(r)});
  }catch(e){errLog(e,'stadt-lod')}}}
 /* Zonen-Props instanziert: Bojen, Stege, Hügelbäume, Lampenring, Marktstände */

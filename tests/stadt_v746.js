@@ -16,7 +16,7 @@ ok('Rand Aktionen',/Windpark/.test(js)&&/Raststätte/.test(js)&&/Außen-Anleger/
 ok('Label LOD nah',/G\.dist<125/.test(js)&&/nolbl/.test(js));
 ok('Ring Fog Instancing',/Feldwege/.test(js)&&/fog\.near\*=\.8/.test(js)&&/InstancedMesh/.test(js));
 const upd=fs.readFileSync(path.join(root,'src/js/29_updates.js'),'utf8');
-ok('Version 7.46.5',/CHANGES=\[\s*\{v:'7\.46\.5'/.test(upd));
+ok('Version 7.46.6',/CHANGES=\[\s*\{v:'7\.46\.6'/.test(upd));
 const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
-ok('index v746',idx.includes('sheet-handle')&&idx.includes('7.46.5'));
+ok('index v746',idx.includes('sheet-handle')&&idx.includes('7.46.6'));
 console.log('stadt_v746 errors',e);process.exit(e?1:0);

@@ -6,13 +6,15 @@ function stadtLabelErlaubt(tier,dist,must){const s=stadtLodStufe(dist);return !!
 /* Nach pinsProject: harte LOD + Bildschirm-Kollision (keine Überlappung) */
 {const _pp=pinsProject;pinsProject=function(){_pp.apply(this,arguments);
  try{const el=document.getElementById('pins');if(!el||!G)return;
-  const seen=[...document.querySelectorAll('#stadt-dock,#stadt-ctl,.rot')].map(e=>e.getBoundingClientRect()).filter(r=>r.width);
+  try{stadtHud()}catch(e){}
+  const seen=[...document.querySelectorAll('#stadt-dock,#stadt-ctl,.rot,.cflt')].map(e=>e.getBoundingClientRect()).filter(r=>r.width);
+  const cw=document.getElementById('city');if(cw){const cr=cw.getBoundingClientRect();if(cr.width)seen.push({left:cr.left,right:cr.right,top:cr.bottom-64,bottom:cr.bottom})}
   const pins=[...el.querySelectorAll('.pinm')].filter(b=>b.style.display!=='none'&&!b.classList.contains('nolbl'));
   pins.sort((a,b)=>(+(a.dataset.rhtier||3))-(+(b.dataset.rhtier||3)));
   pins.forEach(b=>{const tier=+(b.dataset.rhtier||3),must=b.dataset.rhmust||b.classList.contains('rathaus')||b.classList.contains('home')||b.classList.contains('on');
    if(!stadtLabelErlaubt(tier,G.dist,must)){b.classList.add('nolbl');return}
    const lb=b.querySelector('.plb');if(!lb)return;const r=lb.getBoundingClientRect();
-   if(r.width&&seen.some(q=>r.left<q.right+4&&r.right>q.left-4&&r.top<q.bottom+3&&r.bottom>q.top-3))b.classList.add('nolbl');
+   if(r.width&&seen.some(q=>r.left<q.right+8&&r.right>q.left-8&&r.top<q.bottom+6&&r.bottom>q.top-6))b.classList.add('nolbl');
    else if(r.width)seen.push(r)});
  }catch(e){errLog(e,'stadt-lod')}}}
 /* Zonen-Props instanziert: Bojen, Stege, Hügelbäume, Lampenring, Marktstände */

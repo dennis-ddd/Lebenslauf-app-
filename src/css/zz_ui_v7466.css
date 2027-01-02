@@ -1,0 +1,4 @@
+.kls-nav{background:#fff!important;box-shadow:0 -6px 24px rgba(20,12,40,.28)}
+.kls-wrap{padding-bottom:10px}.kls-wrap .card{scroll-margin-bottom:96px}
+#city .cflt{bottom:calc(56px + env(safe-area-inset-bottom));max-width:calc(100% - 170px);z-index:89}
+@media(max-width:380px){#stadt-ctl button{padding:8px 7px;font-size:11px}#stadt-dock button{padding:8px 9px}}

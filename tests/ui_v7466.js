@@ -1,0 +1,17 @@
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};
+const css=fs.readFileSync(path.join(root,'src/css/zz_ui_v7466.css'),'utf8');
+const js=fs.readFileSync(path.join(root,'src/js/77_stadt_karte_v745.js'),'utf8');
+const man=JSON.parse(fs.readFileSync(path.join(root,'src/manifest.json'),'utf8'));
+const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
+ok('Manifest CSS zuletzt',man.css[man.css.length-1]==='zz_ui_v7466.css');
+ok('Klick-Leiste deckend',/\.kls-nav\{background:#fff!important/.test(css));
+ok('Karten Scroll-Abstand',/scroll-margin-bottom:96px/.test(css));
+ok('Schmal Handy/Steuerung',/@media\(max-width:380px\)/.test(css)&&/#stadt-ctl/.test(css)&&/#stadt-dock/.test(css));
+ok('Stadt HUD vor Kollision',js.indexOf('stadtHud()')<js.indexOf("querySelectorAll('#stadt-dock"));
+ok('Stadt Boden-Zone reserviert',/cr\.bottom-64/.test(js));
+ok('Kollision Puffer',/q\.right\+8/.test(js)&&/q\.bottom\+6/.test(js));
+ok('index deckend+Version',idx.includes('.kls-nav{background:#fff!important;')&&idx.includes('7.46.6'));
+ok('Filter ueber Dock',/#city \.cflt\{bottom:calc\(56px/.test(css)&&/\.cflt'/.test(js));
+ok('Budget',Buffer.byteLength(idx)<=man.bundleBudgetBytes);
+console.log('ui_v7466 errors',errs);process.exit(errs?1:0);
