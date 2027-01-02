@@ -10,7 +10,7 @@ ok('Bojen Stege',/Bojen/.test(js)&&/Stege/.test(js));ok('Instancing',/InstancedM
 ok('HUD Dock Safe',/stadt-dock/.test(js)&&/safe-area-inset-bottom/.test(css));
 ok('Controls',/Übersicht/.test(js)&&/Drehen/.test(js)&&/Zentrieren/.test(js));
 const upd=fs.readFileSync(path.join(root,'src/js/29_updates.js'),'utf8');
-ok('Version 7.46.7 oben',/CHANGES=\[\s*\{v:'7\.46\.7'/.test(upd));
+ok('Version 7.46.8 oben',/CHANGES=\[\s*\{v:'7\.46\.8'/.test(upd));
 const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
 ok('index v745',idx.includes('stadt-dock')&&idx.includes('7.45'));
 console.log('stadt_v745 errors',errs);process.exit(errs?1:0);

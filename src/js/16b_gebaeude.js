@@ -93,7 +93,7 @@ const darken=(c,k)=>new THREE.Color(c).multiplyScalar(k).getHex();
 const lighten=(c,k)=>new THREE.Color(c).lerp(new THREE.Color(0xffffff),k).getHex();
 /* Welches Modul baut dieses Grundstück? */
 function bldType(l,c){if(l.tower)return 'turm';const pl=l.place,zn=c.zone;
-  const M={bank:'bank',boerse:'boerse',casino:'casino',hafen:'hafen',schule:'schule',bschule:'schule',uni:'uni',klinik:'klinik',buero:'amt',jobcenter:'amt',makler:'amt',polizei:'amt',
+  const M={bank:'bank',boerse:'boerse',casino:'casino',hafen:'hafen',schule:'schule',bschule:'schule',uni:'uni',klinik:'klinik',buero:'amt',jobcenter:'amt',makler:'amt',polizei:'polizei',
     mall:'mall',club:'club',netcafe:'club',fitness:'halle',tierheim:'scheune',autohaus:'showroom',reise:'laden',kiosk:'laden',jva:'jva',park:'pavillon',villa:'villa'};
   if(pl==='home')return zn==='C'?(l.h>=12?'turm':'mfh'):l.roof==='gable'?'haus':'mfh';if(pl&&M[pl])return M[pl];
   if(zn==='R')return l.roof==='gable'?'haus':'mfh';if(zn==='V')return 'villa';if(zn==='C')return l.h>=12?'turm':'amt';if(zn==='B'||zn==='W')return 'laden';
@@ -104,6 +104,7 @@ function buildBuilding(l,c,X){const t=bldType(l,c),f=(!l.place&&c.zone==='R')?(M
   const B=(k,lx,yb,lz,bw,bh,bd,col,kind,mt,ry,rx)=>P(k,lx,yb+bh/2,lz,bw,bh,bd,col,ry,kind,mt,rx);
   const ctx={l,c,t,w,d,h,y0,det,R,P,B,X,top:y0+h};X.ao(l.x,l.z,w,d);
   let top=(BMOD[t]||BMOD.allg)(ctx);
+  if(det) { bldFacadeDetails(ctx); bldExtraArchitecture(ctx); }
   if(l.own){const tp=y0+h;P('pole',w/2-.3,tp+1.6,d/2-.3,.12,3.2,.12,0x444444);P('glow',w/2+.25,tp+2.8,d/2-.3,1,.6,.08,0xF0B44C)}
   return Math.max(top||0,y0+h)}
 /* Bausteine */
@@ -159,7 +160,10 @@ const BMOD={
     BB.koerper(C,col,1,2,{w:cw});BB.sims(C,C.y0+C.h,0xE9E3D6,{w:cw});const tp=BB.attika(C,0xE0D8C7,{w:cw});const {ey}=portikus(C,cw*.9,4,0xEBE6DC);
     const dr=Math.min(cw,C.d)*.62;C.P('colm',0,tp+.6,0,dr,1.2,dr,0xE0D8C7);C.P('domeS',0,tp+1.2,0,dr*1.04,dr*.8,dr*1.04,0x669E90);C.P('pole',0,tp+1.2+dr*.4+.5,0,.16,1,.16,0xCBA632);return Math.max(ey+1.5,tp+1.2+dr*.4+1)},
   haus:C=>{const mt=C.R()<.35?1:0,col=mt?darken(0xC26F56,.95+C.R()*.1):C.l.col,rc=C.l.own?0xC29C3B:ROOFC[Math.floor(C.R()*ROOFC.length)];BB.sockel(C,.42);BB.koerper(C,col,1,mt);BB.sims(C,C.y0+C.h,0xE9E2D6);
-    BB.tuer(C,C.w*(C.R()<.5?-.2:.2),.9,1.75);BB.vordach(C,0,1.6,.7,C.y0+2,0xDFD9CD);return BB.satteldach(C,rc)},
+    const dx=C.w*(C.R()<.5?-.2:.2);BB.tuer(C,dx,.9,1.75);BB.vordach(C,dx,1.6,.7,C.y0+2,0xDFD9CD);
+    if(C.det){C.B('stone',dx,C.y0,C.d/2+.34,1.35,.13,.68,0xB8B1A5);
+      C.B('metal',dx+.62,C.y0+1.25,C.d/2+.08,.13,.28,.12,0x565D62);
+      C.B('trim',dx+.62,C.y0+1.3,C.d/2+.15,.09,.13,.05,0xE5C88A);}return BB.satteldach(C,rc)},
   villa:C=>{const col=C.l.col;BB.sockel(C,.5,0xB2AAA0);BB.koerper(C,col,1,0);BB.sims(C,C.y0+C.h,0xF8F8F8);BB.tuer(C,0,1.1,2,0x364656);
     BB.saeulen(C,2.6,2.2,C.d/2+.85,4,0xF5F2EB);C.B('trim',0,C.y0+2.83,C.d/2+.7,3.1,.22,1.6,0xF5F2EB);return BB.satteldach(C,0x49505B,{steil:.42})},
   mfh:C=>{const mt=C.R()<.4?1:0,col=mt?0xB26850:C.l.col;BB.sockel(C,.5);BB.koerper(C,col,1,mt);BB.sims(C,C.y0+C.h,0xE9E2D6);const tp=BB.attika(C,darken(col,.8));
@@ -193,3 +197,243 @@ const BMOD={
     C.P('domeS',0,C.y0+2.2,0,r*2.1,r*.9,r*2.1,0x669E90);return C.y0+2.2+r*.9},
   allg:C=>{BB.sockel(C,.45);BB.koerper(C,C.l.col,C.l.kind,0);BB.sims(C,C.y0+C.h,0xE9E2D6);BB.tuer(C,0,1.1,1.9);BB.vordach(C,0,1.8,.9,C.y0+2.1);
     if(C.l.roof==='gable')return BB.satteldach(C,ROOFC[Math.floor(C.R()*ROOFC.length)]);const tp=BB.attika(C);BB.dachProps(C,tp);return tp}};
+
+/* Eigene Architektur für das kombinierte Polizei- und Gerichtsgebäude.
+   Die Orts-ID und die Interaktionen bleiben unverändert. */
+BMOD.polizei=C=>{
+  const {w,d,h,y0,B,P,det}=C, stone=0xB9B7AF, trim=0xE2DFD5;
+  BB.sockel(C,.65,0x888C91);
+  BB.koerper(C,0xB5C0CC,2,2);
+  BB.sims(C,y0+h*.38,trim); BB.sims(C,y0+h,trim);
+  const top=BB.attika(C,0xA6ADB4);
+  // Zentraler, repräsentativer Eingang mit Stufen und Vordach.
+  BB.treppe(C,Math.min(3.2,w*.65),1.1,3);
+  BB.tuer(C,0,1.5,2.1,0x344653);
+  BB.vordach(C,0,Math.min(3.4,w*.7),1.15,y0+2.35,trim);
+  for(const s of [-1,1]){
+    B('stone',s*w*.37,y0,d/2+.1,.22,h,.22,stone);
+    B('metal',s*w*.32,y0+2.65,d/2+.13,.45,.6,.1,0x315A91);
+  }
+  B('trim',0,y0+h-.65,d/2+.09,w*.62,.48,.12,0x344653);
+  if(det){
+    // Dezente Fassadenlamellen und Dachtechnik.
+    for(let i=1;i<5;i++) B('metal',-w/2+w*i/5,y0+h*.42,d/2+.06,.07,h*.5,.1,0x8997A5);
+    BB.dachProps(C,top,{w:w*.65,d:d*.65});
+  }
+  return top+1;
+};
+// Öffentliche Einrichtungen erhalten unterschiedliche Fassaden statt gleicher Büroblöcke.
+const civicAmt=BMOD.amt;
+BMOD.amt=C=>{
+  const top=civicAmt(C),{w,d,h,y0,B,l,det}=C;
+  if(!det)return top;
+  if(l.place==='buero'){
+    for(const s of [-1,1])for(let i=1;i<5;i++)
+      B('metal',-w/2+w*i/5,y0+.4,s*(d/2+.05),.10,h-.5,.12,0xA4B3BE);
+    for(let i=1;i<Math.floor(h/2);i++) BB.sims(C,y0+i*2,0xAAB4BC);
+  }else if(['jobcenter','makler'].includes(l.place)){
+    for(const s of [-1,1]) B('stone',s*w*.37,y0,d/2+.08,.28,h,.18,0xD4C9B6);
+    B('trim',0,y0+h-.7,d/2+.09,w*.65,.45,.14,0x526576);
+  }
+  return top;
+};
+
+/* Zusätzliche räumliche Fassadendetails. Nur bei hoher Detailstufe;
+   alle Teile laufen über denselben Instanz-Sammler wie die Gebäude. */
+function bldFacadeDetails(C){
+  const {w,d,h,y0,B,P,l,t,R}=C;
+  // Nur einfache, durchgehende Baukörper: Sonderbauten haben eigene Fassaden.
+  const residential=['haus','mfh','villa'].includes(t);
+  const retail=t==='laden';
+  if(residential||retail){
+    const frame=lighten(l.col,.48), sill=darken(lighten(l.col,.35),.9);
+    // Fensterpositionen entsprechen dem Raster des Fassaden-Shaders.
+    const n=Math.max(1,Math.floor(w/1.2)), pitch=w/n;
+    for(let floor=0;floor<Math.floor(h/1.3);floor++){
+      const y=floor*1.3+.585*1.3;
+      if(y-.25<.95||y+.3>h-.35||(retail&&y<1.9))continue;
+      for(let j=0;j<n;j++){
+        const x=-w/2+pitch*(j+.5), ww=pitch*.38;
+        for(const side of [-1,1]){
+          const z=side*(d/2+.035);
+          B('trim',x,y0+y-.30,z,ww+.12,.09,.16,sill);
+          // Fensterlaibung und Mittelsteg, leicht vor der Fassade.
+          B('trim',x-ww/2-.025,y0+y-.23,z,.045,.48,.07,frame);
+          B('trim',x+ww/2+.025,y0+y-.23,z,.045,.48,.07,frame);
+          B('trim',x,y0+y+.23,z,ww+.10,.055,.07,frame);
+          B('trim',x,y0+y-.23,z,.035,.46,.075,frame);
+        }
+      }
+    }
+    if(residential){
+      // Regenrinnen und Fallrohre an den Gebäudeecken.
+      for(const s of [-1,1]){
+        const x=s*(w/2-.08),z=d/2+.10;
+        B('metal',x,y0+.12,z,.075,h-.12,.075,0x62676B);
+      }
+      if(t==='haus'||t==='villa'){
+        // Fensterläden im Erdgeschoss, mit schmalen Querleisten.
+        const yy=1.3+.585*1.3;
+        if(h>yy+.5){
+          for(let j=0;j<n;j++){
+            const x=-w/2+pitch*(j+.5), sw=Math.min(.18,pitch*.13);
+            for(const s of [-1,1]){
+              const xx=x+s*(pitch*.24+sw/2), z=d/2+.045;
+              B('wood',xx,y0+yy-.24,z,sw,.48,.06,0x53695D);
+              B('trim',xx,y0+yy-.03,z+.04,sw,.035,.03,0x708276);
+            }
+          }
+        }
+      }
+    }
+  }
+  // Bürogebäude: vertikale Fassadenprofile und Dachtechnik.
+  if(t==='turm'||t==='boerse'){
+    const col=0x9DAAB3;
+    for(const s of [-1,1]){
+      for(let j=1;j<5;j++){
+        const x=-w/2+w*j/5;
+        if(t==='boerse')B('metal',x,y0+.8,s*(d/2+.04),.09,h-1,.10,col);
+      }
+    }
+  }
+}
+
+/* Ausbau der Landmarken: zusätzliche, instanzierte Architekturdetails.
+   Bestehende Grundrisse, Interaktionen und Speicherstände bleiben erhalten. */
+{
+  const extendLandmark=(type,detail)=>{
+    const base=BMOD[type]; if(!base)return;
+    BMOD[type]=C=>{const top=base(C); if(C.det)detail(C,top); return top};
+  };
+  const front=(C,x,y,w,h,col,kind='trim',depth=.12)=>
+    C.B(kind,x,y,C.d/2+.10,w,h,depth,col);
+  const railing=(C,x,y,z,w)=>{
+    C.B('metal',x,y+.65,z,w,.06,.06,0x59636C);
+    for(let i=0;i<=4;i++)C.B('metal',x-w/2+w*i/4,y,z,.05,.68,.05,0x59636C);
+  };
+  extendLandmark('bank',C=>{
+    const {w,h,y0}=C;
+    for(const s of [-1,1]){
+      front(C,s*w*.42,y0+.65,.32,h-.7,0xD4C7AE,'stone');
+      front(C,s*w*.33,y0+h*.58,.75,.16,0xE9DFCD);
+    }
+    front(C,0,y0+h-.48,w*.9,.2,0xD4C7AE);
+  });
+  extendLandmark('boerse',C=>{
+    const {w,d,h,y0}=C;
+    for(let i=1;i<7;i++){
+      const x=-w/2+w*i/7;
+      front(C,x,y0+.5,.10,h-.9,0xA6B6C2,'metal');
+      C.B('metal',x,y0+.5,-d/2-.06,.10,h-.9,.12,0xA6B6C2);
+    }
+    front(C,0,y0+2.35,w*.65,.18,0xB9C8D1);
+    for(let i=0;i<5;i++)front(C,-w*.3+i*w*.15,y0+h-.55,w*.09,.13,0xE5C158,'glow');
+  });
+  extendLandmark('uni',C=>{
+    const {w,d,h,y0}=C;
+    for(const s of [-1,1]){
+      const x=s*w*.36;
+      for(let j=0;j<3;j++){
+        const y=y0+.7+j*Math.max(.7,h*.23);
+        C.B('trim',x,y,d*.425+.05,w*.23,.12,.18,0xE4D7C2);
+      }
+    }
+    front(C,0,y0+h-.35,w*.46,.22,0xE9E0D1);
+  });
+  extendLandmark('klinik',C=>{
+    const {w,d,h,y0}=C;
+    for(const s of [-1,1]){
+      C.B('metal',s*w*.27,y0,d/2+2.05,.14,2.5,.14,0xD5DCE1);
+      front(C,s*w*.42,y0+.45,.2,h-.7,0xB5C9D3);
+    }
+    front(C,0,y0+h-.7,1.3,.28,0xD94348,'glow');
+    front(C,0,y0+h-.95,.28,.8,0xD94348,'glow');
+    C.B('stone',0,y0,d/2+1.1,w*.62,.08,2.2,0xD9DDE0);
+  });
+  extendLandmark('mall',C=>{
+    const {w,d,h,y0}=C;
+    for(let i=0;i<6;i++){
+      const x=-w*.42+w*.84*i/5;
+      front(C,x,y0+.15,.14,2.2,0xB9C4CC,'metal');
+    }
+    C.B('glass',0,y0+2.45,d/2+.7,w*.48,.12,1.4,0x90AEBB);
+    for(const s of [-1,1])C.B('metal',s*w*.22,y0,d/2+1.2,.12,2.45,.12,0x89969F);
+    front(C,0,y0+h-.95,w*.72,.12,0xE5D5B6);
+  });
+  extendLandmark('amt',C=>{
+    const {w,d,h,y0,l}=C;
+    if(l.place==='buero'){
+      for(let j=1;j<Math.floor(h/2);j++){
+        const y=y0+j*2;
+        for(const s of [-1,1])C.B('metal',s*(w/2+.04),y,0,.1,.12,d,0xB5C2CC);
+      }
+    }else if(['jobcenter','makler'].includes(l.place)){
+      for(const s of [-1,1]){
+        C.B('metal',s*w*.23,y0,d/2+.9,.12,2.35,.12,0x7F8B92);
+        front(C,s*w*.32,y0+.6,.22,1.5,0xD5C9B6,'stone');
+      }
+    }
+  });
+  extendLandmark('schule',C=>{
+    const {w,d,h,y0}=C;
+    for(const s of [-1,1])for(let i=0;i<3;i++)
+      C.B('trim',s*w*.35,y0+.7+i*Math.max(.6,h*.2),d*.45+.06,w*.23,.12,.18,0xE5D8C5);
+  });
+  extendLandmark('polizei',C=>{
+    const {w,d,h,y0}=C;
+    for(const s of [-1,1]){
+      C.B('metal',s*w*.32,y0,d/2+1.2,.14,2.4,.14,0x8496A4);
+      front(C,s*w*.4,y0+.5,.2,h-.7,0xD5D3CB);
+    }
+    front(C,0,y0+2.6,w*.55,.18,0x4275AC,'glow');
+  });
+}
+
+/* Zusätzliche Architektur: alle Bauteile über den vorhandenen Instanz-Sammler.
+   Keine neuen Kollisionskörper oder Änderungen an Orts-IDs. */
+function bldExtraArchitecture(C){
+  const {w,d,h,y0,B,P,t,l,R}=C;
+  const trim=0xE2D9C9, metal=0x65727B, glass=0x7797A8;
+  if(['haus','villa','mfh'].includes(t)){
+    // Balkone nur oberhalb des Erdgeschosses, mit Bodenplatte und Geländer.
+    if(h>3.1 && w>2.8){
+      const bw=Math.min(2.1,w*.52), z=d/2, by=y0+2.55;
+      B('stone',0,by,z+.32,bw,.14,.72,trim);
+      B('metal',0,by+.72,z+.65,bw,.07,.07,metal);
+      for(let j=0;j<5;j++) B('metal',-bw/2+bw*j/4,by+.14,z+.65,.045,.58,.045,metal);
+      for(const s of [-1,1]) B('metal',s*bw/2,by+.72,z+.32,.06,.07,.65,metal);
+    }
+    if(t==='villa'){
+      for(const s of [-1,1]){
+        B('stone',s*(w/2-.13),y0,d/2+.06,.22,h,.15,trim);
+        B('stone',s*(w/2-.13),y0,-d/2-.06,.22,h,.15,trim);
+      }
+    }
+  }else if(['turm','amt','boerse'].includes(t)){
+    // Dachtechnik mit Lamellen, Einfassungen und seitlichen Fassadenprofilen.
+    const top=y0+h+.45;
+    if(h>5){
+      B('metal',0,top,0,Math.min(w*.42,2.4),.65,Math.min(d*.4,2),0x9DA8AF);
+      for(let i=0;i<4;i++) B('dark',0,top+.13+i*.12,Math.min(d*.4,2)/2+.02,Math.min(w*.42,2.4)*.8,.045,.04,metal);
+      for(const s of [-1,1]) for(let i=1;i<4;i++)
+        B('metal',s*(w/2+.035),y0+.4,-d/2+d*i/4,.08,h-.65,.10,0xA7B3BC);
+    }
+  }else if(['bank','uni','polizei','klinik','mall','schule','bahnhof'].includes(t)){
+    // Leuchten am Portal und Pflanzkübel seitlich des Eingangs.
+    for(const s of [-1,1]){
+      const x=s*w*.36,z=d/2+.22;
+      B('metal',x,y0+1.65,z,.16,.42,.18,metal);
+      B('glow',x,y0+1.73,z+.10,.12,.23,.05,0xFFE0A0);
+      B('stone',x,y0,z+.45,.52,.42,.52,0xAAA294);
+      P('crown',x,y0+.62,z+.45,.56,.58,.56,0x58864F);
+    }
+  }else if(['laden','showroom','fabrik','hafen'].includes(t)){
+    // Sockelleisten und kleine technische Fassadenelemente.
+    for(const s of [-1,1]) B('metal',s*(w/2-.12),y0,d/2+.06,.13,h,.12,metal);
+    if(t==='laden') for(const s of [-1,1]){
+      B('stone',s*w*.34,y0,d/2+.35,.65,.38,.55,0xA69C8D);
+      P('crown',s*w*.34,y0+.57,d/2+.35,.55,.5,.5,0x658B56);
+    }
+  }
+}

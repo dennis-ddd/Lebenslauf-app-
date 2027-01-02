@@ -187,6 +187,39 @@ function buildScene(){
       put('larm',a,0,b,1,1,1,dark,ry);put('lcap',a,0,b,1,1,1,0x4A5464,ry);
       put('lbulb',a,0,b,1,1,1,0xFFF2CF,ry);
       put('lglow',a+dx*1.25,.08,b+dz*1.25,1,1,1,0)});}
+
+  // Stadtbild: Gehwege, Bordsteine und Straßenmobiliar (instanziert).
+  // Eigener Zufallsgenerator: bestehender Stadtplan und Verkehrsablauf bleiben gleich.
+  {const D=rng(p.seed*41+73),edge=BS/2,metal=0x46515A,curb=0xB6B4AE;
+   L.cells.forEach(c=>{const x=c.cx,z=c.cz,urban='CBT'.includes(c.zone);
+     // Gehwegstreifen auf dem Grundstück, nicht auf der Fahrbahn.
+     [-1,1].forEach(side=>{
+       box(x+side*(edge-.23),.40,z,.42,.09,BS-.1,curb);
+       box(x,.40,z+side*(edge-.23),BS-.9,.09,.42,curb);
+     });
+     if(!q.det)return;
+     // Dezente Pflasterfugen und Entwässerung an den Straßenrändern.
+     for(let k=-3;k<=3;k++){
+       put('mark',x+k*1.15,.496,z+edge-.25,.035,.012,.34,0x93928E);
+       put('mark',x+edge-.25,.496,z+k*1.15,.34,.012,.035,0x93928E);
+     }
+     if(urban||c.zone==='G'||c.zone==='W'){
+       // Sitzbänke und Abfallbehälter am Rand des Gehwegs.
+       const bx=x-edge+.75,bz=z+1.9;
+       box(bx,.49,bz,.52,.09,1.3,0x91694B);
+       box(bx-.22,.57,bz,.08,.42,1.3,0xA27A56);
+       [-.45,.45].forEach(dz=>box(bx,.44,bz+dz,.35,.08,.10,metal));
+       put('cyl',bx,.72,bz+1.0,.32,.5,.32,0x53676B);
+       put('cyl',bx,.99,bz+1.0,.36,.06,.36,metal);
+     }
+     if(urban&&D()<.65){
+       // Pflanzkübel mit niedriger Bepflanzung.
+       const px=x+edge-.85,pz=z-1.6;
+       box(px,.49,pz,.7,.35,1.1,0xA7A49B);
+       put('crown',px,.91,pz,.64,.43,1.0,0x648C54,D()*3);
+     }
+   });
+  }
   // Instanzen erzeugen
   const GEO={box:keep(new THREE.BoxGeometry(1,1,1)),wall:keep(new THREE.BoxGeometry(1,1,1)),mark:null,gable:keep(gableGeo()),cyl:keep(new THREE.CylinderGeometry(.5,.5,1,10)),cone:keep(new THREE.ConeGeometry(.5,1,8)),sph:keep(new THREE.SphereGeometry(.5,14,8,0,Math.PI*2,0,Math.PI/2)),
     crown:keep(new THREE.IcosahedronGeometry(.5,1)),trunk:keep(new THREE.CylinderGeometry(.35,.5,1,6)),glow:null,ao:keep(new THREE.PlaneGeometry(1,1)),lpole:null,lbase:null,larm:null,lcap:null,lbulb:null,lglow:keep(new THREE.PlaneGeometry(5.5,5.5)),car:null};
@@ -202,7 +235,14 @@ function buildScene(){
    GEO.lcap=keep(mergeGeo([cap,ridge]));
    GEO.lbulb=tr(new THREE.BoxGeometry(.88,.12,.38),1.32,4.79,0)}
   GEO.mark=GEO.box;GEO.glow=GEO.box;
-  {const cg=keep(new THREE.BoxGeometry(2.3,.7,1.1));cg.translate(0,.55,0);GEO.car=cg}
+  {const body=new THREE.BoxGeometry(2.3,.62,1.1);body.translate(0,.58,0);
+    const hood=new THREE.BoxGeometry(.65,.16,1.02);hood.translate(.79,.91,0);
+    const trunk=new THREE.BoxGeometry(.42,.14,1.02);trunk.translate(-.94,.91,0);
+    const wheels=[];for(const x of [-.72,.72])for(const z of [-.53,.53]){
+      const w=new THREE.CylinderGeometry(.24,.24,.14,8);w.rotateX(Math.PI/2);w.translate(x,.27,z);wheels.push(w);
+    }
+    // Karosserie und Räder bleiben in einem Instanz-Mesh; Radfarbe folgt dem Fahrzeug.
+    GEO.car=keep(mergeGeo([body,hood,trunk,...wheels]));}
   const gc=document.createElement('canvas');gc.width=gc.height=64;{const gx=gc.getContext('2d'),gg=gx.createRadialGradient(32,32,0,32,32,32);gg.addColorStop(0,'rgba(255,205,120,.85)');gg.addColorStop(1,'rgba(255,205,120,0)');gx.fillStyle=gg;gx.fillRect(0,0,64,64)}
   G.glowM=keep(new THREE.MeshBasicMaterial({map:keep(new THREE.CanvasTexture(gc)),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));
   G.lampM=keep(new THREE.MeshBasicMaterial({color:0xffffff}));

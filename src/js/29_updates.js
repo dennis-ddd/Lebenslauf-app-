@@ -1,6 +1,7 @@
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.46.8',t:'Stadt-Grafik Gesamtupdate',neu:['Gebäude mit Fassadendetails, Polizei/Gericht eigenes Gebäude, Rathaus mit Portal und Uhrdetails','Gehwege, Bänke, Pflanzkübel und Autos mit Rädern. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.7',t:'Stadt-Gebäude ruhiger',neu:['Börse hat jetzt eine eigene Glas-Fassade mit Ticker-Band statt Bank-Kopie, Gefängnis Sockel, Gesims und Tor statt nacktem Körper','Farben ruhiger, Nachtfenster weniger und wärmer, Casino-Neon schmaler. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.6',t:'UI-Überlappungen weg',neu:['Klick-Leiste unten ist jetzt deckend statt durchsichtig, Karten scrollen klar darunter durch','Stadt: Ortsnamen weichen Handy-Knopf und Steuerung unten aus statt dahinter zu verschwinden. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.5',t:'Fehler aus dem Prüfbericht behoben',neu:['Stadt zeigt wieder Baustellen, Viertel, Nachbarn und Feste — Hinterm Fluss hat jetzt Charakter und Nachbar/in, eigene Gebäude verschwinden bei Bauplatz-Kollision nicht mehr von der Karte','Charakter & Kleidung erscheint wieder (Sara trägt Zöpfe), Sponsor-Angebote öffnen direkt Klick → Business statt Feed','Erstes Smartphone ist ein Moment zur passenden Zeit und gibt dir das Handy wirklich — Livestream und Kollabo nicht mehr gesperrt','Kleine Momente kommen nicht doppelt, auch wenn sie als normaler Dialog liefen. Save, Cheat, 24 Orte unverändert']},

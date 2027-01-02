@@ -65,7 +65,60 @@ function sdDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
     box(X,.44,Z,4.6,7,4.2,0xE8DCC2);put('cone',X,8.6,Z,5.4,2.6,5,0x8A4A3A,Math.PI/4);
     box(X+2.8,.44,Z,1.7,12,1.7,0xEFE3C8);put('cone',X+2.8,13.8,Z,2.2,3,2.2,0x3E6E8E,Math.PI/4);
     put('sph',X+2.8,10.6,Z+.9,.9,.9,.18,0xFFF7E0);box(X+2.8,15.4,Z,.12,2,.12,0x6B5A44);
-    box(X+3.5,16.1,Z,1.4,.8,.06,0xE4572E)}
+    box(X+3.5,16.1,Z,1.4,.8,.06,0xE4572E);
+    // Rathaus: Sockel, Fensterachsen, Gesimse und Portal.
+    box(X,.44,Z,4.8,.48,4.4,0xA99D89);
+    for(let floor=0;floor<3;floor++){
+      const y=1.35+floor*1.85;
+      for(let j=0;j<3;j++){
+        const x=X-1.45+j*1.45;
+        box(x,y,Z+2.13,.86,1.18,.12,0xF4E9D4);
+        box(x,y+.13,Z+2.21,.64,.92,.07,0x40596A);
+        box(x,y+.56,Z+2.26,.66,.05,.04,0xE7DCC8);
+        box(x,y-.07,Z+2.22,1.02,.12,.28,0xC5B7A2);
+      }
+      box(X,y+1.35,Z,4.85,.13,4.4,0xE8DCC2);
+    }
+    box(X,.5,Z+2.3,1.15,1.75,.15,0x544235);
+    box(X,2.25,Z+2.4,1.55,.18,.55,0xC5B7A2);
+    box(X,.45,Z+2.65,1.65,.16,.7,0xB9B0A1);
+    // Rathaus: Seitenfassaden, Pilaster und Dachgauben.
+    for(const side of [-1,1]){
+      for(let floor=0;floor<3;floor++) for(let j=0;j<3;j++){
+        const y=1.35+floor*1.85, z=Z-1.3+j*1.3;
+        box(X+side*2.33,y,z,.12,1.18,.86,0xF4E9D4);
+        box(X+side*2.41,y+.13,z,.07,.92,.64,0x40596A);
+        box(X+side*2.46,y+.56,z,.04,.05,.66,0xE7DCC8);
+        box(X+side*2.42,y-.07,z,.28,.12,1.02,0xC5B7A2);
+      }
+      box(X+side*2.1,.9,Z+2.18,.24,6.3,.22,0xD2C3AA);
+      box(X+side*2.1,7.15,Z+2.18,.4,.22,.32,0xF4E9D4);
+      box(X+side*.95,7.7,Z+1.35,.8,.8,.6,0xE8DCC2);
+      box(X+side*.95,7.9,Z+1.67,.48,.48,.06,0x40596A);
+      put('cone',X+side*.95,8.65,Z+1.35,1.05,.55,.85,0x8A4A3A,Math.PI/4);
+    }
+    // Eingangstreppe, Portal und Stadtwappen.
+    for(let i=0;i<3;i++) box(X,.44+i*.10,Z+2.85-i*.13,1.9-i*.14,.10,.9-i*.15,0xB9B0A1);
+    for(const side of [-1,1]){
+      box(X+side*.68,.74,Z+2.42,.19,1.55,.22,0xE8DCC2);
+      box(X+side*.68,2.18,Z+2.42,.3,.16,.3,0xC5B7A2);
+    }
+    box(X,2.48,Z+2.4,.65,.48,.15,0xB69A58);
+    box(X,2.56,Z+2.49,.38,.28,.05,0xA83E35);
+    // Uhrmarkierungen und Turmgesimse.
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6;
+      box(X+2.8+Math.sin(a)*.32,10.6+Math.cos(a)*.32,Z+1.04,.07,.07,.04,0x35312D);
+    }
+    box(X+2.8,11.65,Z,1.95,.2,1.95,0xD2C3AA);
+    box(X+2.8,12.25,Z,2.05,.18,2.05,0xE8DCC2);
+    // Zeiger auf der Uhr und Schallöffnungen am Turm.
+    box(X+2.8,10.6,Z+1.01,.07,.38,.04,0x35312D);
+    box(X+2.94,10.6,Z+1.02,.3,.06,.04,0x35312D);
+    for(const side of [-1,1]){
+      box(X+2.8+side*.4,8.5,Z+.88,.22,.85,.07,0x514E49);
+    }
+  }
   /* Kaufbare Grundstücke: grüne Bauplätze mit Zaun, Baum, Schild */
   G.L.cells.filter(c=>c.sd==='plot').forEach(c=>{const X=c.cx,Z=c.cz;
     box(X,.46,Z,BS-1.2,.07,BS-1.2,0x86B96E);
@@ -106,6 +159,40 @@ function sdDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
     spots.forEach(([X,Z],si)=>{for(let k=0;k<4;k++){const x=X-3.6+k*2.4;
       box(x,.44,Z+2.8,1.9,1.25,1.25,0xF4EFE2);put('cone',x,2.25,Z+2.8,2.4,.8,1.8,[0xE4572E,0xF2C14E,0x3BB273,0x6E2FA0][(k+si)%4],Math.PI/4)}
       for(let k=0;k<10;k++)put('sph',X-4.5+k,3.1+Math.sin(k)*.25,Z+4.4,.26,.26,.26,[0xFF6B6B,0xFFD93D,0x6BCB77,0x4D96FF][k%4])})}
+  /* Zusätzliche Straßenraum-Details, nur auf freien Randflächen der Zellen. */
+  if(det){
+    G.L.cells.forEach(c=>{
+      if(c.sd||c.place||c.zone==='H'||c.zone==='W'||c.zone==='I')return;
+      const x=c.cx,z=c.cz;
+      // Einfassung und bepflanzte Kübel an der Grundstücksecke.
+      if(c.zone==='C'||c.zone==='B'||c.zone==='T'){
+        for(const s of [-1,1]){
+          box(x+s*4.05,.44,z+4.05,.58,.42,.58,0xAAA397);
+          put('sph',x+s*4.05,1.05,z+4.05,.68,.58,.68,0x618C55);
+        }
+        // Straßenablauf am Rand, mit einzelnen Gitterstäben.
+        box(x+3.4,.445,z-4.45,.65,.025,.32,0x50565A);
+        for(let i=0;i<4;i++)box(x+3.16+i*.15,.473,z-4.45,.045,.018,.27,0xA0A5A5);
+      }
+      if(c.zone==='G'){
+        // Parkbank mit Rückenlehne und Metallfüßen.
+        const bx=x+3,bz=z+3;
+        box(bx,.88,bz,1.5,.12,.48,0x987653);
+        box(bx,1.12,bz-.2,1.5,.38,.09,0x987653);
+        for(const s of [-1,1])box(bx+s*.52,.44,bz,.12,.44,.38,0x515C60);
+        for(let j=0;j<5;j++)put('sph',x-3+j*.45,.68,z+3.5,.35,.32,.35,[0xE8B653,0xE88C9E,0xF4E6CB][j%3]);
+      }
+    });
+    if(rc){
+      // Rathaus: seitliche Laternen, Treppenstufen und Fahnenmasten.
+      const x=rc.cx-2.6,z=rc.cz-2.6;
+      for(const s of [-1,1]){
+        box(x+s*1.25,.44,z+2.55,.18,2.4,.18,0x535A5C);
+        put('sph',x+s*1.25,2.92,z+2.55,.35,.42,.35,0xF4D59A);
+      }
+      box(x,.44,z+2.95,2.05,.12,.6,0xB9B0A1);
+    }
+  }
   /* Instanzen erzeugen: 4 Draw Calls für alle Zusatzdetails */
   const GEO={box:new THREE.BoxGeometry(1,1,1),cyl:new THREE.CylinderGeometry(.5,.5,1,9),
     cone:new THREE.ConeGeometry(.5,1,8),sph:new THREE.IcosahedronGeometry(.5,1)};

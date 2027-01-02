@@ -9,7 +9,7 @@ ok('Notiz-Tab schmal',/\.devnote-fab\{width:28px/.test(css));
 const hs=fs.readFileSync(path.join(root,'src/js/71_handy_startseite.js'),'utf8');
 ok('Stadt-Knopf Startseite',/hs-citybtn[^>]*data-a="goto" data-g="stadt"/.test(hs));
 const upd=fs.readFileSync(path.join(root,'src/js/29_updates.js'),'utf8');
-ok('Version 7.46.7 oben',/CHANGES=\[\s*\{v:'7\.46\.7'/.test(upd));
+ok('Version 7.46.8 oben',/CHANGES=\[\s*\{v:'7\.46\.8'/.test(upd));
 const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
 ok('index enthaelt Fix',idx.includes('hs-citybtn')&&idx.includes('7.45'));
 console.log('overlay_v7441 errors',errs);process.exit(errs?1:0);
