@@ -1,0 +1,15 @@
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};
+const b=fs.readFileSync(path.join(root,'src/js/16b_gebaeude.js'),'utf8');
+const s=fs.readFileSync(path.join(root,'src/js/16_stadt_3d.js'),'utf8');
+const upd=fs.readFileSync(path.join(root,'src/js/29_updates.js'),'utf8');
+const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
+const man=JSON.parse(fs.readFileSync(path.join(root,'src/manifest.json'),'utf8'));
+ok('Version 7.46.7 oben',/CHANGES=\[\s*\{v:'7\.46\.7'/.test(upd)&&idx.includes('7.46.7'));
+ok('Boerse eigene Glas-Fassade',/boerse:C=>\{[^}]*koerper\(C,col,2,4\)/.test(b)&&b.includes('0xE5C158'));
+ok('JVA Sockel Tor',/jva:C=>\{BB\.sockel/.test(b)&&b.includes('0x343940'));
+ok('Kommentare zurueck 16b',b.includes('Performance:')&&b.includes('Weltraum-Textur')&&b.includes('Bausteine')||b.includes('Flachdach: Kiesfläche'));
+ok('Kommentare zurueck 16',s.includes('Stadtplan (Norden oben')&&(s.match(/\/\*/g)||[]).length>=15);
+ok('24 IDs bldType',["bank:'bank'","boerse:'boerse'","casino:'casino'","jva:'jva'","villa:'villa'"].every(x=>b.includes(x)));
+ok('Budget',Buffer.byteLength(idx)<=man.bundleBudgetBytes);
+console.log('stadt_v7467 errors',errs);process.exit(errs?1:0);
