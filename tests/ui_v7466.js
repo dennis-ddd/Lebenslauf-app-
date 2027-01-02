@@ -11,7 +11,7 @@ ok('Schmal Handy/Steuerung',/@media\(max-width:380px\)/.test(css)&&/#stadt-ctl/.
 ok('Stadt HUD vor Kollision',js.indexOf('stadtHud()')<js.indexOf("querySelectorAll('#stadt-dock"));
 ok('Stadt Boden-Zone reserviert',/cr\.bottom-64/.test(js));
 ok('Kollision Puffer',/q\.right\+8/.test(js)&&/q\.bottom\+6/.test(js));
-ok('index deckend+Version',idx.includes('.kls-nav{background:#fff!important;')&&idx.includes('7.46.8'));
+ok('index deckend+Version',idx.includes('.kls-nav{background:#fff!important;')&&idx.includes('7.46.9'));
 ok('Filter ueber Dock',/#city \.cflt\{bottom:calc\(56px/.test(css)&&/\.cflt'/.test(js));
 ok('Budget',Buffer.byteLength(idx)<=man.bundleBudgetBytes);
 console.log('ui_v7466 errors',errs);process.exit(errs?1:0);

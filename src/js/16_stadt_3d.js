@@ -114,7 +114,7 @@ function buildScene(){
   const root=new THREE.Group();root.rotation.y=L.th;root.scale.x=L.sx;s.add(root);G.root=root;
   const ext=L.ext,half=ext/2,lines=[];for(let k=0;k<=NB;k++)lines.push((k-NB/2)*PIT);
   // Boden, Wasser, Straßen
-  const gr=new THREE.Mesh(keep(new THREE.PlaneGeometry(900,900)),mat(0x88A565));gr.rotation.x=-Math.PI/2;gr.receiveShadow=!!q.sh;root.add(gr);
+  const gr=new THREE.Mesh(keep(new THREE.PlaneGeometry(900,900)),mat(0x7C9E58));gr.rotation.x=-Math.PI/2;gr.receiveShadow=!!q.sh;root.add(gr);
   const wm=keep(new THREE.MeshPhongMaterial({color:0x367396,specular:0xFFE1B8,shininess:110}));G.water=wm;
   const wa=new THREE.Mesh(keep(new THREE.PlaneGeometry(900,420)),wm);wa.rotation.x=-Math.PI/2;wa.position.set(0,.06,half+1.2+210);root.add(wa);
   const as=new THREE.Mesh(keep(new THREE.PlaneGeometry(ext,ext)),mat(0x524D4A));as.rotation.x=-Math.PI/2;as.position.y=.03;as.receiveShadow=!!q.sh;root.add(as);
@@ -282,11 +282,11 @@ function buildScene(){
 }
 function sizeThree(){if(!G)return;const cv=document.getElementById('cv');if(!cv)return;const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h||(w===G._sw&&h===G._sh))return;G._sw=w;G._sh=h;G.r.setSize(w,h);G.cam.aspect=w/h;G.cam.updateProjectionMatrix();G.ck=null;if(G.run&&G.scene){updCam();G.r.render(G.scene,G.cam)}} /* setSize leert Puffer: sofort zeichnen, sonst Flackern. */
 function updCam(){const c=Math.cos(G.el);G.cam.position.set(G.tgt.x+Math.sin(G.yaw)*c*G.dist,Math.sin(G.el)*G.dist,G.tgt.z+Math.cos(G.yaw)*c*G.dist);G.cam.lookAt(G.tgt)}
-const SKYK=[[0x7FA8C9,0xF6C98F,0xFFD9A8,.92,.72],[0x4A3A7E,0xF79B63,0xFFAB6B,.58,.58],[0x070B24,0x2B2566,0x7A6FD0,.15,.5]];
+const SKYK=[[0x7FA8C9,0xF6C98F,0xFFD29A,1.02,.66],[0x4A3A7E,0xF79B63,0xFFAB6B,.58,.58],[0x070B24,0x2B2566,0x7A6FD0,.15,.5]];
 const _sc={a:null,b:null};
 function skyAt(nk){const a=nk<.5?SKYK[0]:SKYK[1],b=nk<.5?SKYK[1]:SKYK[2],k=nk<.5?nk*2:(nk-.5)*2;_sc.a=_sc.a||new THREE.Color();_sc.b=_sc.b||new THREE.Color();
   G.skyU.top.value.copy(_sc.a.setHex(a[0]).lerp(_sc.b.setHex(b[0]),k));G.skyU.hor.value.copy(_sc.a.setHex(a[1]).lerp(_sc.b.setHex(b[1]),k));G.scene.fog.color.copy(G.skyU.hor.value);G.skyU.bot.value.copy(G.skyU.hor.value).multiplyScalar(.75);
-  G.sun.color.copy(_sc.a.setHex(a[2]).lerp(_sc.b.setHex(b[2]),k));G.sun.intensity=a[3]+(b[3]-a[3])*k;G.hemi.intensity=a[4]+(b[4]-a[4])*k;const _nc=typeof nightColor==='function'?nightColor():null;G.hemi.color.setHex(0xffffff);if(_nc)G.hemi.color.lerp(_nc,Math.max(0,nk-.3));
+  G.sun.color.copy(_sc.a.setHex(a[2]).lerp(_sc.b.setHex(b[2]),k));G.sun.intensity=a[3]+(b[3]-a[3])*k;G.hemi.intensity=a[4]+(b[4]-a[4])*k;const _nc=typeof nightColor==='function'?nightColor():null;G.hemi.color.setHex(0xFFF3E4);if(_nc)G.hemi.color.lerp(_nc,Math.max(0,nk-.3));
   const el=(1-Math.min(1,nk*1.6))*.9+.12;G.sun.position.set(G.tgt.x+Math.cos(.8)*120*Math.cos(el),Math.sin(el)*120,G.tgt.z+Math.sin(.8)*120*Math.cos(el));G.sun.target.position.copy(G.tgt)}
 const _m4={o:null};
 function loop(t){

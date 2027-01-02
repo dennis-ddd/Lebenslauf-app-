@@ -5,7 +5,7 @@ const s=fs.readFileSync(path.join(root,'src/js/16_stadt_3d.js'),'utf8');
 const upd=fs.readFileSync(path.join(root,'src/js/29_updates.js'),'utf8');
 const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const man=JSON.parse(fs.readFileSync(path.join(root,'src/manifest.json'),'utf8'));
-ok('Version 7.46.8 oben',/CHANGES=\[\s*\{v:'7\.46\.8'/.test(upd)&&idx.includes('7.46.8'));
+ok('Version 7.46.9 oben',/CHANGES=\[\s*\{v:'7\.46\.9'/.test(upd)&&idx.includes('7.46.9'));
 ok('Boerse eigene Glas-Fassade',/boerse:C=>\{[^}]*koerper\(C,col,2,4\)/.test(b)&&b.includes('0xE5C158'));
 ok('JVA Sockel Tor',/jva:C=>\{BB\.sockel/.test(b)&&b.includes('0x343940'));
 ok('Kommentare zurueck 16b',b.includes('Performance:')&&b.includes('Weltraum-Textur')&&b.includes('Bausteine')||b.includes('Flachdach: Kiesfläche'));

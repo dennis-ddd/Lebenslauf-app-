@@ -22,6 +22,29 @@ function sdCam(art){if(!G||!G.L)return;sel=null;G.goal=new THREE.Vector3(0,0,0);
   else if(art==='over'){G.yawGoal=sdYawA(G.L);G.elGoal=.62;G.distGoal=sdFitDist()}
   else{G.yawGoal=sdYawA(G.L);G.elGoal=.62;G.distGoal=142}
   highlight()}
+/* Umland: lückenloser Flickenteppich, Wald, Dörfer, Landstraßen, Hügelrand, zweites Flussufer */
+function sdUmland(box,put,tree,half,R,det){
+  const T=18,E=half+126,C=[0xB9BE6A,0xDDB964,0x8FB45C,0xC7A45A,0x9CBF6B,0x8A6F4C];
+  const haus=(x,z,i)=>{box(x,.3,z,4.2,2.6,3.4,[0xF4E4C6,0xEBC9A8,0xF6F1E6][i%3]);put('cone',x,4,z,5.4,2.2,4.6,[0xB5523A,0x8E3F33,0x5E5A66][i%3],Math.PI/4);box(x,.3,z+1.72,.8,1.4,.08,0x6B4A35)};
+  let n=0;
+  for(let x=-E;x<E;x+=T)for(let z=-E;z<E+36;z+=T){
+    const cx=x+T/2,cz=z+T/2;
+    if(cz>half-9&&cz<half+79)continue; /* Fluss */
+    if(Math.abs(cx)<half+10&&Math.abs(cz)<half+10)continue; /* Stadt */
+    if(Math.abs(cx)<T/2+3||Math.abs(cz)<T/2+3)continue; /* Straßenkorridore */
+    const a=R(),y=.14+R()*.06;
+    if(a<.22){box(cx,0,cz,T,y,T,0x5F8A4A);for(let k=0;k<(det?7:3);k++)tree(cx+(R()-.5)*14,cz+(R()-.5)*14,1+R()*.7,[0x3E6F42,0x4F8248,0x68904A][k%3])}
+    else if(a<.31){box(cx,0,cz,T,y,T,0x93B565);for(let i=0;i<3;i++)haus(cx-5+i*5,cz+(i%2?4:-3),n+i);
+      if(n++%4===0){box(cx,.3,cz+5,2.4,8,2.4,0xEFE6D2);put('cone',cx,10.4,cz+5,3.4,4.4,3.4,0x4E5D6C,Math.PI/4)}}
+    else{const c=C[Math.floor(R()*C.length)];box(cx,0,cz,T-.7,y,T-.7,c);
+      if(det)for(let k=-2;k<=2;k++)box(cx+k*3.2,y,cz,.5,.07,T-2,c-0x141008);
+      if(a>.8){box(cx,0,cz-T/2,T-2,.9,.8,0x527A3E);if(det)for(let k=0;k<3;k++)put('cyl',cx-4+k*3,y+.6,cz+4,1.4,1.2,1.4,0xE6C56E)}}
+  }
+  const strasse=(x,z,w,d)=>{box(x,0,z,w,.3,d,0x6E6862);const q=w>d,l=q?w:d;for(let v=-l/2+3;v<l/2;v+=6)box(x+(q?v:0),.3,z+(q?0:v),q?2:.2,.03,q?.2:2,0xF1EBDD)};
+  const len=E-half;
+  strasse(0,-half-len/2,4,len);strasse(-half-len/2,0,len,4);strasse(half+len/2,0,len,4);strasse(0,half+95,4,52);
+  for(let x=-E;x<=E;x+=24)put('sph',x,0,-E-6,34+R()*14,20+R()*16,24,[0x5E8452,0x6F955B,0x7E9F68][Math.floor(R()*3)]);
+}
 function sdDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
   const q=G.q,det=q.det,half=G.L.ext/2,R=rng(p.seed*71+5);
   const A={box:[],cyl:[],cone:[],sph:[]};
@@ -29,11 +52,7 @@ function sdDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
   const box=(x,y,z,w,h,d,c,ry)=>put('box',x,y+h/2,z,w,h,d,c,ry);
   const tree=(x,z,s,c)=>{put('cyl',x,.44+.6*s,z,.3*s,1.2*s,.3*s,0x7A5C42);put('sph',x,.44+1.9*s,z,2*s,2.2*s,2*s,c||[0x5E9A52,0x74A95C,0x8FAE4E,0xC9853F][Math.floor(R()*4)],R()*3)};
   /* Landschaftsrand: Felder, Hügel, Wald, Vorstadt, Bauernhof, Windrad */
-  const feld=[0xB7C47A,0xD9C27A,0x9DBE6E,0xCBB46E,0xA8C686];
-  for(let i=0;i<(det?26:12);i++){const a=R()*Math.PI*2,d=half+34+R()*90,x=Math.cos(a)*d,z=Math.sin(a)*d;
-    if(z>half+8&&z<half+70)continue;box(x,0,z,26+R()*30,.25,18+R()*24,feld[i%feld.length],R()*.8)}
-  for(let i=0;i<(det?70:28);i++){const a=R()*Math.PI*2,d=half+22+R()*105,x=Math.cos(a)*d,z=Math.sin(a)*d;
-    if(z>half+6&&z<half+64)continue;tree(x,z,.9+R()*1.1)}
+  sdUmland(box,put,tree,half,R,det);
   [[-half-26,-half-18],[half+24,-half-24],[-half-30,10],[half+30,-6]].forEach(([x,z])=>{
     put('sph',x,0,z,42,7,30,0x7FAE62,R())});
   for(let i=0;i<(det?14:6);i++){const side=i%2?1:-1,x=side*(half+14+R()*26),z=-half+R()*G.L.ext;
