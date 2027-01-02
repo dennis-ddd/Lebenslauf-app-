@@ -29,14 +29,15 @@ function layout(seed,opt){
   cells.forEach((c,ci)=>{const R2=rng(seed*31+c.i*8+c.j+1),q=(dw[c.dist]||0),shopK=(opt.closed||[]).includes(ci)?4:3;
     const L=(x,z,w,d,h,col,kind,roof,extra)=>c.lots.push(Object.assign({x:c.cx+x,z:c.cz+z,w,d,h,col,kind,roof},extra||{}));
     if(c.sd){c.top=c.sd==='rathaus'?16.5:1.2;return}
-    if(c.place){const P=PL[c.place],h=P.h*(.9+R2()*.2);
+    if(c.place){const P=PL[c.place],h=Math.min(P.h*(.9+R2()*.2),c.place==='boerse'?13:9);
       const sz={park:[3,3],kiosk:[3.2,2.6],villa:[6,4.6],mall:[8.6,6],hafen:[8,4.4],uni:[8,6.4],klinik:[7.4,7.4],jva:[5,5],schule:[7.6,4],autohaus:[7.6,5.6],tierheim:[6,4],casino:[7.6,5.4],home:[c.zone==='C'?6:4.6,c.zone==='C'?6:4]}[c.place]||[6.4,6.4];
-      L(0,c.place==='mall'||c.place==='schule'?-1.6:0,sz[0],sz[1],c.place==='home'&&c.zone==='C'?Math.max(h,16):h,P.c,c.place==='park'?0:c.place==='buero'||c.place==='boerse'?2:c.place==='home'||c.place==='villa'||c.place==='klinik'?1:3,
+      L(0,c.place==='mall'||c.place==='schule'?-1.6:0,sz[0],sz[1],h,P.c,c.place==='park'?0:c.place==='buero'||c.place==='boerse'?2:c.place==='home'||c.place==='villa'||c.place==='klinik'?1:3,
         ['home','villa','kiosk','tierheim','schule'].includes(c.place)&&c.zone!=='C'?'gable':'flat',{place:c.place});c.top=.44+c.lots[0].h}
     else if(c.zone==='R'){[[-2.4,-2.4],[2.4,-2.4],[-2.4,2.4],[2.4,2.4]].forEach(([dx,dz])=>{const k=R2();if(k<.1)return;const cl=RES[Math.floor(R2()*RES.length)];
       if(k<.36-q*.06)L(dx,dz,4.3,4.3,4.6+R2()*3.4,cl,q<-.5&&R2()<.4?0:1,'flat');else L(dx,dz,3.3+R2()*.6,3.2+R2()*.6,2.5+R2()*1.2,cl,1,'gable')})}
     else if(c.zone==='V')L(R2()*1.6-.8,-.6,5.6,4.2,3+R2()*.6,[0xF4F1EA,0xEDE3D0,0xE6EEF2,0xF2E6DA][Math.floor(R2()*4)],1,'gable');
-    else if(c.zone==='C'){const cl=()=>OFF[Math.floor(R2()*OFF.length)];if(R2()<.5)L(0,0,7.4,7.4,16+R2()*20,cl(),2,'flat');else{L(-2.4,0,4.2,8,12+R2()*16,cl(),2,'flat');L(2.6,-1.6,3.8,4.6,8+R2()*10,cl(),2,'flat')}}
+    else if(c.zone==='C'){const cl=()=>[0xF2D9A6,0xE9B79B,0xF4EFE2,0xC9DCC4,0xBFD3E0,0xE7C2C2,0xF0C36D][Math.floor(R2()*7)];
+      if(R2()<.14)L(0,0,6.4,6.4,13+R2()*5,0x8FC3D6,2,'flat');else[-2.5,0,2.5].forEach(x=>[-2.2,2.2].forEach(z=>L(x,z,2.4,3.6,4.2+R2()*2.8,cl(),1,'gable')))}
     else if(c.zone==='B')L(0,-1.8,8.4,5.4,3.6+R2()*2,[0xE9DCC8,0xD8E1E8,0xE6D3D3,0xDCE6D6][Math.floor(R2()*4)],shopK,'flat',{shop:1});
     else if(c.zone==='I')L(0,-.8,8,6,4+R2()*1.6,[0xC9C2B4,0xB8BEC4,0xD0C8B0][Math.floor(R2()*3)],0,'saw');
     else if(c.zone==='H')L(0,-2.6,8.2,4,4.2,0xB7A58A,0,'gable');

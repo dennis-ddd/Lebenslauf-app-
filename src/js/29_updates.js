@@ -1,6 +1,7 @@
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.46.11',t:'Altstadt & Wahrzeichen',neu:['Zentrum als Altstadt: Ziegeldächer, Markisen, Blumenkästen, Schornsteine statt grauer Türme','Bank, Börse, Polizei/Gericht, Klinik, Schule, Uni, Mall, Club und Fitness mit eigenen Silhouetten. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.10',t:'Casino & Rathaus schöner',neu:['Casino mit Glasetage, Goldlamellen, Lichterkranz, Freitreppe und Palmen','Rathaus mit Säulenportal, Stufengiebel, Balkon, Turmuhr auf allen Seiten, Glockenstube und Glasfoyer. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.9',t:'Stadt-Umland schöner',neu:['Umland als Flickenteppich: Felder mit Furchen, Wald, Dörfer mit Kirchen, Landstraßen, Hügelrand und zweites Flussufer statt zufälliger Flecken','Wärmeres Sonnenlicht, ruhigeres Bodengrün. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.8',t:'Stadt-Grafik Gesamtupdate',neu:['Gebäude mit Fassadendetails, Polizei/Gericht eigenes Gebäude, Rathaus mit Portal und Uhrdetails','Gehwege, Bänke, Pflanzkübel und Autos mit Rädern. Save, Cheat, 24 Orte unverändert']},

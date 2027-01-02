@@ -1,7 +1,7 @@
 const {T,ok,finish,adult,casinoCheat}=require('./lib/gp_harness');
 let p=adult(40);const before=JSON.stringify(p);
 const V=global.window.__devvoice,D=global.window.__devnotes;
-ok('Modul geladen',!!V);ok('Version 7.45.1',global.window.__fas.ver==='7.46.10');
+ok('Modul geladen',!!V);ok('Version 7.45.1',global.window.__fas.ver==='7.46.11');
 ok('Cheat unverändert',casinoCheat()===true);
 ok('Orte 24',T.PLACES.length===24);
 ok('Diktat-Merge leer',V.merge('','Hallo Welt')==='Hallo Welt');
