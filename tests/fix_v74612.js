@@ -1,0 +1,18 @@
+const fs=require('fs'),path=require('path'),root=path.join(__dirname,'..');
+let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};
+const rd=p=>fs.readFileSync(path.join(root,p),'utf8');
+const a=rd('src/js/16_stadt_3d.js'),b=rd('src/js/16b_gebaeude.js'),shell=rd('src/shell.html');
+const upd=rd('src/js/29_updates.js'),idx=rd('index.html');
+const man=JSON.parse(rd('manifest.webmanifest'));
+const casino=rd('src/js/06_casino.js'),akt=rd('src/js/15_aktionen.js');
+ok('Version 7.46.12 oben',/CHANGES=\[\s*\{v:'7\.46\.12'/.test(upd)&&idx.includes('7.46.12'));
+ok('Markise nur Laden',b.includes("if(t==='laden')for(let i=0;i<6;i++)B('trim'"));
+ok('Kein EG-Balkon mfh',b.includes('for(let k=2;k<=n;k++)'));
+ok('Extra-Balkon 1.OG',b.includes('h>4.4')&&b.includes('by=y0+3.15'));
+ok('Turm-Zelle reserviert',a.includes("tc.sd='tower'")&&a.includes("c.sd==='tower'"));
+ok('Turm mittig',a.includes("const tc=L.cells.find(c=>c.sd==='tower');if(tc){const X=tc.cx,Z=tc.cz;"));
+ok('Keine rosa Theme',!shell.includes('#ff7aa8')&&man.theme_color==='#fff5f7');
+ok('Kein Auto-Vollbild default',shell.includes('opt.fs!==true')&&!man.display_override);
+ok('Cheat bleibt',casino.includes('p.cheat')&&akt.includes('cheatTaps>=7'));
+ok('Budget',Buffer.byteLength(idx)<=JSON.parse(rd('src/manifest.json')).bundleBudgetBytes);
+console.log('fix_v74612 errors',errs);process.exit(errs?1:0);

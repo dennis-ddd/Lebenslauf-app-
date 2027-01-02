@@ -15,9 +15,9 @@ ok('kein Regex-Entfernen mehr',!/replace\(\/<section/.test(v742));
 ok('Feed-Karten Idee A',v742.includes('v7462ActionCards')&&v742.includes('v7462-action'));
 ok('App-Leiste zuerst',v742.includes('v7462AfterAppbar'));
 /* Schwarzer Balken: Theme/Manifest/HTML hell */
-ok('theme-color hell',rd('src/shell.html').includes('theme-color" content="#ff7aa8"'));
+ok('theme-color hell',rd('src/shell.html').includes('theme-color" content="#fff5f7"'));
 const man=JSON.parse(rd('manifest.webmanifest'));
-ok('Manifest hell',man.theme_color==='#ff7aa8'&&man.background_color==='#fff5f7');
+ok('Manifest hell',man.theme_color==='#fff5f7'&&man.background_color==='#fff5f7');
 const css=rd('src/css/zzzzzzzzzzzzzzzzzzzz_paket_v742.css');
 ok('html hell + sticky Handy',css.includes('html{background:#fff5f7}')&&/klick-appbar\{position:sticky/.test(css)&&/\.back span\{display:inline!important\}/.test(css));
 /* Laufzeit: echtes viewApp('klick') aus gebautem index.html */

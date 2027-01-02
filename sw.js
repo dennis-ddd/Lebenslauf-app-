@@ -5,7 +5,7 @@
 // v7.33: kein doppelter Index im Precache ('./' + './index.html'), Three/icon-512
 // werden erst bei Bedarf gespeichert statt bei jedem Erstbesuch vorgeladen, und die
 // Wiederkehr revalidiert per ETag ('no-cache') statt alles neu zu laden ('no-store').
-const VERSION = 'lebenslauf-v9';
+const VERSION = 'lebenslauf-v10';
 const CORE = ['./index.html', './manifest.webmanifest', './icons/icon-192.png'];
 
 self.addEventListener('install', e => {

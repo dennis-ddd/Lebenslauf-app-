@@ -23,12 +23,13 @@ function layout(seed,opt){
   /* Stadt-Design: Rathaus und Kauf-Grundstücke bekommen echte freie Zellen.
      Sie werden vor der Lot-Erzeugung reserviert, damit kein Haus darunter steht
      und eigene Immobilien/Firmen diese Zellen nicht belegen. */
+  {const tc=cells.find(c=>c.zone==='G'&&!c.place&&c.j===2)||cells.find(c=>c.zone==='G'&&!c.place);if(tc){tc.sd='tower';tc.lm='Fernsehturm';tc.top=46}} /* Turm-Zelle frei halten: kein Grundstück/eigenes Gebäude/Baum darin */
   if(typeof sdRathaus==='function'){const rc=sdRathaus(cells);if(rc){rc.sd='rathaus';rc.lm='Rathaus'}}
   if(typeof sdPlots==='function')sdPlots(cells,seed).forEach(c=>{c.sd='plot'});
   const dw=opt.dw||{};
   cells.forEach((c,ci)=>{const R2=rng(seed*31+c.i*8+c.j+1),q=(dw[c.dist]||0),shopK=(opt.closed||[]).includes(ci)?4:3;
     const L=(x,z,w,d,h,col,kind,roof,extra)=>c.lots.push(Object.assign({x:c.cx+x,z:c.cz+z,w,d,h,col,kind,roof},extra||{}));
-    if(c.sd){c.top=c.sd==='rathaus'?16.5:1.2;return}
+    if(c.sd){c.top=c.sd==='rathaus'?16.5:c.sd==='tower'?46:1.2;return}
     if(c.place){const P=PL[c.place],h=Math.min(P.h*(.9+R2()*.2),c.place==='boerse'?13:9);
       const sz={park:[3,3],kiosk:[3.2,2.6],villa:[6,4.6],mall:[8.6,6],hafen:[8,4.4],uni:[8,6.4],klinik:[7.4,7.4],jva:[5,5],schule:[7.6,4],autohaus:[7.6,5.6],tierheim:[6,4],casino:[7.6,5.4],home:[c.zone==='C'?6:4.6,c.zone==='C'?6:4]}[c.place]||[6.4,6.4];
       L(0,c.place==='mall'||c.place==='schule'?-1.6:0,sz[0],sz[1],h,P.c,c.place==='park'?0:c.place==='buero'||c.place==='boerse'?2:c.place==='home'||c.place==='villa'||c.place==='klinik'?1:3,
@@ -162,7 +163,7 @@ function buildScene(){
     if(zn==='W'&&q.det){for(let k=0;k<5;k++){const a=-3.6+k*1.9,b=2.4+(k%2)*1.4;put('cyl',X+a,.44+.8,Z+b,.06,1.6,.06,0xDDDDDD);put('cone',X+a,.44+1.65,Z+b,1.5,.45,1.5,[0xD8522E,0xE8BA4A,0x2B59C3,0xffffff][k%4])}}
     if(zn==='T'){box(X,.44+3,Z+2.6,8.6,.2,3.6,0xB7C0C8);for(let k=-1;k<=1;k++)put('cyl',X+k*3.4,.44+1.5,Z+2.6,.18,3,.18,0x646D78);box(X-2.4,.44,Z+2.6,3.2,1.2,1.2,0xE8BA4A);box(X+1.8,.44,Z+2.6,3.2,1.2,1.2,0xE8BA4A);put('cyl',X+3.8,.44+4,Z-3.6,.6,8,.6,0xD2CBBF);put('glow',X+3.8,.44+7.2,Z-3.1,.8,.8,.05,0xFFF7E0)}
     // Bäume
-    if(zn==='G'||pl==='park'){if(pl==='park'){put('cyl',X,.44+.2,Z,3.2,.4,3.2,0xC4BDB3);put('cyl',X,.44+.25,Z,2.4,.1,2.4,0x52B0D6);put('cyl',X,.44+1,Z,.25,1.6,.25,0xE5E5E5)}
+    if(c.sd==='tower'){box(X,.42,Z,BS-1,.05,BS-1,0xCFC6B4)}else if(zn==='G'||pl==='park'){if(pl==='park'){put('cyl',X,.44+.2,Z,3.2,.4,3.2,0xC4BDB3);put('cyl',X,.44+.25,Z,2.4,.1,2.4,0x52B0D6);put('cyl',X,.44+1,Z,.25,1.6,.25,0xE5E5E5)}
       box(X,.42,Z,BS,.04,1,0xD0C7B0);box(X,.42,Z,1,.04,BS,0xD0C7B0);const n=pl==='park'?12:10;for(let k=0;k<n;k++){let a=(r2()-.5)*8.6,b=(r2()-.5)*8.6;if(Math.abs(a)<1.2)a+=a<0?-1.4:1.4;if(Math.abs(b)<1.2)b+=b<0?-1.4:1.4;tree(X+a,Z+b,.7+r2()*.6)}
       if(q.det)for(let k=0;k<4;k++)box(X+(k<2?-1.4:1.4),.44,Z+(k%2?3:-3),.3,.4,1.2,0x826345)}
     else if(zn==='R'||zn==='V'){const tq=(opt.dw||{})[c.dist]||0;[[-4.4,0],[4.4,0],[0,-4.4],[0,4.4]].forEach(([a,b])=>{if(r2()<.55+tq*.15)tree(X+a+(r2()-.5),Z+b+(r2()-.5),.6+r2()*.3,null)});c.lots.length<4&&zn==='R'&&tree(X+(r2()-.5)*4,Z+(r2()-.5)*4,.9,0)}
@@ -171,7 +172,7 @@ function buildScene(){
     if(c.lots.some(l=>l.tower)){put('cyl',X,c.top+4,Z,.4,8,.4,0xD2D7DD);put('glow',X,c.top+8.2,Z,.5,.5,.5,0xFF5A4F)}
   });
   // Wahrzeichen: Fernsehturm im Park am Rand
-  {const tc=L.cells.find(c=>c.zone==='G'&&!c.place&&c.j===2)||L.cells.find(c=>c.zone==='G'&&!c.place);if(tc){const X=tc.cx+2.6,Z=tc.cz-2.6;put('cyl',X,.44+18,Z,1.6,36,1.6,0xD0D5DC);put('cyl',X,.44+3,Z,3.2,6,3.2,0xBCC3CC);put('sph',X,.44+32,Z,5,5,5,0xB2BAC4);put('cyl',X,.44+40,Z,.5,12,.5,0xD94646);put('glow',X,.44+46.2,Z,.6,.6,.6,0xFF5A4F);put('glow',X,.44+32,Z,5.2,.25,5.2,0xFFE2A6);tc.top=46;tc.lm='Fernsehturm'}}
+  {const tc=L.cells.find(c=>c.sd==='tower');if(tc){const X=tc.cx,Z=tc.cz;put('cyl',X,.44+18,Z,1.6,36,1.6,0xD0D5DC);put('cyl',X,.44+3,Z,3.2,6,3.2,0xBCC3CC);put('sph',X,.44+32,Z,5,5,5,0xB2BAC4);put('cyl',X,.44+40,Z,.5,12,.5,0xD94646);put('glow',X,.44+46.2,Z,.6,.6,.6,0xFF5A4F);put('glow',X,.44+32,Z,5.2,.25,5.2,0xFFE2A6);tc.top=46;tc.lm='Fernsehturm'}}
   // Straßenbahn (ab einem gewissen Ausbau der Stadt)
   G.tram=null;if(opt.tram){for(let v=-half;v<half;v+=1.2)put('mark',v,.075,0,.25,.02,1.6,0x6F6A63);const tg=new THREE.Group(),tb=new THREE.Mesh(keep(new THREE.BoxGeometry(7,1.6,1.5)),mat(0xE8E2D0));tb.position.y=1.2;const ts=new THREE.Mesh(keep(new THREE.BoxGeometry(7.1,.5,1.55)),mat(0xC0392B));ts.position.y=.6;tg.add(tb,ts);root.add(tg);G.tram=tg;tg.userData.pos=-half}
   // Baustelle, Stadtfest und neuer Turm

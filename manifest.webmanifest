@@ -6,13 +6,9 @@
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": [
-    "standalone",
-    "fullscreen"
-  ],
   "orientation": "portrait",
   "background_color": "#fff5f7",
-  "theme_color": "#ff7aa8",
+  "theme_color": "#fff5f7",
   "icons": [
     {
       "src": "icons/icon-192.png",

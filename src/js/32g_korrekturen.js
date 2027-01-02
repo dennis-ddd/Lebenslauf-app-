@@ -54,7 +54,7 @@ function act13(id,arg){switch(id){
   case 'jva':{const J=JVA[arg];if(!J||!p.prison)return 1;CUR='jva_'+arg;DUR[CUR]=J[2];if(!useAct())return 1;done(J[3]());return 1}
   case 'jvkontrolle':{if(!p.job||p.job.id!=='waerter'||p.jvK===p.age)return 1;p.jvK=p.age;mgStart('streit',3,'Zellenkontrolle',s=>{p.job.perf=Math.min(100,p.job.perf+s*5);const t='Zellenkontrolle: '+['Nichts gefunden, aber Ärger mit den Häftlingen.','Ein verstecktes Handy entdeckt.','Zwei Schmuggelverstecke ausgehoben!','Perfekte Kontrolle. Die Leitung lobt dich.'][s];log(t);save();render();dialog('Kontrolle',t,[['OK',null]])});return 1}
   case 'jvgespr':{if(!p.job||p.job.id!=='waerter')return 1;CUR='jvgespr';if(!useAct())return 1;addRuf(2);p.job.perf=Math.min(100,p.job.perf+3);done(pick(['Ein Häftling erzählt dir seine Geschichte. Du hörst zu.','Du schlichtest einen Streit, bevor er eskaliert.']));return 1}
-  case 'fstog':O.fs=O.fs===false;saveO();toast(O.fs===false?'Vollbild beim Start ist aus.':'Vollbild beim Start ist an.');render();return 1;
+  case 'fstog':O.fs=O.fs!==true;saveO();toast(O.fs===true?'Vollbild beim Start ist an.':'Vollbild beim Start ist aus.');render();return 1;
   }return 0}
 
 /* ---------- Zurück-Navigation (auch die Zurück-Geste des Handys) ---------- */

@@ -110,7 +110,7 @@ function buildBuilding(l,c,X){if(!l.tower&&l.h>9)l.h=9;const t=bldType(l,c),f=(!
     if((t==='amt'||t==='mfh'||t==='laden'||t==='turm')&&!l.tower&&!l.own){const n=Math.abs(Math.round(l.x*3+l.z*7)),rc=[0xC4553B,0xA8412F,0xD0704A,0x55697C][n%4],mk=[0xD9483B,0x2F7D6D,0x2457A6,0xE3A32B][(n>>1)%4];
       for(let i=0;i<5;i++)B('trim',0,y0+h+.35+i*.42,0,w*(1.1-i*.07),.42,d*(1.1-i*.22),rc);
       B('stone',w*.28,y0+h+1.4,0,.6,1.7,.6,0x8A4B3A);
-      for(let i=0;i<6;i++)B('trim',-w*.375+i*w*.15,y0+2.25,F+.55,w*.15,.16,1.05,i%2?0xFFF6E8:mk);
+      if(t==='laden')for(let i=0;i<6;i++)B('trim',-w*.375+i*w*.15,y0+2.25,F+.55,w*.15,.16,1.05,i%2?0xFFF6E8:mk); /* Markise nur am Laden, nicht vor Wohnungs-/Amtstüren */
       for(let y=y0+3.4;y<y0+h-.6;y+=2.2){B('trim',0,y,F+.18,w*.82,.2,.26,0x6B4A35);for(let i=0;i<6;i++)P('glow',-w*.34+i*w*.136,y+.3,F+.2,.34,.24,.24,i%2?0xE0567A:0x5FA04E)}}
     /* Eigene Silhouetten der großen Gebäude */
     {const p=l.place,T=y0+h+.45,Z=d/2,row=(n,fn)=>{for(let i=0;i<n;i++)fn(-w/2+w*(i+.5)/n,i)},
@@ -201,7 +201,7 @@ const BMOD={
     BB.saeulen(C,2.6,2.2,C.d/2+.85,4,0xF5F2EB);C.B('trim',0,C.y0+2.83,C.d/2+.7,3.1,.22,1.6,0xF5F2EB);return BB.satteldach(C,0x49505B,{steil:.42})},
   mfh:C=>{const mt=C.R()<.4?1:0,col=mt?0xB26850:C.l.col;BB.sockel(C,.5);BB.koerper(C,col,1,mt);BB.sims(C,C.y0+C.h,0xE9E2D6);const tp=BB.attika(C,darken(col,.8));
     BB.tuer(C,0,1.1,1.9);BB.vordach(C,0,1.8,.8,C.y0+2.1);
-    if(C.det){const n=Math.floor((C.h-1.4)/1.3);for(let k=1;k<=n;k++){const y=C.y0+k*1.3+.04;[-1,1].forEach(s=>{if(C.w<3.6&&s>0)return;C.B('conc',s*C.w*.24,y,C.d/2+.33,1.15,.12,.66,0xD2CEC6);C.B('glass',s*C.w*.24,y+.12,C.d/2+.65,1.15,.5,.03,0x95AEBE)})}}
+    if(C.det){const n=Math.floor((C.h-1.4)/1.3);for(let k=2;k<=n;k++) /* kein Balkon im Erdgeschoss */{const y=C.y0+k*1.3+.04;[-1,1].forEach(s=>{if(C.w<3.6&&s>0)return;C.B('conc',s*C.w*.24,y,C.d/2+.33,1.15,.12,.66,0xD2CEC6);C.B('glass',s*C.w*.24,y+.12,C.d/2+.65,1.15,.5,.03,0x95AEBE)})}}
     if(C.det)C.B('stone',C.w*.2,tp,-C.d*.15,1.1,.9,1.1,darken(col,.85),0,0);BB.dachProps(C,tp);return tp+.9},
   turm:C=>{const pod=Math.min(4.2,C.h*.2),sb=C.h>20?C.h*.18:0,tw=C.w*.86,td=C.d*.86,col=C.l.col;BB.koerper(C,0xC3BDB0,3,2,{h:pod});BB.sims(C,C.y0+pod,0xDFD9CD);
     BB.koerper(C,col,2,4,{y:pod,w:tw,d:td,h:C.h-pod-sb});let tp=C.y0+C.h-sb;C.B('trim',0,tp,0,tw+.2,.3,td+.2,darken(col,.75));
@@ -430,8 +430,8 @@ function bldExtraArchitecture(C){
   const trim=0xE2D9C9, metal=0x65727B, glass=0x7797A8;
   if(['haus','villa','mfh'].includes(t)){
     // Balkone nur oberhalb des Erdgeschosses, mit Bodenplatte und Geländer.
-    if(h>3.1 && w>2.8){
-      const bw=Math.min(2.1,w*.52), z=d/2, by=y0+2.55;
+    if(h>4.4 && w>2.8){
+      const bw=Math.min(2.1,w*.52), z=d/2, by=y0+3.15;
       B('stone',0,by,z+.32,bw,.14,.72,trim);
       B('metal',0,by+.72,z+.65,bw,.07,.07,metal);
       for(let j=0;j<5;j++) B('metal',-bw/2+bw*j/4,by+.14,z+.65,.045,.58,.045,metal);

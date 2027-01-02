@@ -7,7 +7,7 @@ const idx=fs.readFileSync(path.join(root,'index.html'),'utf8');
 const man=JSON.parse(fs.readFileSync(path.join(root,'src/manifest.json'),'utf8'));
 const casino=fs.readFileSync(path.join(root,'src/js/06_casino.js'),'utf8');
 const akt=fs.readFileSync(path.join(root,'src/js/15_aktionen.js'),'utf8');
-ok('Version 7.46.11 oben',/CHANGES=\[\s*\{v:'7\.46\.11'/.test(upd)&&idx.includes('7.46.11'));
+ok('Version 7.46.12 oben',/CHANGES=\[\s*\{v:'7\.46\.12'/.test(upd)&&idx.includes('7.46.12'));
 ok('Altstadt Zentrum',a.includes("c.zone==='C'")&&b.includes('Altstadtlook: Ziegeldach, Schornstein, gestreifte Markise, Blumenkästen'));
 ok('Bank Boerse Polizei Silhouetten',b.includes("if(t==='bank')")&&b.includes("if(t==='boerse')")&&b.includes("if(t==='polizei')")&&b.includes("p==='boerse'")&&b.includes("p==='polizei'"));
 ok('24 IDs Kern',["bank:'bank'","boerse:'boerse'","casino:'casino'","jva:'jva'","villa:'villa'","club:'club'","polizei:'polizei'"].every(x=>b.includes(x)));

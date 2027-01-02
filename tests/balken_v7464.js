@@ -3,8 +3,8 @@ const idx=fs.readFileSync('index.html','utf8'),mf=JSON.parse(fs.readFileSync('ma
 assert(idx.includes('.vfnotch{display:none!important}'),'Notch weg');
 assert(idx.includes('body.stadt-map,body.vf-stage-phone{background:linear-gradient'),'Stadt oben hell');
 assert(!idx.includes('black-translucent'),'kein black-translucent');
-assert.strictEqual(mf.display,'standalone');assert.strictEqual(mf.display_override[0],'standalone');
-assert.strictEqual(mf.theme_color,'#ff7aa8');assert.strictEqual(mf.background_color,'#fff5f7');
-assert(sw.includes('lebenslauf-v9'),'Cache v9');
+assert.strictEqual(mf.display,'standalone');assert.strictEqual(mf.display_override,undefined,'kein Vollbild-Override, keine rosa Balken');
+assert.strictEqual(mf.theme_color,'#fff5f7');assert.strictEqual(mf.background_color,'#fff5f7');
+assert(sw.includes('lebenslauf-v10'),'Cache v10');
 assert(idx.includes("7.46.4"),'Version');
 console.log('balken_v7464 ok');

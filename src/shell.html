@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#ff7aa8"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#ff7aa8"><meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fff5f7"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#fff5f7"><meta name="color-scheme" content="light dark">
 <meta name="description" content="Eine Familiengeschichte über Generationen: Deine Leute vergessen nichts. Menschen mit Gedächtnis, eigene Stadtzeitung und Gegenstände, die mit deinem Alter wachsen – von der Spielzeugkiste bis zum Smartphone.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/icon-192.png">
@@ -32,7 +32,7 @@
 <script>
 setTimeout(function(){var b=document.getElementById('boothelp');if(b&&document.getElementById('boot'))b.style.display='block'},8000);
 (function(){const inFrame=window.top!==window;let done=false;let opt={};try{opt=JSON.parse(localStorage.getItem('lebenslauf-opts')||'{}')}catch(e){}
-  const fs=()=>{if(done||inFrame||opt.fs===false||document.fullscreenElement||!document.documentElement.requestFullscreen)return;
+  const fs=()=>{if(done||inFrame||opt.fs!==true||document.fullscreenElement||!document.documentElement.requestFullscreen)return;
   if(matchMedia('(display-mode: fullscreen)').matches){done=true;return}done=true;document.documentElement.requestFullscreen({navigationUI:'hide'}).catch(()=>{})};
   document.addEventListener('pointerup',fs);})();
 if('serviceWorker' in navigator){
