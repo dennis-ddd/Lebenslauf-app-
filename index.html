@@ -6028,7 +6028,16 @@ const BMOD={
     [[.38,0xF24A98],[.72,0xF5C947]].forEach(([k,cl])=>{const y=C.y0+C.h*k;C.P('glow',0,y,C.d/2+.04,C.w*.96,.12,.05,cl);C.P('glow',0,y,-C.d/2-.04,C.w*.96,.12,.05,cl);C.P('glow',C.w/2+.04,y,0,.05,.12,C.d*.96,cl);C.P('glow',-C.w/2-.04,y,0,.05,.12,C.d*.96,cl)});
     const dr=Math.min(C.w,C.d)*.58;C.P('colm',0,tp+.5,0,dr,1,dr,0x826126);C.P('gold',0,tp+1,0,dr*1.04,dr*.78,dr*1.04,gold);C.P('pole',0,tp+1+dr*.39+.5,0,.14,1,.14,gold);C.P('glow',0,tp+1+dr*.39+1.05,0,.35,.35,.35,0xFFE08A);
     C.B('trim',0,C.y0+2.1,C.d/2+1.25,C.w*.62,.2,2.5,0xDFBA54);C.P('glow',0,C.y0+2.06,C.d/2+1.25,C.w*.58,.05,2.3,0xFFE7A0);[-1,1].forEach(s=>C.B('pole',s*C.w*.29,C.y0,C.d/2+2.4,.12,2.1,.12,gold));
-    C.B('dark',0,C.y0,C.d/2+1.25,1.3,.03,2.5,0xA82436);C.B('dark',C.w/2-.45,C.y0+C.h,C.d/2-.45,.5,3.2,.5,0x201827);C.P('glow',C.w/2-.45,C.y0+C.h+1.6,C.d/2-.18,.28,2.6,.05,0xF24A98);return tp+1+dr*.39+1.3},
+    C.B('dark',0,C.y0,C.d/2+1.25,1.3,.03,2.5,0xA82436);C.B('dark',C.w/2-.45,C.y0+C.h,C.d/2-.45,.5,3.2,.5,0x201827);C.P('glow',C.w/2-.45,C.y0+C.h+1.6,C.d/2-.18,.28,2.6,.05,0xF24A98);/* Casino-Ausbau: Glasetage, Goldlamellen, Lichterkranz, Freitreppe, Palmen */
+    const top=C.y0+C.h,F=C.d/2;C.B('glass',0,C.y0+C.h*.44,F+.03,C.w*.86,C.h*.22,.05,0x7FB6C9);
+    for(let z=-F+.5;z<F;z+=.9)[-1,1].forEach(s=>C.B('trim',s*(C.w/2+.09),C.y0+.5,z,.1,C.h-.6,.16,gold));
+    [-1,1].forEach(s=>{C.B('trim',s*(C.w/2-.15),C.y0,F+.1,.34,C.h+.5,.22,gold);C.P('glow',s*(C.w/2-.15),top+.65,F+.1,.3,.3,.3,0xFFE08A);
+      C.P('colm',s*(C.w/2-.6),C.y0+.35,F+2.2,.8,.7,.8,0x2D2236);C.P('pole',s*(C.w/2-.6),C.y0+1.6,F+2.2,.16,2,.16,0x8A6A42);
+      [[.5,0],[-.5,0],[0,.5],[0,-.5]].forEach(p=>C.B('dark',s*(C.w/2-.6)+p[0],C.y0+2.5,F+2.2+p[1],p[0]?.9:.3,.14,p[1]?.9:.3,0x3F8F52))});
+    for(let x=-C.w*.29;x<=C.w*.3;x+=C.w*.097)C.P('glow',x,C.y0+2.2,F+2.52,.14,.14,.08,0xFFF1B8);
+    for(let i=0;i<3;i++)C.B('stone',0,C.y0+i*.1,F+2.9-i*.22,C.w*.5,.1,.5,0xE3D7C2);
+    for(let k=0;k<8;k++){const a=k*Math.PI/4;C.P('glow',Math.cos(a)*dr*.5,tp+.55,Math.sin(a)*dr*.5,.22,.5,.22,0xFFE7A0)}
+    return tp+1+dr*.39+1.3},
   hafen:C=>{const col=C.l.place?0x697E90:[0x758592,0x877460,0x68786C][Math.floor(C.R()*3)];BB.koerper(C,col,0,3);C.B('glass',0,C.y0+C.h-.75,C.d/2+.02,C.w*.9,.45,.05,0x547087);
     const tp=C.y0+C.h,ry=C.w>C.d?Math.PI/2:0;C.P('roofm',0,tp,0,(C.w>C.d?C.d:C.w)+.4,.9,(C.w>C.d?C.w:C.d)+.3,0x868E96,ry);
     C.B('plat',0,C.y0,C.d/2+.9,C.w*.92,.6,1.8,0xA29C93);const n=Math.max(2,Math.floor(C.w/2.6));for(let k=0;k<n;k++){const x=-C.w/2+C.w/n*(k+.5);C.B('corr',x,C.y0+.6,C.d/2+.03,1.5,2.1,.06,0x45505C);C.B('trim',x,C.y0+2.7,C.d/2+.05,1.7,.14,.1,0xD0CBC1)}
@@ -7304,6 +7313,7 @@ function applyCfg(f){p.cfg={act:+f.act,clock:!!f.clock,ev:f.ev,big:!!f.big,wealt
 /* ================= Update-Hinweise ================= */
 const VKEY='lebenslauf-version';
 const CHANGES=[
+{v:'7.46.10',t:'Casino & Rathaus schöner',neu:['Casino mit Glasetage, Goldlamellen, Lichterkranz, Freitreppe und Palmen','Rathaus mit Säulenportal, Stufengiebel, Balkon, Turmuhr auf allen Seiten, Glockenstube und Glasfoyer. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.9',t:'Stadt-Umland schöner',neu:['Umland als Flickenteppich: Felder mit Furchen, Wald, Dörfer mit Kirchen, Landstraßen, Hügelrand und zweites Flussufer statt zufälliger Flecken','Wärmeres Sonnenlicht, ruhigeres Bodengrün. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.8',t:'Stadt-Grafik Gesamtupdate',neu:['Gebäude mit Fassadendetails, Polizei/Gericht eigenes Gebäude, Rathaus mit Portal und Uhrdetails','Gehwege, Bänke, Pflanzkübel und Autos mit Rädern. Save, Cheat, 24 Orte unverändert']},
 {v:'7.46.7',t:'Stadt-Gebäude ruhiger',neu:['Börse hat jetzt eine eigene Glas-Fassade mit Ticker-Band statt Bank-Kopie, Gefängnis Sockel, Gesims und Tor statt nacktem Körper','Farben ruhiger, Nachtfenster weniger und wärmer, Casino-Neon schmaler. Save, Cheat, 24 Orte unverändert']},
@@ -18081,6 +18091,21 @@ function sdDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
     box(X+2.8,.44,Z,1.7,12,1.7,0xEFE3C8);put('cone',X+2.8,13.8,Z,2.2,3,2.2,0x3E6E8E,Math.PI/4);
     put('sph',X+2.8,10.6,Z+.9,.9,.9,.18,0xFFF7E0);box(X+2.8,15.4,Z,.12,2,.12,0x6B5A44);
     box(X+3.5,16.1,Z,1.4,.8,.06,0xE4572E);
+    /* Rathaus-Ausbau: Säulenportal, Stufengiebel, Balkon, Turmuhr, Glockenstube, Glasfoyer */
+    for(const s of[-1.15,-.72,.72,1.15])put('cyl',X+s,1.85,Z+2.85,.24,2.8,.24,0xF6F0E2);
+    box(X,3.25,Z+2.6,2.9,.32,.9,0xD9CDB4);box(X,3.57,Z+2.98,2.5,.5,.08,0x3D3A40);
+    for(let i=0;i<3;i++)box(X,7.4+i*.45,Z+2.05,3-i*.95,.45,.35,0xE8DCC2);
+    put('sph',X,9,Z+2.05,.3,.3,.3,0xD9B13B);
+    for(const y of[9.5,12.3])box(X+2.8,y,Z,2,.22,2,0xC5B7A2);
+    for(const[a,b]of[[1,0],[0,1],[-1,0],[0,-1]]){const cx=X+2.8+a*.88,cz=Z+b*.88;
+      put('sph',cx,10.6,cz,a?.12:1,1,b?.12:1,0xFFF7E0);
+      box(cx+a*.08,10.55,cz+b*.08,.07,.42,.07,0x2E2A28);
+      box(cx,11.35,cz,a?.08:.55,.85,b?.08:.55,0x33303A)}
+    put('sph',X+2.8,15.35,Z,.4,.4,.4,0xD9B13B);
+    for(const s of[-1,1]){box(X+s*1.9,.44,Z+2.6,.7,.5,.5,0x8F8472);put('sph',X+s*1.9,1.15,Z+2.6,.7,.55,.5,0xC8476A);
+      box(X+s*.95,4.3,Z+2.35,.5,1.5,.05,s<0?0xC0392B:0xF4F0E6)}
+    box(X-2.9,.44,Z+.6,1.1,2.3,2.6,0x8FC3D6);box(X-2.9,2.74,Z+.6,1.35,.16,2.85,0x4E5D6C);
+    
     // Rathaus: Sockel, Fensterachsen, Gesimse und Portal.
     box(X,.44,Z,4.8,.48,4.4,0xA99D89);
     for(let floor=0;floor<3;floor++){

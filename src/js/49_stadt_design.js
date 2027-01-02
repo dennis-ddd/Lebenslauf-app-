@@ -85,6 +85,21 @@ function sdDraw(){if(!G||!G.root||!G.L||typeof THREE==='undefined')return;
     box(X+2.8,.44,Z,1.7,12,1.7,0xEFE3C8);put('cone',X+2.8,13.8,Z,2.2,3,2.2,0x3E6E8E,Math.PI/4);
     put('sph',X+2.8,10.6,Z+.9,.9,.9,.18,0xFFF7E0);box(X+2.8,15.4,Z,.12,2,.12,0x6B5A44);
     box(X+3.5,16.1,Z,1.4,.8,.06,0xE4572E);
+    /* Rathaus-Ausbau: Säulenportal, Stufengiebel, Balkon, Turmuhr, Glockenstube, Glasfoyer */
+    for(const s of[-1.15,-.72,.72,1.15])put('cyl',X+s,1.85,Z+2.85,.24,2.8,.24,0xF6F0E2);
+    box(X,3.25,Z+2.6,2.9,.32,.9,0xD9CDB4);box(X,3.57,Z+2.98,2.5,.5,.08,0x3D3A40);
+    for(let i=0;i<3;i++)box(X,7.4+i*.45,Z+2.05,3-i*.95,.45,.35,0xE8DCC2);
+    put('sph',X,9,Z+2.05,.3,.3,.3,0xD9B13B);
+    for(const y of[9.5,12.3])box(X+2.8,y,Z,2,.22,2,0xC5B7A2);
+    for(const[a,b]of[[1,0],[0,1],[-1,0],[0,-1]]){const cx=X+2.8+a*.88,cz=Z+b*.88;
+      put('sph',cx,10.6,cz,a?.12:1,1,b?.12:1,0xFFF7E0);
+      box(cx+a*.08,10.55,cz+b*.08,.07,.42,.07,0x2E2A28);
+      box(cx,11.35,cz,a?.08:.55,.85,b?.08:.55,0x33303A)}
+    put('sph',X+2.8,15.35,Z,.4,.4,.4,0xD9B13B);
+    for(const s of[-1,1]){box(X+s*1.9,.44,Z+2.6,.7,.5,.5,0x8F8472);put('sph',X+s*1.9,1.15,Z+2.6,.7,.55,.5,0xC8476A);
+      box(X+s*.95,4.3,Z+2.35,.5,1.5,.05,s<0?0xC0392B:0xF4F0E6)}
+    box(X-2.9,.44,Z+.6,1.1,2.3,2.6,0x8FC3D6);box(X-2.9,2.74,Z+.6,1.35,.16,2.85,0x4E5D6C);
+    
     // Rathaus: Sockel, Fensterachsen, Gesimse und Portal.
     box(X,.44,Z,4.8,.48,4.4,0xA99D89);
     for(let floor=0;floor<3;floor++){

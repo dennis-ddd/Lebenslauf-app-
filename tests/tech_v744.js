@@ -10,7 +10,7 @@ let src=(s=>s.split('<script>')[1].split('</script>')[0])(fs.readFileSync(path.j
 src=src.replace(/^\{/,'').replace(/\}\s*$/,'')+';dialog=function(){};toast=function(){};'+
  'global.T={applyCfg,newLife,save,load,KEY,PLACES,APPVER,SAVEV,SAVE_SCHEMA,savePack,saveUnpack,saveSchemaOf,saveEnvelope,slParseImport,slExportData,slList,GQ,gfxQ,cityDispose,get p(){return p},setP:x=>p=x,setG:x=>G=x,get G(){return G}};';eval(src);
 T.O&&0;let errs=0;const ok=(n,c)=>{if(!c){errs++;console.log('FEHLER',n)}};
-ok('Version 7.45',T.APPVER==='7.46.9');
+ok('Version 7.45',T.APPVER==='7.46.10');
 ok('Orte 24',T.PLACES.length===24);
 ok('Cheat unveraendert',/Casino Goldküste/.test(fs.readFileSync(path.join(root,'src/js/06_casino.js'),'utf8')));
 // Manifest + Budget
@@ -19,7 +19,7 @@ ok('Manifest CSS/JS',man.css.length===43&&man.js.length===141);
 ok('Manifest keine Dopplung',new Set(man.css).size===43&&new Set(man.js).size===141);
 const idxBytes=fs.statSync(path.join(root,'index.html')).size;
 ok('Bundle unter Budget',idxBytes<=man.bundleBudgetBytes);
-ok('Bundle unter Budget v7.46.9',idxBytes<=2856000);
+ok('Bundle unter Budget v7.46.10',idxBytes<=2859000);
 const build=fs.readFileSync(path.join(root,'build.py'),'utf8');
 ok('Build liest Manifest',/manifest\.json/.test(build)&&!/CSS_REIHENFOLGE = \[/.test(build));
 // CI schnell/voll

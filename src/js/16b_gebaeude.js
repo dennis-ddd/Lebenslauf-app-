@@ -141,7 +141,16 @@ const BMOD={
     [[.38,0xF24A98],[.72,0xF5C947]].forEach(([k,cl])=>{const y=C.y0+C.h*k;C.P('glow',0,y,C.d/2+.04,C.w*.96,.12,.05,cl);C.P('glow',0,y,-C.d/2-.04,C.w*.96,.12,.05,cl);C.P('glow',C.w/2+.04,y,0,.05,.12,C.d*.96,cl);C.P('glow',-C.w/2-.04,y,0,.05,.12,C.d*.96,cl)});
     const dr=Math.min(C.w,C.d)*.58;C.P('colm',0,tp+.5,0,dr,1,dr,0x826126);C.P('gold',0,tp+1,0,dr*1.04,dr*.78,dr*1.04,gold);C.P('pole',0,tp+1+dr*.39+.5,0,.14,1,.14,gold);C.P('glow',0,tp+1+dr*.39+1.05,0,.35,.35,.35,0xFFE08A);
     C.B('trim',0,C.y0+2.1,C.d/2+1.25,C.w*.62,.2,2.5,0xDFBA54);C.P('glow',0,C.y0+2.06,C.d/2+1.25,C.w*.58,.05,2.3,0xFFE7A0);[-1,1].forEach(s=>C.B('pole',s*C.w*.29,C.y0,C.d/2+2.4,.12,2.1,.12,gold));
-    C.B('dark',0,C.y0,C.d/2+1.25,1.3,.03,2.5,0xA82436);C.B('dark',C.w/2-.45,C.y0+C.h,C.d/2-.45,.5,3.2,.5,0x201827);C.P('glow',C.w/2-.45,C.y0+C.h+1.6,C.d/2-.18,.28,2.6,.05,0xF24A98);return tp+1+dr*.39+1.3},
+    C.B('dark',0,C.y0,C.d/2+1.25,1.3,.03,2.5,0xA82436);C.B('dark',C.w/2-.45,C.y0+C.h,C.d/2-.45,.5,3.2,.5,0x201827);C.P('glow',C.w/2-.45,C.y0+C.h+1.6,C.d/2-.18,.28,2.6,.05,0xF24A98);/* Casino-Ausbau: Glasetage, Goldlamellen, Lichterkranz, Freitreppe, Palmen */
+    const top=C.y0+C.h,F=C.d/2;C.B('glass',0,C.y0+C.h*.44,F+.03,C.w*.86,C.h*.22,.05,0x7FB6C9);
+    for(let z=-F+.5;z<F;z+=.9)[-1,1].forEach(s=>C.B('trim',s*(C.w/2+.09),C.y0+.5,z,.1,C.h-.6,.16,gold));
+    [-1,1].forEach(s=>{C.B('trim',s*(C.w/2-.15),C.y0,F+.1,.34,C.h+.5,.22,gold);C.P('glow',s*(C.w/2-.15),top+.65,F+.1,.3,.3,.3,0xFFE08A);
+      C.P('colm',s*(C.w/2-.6),C.y0+.35,F+2.2,.8,.7,.8,0x2D2236);C.P('pole',s*(C.w/2-.6),C.y0+1.6,F+2.2,.16,2,.16,0x8A6A42);
+      [[.5,0],[-.5,0],[0,.5],[0,-.5]].forEach(p=>C.B('dark',s*(C.w/2-.6)+p[0],C.y0+2.5,F+2.2+p[1],p[0]?.9:.3,.14,p[1]?.9:.3,0x3F8F52))});
+    for(let x=-C.w*.29;x<=C.w*.3;x+=C.w*.097)C.P('glow',x,C.y0+2.2,F+2.52,.14,.14,.08,0xFFF1B8);
+    for(let i=0;i<3;i++)C.B('stone',0,C.y0+i*.1,F+2.9-i*.22,C.w*.5,.1,.5,0xE3D7C2);
+    for(let k=0;k<8;k++){const a=k*Math.PI/4;C.P('glow',Math.cos(a)*dr*.5,tp+.55,Math.sin(a)*dr*.5,.22,.5,.22,0xFFE7A0)}
+    return tp+1+dr*.39+1.3},
   hafen:C=>{const col=C.l.place?0x697E90:[0x758592,0x877460,0x68786C][Math.floor(C.R()*3)];BB.koerper(C,col,0,3);C.B('glass',0,C.y0+C.h-.75,C.d/2+.02,C.w*.9,.45,.05,0x547087);
     const tp=C.y0+C.h,ry=C.w>C.d?Math.PI/2:0;C.P('roofm',0,tp,0,(C.w>C.d?C.d:C.w)+.4,.9,(C.w>C.d?C.w:C.d)+.3,0x868E96,ry);
     C.B('plat',0,C.y0,C.d/2+.9,C.w*.92,.6,1.8,0xA29C93);const n=Math.max(2,Math.floor(C.w/2.6));for(let k=0;k<n;k++){const x=-C.w/2+C.w/n*(k+.5);C.B('corr',x,C.y0+.6,C.d/2+.03,1.5,2.1,.06,0x45505C);C.B('trim',x,C.y0+2.7,C.d/2+.05,1.7,.14,.1,0xD0CBC1)}
